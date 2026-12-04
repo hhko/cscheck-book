@@ -6,7 +6,7 @@
 <!-- GENERATED:status from ssot/curriculum.yaml + book/gate-log.jsonl — 직접 수정 금지 -->
 - 현재 단계: **2단계**
 - 장 상태: planned 34 · coded 1 · verified 0 · written 0 (전체 35)
-- 마지막 게이트: G-0004 turn  **PASS** (2026-12-04 17:45:35)
+- 마지막 게이트: G-0007 turn  **PASS** (2026-12-04 21:07:55)
 <!-- /GENERATED -->
 
 ## 현재 초점
@@ -64,6 +64,9 @@
 <!-- GENERATED:gates from book/gate-log.jsonl — 직접 수정 금지 -->
 | 게이트 | 수준 | 대상 | 결과 | 시각 | 커밋 | 상태 변경 |
 |---|---|---|---|---|---|---|
+| G-0007 | turn |  | PASS | 2026-12-04 21:07:55 | 720f94ed5c+ |  |
+| G-0006 | turn |  | PASS | 2026-12-04 20:16:36 | 720f94ed5c+ |  |
+| G-0005 | turn |  | PASS | 2026-12-04 17:59:34 | 24d2cf78ae |  |
 | G-0004 | turn |  | PASS | 2026-12-04 17:45:35 | cd139f54ba+ |  |
 | G-0003 | stage | 1 | PASS | 2026-12-04 17:43:45 | cd139f54ba+ |  |
 | G-0002 | turn |  | PASS | 2026-12-04 17:26:36 | + |  |
@@ -71,19 +74,19 @@
 <!-- /GENERATED -->
 
 <!-- GENERATED:last-check from tool gate record — 직접 수정 금지 -->
-G-0004 turn  **PASS** (2026-12-04 17:45:35)
+G-0007 turn  **PASS** (2026-12-04 21:07:55)
 
 | 단계 | 결과 | 시간(초) |
 |---|---|---|
-| validate | PASS | 1.3 |
-| render | PASS | 3.4 |
-| scaffold | PASS | 6.1 |
-| csharp | PASS | 4.0 |
-| encoding | PASS | 2.0 |
-| terms | PASS | 3.2 |
-| sources | PASS | 0.8 |
-| ledger | PASS | 3.9 |
-| reference | PASS | 0.5 |
-| gates | PASS | 0.7 |
-| progress | PASS | 0.4 |
+| validate | PASS | 0.7 |
+| render | PASS | 1.3 |
+| scaffold | PASS | 0.9 |
+| csharp | PASS | 1.0 |
+| encoding | PASS | 0.3 |
+| terms | PASS | 0.6 |
+| sources | PASS | 0.4 |
+| ledger | PASS | 0.8 |
+| reference | PASS | 0.2 |
+| gates | PASS | 0.4 |
+| progress | PASS | 0.1 |
 <!-- /GENERATED -->

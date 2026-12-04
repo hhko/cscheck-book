@@ -1,4 +1,4 @@
-# CLAUDE.md — CsCheck 교재 프로젝트 운영 지침
+# CLAUDE.md: CsCheck 교재 프로젝트 운영 지침
 
 CsCheck 5.0.2 학습 프로그램(교재 + 실습 솔루션)입니다. 계획은 `book/PLAN.md`, 진행은 `book/PROGRESS.md`, 사실은 `ssot/`에 있습니다.
 기준: .NET 11(net11.0) + C# 15, TUnit(MTP). 본문·주석은 한국어 합니다체, 식별자는 영어입니다.
@@ -8,7 +8,7 @@ CsCheck 5.0.2 학습 프로그램(교재 + 실습 솔루션)입니다. 계획은
 - `book/` 교재: `book/chapters/`(장), `book/appendix/`, `book/PROGRESS.md`, `book/gate-log.jsonl`(수집형)
 - `labs/` 장마다 자기완결 TUnit 프로젝트(C00~C29), `capstone/OrderFlow/` 최종 실무 예제(C30~C34)
 - `api/` 수집형 API 인벤토리, `tools/` 검증·생성 도구, `scripts/` 실행 CLI(ps1)
-- `reference/` upstream 원본 — 읽기 전용, 절대 수정하지 않습니다
+- `reference/` upstream 원본. 읽기 전용이며 수정하지 않습니다
 
 ## 2. 시작 절차 (매 턴)
 1. `book/PROGRESS.md`의 현재 초점·다음 할 일을 읽습니다.
@@ -43,7 +43,7 @@ CsCheck 5.0.2 학습 프로그램(교재 + 실습 솔루션)입니다. 계획은
 모든 스크립트는 실행할 dotnet 명령을 먼저 출력하고 `-DryRun`을 지원합니다.
 
 ## 6. 코드 규칙
-### 6.1 C# 15 강제 (D-017) — 예외 없음
+### 6.1 C# 15 강제 (D-017, 예외 없음)
 모든 C# 코드(labs, capstone, 템플릿, tools)는 C# 15 최신 문법으로 씁니다. 옛 문법은 빌드 오류이거나 `tool csharp`(턴 게이트) 오류입니다.
 - `LangVersion`은 `Directory.Build.props`의 15 고정입니다. 프로젝트에서 바꾸거나 preview를 쓰지 않습니다.
 - 컬렉션: `[]`, `[.. src]`, `[with(capacity), ..]`, `[with(StringComparer.Ordinal)]`. `new List<T>()`·`new Dictionary<K,V>(comparer)` 금지.
@@ -76,5 +76,5 @@ CsCheck 5.0.2 학습 프로그램(교재 + 실습 솔루션)입니다. 계획은
 
 ## 10. 환경 메모
 - SDK 11.0.100(global.json, latestFeature). 기본 구성 Release.
-- 스크립트는 Windows PowerShell 5.1과 PowerShell 7 공통 문법. 인코딩(D-018): `*.ps1`은 UTF-8 BOM+CRLF, 그 밖은 UTF-8(BOM 없음)+LF — `tool encoding`이 검사합니다. 실행 정책이 막히면 `powershell -ExecutionPolicy Bypass -File .\scripts\build.ps1`.
+- 스크립트는 Windows PowerShell 5.1과 PowerShell 7 공통 문법. 인코딩(D-018): `*.ps1`은 UTF-8 BOM+CRLF, 그 밖은 UTF-8(BOM 없음)+LF이며 `tool encoding`이 검사합니다. 실행 정책이 막히면 `powershell -ExecutionPolicy Bypass -File .\scripts\build.ps1`.
 - 도구 직접 실행: `dotnet run --project tools/CsCheckBook.Tools -c Release -- <명령>`.
