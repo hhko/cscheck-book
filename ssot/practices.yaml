@@ -50,6 +50,7 @@ practices:
     why: "재현 없이 고치면 고쳐졌는지 확인할 수 없습니다."
     sources: [src:comparison-md]
     terms: [t:seed]
+    demos: [CsCheckBook.C03.Examples.SeedExamples.Reproduce_with_the_seed_then_confirm_the_fix]
   - id: BP-007
     area: "실행 예산"
     chapter: C13

@@ -35,14 +35,14 @@ suts:
     purpose: "두 정수의 거리."
     variants:
       - { name: AbsDistance, kind: correct }
-      - { name: AbsDistanceBug1, kind: bug, description: "Math.Abs(a - b)가 MinValue에서 실패" }
+      - { name: AbsDistanceBug1, kind: bug, description: "Math.Abs(a - b)가 MinValue에서 실패", caught_by: CsCheckBook.C03.Examples.FailureMessageExamples.Failure_message_has_seed_counts_and_counterexample }
   - id: "sut:version-triple"
     chapter: C03
     type: VersionTriple
     purpose: "major.minor.patch 비교."
     variants:
       - { name: VersionTriple, kind: correct }
-      - { name: VersionTripleBug1, kind: bug, description: "문자열로 비교해 10 < 9가 됨" }
+      - { name: VersionTripleBug1, kind: bug, description: "문자열로 비교해 10 < 9가 됨", caught_by: CsCheckBook.C03.Examples.PromoteCounterexampleExamples.Where_excludes_a_known_counterexample_to_find_another }
   - id: "sut:varint"
     chapter: C04
     type: Varint

@@ -158,7 +158,7 @@ chapters:
     terms: [t:shrinking, t:seed, t:skipped, t:reproduction, t:minimal-counterexample]
     sources: [src:gentests-abs-minvalue, src:checktests-throwing-generator-seed, src:comparison-md]
     releases: ["rel:5.0.0#14", "rel:5.0.0#21", "rel:5.0.0#52", "rel:5.0.0#53"]
-    status: planned
+    status: verified
   - id: C04
     part: P1
     slug: property-patterns

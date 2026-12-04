@@ -4,9 +4,9 @@
   "inScope": 273,
   "excluded": 185,
   "planned": 273,
-  "used": 17,
+  "used": 20,
   "plannedPercent": 100,
-  "usedPercent": 6.227106227106227,
+  "usedPercent": 7.326007326007326,
   "byCategory": {
     "causal": {
       "inScope": 16,
@@ -16,7 +16,7 @@
     "check": {
       "inScope": 37,
       "planned": 37,
-      "used": 7
+      "used": 9
     },
     "engine": {
       "inScope": 17,
@@ -31,7 +31,7 @@
     "generators": {
       "inScope": 107,
       "planned": 107,
-      "used": 7
+      "used": 8
     },
     "logging": {
       "inScope": 2,
@@ -73,22 +73,16 @@
       "missingClaims": []
     },
     "C02": {
-      "status": "coded",
+      "status": "verified",
       "claimed": 5,
       "used": 16,
       "missingClaims": []
     },
     "C03": {
-      "status": "planned",
+      "status": "coded",
       "claimed": 5,
-      "used": 0,
-      "missingClaims": [
-        "api:CsCheckException",
-        "api:Check.Sample",
-        "api:Check.Seed",
-        "api:Check.Print",
-        "api:Gen.Where"
-      ]
+      "used": 16,
+      "missingClaims": []
     },
     "C04": {
       "status": "planned",
@@ -651,12 +645,10 @@
     "api:Check.Faults",
     "api:Check.Iter",
     "api:Check.Mermaid",
-    "api:Check.Print",
     "api:Check.Replay",
     "api:Check.SampleAsync",
     "api:Check.SampleFaults",
     "api:Check.SampleModelBasedAsync",
-    "api:Check.Seed",
     "api:Check.Sigma",
     "api:Check.Single",
     "api:Check.SingleLimit",
@@ -711,7 +703,6 @@
     "api:Gen.UInt128",
     "api:Gen.ULong",
     "api:Gen.UShort",
-    "api:Gen.Where",
     "api:Gen<T>.Generate",
     "api:Gen<T>.Metamorphic",
     "api:Gen<T>.Operation",
@@ -894,6 +885,9 @@
     "api:GenString.this[]",
     "api:Spec",
     "api:Spec.From",
+    "api:Check.Print",
+    "api:Check.Seed",
+    "api:Gen.Where",
     "api:GenInt",
     "api:GenChar",
     "api:GenString"

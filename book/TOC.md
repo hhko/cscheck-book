@@ -3,9 +3,9 @@
 
 | 상태 | 장 수 |
 |---|---|
-| planned | 32 |
+| planned | 31 |
 | coded | 0 |
-| verified | 3 |
+| verified | 4 |
 | written | 0 |
 
 ## Part 0. 시작하기
@@ -24,7 +24,7 @@
 |---|---|---|---|---|---|
 | C01 | [기존 테스트의 한계와 PBT가 필요한 이유](chapters/C01-why-pbt.md) | 5 | 2 | verified | `labs/C01-why-pbt` |
 | C02 | [예제에서 규칙으로: 첫 속성](chapters/C02-from-examples-to-rules.md) | 4 | 3 | verified | `labs/C02-from-examples-to-rules` |
-| C03 | [실패·축소·시드 재현](chapters/C03-failure-shrinking-seed.md) | 4 | 3 | planned | `labs/C03-failure-shrinking-seed` |
+| C03 | [실패·축소·시드 재현](chapters/C03-failure-shrinking-seed.md) | 4 | 3 | verified | `labs/C03-failure-shrinking-seed` |
 | C04 | [좋은 속성 찾기: 패턴 카탈로그](chapters/C04-property-patterns.md) | 4 | 4 | planned | `labs/C04-property-patterns` |
 
 ## Part II. 생성기 완전 정복

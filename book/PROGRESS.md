@@ -5,16 +5,17 @@
 
 <!-- GENERATED:status from ssot/curriculum.yaml + book/gate-log.jsonl — 직접 수정 금지 -->
 - 현재 단계: **2단계**
-- 장 상태: planned 32 · coded 0 · verified 3 · written 0 (전체 35)
-- 마지막 게이트: G-0021 turn  **PASS** (2026-12-04 22:35:59)
+- 장 상태: planned 31 · coded 0 · verified 4 · written 0 (전체 35)
+- 마지막 게이트: G-0023 turn  **PASS** (2026-12-04 22:44:40)
 <!-- /GENERATED -->
 
 ## 현재 초점
 
-- 2단계 진행 중. Part 0(C00) 완료(G-0011 장, G-0012 Part). Part I: C01 verified(G-0016), C02 verified(G-0020), 다음은 C03.
+- 2단계 진행 중. Part 0(C00) 완료(G-0011 장, G-0012 Part). Part I: C01 verified(G-0016), C02 verified(G-0020), C03 verified(G-0022), 다음은 C04.
 - 장을 시작할 때 curriculum 상태를 planned → coded로 손으로 바꿉니다(D-009). 게이트는 planned에서 verified로 건너뛰지 못합니다(G-0015).
 - verified 장에만 걸리는 validate 규칙(D 유형 mutants 목록 등)은 장 게이트가 승격 전에 검사하지 못합니다. 장 게이트 전에 exercises·qa 항목을 모두 채웁니다(G-0017).
 - Bash heredoc은 C# 문자열의 백슬래시 시퀀스를 바꿀 수 있습니다. 백슬래시가 있는 C# 파일은 Write 도구로 씁니다.
+- 반례 단언은 정확한 축소 결과(값)보다 반례가 가진 성질(패치가 9, 거리 > int.MaxValue)을 검사합니다. 축소 결과는 반복 수와 시드에 따라 달라질 수 있습니다.
 - C01 교훈: Gen.Int의 극값은 약 64번에 1번이라 극값에서만 드러나는 버그는 기본 100회로 놓칠 수 있습니다. iter를 늘려 결정적으로 만듭니다.
 - 도구 인자 해석 수정(D-019): contract --trx, status --min 값이 버려지던 문제. 장·2단계 게이트가 이제 실제로 돕니다.
 
@@ -63,12 +64,14 @@
 
 ## 다음 할 일
 
-1. S2-P1 C03 실패·축소·시드: SUT·예제·Fact·과제·정답
-2. C04, Part I 게이트
+1. S2-P1 C04 속성 패턴: SUT·예제·Fact·과제·정답
+2. Part I 게이트(gate.ps1 -Part P1)
 
 <!-- GENERATED:gates from book/gate-log.jsonl — 직접 수정 금지 -->
 | 게이트 | 수준 | 대상 | 결과 | 시각 | 커밋 | 상태 변경 |
 |---|---|---|---|---|---|---|
+| G-0023 | turn |  | PASS | 2026-12-04 22:44:40 | 04250e85ce+ |  |
+| G-0022 | chapter | C03 | PASS | 2026-12-04 22:44:10 | 04250e85ce+ | C03 coded→verified |
 | G-0021 | turn |  | PASS | 2026-12-04 22:35:59 | ea3c265e78+ |  |
 | G-0020 | chapter | C02 | PASS | 2026-12-04 22:35:22 | ea3c265e78+ | C02 coded→verified |
 | G-0019 | turn |  | PASS | 2026-12-04 22:27:27 | 2ab3516898+ |  |
@@ -77,18 +80,16 @@
 | G-0016 | chapter | C01 | PASS | 2026-12-04 22:25:37 | 2ab3516898+ | C01 coded→verified |
 | G-0015 | chapter | C01 | FAIL | 2026-12-04 22:24:41 | 2ab3516898+ |  |
 | G-0014 | turn |  | PASS | 2026-12-04 22:18:28 | 7345416726+ |  |
-| G-0013 | turn |  | PASS | 2026-12-04 22:16:59 | c01a024422+ |  |
-| G-0012 | part | P0 | PASS | 2026-12-04 22:16:32 | c01a024422+ |  |
 <!-- /GENERATED -->
 
 <!-- GENERATED:last-check from tool gate record — 직접 수정 금지 -->
-G-0021 turn  **PASS** (2026-12-04 22:35:59)
+G-0023 turn  **PASS** (2026-12-04 22:44:40)
 
 | 단계 | 결과 | 시간(초) |
 |---|---|---|
-| validate | PASS | 1.2 |
-| render | PASS | 1.9 |
-| scaffold | PASS | 1.6 |
+| validate | PASS | 0.7 |
+| render | PASS | 1.8 |
+| scaffold | PASS | 1.5 |
 | csharp | PASS | 1.4 |
 | encoding | PASS | 0.4 |
 | terms | PASS | 0.8 |

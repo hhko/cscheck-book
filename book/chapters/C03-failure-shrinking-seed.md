@@ -1,7 +1,7 @@
 <!-- GENERATED:head from ssot — 직접 수정 금지 -->
 # C03. 실패·축소·시드 재현
 
-> Part I. 속성 기반 테스트 첫걸음 · 상태 `planned` · 실습 [`labs/C03-failure-shrinking-seed`](../../labs/C03-failure-shrinking-seed/README.md) · 선수 장 [C02](C02-from-examples-to-rules.md)
+> Part I. 속성 기반 테스트 첫걸음 · 상태 `verified` · 실습 [`labs/C03-failure-shrinking-seed`](../../labs/C03-failure-shrinking-seed/README.md) · 선수 장 [C02](C02-from-examples-to-rules.md)
 
 ## 목적
 
@@ -51,6 +51,8 @@
 **C03-F2. CI에서 실패한 테스트를 로컬에서 재현하려면 어떻게 하나요?**
 
 실패 메시지의 시드를 seed: 인자나 CsCheck_Seed 환경변수로 넘기면 같은 입력이 다시 만들어집니다.
+
+<sub>확인 테스트: `CsCheckBook.C03.Facts.C03Facts.Seed_recreates_the_same_input`</sub>
 <!-- /GENERATED -->
 
 <!-- GENERATED:exercises from ssot — 직접 수정 금지 -->
@@ -67,18 +69,21 @@
 실패 메시지를 읽고 최소 반례를 확인합니다.
 
 - 목표: C03-O1, C03-O2
+- 스텁: `CsCheckBook.C03.Exercises.C03Exercises.Distance_bug_counterexample_overflows_int`
 
 ### C03-E2. 버전 비교 버그
 
 반례를 예제 테스트로 승격합니다.
 
 - 목표: C03-O1, C03-O4
+- 스텁: `CsCheckBook.C03.Exercises.C03Exercises.Version_bug_counterexample_becomes_an_example`
 
 ### C03-E3. 시드로 재현하기
 
 시드를 고정해 같은 실패를 재현하고 print로 출력합니다.
 
 - 목표: C03-O2, C03-O3
+- 스텁: `CsCheckBook.C03.Exercises.C03Exercises.Seed_replays_and_print_formats_the_counterexample`
 <!-- /GENERATED -->
 
 ## 정답 해설

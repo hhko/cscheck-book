@@ -71,6 +71,9 @@ exercises:
     summary: "실패 메시지를 읽고 최소 반례를 확인합니다."
     objectives: [C03-O1, C03-O2]
     sut: "sut:abs-distance"
+    stub: CsCheckBook.C03.Exercises.C03Exercises.Distance_bug_counterexample_overflows_int
+    solution: CsCheckBook.C03.Solutions.C03Solutions.Distance_bug_counterexample_overflows_int
+    expected_counterexample: "(-2147483648, 0) 같은 쌍: 거리가 int.MaxValue를 넘어 Math.Abs가 넘치거나 값이 돎"
   - id: C03-E2
     chapter: C03
     type: B
@@ -79,6 +82,9 @@ exercises:
     summary: "반례를 예제 테스트로 승격합니다."
     objectives: [C03-O1, C03-O4]
     sut: "sut:version-triple"
+    stub: CsCheckBook.C03.Exercises.C03Exercises.Version_bug_counterexample_becomes_an_example
+    solution: CsCheckBook.C03.Solutions.C03Solutions.Version_bug_counterexample_becomes_an_example
+    expected_counterexample: "패치가 9인 버전(축소하면 0.0.9): 0.0.10보다 크다고 판단"
   - id: C03-E3
     chapter: C03
     type: A
@@ -87,6 +93,8 @@ exercises:
     summary: "시드를 고정해 같은 실패를 재현하고 print로 출력합니다."
     objectives: [C03-O2, C03-O3]
     sut: "sut:abs-distance"
+    stub: CsCheckBook.C03.Exercises.C03Exercises.Seed_replays_and_print_formats_the_counterexample
+    solution: CsCheckBook.C03.Solutions.C03Solutions.Seed_replays_and_print_formats_the_counterexample
   - id: C04-E1
     chapter: C04
     type: A

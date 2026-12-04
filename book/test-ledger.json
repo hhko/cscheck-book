@@ -1,5 +1,5 @@
 {
-  "gate": "G-0021",
+  "gate": "G-0023",
   "tests": [
     {
       "fqn": "CsCheckBook.C00.Examples.FirstSampleExamples.Adding_zero_does_not_change_an_integer",
@@ -729,6 +729,361 @@
       "skip": false,
       "bodySha256": "66b940f5b828c0968cac5c12aa19a745378bde95935f747378ac88925e954ff3",
       "namespace": "CsCheckBook.C02.Solutions",
+      "kind": "Solutions"
+    },
+    {
+      "fqn": "CsCheckBook.C03.Examples.FailureMessageExamples.Failure_message_has_seed_counts_and_counterexample",
+      "file": "labs/C03-failure-shrinking-seed/Examples/FailureMessageExamples.cs",
+      "line": 24,
+      "project": "labs/C03-failure-shrinking-seed/C03-failure-shrinking-seed.csproj",
+      "chapter": "C03",
+      "properties": {
+        "Chapter": [
+          "C03"
+        ],
+        "Objective": [
+          "C03-O1"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "bef60dae9fa2b49a56dcaee8f993e96929d5777166b90aa90998d1f344bdf464",
+      "namespace": "CsCheckBook.C03.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C03.Examples.PrintExamples.Check_Print_is_the_default_formatter",
+      "file": "labs/C03-failure-shrinking-seed/Examples/PrintExamples.cs",
+      "line": 25,
+      "project": "labs/C03-failure-shrinking-seed/C03-failure-shrinking-seed.csproj",
+      "chapter": "C03",
+      "properties": {
+        "Chapter": [
+          "C03"
+        ],
+        "Objective": [
+          "C03-O3"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "24d410a87b8d0701ec588c0408fb4f1a38be45937b9299d38101db628eaff26f",
+      "namespace": "CsCheckBook.C03.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C03.Examples.PrintExamples.InnerException_holds_the_original_exception",
+      "file": "labs/C03-failure-shrinking-seed/Examples/PrintExamples.cs",
+      "line": 40,
+      "project": "labs/C03-failure-shrinking-seed/C03-failure-shrinking-seed.csproj",
+      "chapter": "C03",
+      "properties": {
+        "Chapter": [
+          "C03"
+        ],
+        "Objective": [
+          "C03-O3"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "1ceb2443a4143921af96f95c00a2e955a9ada63eca2b8efbe5de171d280f482c",
+      "namespace": "CsCheckBook.C03.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C03.Examples.PrintExamples.Print_controls_how_the_counterexample_is_shown",
+      "file": "labs/C03-failure-shrinking-seed/Examples/PrintExamples.cs",
+      "line": 14,
+      "project": "labs/C03-failure-shrinking-seed/C03-failure-shrinking-seed.csproj",
+      "chapter": "C03",
+      "properties": {
+        "Chapter": [
+          "C03"
+        ],
+        "Objective": [
+          "C03-O3"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "c9ecf05accacc8a733e6315beabe68b626d0caa7423fc491a7da25643d0faa87",
+      "namespace": "CsCheckBook.C03.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C03.Examples.PromoteCounterexampleExamples.Patch_nine_sorts_before_patch_ten",
+      "file": "labs/C03-failure-shrinking-seed/Examples/PromoteCounterexampleExamples.cs",
+      "line": 18,
+      "project": "labs/C03-failure-shrinking-seed/C03-failure-shrinking-seed.csproj",
+      "chapter": "C03",
+      "properties": {
+        "Chapter": [
+          "C03"
+        ],
+        "Objective": [
+          "C03-O4"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "796ea9c6d3168fe3743d71d236cf339f2494b14244df3cd592e09124c8039109",
+      "namespace": "CsCheckBook.C03.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C03.Examples.PromoteCounterexampleExamples.Where_excludes_a_known_counterexample_to_find_another",
+      "file": "labs/C03-failure-shrinking-seed/Examples/PromoteCounterexampleExamples.cs",
+      "line": 29,
+      "project": "labs/C03-failure-shrinking-seed/C03-failure-shrinking-seed.csproj",
+      "chapter": "C03",
+      "properties": {
+        "Chapter": [
+          "C03"
+        ],
+        "Objective": [
+          "C03-O4"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "7208d1e1a6d9643d0ad41ce17b8fd159f24d7e8362dc523589c18cbaaaf21ff7",
+      "namespace": "CsCheckBook.C03.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C03.Examples.SeedExamples.Check_Seed_holds_the_CsCheck_Seed_environment_variable",
+      "file": "labs/C03-failure-shrinking-seed/Examples/SeedExamples.cs",
+      "line": 40,
+      "project": "labs/C03-failure-shrinking-seed/C03-failure-shrinking-seed.csproj",
+      "chapter": "C03",
+      "properties": {
+        "Chapter": [
+          "C03"
+        ],
+        "Objective": [
+          "C03-O2"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "3fb08b661cb38705c63a4977ae0fff63e6e5b92a649582040b397610083819b0",
+      "namespace": "CsCheckBook.C03.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C03.Examples.SeedExamples.Replaying_with_more_iterations_continues_shrinking",
+      "file": "labs/C03-failure-shrinking-seed/Examples/SeedExamples.cs",
+      "line": 28,
+      "project": "labs/C03-failure-shrinking-seed/C03-failure-shrinking-seed.csproj",
+      "chapter": "C03",
+      "properties": {
+        "Chapter": [
+          "C03"
+        ],
+        "Objective": [
+          "C03-O2"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "287c784634e06a9aa3267a0d95bf6e0f6488ae31bc92f2d3b5dfffa601c692ee",
+      "namespace": "CsCheckBook.C03.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C03.Examples.SeedExamples.Reproduce_with_the_seed_then_confirm_the_fix",
+      "file": "labs/C03-failure-shrinking-seed/Examples/SeedExamples.cs",
+      "line": 49,
+      "project": "labs/C03-failure-shrinking-seed/C03-failure-shrinking-seed.csproj",
+      "chapter": "C03",
+      "properties": {
+        "Chapter": [
+          "C03"
+        ],
+        "Objective": [
+          "C03-O2"
+        ],
+        "Practice": [
+          "BP-006"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "98c67dcb12ab13d48b32688ee4794f424597136abddce5fa349743e5e88dda64",
+      "namespace": "CsCheckBook.C03.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C03.Examples.SeedExamples.Seed_from_the_message_replays_the_same_counterexample",
+      "file": "labs/C03-failure-shrinking-seed/Examples/SeedExamples.cs",
+      "line": 15,
+      "project": "labs/C03-failure-shrinking-seed/C03-failure-shrinking-seed.csproj",
+      "chapter": "C03",
+      "properties": {
+        "Chapter": [
+          "C03"
+        ],
+        "Objective": [
+          "C03-O2"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "daf3892ad6527ead873cdd1c6cfdd76ba8032c20dec71bb15b70b0e3922d20a5",
+      "namespace": "CsCheckBook.C03.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C03.Exercises.C03Exercises.Distance_bug_counterexample_overflows_int",
+      "file": "labs/C03-failure-shrinking-seed/Exercises/C03Exercises.cs",
+      "line": 13,
+      "project": "labs/C03-failure-shrinking-seed/C03-failure-shrinking-seed.csproj",
+      "chapter": "C03",
+      "properties": {
+        "Exercise": [
+          "C03-E1"
+        ]
+      },
+      "categories": [],
+      "explicit": true,
+      "skip": false,
+      "bodySha256": "0de295951160fa469abbf59024e3510889c1f3eafc3e53195066e18a9c9cc1a8",
+      "namespace": "CsCheckBook.C03.Exercises",
+      "kind": "Exercises"
+    },
+    {
+      "fqn": "CsCheckBook.C03.Exercises.C03Exercises.Seed_replays_and_print_formats_the_counterexample",
+      "file": "labs/C03-failure-shrinking-seed/Exercises/C03Exercises.cs",
+      "line": 35,
+      "project": "labs/C03-failure-shrinking-seed/C03-failure-shrinking-seed.csproj",
+      "chapter": "C03",
+      "properties": {
+        "Exercise": [
+          "C03-E3"
+        ]
+      },
+      "categories": [],
+      "explicit": true,
+      "skip": false,
+      "bodySha256": "d0dbbf15bfc7484e021fb8903d1c5dde11634e94055b49623433672f532cebd1",
+      "namespace": "CsCheckBook.C03.Exercises",
+      "kind": "Exercises"
+    },
+    {
+      "fqn": "CsCheckBook.C03.Exercises.C03Exercises.Version_bug_counterexample_becomes_an_example",
+      "file": "labs/C03-failure-shrinking-seed/Exercises/C03Exercises.cs",
+      "line": 24,
+      "project": "labs/C03-failure-shrinking-seed/C03-failure-shrinking-seed.csproj",
+      "chapter": "C03",
+      "properties": {
+        "Exercise": [
+          "C03-E2"
+        ]
+      },
+      "categories": [],
+      "explicit": true,
+      "skip": false,
+      "bodySha256": "9cb2890572041d74f904cac411058a458d9b8183a53b1eca3d695b2b70f55bb7",
+      "namespace": "CsCheckBook.C03.Exercises",
+      "kind": "Exercises"
+    },
+    {
+      "fqn": "CsCheckBook.C03.Facts.C03Facts.Seed_recreates_the_same_input",
+      "file": "labs/C03-failure-shrinking-seed/Facts/C03Facts.cs",
+      "line": 11,
+      "project": "labs/C03-failure-shrinking-seed/C03-failure-shrinking-seed.csproj",
+      "chapter": "C03",
+      "properties": {
+        "Chapter": [
+          "C03"
+        ],
+        "Qa": [
+          "C03-F2"
+        ],
+        "Objective": [
+          "C03-O2"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "1732abb01842217be522cd0c0288522230ce31c515e78d89a92df450070e39b9",
+      "namespace": "CsCheckBook.C03.Facts",
+      "kind": "Facts"
+    },
+    {
+      "fqn": "CsCheckBook.C03.Solutions.C03Solutions.Distance_bug_counterexample_overflows_int",
+      "file": "labs/C03-failure-shrinking-seed/Solutions/C03Solutions.cs",
+      "line": 20,
+      "project": "labs/C03-failure-shrinking-seed/C03-failure-shrinking-seed.csproj",
+      "chapter": "C03",
+      "properties": {
+        "Exercise": [
+          "C03-E1"
+        ],
+        "Objective": [
+          "C03-O1"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "d5ce4b2561c7bb64961b813885f55c9228353de17d7032dc22447f6aa2561f58",
+      "namespace": "CsCheckBook.C03.Solutions",
+      "kind": "Solutions"
+    },
+    {
+      "fqn": "CsCheckBook.C03.Solutions.C03Solutions.Seed_replays_and_print_formats_the_counterexample",
+      "file": "labs/C03-failure-shrinking-seed/Solutions/C03Solutions.cs",
+      "line": 46,
+      "project": "labs/C03-failure-shrinking-seed/C03-failure-shrinking-seed.csproj",
+      "chapter": "C03",
+      "properties": {
+        "Exercise": [
+          "C03-E3"
+        ],
+        "Objective": [
+          "C03-O2",
+          "C03-O3"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "6c7b78afb60134d43d8d432abc06105233218b7237dddd48efb87d3222f57780",
+      "namespace": "CsCheckBook.C03.Solutions",
+      "kind": "Solutions"
+    },
+    {
+      "fqn": "CsCheckBook.C03.Solutions.C03Solutions.Version_bug_counterexample_becomes_an_example",
+      "file": "labs/C03-failure-shrinking-seed/Solutions/C03Solutions.cs",
+      "line": 33,
+      "project": "labs/C03-failure-shrinking-seed/C03-failure-shrinking-seed.csproj",
+      "chapter": "C03",
+      "properties": {
+        "Exercise": [
+          "C03-E2"
+        ],
+        "Objective": [
+          "C03-O4"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "39db676e3c38bc691c8efdcb5ad61c80e4638d3d36b9785d12040b2a18c7b80f",
+      "namespace": "CsCheckBook.C03.Solutions",
       "kind": "Solutions"
     },
     {

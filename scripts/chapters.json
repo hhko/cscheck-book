@@ -349,7 +349,7 @@
       "part": "P1",
       "title": "실패·축소·시드 재현",
       "slug": "failure-shrinking-seed",
-      "status": "planned",
+      "status": "verified",
       "kind": "lab",
       "dir": "labs/C03-failure-shrinking-seed",
       "project": "labs/C03-failure-shrinking-seed/C03-failure-shrinking-seed.csproj",

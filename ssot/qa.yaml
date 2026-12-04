@@ -53,6 +53,7 @@ items:
     question: "CI에서 실패한 테스트를 로컬에서 재현하려면 어떻게 하나요?"
     answer: "실패 메시지의 시드를 seed: 인자나 CsCheck_Seed 환경변수로 넘기면 같은 입력이 다시 만들어집니다."
     claim: true
+    backed_by: CsCheckBook.C03.Facts.C03Facts.Seed_recreates_the_same_input
   - id: C05-F1
     chapter: C05
     kind: faq
