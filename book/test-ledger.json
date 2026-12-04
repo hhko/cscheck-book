@@ -1,5 +1,5 @@
 {
-  "gate": "G-0053",
+  "gate": "G-0055",
   "tests": [
     {
       "fqn": "CsCheckBook.C00.Examples.FirstSampleExamples.Adding_zero_does_not_change_an_integer",
@@ -4697,6 +4697,292 @@
       "skip": false,
       "bodySha256": "4d9ac3f026cc2c36e3678b814b1743c2611434ed9461834af96d314377769bf9",
       "namespace": "CsCheckBook.C14.Solutions",
+      "kind": "Solutions"
+    },
+    {
+      "fqn": "CsCheckBook.C15.Examples.RelationCatalogExamples.Monotonicity",
+      "file": "labs/C15-metamorphic/Examples/RelationCatalogExamples.cs",
+      "line": 40,
+      "project": "labs/C15-metamorphic/C15-metamorphic.csproj",
+      "chapter": "C15",
+      "properties": {
+        "Chapter": [
+          "C15"
+        ],
+        "Objective": [
+          "C15-O2"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "cda2af9fa2b154ff180fd72c8fd71d7532edd08f1fbabb0b224dcafdadfcbb1b",
+      "namespace": "CsCheckBook.C15.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C15.Examples.RelationCatalogExamples.Order_independence",
+      "file": "labs/C15-metamorphic/Examples/RelationCatalogExamples.cs",
+      "line": 14,
+      "project": "labs/C15-metamorphic/C15-metamorphic.csproj",
+      "chapter": "C15",
+      "properties": {
+        "Chapter": [
+          "C15"
+        ],
+        "Objective": [
+          "C15-O2"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "964bf4aeabcfb75b70ad581dea71bf63b2f993cf1b01be7e48e6c526be5c9a7f",
+      "namespace": "CsCheckBook.C15.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C15.Examples.RelationCatalogExamples.Sign_symmetry",
+      "file": "labs/C15-metamorphic/Examples/RelationCatalogExamples.cs",
+      "line": 22,
+      "project": "labs/C15-metamorphic/C15-metamorphic.csproj",
+      "chapter": "C15",
+      "properties": {
+        "Chapter": [
+          "C15"
+        ],
+        "Objective": [
+          "C15-O2"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "d3be1936a8c05fbd8aecf4aee0f6481d563943d7eb591b391356d9797cbf21f1",
+      "namespace": "CsCheckBook.C15.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C15.Examples.RelationCatalogExamples.Split_and_merge",
+      "file": "labs/C15-metamorphic/Examples/RelationCatalogExamples.cs",
+      "line": 29,
+      "project": "labs/C15-metamorphic/C15-metamorphic.csproj",
+      "chapter": "C15",
+      "properties": {
+        "Chapter": [
+          "C15"
+        ],
+        "Objective": [
+          "C15-O2"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "961af29d954dcd7a3305ab78973f7f53d4f2e065c6fd83bcbe2b841b50b58985",
+      "namespace": "CsCheckBook.C15.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C15.Examples.SampleMetamorphicExamples.Allocation_does_not_depend_on_line_order",
+      "file": "labs/C15-metamorphic/Examples/SampleMetamorphicExamples.cs",
+      "line": 21,
+      "project": "labs/C15-metamorphic/C15-metamorphic.csproj",
+      "chapter": "C15",
+      "properties": {
+        "Chapter": [
+          "C15"
+        ],
+        "Objective": [
+          "C15-O1"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "5b3b0c327fab6e9a8ff10bb06e252794d430358c2fb7b6178726ab19220ca13d",
+      "namespace": "CsCheckBook.C15.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C15.Examples.SampleMetamorphicExamples.Metamorphic_relation_finds_the_order_bug",
+      "file": "labs/C15-metamorphic/Examples/SampleMetamorphicExamples.cs",
+      "line": 30,
+      "project": "labs/C15-metamorphic/C15-metamorphic.csproj",
+      "chapter": "C15",
+      "properties": {
+        "Chapter": [
+          "C15"
+        ],
+        "Objective": [
+          "C15-O1"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "9843da791f0fb722c7c6d743ec54e1bc68a9a7420557c09e7279c6d3b5d75d04",
+      "namespace": "CsCheckBook.C15.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C15.Examples.SampleRelationExamples.Allocation_keeps_the_total",
+      "file": "labs/C15-metamorphic/Examples/SampleRelationExamples.cs",
+      "line": 37,
+      "project": "labs/C15-metamorphic/C15-metamorphic.csproj",
+      "chapter": "C15",
+      "properties": {
+        "Chapter": [
+          "C15"
+        ],
+        "Objective": [
+          "C15-O3"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "862ef980a5ab9df8ebef0366a456572b77985ae8ec2f7a7268200003b6962b41",
+      "namespace": "CsCheckBook.C15.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C15.Examples.SampleRelationExamples.Largest_remainder_shows_the_alabama_paradox",
+      "file": "labs/C15-metamorphic/Examples/SampleRelationExamples.cs",
+      "line": 20,
+      "project": "labs/C15-metamorphic/C15-metamorphic.csproj",
+      "chapter": "C15",
+      "properties": {
+        "Chapter": [
+          "C15"
+        ],
+        "Objective": [
+          "C15-O3"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "f403bf05f6d59bace77cac7c90d1f7d675a60be8627cb5b5768b4832e2d82577",
+      "namespace": "CsCheckBook.C15.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C15.Exercises.C15Exercises.Median_sign_symmetry",
+      "file": "labs/C15-metamorphic/Exercises/C15Exercises.cs",
+      "line": 21,
+      "project": "labs/C15-metamorphic/C15-metamorphic.csproj",
+      "chapter": "C15",
+      "properties": {
+        "Exercise": [
+          "C15-E2"
+        ]
+      },
+      "categories": [],
+      "explicit": true,
+      "skip": false,
+      "bodySha256": "a1be452cf5149a8406a36edf83e56685bc40473dcb668f4567782e1ce9c143dc",
+      "namespace": "CsCheckBook.C15.Exercises",
+      "kind": "Exercises"
+    },
+    {
+      "fqn": "CsCheckBook.C15.Exercises.C15Exercises.Order_bug_counterexample",
+      "file": "labs/C15-metamorphic/Exercises/C15Exercises.cs",
+      "line": 29,
+      "project": "labs/C15-metamorphic/C15-metamorphic.csproj",
+      "chapter": "C15",
+      "properties": {
+        "Exercise": [
+          "C15-E3"
+        ]
+      },
+      "categories": [],
+      "explicit": true,
+      "skip": false,
+      "bodySha256": "b86c01f4aab24b4f8ea86029e15d339aa61aef81d44f35b1740e54a2590f58e3",
+      "namespace": "CsCheckBook.C15.Exercises",
+      "kind": "Exercises"
+    },
+    {
+      "fqn": "CsCheckBook.C15.Exercises.C15Exercises.Order_independent_allocation",
+      "file": "labs/C15-metamorphic/Exercises/C15Exercises.cs",
+      "line": 13,
+      "project": "labs/C15-metamorphic/C15-metamorphic.csproj",
+      "chapter": "C15",
+      "properties": {
+        "Exercise": [
+          "C15-E1"
+        ]
+      },
+      "categories": [],
+      "explicit": true,
+      "skip": false,
+      "bodySha256": "5a6e305e6d1d667e99f735b57a39d11e21d554d88393bdfbd50855fcd9b3611f",
+      "namespace": "CsCheckBook.C15.Exercises",
+      "kind": "Exercises"
+    },
+    {
+      "fqn": "CsCheckBook.C15.Solutions.C15Solutions.Median_sign_symmetry",
+      "file": "labs/C15-metamorphic/Solutions/C15Solutions.cs",
+      "line": 40,
+      "project": "labs/C15-metamorphic/C15-metamorphic.csproj",
+      "chapter": "C15",
+      "properties": {
+        "Exercise": [
+          "C15-E2"
+        ],
+        "Objective": [
+          "C15-O3"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "2129b10c1a5f2dea33cd814f1496b2db2d571cb00b70643528559bcccd707c06",
+      "namespace": "CsCheckBook.C15.Solutions",
+      "kind": "Solutions"
+    },
+    {
+      "fqn": "CsCheckBook.C15.Solutions.C15Solutions.Order_bug_counterexample",
+      "file": "labs/C15-metamorphic/Solutions/C15Solutions.cs",
+      "line": 46,
+      "project": "labs/C15-metamorphic/C15-metamorphic.csproj",
+      "chapter": "C15",
+      "properties": {
+        "Exercise": [
+          "C15-E3"
+        ],
+        "Objective": [
+          "C15-O2"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "dd2745bf486735e57a40922c399afe9fd03534d925f496f8ad09d136155f5b69",
+      "namespace": "CsCheckBook.C15.Solutions",
+      "kind": "Solutions"
+    },
+    {
+      "fqn": "CsCheckBook.C15.Solutions.C15Solutions.Order_independent_allocation",
+      "file": "labs/C15-metamorphic/Solutions/C15Solutions.cs",
+      "line": 34,
+      "project": "labs/C15-metamorphic/C15-metamorphic.csproj",
+      "chapter": "C15",
+      "properties": {
+        "Exercise": [
+          "C15-E1"
+        ],
+        "Objective": [
+          "C15-O1",
+          "C15-O2"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "07130efb6595ed11dd63d498d12993eab3d44e6ffcfdc5b33ca062812cbb952f",
+      "namespace": "CsCheckBook.C15.Solutions",
       "kind": "Solutions"
     },
     {

@@ -1504,7 +1504,7 @@
       "part": "P4",
       "title": "메타모픽 테스트",
       "slug": "metamorphic",
-      "status": "planned",
+      "status": "verified",
       "kind": "lab",
       "dir": "labs/C15-metamorphic",
       "project": "labs/C15-metamorphic/C15-metamorphic.csproj",

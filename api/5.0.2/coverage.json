@@ -4,9 +4,9 @@
   "inScope": 273,
   "excluded": 185,
   "planned": 273,
-  "used": 147,
+  "used": 149,
   "plannedPercent": 100,
-  "usedPercent": 53.84615384615385,
+  "usedPercent": 54.57875457875458,
   "byCategory": {
     "causal": {
       "inScope": 16,
@@ -31,7 +31,7 @@
     "generators": {
       "inScope": 107,
       "planned": 107,
-      "used": 104
+      "used": 106
     },
     "logging": {
       "inScope": 2,
@@ -145,21 +145,16 @@
       "missingClaims": []
     },
     "C14": {
-      "status": "coded",
+      "status": "verified",
       "claimed": 7,
       "used": 24,
       "missingClaims": []
     },
     "C15": {
-      "status": "planned",
+      "status": "coded",
       "claimed": 4,
-      "used": 0,
-      "missingClaims": [
-        "api:Check.SampleMetamorphic",
-        "api:Gen<T>.Metamorphic",
-        "api:GenMetamorphic.Create",
-        "api:Check.Sample"
-      ]
+      "used": 27,
+      "missingClaims": []
     },
     "C16": {
       "status": "planned",
@@ -496,8 +491,6 @@
     "api:FaultOutcome.Inconclusive",
     "api:FaultOutcome.NotDetected",
     "api:FaultOutcome.NotFound",
-    "api:Gen<T>.Metamorphic",
-    "api:GenMetamorphic.Create",
     "api:GenOperationAsync.Create",
     "api:Hash.Add",
     "api:HashStream..ctor",
@@ -737,6 +730,10 @@
     "api:GenOperation",
     "api:GenOperation.Create",
     "api:GenOperation<Actual, Model>",
+    "api:Gen<T>.Metamorphic",
+    "api:GenMetamorphic",
+    "api:GenMetamorphic.Create",
+    "api:GenMetamorphic<T>",
     "api:GenInt",
     "api:GenChar",
     "api:GenString",

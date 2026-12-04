@@ -3,7 +3,7 @@
 
 CsCheck 5.0.2 (net10.0, net11.0) · 타입 73개 · 패밀리 458개 · 멤버 761개
 
-범위 안 패밀리 273개 · 계획 매핑 273개 · 코드 사용 147개 (53.8%)
+범위 안 패밀리 273개 · 계획 매핑 273개 · 코드 사용 149개 (54.6%)
 
 ## causal
 
@@ -162,7 +162,7 @@ CsCheck 5.0.2 (net10.0, net11.0) · 타입 73개 · 패밀리 458개 · 멤버 7
 | `Gen<T>` | type | 1 | 제외: mechanical: 타입 패밀리는 멤버 사용으로 다룹니다(타입 자체는 멤버가 쓰이면 사용된 것으로 봅니다). | ✓ | Data and Size generator from a PCG random number generator. |
 | `Gen<T>..ctor` | constructor | 1 | 제외: mechanical: 추상 클래스의 생성자이며 상속할 때 암묵적으로 호출됩니다. | — |  |
 | `Gen<T>.Generate` | method | 1 | C11 | ✓ |  |
-| `Gen<T>.Metamorphic` | method | 2 | C15 | ✗ |  |
+| `Gen<T>.Metamorphic` | method | 2 | C15 | ✓ |  |
 | `Gen<T>.Operation` | method | 8 | C14 | ✓ |  |
 | `GenArray2D<T>` | type | 1 | 제외: mechanical: 타입 패밀리는 멤버 사용으로 다룹니다(타입 자체는 멤버가 쓰이면 사용된 것으로 봅니다). | ✓ |  |
 | `GenArray2D<T>..ctor` | constructor | 1 | 제외: mechanical: Gen.* 프로퍼티가 돌려주는 생성기 타입의 생성자와 Generate 재정의입니다. 사용자는 Gen.Int 같은 진입점을 씁니다. | — |  |
@@ -281,9 +281,9 @@ CsCheck 5.0.2 (net10.0, net11.0) · 타입 73개 · 패밀리 458개 · 멤버 7
 | `GenMap<T>.BeginInvoke` | method | 1 | 제외: compiler-generated: 대리자 타입에 컴파일러가 만드는 멤버입니다. | — |  |
 | `GenMap<T>.EndInvoke` | method | 1 | 제외: compiler-generated: 대리자 타입에 컴파일러가 만드는 멤버입니다. | — |  |
 | `GenMap<T>.Invoke` | method | 1 | 제외: compiler-generated: 대리자 타입에 컴파일러가 만드는 멤버입니다. | — |  |
-| `GenMetamorphic` | type | 1 | 제외: mechanical: 타입 패밀리는 멤버 사용으로 다룹니다(타입 자체는 멤버가 쓰이면 사용된 것으로 봅니다). | — |  |
-| `GenMetamorphic.Create` | method | 1 | C15 | ✗ |  |
-| `GenMetamorphic<T>` | type | 1 | 제외: mechanical: 타입 패밀리는 멤버 사용으로 다룹니다(타입 자체는 멤버가 쓰이면 사용된 것으로 봅니다). | — |  |
+| `GenMetamorphic` | type | 1 | 제외: mechanical: 타입 패밀리는 멤버 사용으로 다룹니다(타입 자체는 멤버가 쓰이면 사용된 것으로 봅니다). | ✓ |  |
+| `GenMetamorphic.Create` | method | 1 | C15 | ✓ |  |
+| `GenMetamorphic<T>` | type | 1 | 제외: mechanical: 타입 패밀리는 멤버 사용으로 다룹니다(타입 자체는 멤버가 쓰이면 사용된 것으로 봅니다). | ✓ |  |
 | `GenMetamorphic<T>.Generate` | method | 1 | 제외: mechanical: Gen.* 프로퍼티가 돌려주는 생성기 타입의 생성자와 Generate 재정의입니다. 사용자는 Gen.Int 같은 진입점을 씁니다. | — |  |
 | `GenOperation` | type | 1 | 제외: mechanical: 타입 패밀리는 멤버 사용으로 다룹니다(타입 자체는 멤버가 쓰이면 사용된 것으로 봅니다). | ✓ |  |
 | `GenOperation.Create` | method | 8 | C14 | ✓ |  |

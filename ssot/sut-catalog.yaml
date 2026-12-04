@@ -178,7 +178,7 @@ suts:
     purpose: "할인 금액 배분."
     variants:
       - { name: DiscountAllocator, kind: correct }
-      - { name: DiscountAllocatorBug1, kind: bug, description: "라인 순서에 따라 결과가 달라짐" }
+      - { name: DiscountAllocatorBug1, kind: bug, description: "라인 순서에 따라 결과가 달라짐", caught_by: CsCheckBook.C15.Examples.SampleMetamorphicExamples.Metamorphic_relation_finds_the_order_bug }
   - id: "sut:counter"
     chapter: C16
     type: Counter

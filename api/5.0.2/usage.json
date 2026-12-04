@@ -467,15 +467,15 @@
       ],
       "families": {
         "api:Check": 14,
-        "api:Check.Equal": 6,
-        "api:Check.EqualUnordered": 4,
-        "api:Check.Print": 4,
-        "api:Check.SampleModelBased": 15,
         "api:Check.classify": 1,
         "api:Check.equal": 14,
+        "api:Check.Equal": 6,
+        "api:Check.EqualUnordered": 4,
         "api:Check.iter": 7,
+        "api:Check.Print": 4,
         "api:Check.printActual": 1,
         "api:Check.printModel": 1,
+        "api:Check.SampleModelBased": 15,
         "api:Check.writeLine": 1,
         "api:CsCheckException": 6,
         "api:Gen": 15,
@@ -489,6 +489,36 @@
         "api:GenOperation": 2,
         "api:GenOperation.Create": 2,
         "api:GenOperation<Actual, Model>": 9
+      }
+    },
+    "C15": {
+      "projects": [
+        "labs/C15-metamorphic"
+      ],
+      "families": {
+        "api:Check": 5,
+        "api:Check.Equal": 3,
+        "api:Check.Print": 2,
+        "api:Check.Sample": 8,
+        "api:Check.SampleMetamorphic": 4,
+        "api:Check.equal": 4,
+        "api:Check.iter": 3,
+        "api:CsCheckException": 3,
+        "api:Gen": 22,
+        "api:Gen.Int": 3,
+        "api:Gen.Long": 12,
+        "api:Gen.Select": 9,
+        "api:Gen.SelectMany": 1,
+        "api:Gen.Shuffle": 1,
+        "api:Gen<T>": 4,
+        "api:Gen<T>.Metamorphic": 2,
+        "api:GenArray<T>.this[]": 5,
+        "api:GenExtensions.Array": 5,
+        "api:GenInt.this[]": 3,
+        "api:GenLong.this[]": 12,
+        "api:GenMetamorphic": 1,
+        "api:GenMetamorphic.Create": 1,
+        "api:GenMetamorphic<T>": 3
       }
     }
   }

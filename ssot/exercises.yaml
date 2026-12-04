@@ -450,6 +450,8 @@ exercises:
     summary: "할인 배분의 순서 무관 관계를 작성합니다."
     objectives: [C15-O1, C15-O2]
     sut: "sut:discount-allocator"
+    stub: CsCheckBook.C15.Exercises.C15Exercises.Order_independent_allocation
+    solution: CsCheckBook.C15.Solutions.C15Solutions.Order_independent_allocation
   - id: C15-E2
     chapter: C15
     type: A
@@ -457,6 +459,8 @@ exercises:
     title: "Sample 기반 메타모픽"
     summary: "부호 대칭 관계를 Sample로 검사합니다."
     objectives: [C15-O3]
+    stub: CsCheckBook.C15.Exercises.C15Exercises.Median_sign_symmetry
+    solution: CsCheckBook.C15.Solutions.C15Solutions.Median_sign_symmetry
   - id: C15-E3
     chapter: C15
     type: B
@@ -465,6 +469,9 @@ exercises:
     summary: "메타모픽 관계로 순서 의존 버그를 찾습니다."
     objectives: [C15-O2]
     sut: "sut:discount-allocator"
+    stub: CsCheckBook.C15.Exercises.C15Exercises.Order_bug_counterexample
+    solution: CsCheckBook.C15.Solutions.C15Solutions.Order_bug_counterexample
+    expected_counterexample: "잉여가 같고 금액이 다른 두 라인을 순서만 바꿔 넣기(예: 할인 4, Add 15, 25)"
   - id: C16-E1
     chapter: C16
     type: B

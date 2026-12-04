@@ -1,7 +1,7 @@
 <!-- GENERATED:head from ssot — 직접 수정 금지 -->
 # C15. 메타모픽 테스트
 
-> Part IV. 상태가 있는 시스템 · 상태 `planned` · 실습 [`labs/C15-metamorphic`](../../labs/C15-metamorphic/README.md) · 선수 장 [C14](C14-model-based.md)
+> Part IV. 상태가 있는 시스템 · 상태 `verified` · 실습 [`labs/C15-metamorphic`](../../labs/C15-metamorphic/README.md) · 선수 장 [C14](C14-model-based.md)
 
 ## 목적
 
@@ -55,18 +55,21 @@
 할인 배분의 순서 무관 관계를 작성합니다.
 
 - 목표: C15-O1, C15-O2
+- 스텁: `CsCheckBook.C15.Exercises.C15Exercises.Order_independent_allocation`
 
 ### C15-E2. Sample 기반 메타모픽
 
 부호 대칭 관계를 Sample로 검사합니다.
 
 - 목표: C15-O3
+- 스텁: `CsCheckBook.C15.Exercises.C15Exercises.Median_sign_symmetry`
 
 ### C15-E3. 배분 순서 버그
 
 메타모픽 관계로 순서 의존 버그를 찾습니다.
 
 - 목표: C15-O2
+- 스텁: `CsCheckBook.C15.Exercises.C15Exercises.Order_bug_counterexample`
 <!-- /GENERATED -->
 
 ## 정답 해설

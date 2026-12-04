@@ -455,7 +455,7 @@ chapters:
     terms: [t:metamorphic-testing, t:metamorphic-relation]
     sources: [src:slimcollections-metamorphic, src:allocator-alabama]
     releases: []
-    status: planned
+    status: verified
   - id: C16
     part: P4
     slug: parallel
