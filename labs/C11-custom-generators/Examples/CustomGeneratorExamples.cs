@@ -11,7 +11,7 @@ public class CustomGeneratorExamples
     [Test, Property("Objective", "C11-O1")]
     public void Custom_generator_works_with_every_combinator()
     {
-        // Gen<T>를 상속하면 Sample·Select·Array 같은 조합자를 그대로 씁니다.
+        // Gen<T>를 상속하면 Sample, Select, Array 같은 조합자를 그대로 씁니다.
         Versions.Sample(v => SemVer.Parse(v.ToString()).ToString() == v.ToString());
         Versions.Array[2, 6].Sample(vs =>
         {

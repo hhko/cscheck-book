@@ -73,10 +73,10 @@ public class UnionExamples
     [Test, Property("Objective", "C19-O3")]
     public async Task Comparer_that_conflates_cases_is_found()
     {
-        // IEqualityComparer를 넘기면 Equals·GetHashCode 대신 비교자를 검사합니다.
+        // IEqualityComparer를 넘기면 Equals, GetHashCode 대신 비교자를 검사합니다.
         Check.Equality(Gens.Sku, StringComparer.OrdinalIgnoreCase);
 
-        // 금액이 자주 겹치도록 좁은 생성기를 씁니다. 다른 경우(카드·현금)가 같다고 나오면 실패합니다.
+        // 금액이 자주 겹치도록 좁은 생성기를 씁니다. 다른 경우(카드, 현금)가 같다고 나오면 실패합니다.
         var money = Gen.Int[0, 2].Select(i => new Money(i, "KRW"));
         var payments = Gen.OneOf<Payment>(
             Gen.Select(Gens.Last4, money, Gens.AuthCode, (l, m, a) => new Card(l, m, a)),

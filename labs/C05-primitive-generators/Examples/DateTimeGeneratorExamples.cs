@@ -4,7 +4,7 @@ using CsCheckBook.Common;
 
 namespace CsCheckBook.C05.Examples;
 
-/// <summary>날짜·시간 생성기입니다.</summary>
+/// <summary>날짜, 시간 생성기입니다.</summary>
 [Property("Chapter", "C05")]
 public class DateTimeGeneratorExamples
 {
@@ -30,7 +30,7 @@ public class DateTimeGeneratorExamples
     [Test, Property("Objective", "C05-O4")]
     public void Utc_and_Local_set_the_kind()
     {
-        // 5.0부터 Utc·Local은 Kind가 정해진 DateTime을 냅니다.
+        // 5.0부터 Utc, Local은 Kind가 정해진 DateTime을 냅니다.
         Gen.DateTime.Utc.Sample(d => d.Kind == DateTimeKind.Utc);
         Gen.DateTime.Local.Sample(d => d.Kind == DateTimeKind.Local);
         Gen.DateTime.Utc[Start, End].Sample(d => d.Kind == DateTimeKind.Utc && d >= Start && d <= End);

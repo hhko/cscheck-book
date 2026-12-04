@@ -13,7 +13,7 @@ public class C02E1_FizzBuzzRulesSolution
         k.Sample(k => FizzBuzz.Of(15 * k) == "FizzBuzz");
         k.Sample(k => FizzBuzz.Of(3 * k).StartsWith("Fizz", StringComparison.Ordinal));
         k.Sample(k => FizzBuzz.Of(5 * k).EndsWith("Buzz", StringComparison.Ordinal));
-        // 3과 5로 나누어지지 않는 수는 15k + r(r은 3·5의 배수가 아닌 나머지)로 직접 만듭니다.
+        // 3과 5로 나누어지지 않는 수는 15k + r(r은 3, 5의 배수가 아닌 나머지)로 직접 만듭니다.
         k.Select(Gen.Int[0, 7]).Sample((k, i) =>
         {
             int[] remainders = [1, 2, 4, 7, 8, 11, 13, 14];

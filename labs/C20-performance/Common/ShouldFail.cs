@@ -6,7 +6,7 @@ namespace CsCheckBook.Common;
 
 /// <summary>
 /// 실패를 시연하는 테스트를 통과(green) 상태로 유지합니다.
-/// 동작이 <see cref="CsCheckException"/>으로 실패해야 통과하며, 실패 메시지(시드·축소 횟수·반례)를 테스트 출력에 남깁니다.
+/// 동작이 <see cref="CsCheckException"/>으로 실패해야 통과하며, 실패 메시지(시드, 축소 횟수, 반례)를 테스트 출력에 남깁니다.
 /// upstream <c>Tests/GenTests.cs</c>의 <c>Assert.Throws&lt;CsCheckException&gt;</c> 패턴을 감싼 것입니다.
 /// </summary>
 internal static partial class ShouldFail

@@ -1,4 +1,4 @@
-# STYLE-GUIDE: 문체·장 템플릿·코드 규칙
+# STYLE-GUIDE: 문체, 장 템플릿, 코드 규칙
 
 이 문서는 글쓰기와 코드 작성 규칙의 SSOT입니다. 요지는 `CLAUDE.md`에 있고, 세부는 여기에 둡니다.
 
@@ -14,7 +14,7 @@
 
 | 순서 | 섹션 | 출처 |
 |---|---|---|
-| 1 | gen:head (목적·학습목표·배경·새 용어) | 생성 ← curriculum |
+| 1 | gen:head (목적, 학습목표, 배경, 새 용어) | 생성 ← curriculum |
 | 2 | 핵심 개념 | 작성 |
 | 3 | 예제 해설 | 작성, 코드는 스니펫 생성 블록 |
 | 4 | gen:qa | 생성 ← qa |
@@ -32,15 +32,15 @@
 
 1. **언어 버전 고정**: `Directory.Build.props`가 `LangVersion=15`를 정하고 다른 값이면 빌드를 멈춥니다. preview 기능(C# 15 메모리 안전성 등)은 쓰지 않습니다.
 2. **IDE 규칙을 빌드 오류로**: `.editorconfig`의 규칙을 `EnforceCodeStyleInBuild`와 `TreatWarningsAsErrors`로 검사합니다.
-3. **`tool csharp`**: 분석기가 다루지 않는 C# 14·15 규칙을 구문 트리로 검사합니다(턴 게이트 `csharp` 단계, `tool check`).
+3. **`tool csharp`**: 분석기가 다루지 않는 C# 14, 15 규칙을 구문 트리로 검사합니다(턴 게이트 `csharp` 단계, `tool check`).
 
 ### 3.1 C# 15 기능과 사용 규칙
 | 기능 | 이렇게 씁니다 | 이렇게 쓰지 않습니다 | 검사 |
 |---|---|---|---|
-| 컬렉션 식 인자 | `List<string> names = [with(capacity: n), .. values];` `Dictionary<string, int> map = [with(StringComparer.Ordinal)];` | `new List<string>(n)`, `var map = new Dictionary<string, int>(StringComparer.Ordinal);` | IDE0028·IDE0300~0305, CB003 |
+| 컬렉션 식 인자 | `List<string> names = [with(capacity: n), .. values];` `Dictionary<string, int> map = [with(StringComparer.Ordinal)];` | `new List<string>(n)`, `var map = new Dictionary<string, int>(StringComparer.Ordinal);` | IDE0028, IDE0300~0305, CB003 |
 | union 타입 | `public union Pet(Cat, Dog, Bird);` + 분기 없는 완전한 `switch` | object와 `is` 검사, 공용 기반 클래스 + `_ => throw` | CB004 |
 | closed 계층 | `public closed record class GateState;` + 파생 record | `abstract` 기반 + `_ => throw new UnreachableException()` | CB004 |
-| 확장 인덱서·확장 멤버 | `extension(IEnumerable<int> s) { public int this[int i] => …; }` | `public static T At<T>(this IEnumerable<T> s, int i)` | CB002 |
+| 확장 인덱서, 확장 멤버 | `extension(IEnumerable<int> s) { public int this[int i] => …; }` | `public static T At<T>(this IEnumerable<T> s, int i)` | CB002 |
 | 레이블 break/continue | `outer: for (…) { … break outer; }` | `goto`, 탈출용 bool 플래그 | CB001 |
 | 정적 인터페이스 멤버 | `public static double ToMeters(double cm) => cm / 100;`를 인터페이스에 둡니다 | 같은 일을 하는 별도 정적 도우미 클래스 | 리뷰 |
 
@@ -55,13 +55,13 @@
 | `nameof` 비바인딩 제네릭 | `nameof(List<>)` | IDE0340 |
 | 파일 범위 namespace | `namespace CsCheckBook.C14.Examples;` | IDE0161 |
 | primary constructor | `internal sealed class Repo(IClock clock)` | IDE0290 |
-| 컬렉션 식 | `int[] xs = [1, 2, 3];`, `[.. a, .. b]` | IDE0028·IDE0300~0305 |
-| 패턴 매칭 | `is not null`, `is (A or B)`, 속성 패턴, `switch` 식 | IDE0019·0020·0066·0078·0083·0170 |
+| 컬렉션 식 | `int[] xs = [1, 2, 3];`, `[.. a, .. b]` | IDE0028, IDE0300~0305 |
+| 패턴 매칭 | `is not null`, `is (A or B)`, 속성 패턴, `switch` 식 | IDE0019, 0020, 0066, 0078, 0083, 0170 |
 | 대상 형식 `new()` | `Counter c = new();` | IDE0090 |
-| 범위·인덱스 | `s[1..]`, `xs[^1]` | IDE0056·0057 |
+| 범위, 인덱스 | `s[1..]`, `xs[^1]` | IDE0056, 0057 |
 | 잠금 | `System.Threading.Lock` | IDE0330 |
 | using 선언 | `using var stream = …;` | IDE0063 |
-| 원시·UTF-8 문자열 | `"""…"""`, `"abc"u8` | IDE0230 |
+| 원시, UTF-8 문자열 | `"""…"""`, `"abc"u8` | IDE0230 |
 
 ### 3.3 `tool csharp` 규칙 목록
 | ID | 잡는 것 | 고치는 법 |
@@ -69,7 +69,7 @@
 | CB000 | C# 15로 파싱되지 않는 코드(preview 문법 포함) | C# 15 정식 문법으로 |
 | CB001 | `goto` | 레이블 `break`/`continue` |
 | CB002 | `this` 매개변수 확장 메서드 | `extension(…)` 블록 |
-| CB003 | List·HashSet·SortedSet·Dictionary·SortedDictionary·Concurrent* 생성자 호출 | `[]`, `[with(…)]`, `[.. src]` |
+| CB003 | List, HashSet, SortedSet, Dictionary, SortedDictionary, Concurrent* 생성자 호출 | `[]`, `[with(…)]`, `[.. src]` |
 | CB004 | 타입 패턴 `switch` 식의 `_ => throw` | `union` 또는 `closed` 계층 |
 | CB005 | `if (x != null) x.P = v;` | `x?.P = v;` |
 | CB006 | 프로퍼티 하나에서만 쓰는 private 백킹 필드 | `field` 키워드 |
@@ -79,7 +79,7 @@
 | CB103 | net11.0이 아닌 `TargetFramework` | 삭제(상속) |
 | CB104 | `#pragma warning disable IDE…`, `SuppressMessage`로 IDE 규칙 끄기 | 코드를 고칩니다 |
 
-예외: IDE0250·IDE0251(readonly struct)은 `union` 선언에 오탐을 내므로 suggestion으로 둡니다. 새 규칙이나 예외는 D-###으로 기록하고 이 표와 `tools/CsCheckBook.Tools/CSharpLint.cs`를 함께 고칩니다.
+예외: IDE0250, IDE0251(readonly struct)은 `union` 선언에 오탐을 내므로 suggestion으로 둡니다. 새 규칙이나 예외는 D-###으로 기록하고 이 표와 `tools/CsCheckBook.Tools/CSharpLint.cs`를 함께 고칩니다.
 
 ## 4. 테스트 코드 명명과 태그
 - 클래스: `<주제>Examples`, `CnnEk_<주제>Exercise` / `CnnEk_<주제>Solution`, `CnnFacts`. SUT 변형: `<이름>Bug1`, `<이름>Mutants`.

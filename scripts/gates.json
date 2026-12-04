@@ -7,7 +7,7 @@
       "steps": [
         {
           "id": "validate",
-          "description": "SSOT 스키마·교차 참조",
+          "description": "SSOT 스키마, 교차 참조",
           "run": "tool",
           "args": [
             "ssot",
@@ -26,7 +26,7 @@
         },
         {
           "id": "scaffold",
-          "description": "lab 구조·Common 동기화·자기완결",
+          "description": "lab 구조, Common 동기화, 자기완결",
           "run": "tool",
           "args": [
             "scaffold",
@@ -43,7 +43,7 @@
         },
         {
           "id": "encoding",
-          "description": "인코딩 정책(ps1 BOM 필수·그 밖 BOM 금지)",
+          "description": "인코딩 정책(ps1 BOM 필수, 그 밖 BOM 금지)",
           "run": "tool",
           "args": [
             "encoding"
@@ -69,7 +69,7 @@
         },
         {
           "id": "ledger",
-          "description": "테스트 원장(삭제·Skip·Explicit)",
+          "description": "테스트 원장(삭제, Skip, Explicit)",
           "run": "tool",
           "args": [
             "ledger"
@@ -102,11 +102,11 @@
       ]
     },
     "chapter": {
-      "description": "장 완료. 턴 검사에 장 빌드·테스트·계약을 더합니다.",
+      "description": "장 완료. 턴 검사에 장 빌드, 테스트, 계약을 더합니다.",
       "steps": [
         {
           "id": "validate",
-          "description": "SSOT 스키마·교차 참조",
+          "description": "SSOT 스키마, 교차 참조",
           "run": "tool",
           "args": [
             "ssot",
@@ -125,7 +125,7 @@
         },
         {
           "id": "scaffold",
-          "description": "lab 구조·Common 동기화·자기완결",
+          "description": "lab 구조, Common 동기화, 자기완결",
           "run": "tool",
           "args": [
             "scaffold",
@@ -142,7 +142,7 @@
         },
         {
           "id": "encoding",
-          "description": "인코딩 정책(ps1 BOM 필수·그 밖 BOM 금지)",
+          "description": "인코딩 정책(ps1 BOM 필수, 그 밖 BOM 금지)",
           "run": "tool",
           "args": [
             "encoding"
@@ -168,7 +168,7 @@
         },
         {
           "id": "ledger",
-          "description": "테스트 원장(삭제·Skip·Explicit)",
+          "description": "테스트 원장(삭제, Skip, Explicit)",
           "run": "tool",
           "args": [
             "ledger"
@@ -210,7 +210,7 @@
         },
         {
           "id": "test",
-          "description": "장 테스트(예제·Fact·명세·정답)",
+          "description": "장 테스트(예제, Fact, 명세, 정답)",
           "run": "script",
           "args": [
             "test.ps1",
@@ -255,7 +255,7 @@
         },
         {
           "id": "book",
-          "description": "장 본문 필수 섹션·링크",
+          "description": "장 본문 필수 섹션, 링크",
           "run": "tool",
           "args": [
             "verify-book",
@@ -271,7 +271,7 @@
       "steps": [
         {
           "id": "validate",
-          "description": "SSOT 스키마·교차 참조",
+          "description": "SSOT 스키마, 교차 참조",
           "run": "tool",
           "args": [
             "ssot",
@@ -290,7 +290,7 @@
         },
         {
           "id": "scaffold",
-          "description": "lab 구조·Common 동기화·자기완결",
+          "description": "lab 구조, Common 동기화, 자기완결",
           "run": "tool",
           "args": [
             "scaffold",
@@ -307,7 +307,7 @@
         },
         {
           "id": "encoding",
-          "description": "인코딩 정책(ps1 BOM 필수·그 밖 BOM 금지)",
+          "description": "인코딩 정책(ps1 BOM 필수, 그 밖 BOM 금지)",
           "run": "tool",
           "args": [
             "encoding"
@@ -333,7 +333,7 @@
         },
         {
           "id": "ledger",
-          "description": "테스트 원장(삭제·Skip·Explicit)",
+          "description": "테스트 원장(삭제, Skip, Explicit)",
           "run": "tool",
           "args": [
             "ledger"
@@ -427,11 +427,11 @@
       ]
     },
     "stage-1": {
-      "description": "1단계 종료. 기준선(reference·gates 해시, 테스트 원장)을 기록합니다.",
+      "description": "1단계 종료. 기준선(reference, gates 해시, 테스트 원장)을 기록합니다.",
       "steps": [
         {
           "id": "validate",
-          "description": "SSOT 스키마·교차 참조",
+          "description": "SSOT 스키마, 교차 참조",
           "run": "tool",
           "args": [
             "ssot",
@@ -450,7 +450,7 @@
         },
         {
           "id": "scaffold",
-          "description": "lab 구조·Common 동기화·자기완결",
+          "description": "lab 구조, Common 동기화, 자기완결",
           "run": "tool",
           "args": [
             "scaffold",
@@ -467,7 +467,7 @@
         },
         {
           "id": "encoding",
-          "description": "인코딩 정책(ps1 BOM 필수·그 밖 BOM 금지)",
+          "description": "인코딩 정책(ps1 BOM 필수, 그 밖 BOM 금지)",
           "run": "tool",
           "args": [
             "encoding"
@@ -493,7 +493,7 @@
         },
         {
           "id": "ledger",
-          "description": "테스트 원장(삭제·Skip·Explicit)",
+          "description": "테스트 원장(삭제, Skip, Explicit)",
           "run": "tool",
           "args": [
             "ledger"
@@ -575,7 +575,7 @@
       "steps": [
         {
           "id": "validate",
-          "description": "SSOT 스키마·교차 참조",
+          "description": "SSOT 스키마, 교차 참조",
           "run": "tool",
           "args": [
             "ssot",
@@ -594,7 +594,7 @@
         },
         {
           "id": "scaffold",
-          "description": "lab 구조·Common 동기화·자기완결",
+          "description": "lab 구조, Common 동기화, 자기완결",
           "run": "tool",
           "args": [
             "scaffold",
@@ -611,7 +611,7 @@
         },
         {
           "id": "encoding",
-          "description": "인코딩 정책(ps1 BOM 필수·그 밖 BOM 금지)",
+          "description": "인코딩 정책(ps1 BOM 필수, 그 밖 BOM 금지)",
           "run": "tool",
           "args": [
             "encoding"
@@ -637,7 +637,7 @@
         },
         {
           "id": "ledger",
-          "description": "테스트 원장(삭제·Skip·Explicit)",
+          "description": "테스트 원장(삭제, Skip, Explicit)",
           "run": "tool",
           "args": [
             "ledger"
@@ -695,7 +695,7 @@
         },
         {
           "id": "coverage",
-          "description": "사용 커버리지 100%·장별 주장 일치",
+          "description": "사용 커버리지 100%, 장별 주장 일치",
           "run": "tool",
           "args": [
             "coverage",
@@ -719,7 +719,7 @@
       "steps": [
         {
           "id": "validate",
-          "description": "SSOT 스키마·교차 참조",
+          "description": "SSOT 스키마, 교차 참조",
           "run": "tool",
           "args": [
             "ssot",
@@ -738,7 +738,7 @@
         },
         {
           "id": "scaffold",
-          "description": "lab 구조·Common 동기화·자기완결",
+          "description": "lab 구조, Common 동기화, 자기완결",
           "run": "tool",
           "args": [
             "scaffold",
@@ -755,7 +755,7 @@
         },
         {
           "id": "encoding",
-          "description": "인코딩 정책(ps1 BOM 필수·그 밖 BOM 금지)",
+          "description": "인코딩 정책(ps1 BOM 필수, 그 밖 BOM 금지)",
           "run": "tool",
           "args": [
             "encoding"
@@ -781,7 +781,7 @@
         },
         {
           "id": "ledger",
-          "description": "테스트 원장(삭제·Skip·Explicit)",
+          "description": "테스트 원장(삭제, Skip, Explicit)",
           "run": "tool",
           "args": [
             "ledger"
@@ -850,7 +850,7 @@
         },
         {
           "id": "book",
-          "description": "장·부록 본문 검증",
+          "description": "장, 부록 본문 검증",
           "run": "tool",
           "args": [
             "verify-book",
@@ -864,7 +864,7 @@
       "steps": [
         {
           "id": "validate",
-          "description": "SSOT 스키마·교차 참조",
+          "description": "SSOT 스키마, 교차 참조",
           "run": "tool",
           "args": [
             "ssot",
@@ -883,7 +883,7 @@
         },
         {
           "id": "scaffold",
-          "description": "lab 구조·Common 동기화·자기완결",
+          "description": "lab 구조, Common 동기화, 자기완결",
           "run": "tool",
           "args": [
             "scaffold",
@@ -900,7 +900,7 @@
         },
         {
           "id": "encoding",
-          "description": "인코딩 정책(ps1 BOM 필수·그 밖 BOM 금지)",
+          "description": "인코딩 정책(ps1 BOM 필수, 그 밖 BOM 금지)",
           "run": "tool",
           "args": [
             "encoding"
@@ -926,7 +926,7 @@
         },
         {
           "id": "ledger",
-          "description": "테스트 원장(삭제·Skip·Explicit)",
+          "description": "테스트 원장(삭제, Skip, Explicit)",
           "run": "tool",
           "args": [
             "ledger"

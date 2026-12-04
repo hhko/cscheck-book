@@ -1,6 +1,6 @@
 ﻿<#
 .SYNOPSIS
-  테스트를 실행합니다. 기본은 전체이며 [Explicit](과제 스텁·Slow)는 제외됩니다.
+  테스트를 실행합니다. 기본은 전체이며 [Explicit](과제 스텁, Slow)는 제외됩니다.
 .DESCRIPTION
   장의 실행 대상과 필터는 scripts/chapters.json(생성물)에서 읽습니다. 실행할 dotnet 명령을 먼저 출력합니다.
   결과는 TRX로 남기고 합계를 "total/succeeded/failed/skipped" 한 줄로 출력합니다.
@@ -71,8 +71,14 @@ elseif ($Slow -and -not $Kind) {
 elseif ($Kind) {
     foreach ($c in $book.chapters) { $targets += Get-Targets $c $true }
 }
-else {
+elseif ($Filter) {
     $targets += [pscustomobject]@{ name = 'all'; project = $book.solution; filter = $null; allowEmpty = $false; solution = $true }
+}
+else {
+    # 시간을 재는 테스트([Category("Timing")])는 다른 lab과 동시에 돌면 CPU 경합이 측정에 섞이므로(D-023),
+    # 나머지를 먼저 병렬로 돌리고 측정 테스트는 모듈 하나, 테스트 하나씩 따로 돌립니다.
+    $targets += [pscustomobject]@{ name = 'all'; project = $book.solution; filter = '/*/*/*/*[Category!=Timing]'; allowEmpty = $false; solution = $true }
+    $targets += [pscustomobject]@{ name = 'all Timing'; project = $book.solution; filter = '/*/*/*/*[Category=Timing]'; allowEmpty = $true; solution = $true; serial = $true }
 }
 if ($Filter) { foreach ($t in $targets) { $t.filter = $Filter } }
 
@@ -95,6 +101,7 @@ foreach ($t in $targets) {
     $sub = Join-Path $ResultsDir ('{0:00}-{1}' -f $i, ($t.name -replace '[^A-Za-z0-9-]', '_'))
     $a += @('--report-trx', '--results-directory', $sub)
     if ($t.filter) { $a += @('--treenode-filter', $t.filter) }
+    if ($t.PSObject.Properties['serial'] -and $t.serial) { $a += @('--max-parallel-test-modules', '1', '--maximum-parallel-tests', '1') }
     if ($t.allowEmpty) { $a += @('--ignore-exit-code', '8') }
     if ($Coverage) { $a += '--coverage' }
     if ($List) { $a += '--list-tests' }

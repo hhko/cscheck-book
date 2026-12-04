@@ -1,7 +1,7 @@
 <!-- GENERATED from ssot/curriculum.yaml — 직접 수정 금지 -->
 # C25. 구현 적합성 — 실습 프로젝트
 
-실제 구현이 명세를 따르는지 Conform·ConformExhaustive로 검증합니다.
+실제 구현이 명세를 따르는지 Conform, ConformExhaustive로 검증합니다.
 
 교재: [book/chapters/C25-spec-conformance.md](../../book/chapters/C25-spec-conformance.md)
 
@@ -26,10 +26,10 @@
 
 | 폴더 | 내용 |
 |---|---|
-| `Sut/` | 테스트 대상(정상·버그·뮤턴트). CsCheck·TUnit을 참조하지 않는다 |
+| `Sut/` | 테스트 대상(정상, 버그, 뮤턴트). CsCheck, TUnit을 참조하지 않는다 |
 | `Common/` | 공통 헬퍼(생성물, 수정 금지) |
 | `Examples/` | 예제(항상 통과) |
-| `Facts/` | Q&A·FAQ 사실 확인 테스트 |
+| `Facts/` | Q&A, FAQ 사실 확인 테스트 |
 | `Exercises/` | 과제 스텁([Explicit]) |
 | `Solutions/` | 정답(스포일러 주의) |
 | `Specs/` | 명세(Part 6) |

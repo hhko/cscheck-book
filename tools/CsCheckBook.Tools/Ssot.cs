@@ -221,7 +221,7 @@ internal sealed class GateStep
     public List<string> Args { get; set; } = [];
     /// <summary>비어 있으면 항상. promote=written 처럼 조건을 둔다.</summary>
     public string? When { get; set; }
-    /// <summary>each-chapter: 대상 Part·단계의 장마다 반복</summary>
+    /// <summary>each-chapter: 대상 Part, 단계의 장마다 반복</summary>
     public string? ForEach { get; set; }
 }
 
@@ -377,7 +377,7 @@ internal static class Git
         return code == 0 && output.Trim().Length > 0;
     }
 
-    /// <summary>HEAD 대비 바뀐 파일(스테이지·작업 트리·추적 안 된 파일). git이 없으면 null.</summary>
+    /// <summary>HEAD 대비 바뀐 파일(스테이지, 작업 트리, 추적 안 된 파일). git이 없으면 null.</summary>
     public static List<string>? ChangedFiles()
     {
         var (code, output) = Run("status", "--porcelain", "-uall");

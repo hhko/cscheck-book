@@ -6,8 +6,8 @@ using Microsoft.CodeAnalysis.CSharp.Syntax;
 namespace CsCheckBook.Tools;
 
 /// <summary>
-/// C# 15 문법 강제(D-017). IDE 분석기가 다루지 않는 C# 14·15 규칙을 구문 트리로 검사한다.
-/// 대상: labs, capstone, ssot/templates, tools의 .cs와 .csproj (bin·obj 제외).
+/// C# 15 문법 강제(D-017). IDE 분석기가 다루지 않는 C# 14, 15 규칙을 구문 트리로 검사한다.
+/// 대상: labs, capstone, ssot/templates, tools의 .cs와 .csproj (bin, obj 제외).
 /// </summary>
 internal static partial class CSharpLintCommand
 {
@@ -72,7 +72,7 @@ internal static partial class CSharpLintCommand
             if (m.ParameterList.Parameters.FirstOrDefault()?.Modifiers.Any(SyntaxKind.ThisKeyword) == true)
                 d.Error(At(m), $"CB002 확장 메서드 {m.Identifier.Text}는 extension(...) 블록으로 선언합니다(C# 14)");
 
-        // CB003 용량·비교자 생성자 → 컬렉션 식 with(...) (C# 15)
+        // CB003 용량, 비교자 생성자 → 컬렉션 식 with(...) (C# 15)
         foreach (var o in root.DescendantNodes().OfType<BaseObjectCreationExpressionSyntax>())
         {
             var name = o switch
@@ -86,7 +86,7 @@ internal static partial class CSharpLintCommand
                 d.Error(At(o), $"CB003 new {name}<…>(…) 대신 컬렉션 식 [], [with(…), …], [.. source]를 씁니다(C# 15)");
         }
 
-        // CB004 타입 패턴 switch의 _ => throw → union·closed 계층으로 완전성 (C# 15)
+        // CB004 타입 패턴 switch의 _ => throw → union, closed 계층으로 완전성 (C# 15)
         foreach (var sw in root.DescendantNodes().OfType<SwitchExpressionSyntax>())
         {
             var typed = sw.Arms.Count(arm => arm.Pattern is DeclarationPatternSyntax or TypePatternSyntax or RecursivePatternSyntax { Type: not null });

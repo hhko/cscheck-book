@@ -1,18 +1,18 @@
 # 결정 로그 (ADR-lite)
 
-형식: `## D-### 제목` 다음에 맥락·결정·결과를 적습니다. 기계가 읽는 줄은 `- removes: …`, `- skips: …`, `- gates-sha256: …`입니다.
+형식: `## D-### 제목` 다음에 맥락, 결정, 결과를 적습니다. 기계가 읽는 줄은 `- removes: …`, `- skips: …`, `- gates-sha256: …`입니다.
 
 ## D-001 테스트 프레임워크는 TUnit(Microsoft.Testing.Platform)
 
 - 날짜: 2026-12-04
 - 맥락: upstream CsCheck 테스트가 TUnit을 씁니다.
-- 결정: TUnit과 MTP를 씁니다. 목표·과제·문답 태그는 `[Property(key, value)]`로 답니다.
+- 결정: TUnit과 MTP를 씁니다. 목표, 과제, 문답 태그는 `[Property(key, value)]`로 답니다.
 - 결과: C00 스파이크에서 `[Property]` 필터, `[Explicit]` 선택 규칙, 종료 코드 8, TRX의 Properties 기록을 확인했습니다.
 
 ## D-002 대상 프레임워크는 .NET 11(net11.0), 언어는 C# 15
 
 - 날짜: 2026-12-04
-- 맥락: CsCheck 5.0.2는 net10.0과 net11.0을 대상으로 합니다. .NET 11은 2026-11-10에 정식 출시되었고(SDK 11.0.100, STS), 사용자가 .NET 11·C# 15 기준을 요청했습니다(2026-12-04).
+- 맥락: CsCheck 5.0.2는 net10.0과 net11.0을 대상으로 합니다. .NET 11은 2026-11-10에 정식 출시되었고(SDK 11.0.100, STS), 사용자가 .NET 11, C# 15 기준을 요청했습니다(2026-12-04).
 - 결정: 모든 lab, capstone, tools는 net11.0과 `LangVersion=15`입니다(Directory.Build.props, 다른 값이면 빌드 오류). global.json은 SDK 11.0.100(latestFeature)입니다. C# union 기반 Equality도 C19 lab에서 바로 다루며, 별도 net11 선택 프로젝트는 두지 않습니다. 계획 초안의 net10.0 기준과 `C19-equality.Net11`은 폐기합니다.
 - 결과: api.txt 기준선과 usage는 net11.0 자산을 씁니다. EF Core Sqlite와 Mvc.Testing은 11.0.x입니다. .NET 11은 STS(지원 18개월)이므로 .NET 12 LTS 출시 후 재검토합니다.
 
@@ -26,21 +26,21 @@
 ## D-004 API 인벤토리는 PublicApiGenerator + Roslyn, 사용 분석은 컴파일 입력 파일
 
 - 날짜: 2026-12-04
-- 맥락: MSBuildWorkspace는 SDK·MSBuildLocator 버전에 민감합니다.
-- 결정: `snapshot`은 PublicApiGenerator의 api.txt와 Roslyn manifest.json을 만듭니다. `usage`는 `Directory.Build.targets`가 빌드 때 쓰는 `obj/**/cscheckbook.compile.txt`(소스·참조·정의)로 CSharpCompilation을 직접 구성합니다.
+- 맥락: MSBuildWorkspace는 SDK, MSBuildLocator 버전에 민감합니다.
+- 결정: `snapshot`은 PublicApiGenerator의 api.txt와 Roslyn manifest.json을 만듭니다. `usage`는 `Directory.Build.targets`가 빌드 때 쓰는 `obj/**/cscheckbook.compile.txt`(소스, 참조, 정의)로 CSharpCompilation을 직접 구성합니다.
 - 결과: 빌드한 뒤에만 usage를 돌릴 수 있습니다. scripts/api.ps1이 순서를 지킵니다.
 
 ## D-005 용어 정책: property의 세 갈래와 참조 문법
 
 - 날짜: 2026-12-04
-- 맥락: "속성"이 PBT의 property와 C#의 property·attribute에 섞여 쓰이면 혼동됩니다.
+- 맥락: "속성"이 PBT의 property와 C#의 property, attribute에 섞여 쓰이면 혼동됩니다.
 - 결정: PBT의 property는 `t:property-pbt` 속성, C#의 property는 `t:property-csharp` 프로퍼티, attribute는 `t:attribute-csharp` 특성입니다. 본문은 용어를 `[[t:id]]`, 출처를 `[[src:id]]`로 참조합니다. 계획 5.4절의 굵은 글씨 미등록 검출은 쓰지 않습니다(오탐이 많음).
-- 결과: `terms`가 금지 이형, 알 수 없는 `[[t:id]]`·`[[src:id]]`를 오류로 냅니다.
+- 결과: `terms`가 금지 이형, 알 수 없는 `[[t:id]]`, `[[src:id]]`를 오류로 냅니다.
 
 ## D-006 장마다 자기완결 lab, 공통 헬퍼는 템플릿 복사본
 
 - 날짜: 2026-12-04
-- 맥락: 장 하나만 열어도 빌드·실행되어야 합니다.
+- 맥락: 장 하나만 열어도 빌드, 실행되어야 합니다.
 - 결정: lab 사이 ProjectReference와 폴더 밖 Compile 항목을 금지합니다. 헬퍼 원본은 `ssot/templates/lab/Common/`이고 scaffold가 생성 표식을 달아 복사합니다. 앞 장의 코드가 필요하면 복사하고 머리 주석에 원본 장을 적습니다(예: C24의 명세 복사본).
 - 결과: `scaffold --verify`가 강제합니다.
 
@@ -60,14 +60,14 @@
 
 - 날짜: 2026-12-04
 - 맥락: 에이전트가 상태를 손으로 올리면 검증이 무의미해집니다.
-- 결정: planned·coded는 손으로 둘 수 있습니다. verified·written은 장 게이트 기록(gate-log)으로만 오르며, `ssot validate`가 상태와 게이트 기록을 대조합니다.
+- 결정: planned, coded는 손으로 둘 수 있습니다. verified, written은 장 게이트 기록(gate-log)으로만 오르며, `ssot validate`가 상태와 게이트 기록을 대조합니다.
 
 ## D-010 테스트 원장 규칙
 
 - 날짜: 2026-12-04
 - 맥락: 테스트 삭제와 Skip은 실패를 숨기는 가장 쉬운 방법입니다.
 - 결정: Skip은 상태와 상관없이 D-###의 `skips:`가 있어야 합니다. 삭제와 `[Explicit]` 추가 규칙은 verified 이상인 장에만 적용하고, 삭제는 `removes:`가 있어야 합니다.
-- 결과: 아직 코드가 바뀌는 planned·coded 장은 자유롭게 정리할 수 있습니다.
+- 결과: 아직 코드가 바뀌는 planned, coded 장은 자유롭게 정리할 수 있습니다.
 
 ## D-011 PROGRESS 완료 표시의 증거
 
@@ -85,13 +85,13 @@
 
 - 날짜: 2026-12-04
 - 맥락: 89개 버전, 419개 항목을 모두 큐레이션하는 것은 교재 목적에 비해 과합니다.
-- 결정: 5.0.0·5.0.1·5.0.2 최종 릴리스 항목은 모두 매핑합니다(rc 항목 제외). 그 이전 항목은 부록 A의 연표에서 원문으로만 보여 줍니다. breaking·removed는 장이 있어야 합니다.
+- 결정: 5.0.0, 5.0.1, 5.0.2 최종 릴리스 항목은 모두 매핑합니다(rc 항목 제외). 그 이전 항목은 부록 A의 연표에서 원문으로만 보여 줍니다. breaking, removed는 장이 있어야 합니다.
 
 ## D-014 API 커버리지 범위
 
 - 날짜: 2026-12-04
 - 맥락: 458개 패밀리 중 일부는 학습 대상이 아닙니다.
-- 결정: `ssot/api-scope.yaml`로 제외합니다. 타입 패밀리(kinds: [type])는 멤버 사용으로 다루므로 제외하고(CsCheckException 예외), Gen* 생성기 타입의 생성자·Generate, 대리자·record·object 멤버, Stream 재정의, 내부 보조를 사유와 함께 뺍니다. net11 기준이므로 UnionFields<T>는 범위 안(C19)입니다.
+- 결정: `ssot/api-scope.yaml`로 제외합니다. 타입 패밀리(kinds: [type])는 멤버 사용으로 다루므로 제외하고(CsCheckException 예외), Gen* 생성기 타입의 생성자, Generate, 대리자, record, object 멤버, Stream 재정의, 내부 보조를 사유와 함께 뺍니다. net11 기준이므로 UnionFields<T>는 범위 안(C19)입니다.
 - 결과: 1단계 계획 커버리지: 범위 내 패밀리 모두 장 목표에 매핑.
 
 ## D-015 출처 해시
@@ -110,14 +110,14 @@
 
 - 날짜: 2026-12-04
 - 맥락: 사용자가 모든 코드를 C# 15 최신 문법으로 쓰고, 옛 문법이 섞이지 않도록 명시적으로 강제할 것을 요청했습니다. C# 15 정식 기능(Learn "What's new in C# 15", 2026-11-19): 컬렉션 식 인자 `with(...)`, union 타입, closed 계층, 확장 인덱서, 레이블 break/continue, 구 런타임의 비가상 정적 인터페이스 멤버. 메모리 안전성만 preview입니다.
-- 결정: 세 겹으로 강제합니다. (1) `LangVersion=15` 고정, preview 금지. (2) `.editorconfig`의 최신 문법 IDE 규칙을 `EnforceCodeStyleInBuild`와 TreatWarningsAsErrors로 빌드 오류로 만듭니다. (3) 분석기가 없는 C# 14·15 규칙은 `tool csharp`(CB###)가 검사하고 턴 게이트에 포함합니다: CB000 C# 15 파싱 실패, CB001 goto, CB002 this 확장 메서드, CB003 컬렉션 생성자, CB004 타입 switch의 `_ => throw`, CB005 null 검사 뒤 대입, CB006 단일 프로퍼티 백킹 필드, CB100~104 프로젝트·pragma로 규칙 끄기.
-- 결과: IDE0250·IDE0251(readonly struct)은 union 선언에 오탐을 내므로 suggestion으로 둡니다. 규칙 목록은 `ssot/STYLE-GUIDE.md`에 둡니다.
+- 결정: 세 겹으로 강제합니다. (1) `LangVersion=15` 고정, preview 금지. (2) `.editorconfig`의 최신 문법 IDE 규칙을 `EnforceCodeStyleInBuild`와 TreatWarningsAsErrors로 빌드 오류로 만듭니다. (3) 분석기가 없는 C# 14, 15 규칙은 `tool csharp`(CB###)가 검사하고 턴 게이트에 포함합니다: CB000 C# 15 파싱 실패, CB001 goto, CB002 this 확장 메서드, CB003 컬렉션 생성자, CB004 타입 switch의 `_ => throw`, CB005 null 검사 뒤 대입, CB006 단일 프로퍼티 백킹 필드, CB100~104 프로젝트, pragma로 규칙 끄기.
+- 결과: IDE0250, IDE0251(readonly struct)은 union 선언에 오탐을 내므로 suggestion으로 둡니다. 규칙 목록은 `ssot/STYLE-GUIDE.md`에 둡니다.
 
 ## D-018 인코딩과 줄 끝 정책
 
 - 날짜: 2026-12-04
 - 맥락: Windows PowerShell 5.1은 BOM 없는 UTF-8 스크립트를 ANSI(CP949)로 읽어 한글이 깨집니다. Git(.gitattributes)은 줄 끝만 바꾸고 BOM은 바이트 그대로 저장하므로, BOM이 지워지거나 다른 파일에 붙는 실수를 Git 설정만으로는 막을 수 없습니다.
-- 결정: `*.ps1`은 UTF-8 BOM + CRLF, 그 밖의 텍스트는 UTF-8(BOM 없음) + LF입니다. 세 겹으로 강제합니다. (1) `.gitattributes`: `* text=auto eol=lf`, `*.ps1 text eol=crlf`로 줄 끝을 저장소에서 고정합니다. (2) `.editorconfig`: `charset = utf-8-bom`(ps1)·`utf-8`과 `end_of_line`으로 편집기 저장 형식을 맞춥니다. (3) `tool encoding`: BOM 유무를 검사하고 턴 게이트와 `check`에 포함합니다.
+- 결정: `*.ps1`은 UTF-8 BOM + CRLF, 그 밖의 텍스트는 UTF-8(BOM 없음) + LF입니다. 세 겹으로 강제합니다. (1) `.gitattributes`: `* text=auto eol=lf`, `*.ps1 text eol=crlf`로 줄 끝을 저장소에서 고정합니다. (2) `.editorconfig`: `charset = utf-8-bom`(ps1), `utf-8`과 `end_of_line`으로 편집기 저장 형식을 맞춥니다. (3) `tool encoding`: BOM 유무를 검사하고 턴 게이트와 `check`에 포함합니다.
 - 결과: selftest에 "ps1 BOM 제거" 시나리오를 둡니다.
 
 ## D-019 도구 인자 해석 수정(--trx, --min)
@@ -140,3 +140,19 @@
 - 맥락: Part 번호에 로마 숫자(Part II 등)를 써 읽기 불편했습니다. 루트 README는 SDK와 패키지 버전을 "global.json에 적힌 버전", "Directory.Packages.props 한 곳에서 정합니다"처럼 간접적으로만 말했습니다(사용자 요청).
 - 결정: `ssot/curriculum.yaml`의 Part 제목을 `Part 1.`~`Part 8.`로 바꾸고 생성물을 다시 만듭니다. 손으로 쓴 문서(PLAN, PROGRESS, GOAL-PROMPTS, README)의 Part 표기도 숫자로 바꿉니다. 루트 README에 생성 블록 `parts`(curriculum에서 Part 표)와 `versions`(global.json의 SDK 버전과 rollForward, Directory.Packages.props에서 실제로 참조하는 패키지와 버전)를 두고 `tool render`가 채웁니다.
 - 결과: README의 버전은 원본 파일이 바뀌면 render로 따라가고, `render --verify`(턴 게이트)가 어긋남을 잡습니다. 버전 사실의 주인은 여전히 global.json과 Directory.Packages.props입니다.
+
+## D-022 가운뎃점 "·"을 쉼표로 일괄 교체
+
+- 날짜: 2026-12-05
+- 맥락: 사용자가 "·"로 항목을 잇는 표기를 AI 글투(slop)로 보고, `ssot/gates.yaml`까지 포함해 모두 바꾸라고 요청했습니다.
+- 결정: `reference/`와 `book/gate-log.jsonl`을 뺀 저장소 전체(SSOT, 본문, 생성물, lab 코드와 주석, 도구 문자열, 스크립트, CLAUDE.md)에서 "·"과 앞뒤 공백을 ", "로 바꿉니다. YAML 흐름 표기(`{ … }`) 안에 따옴표 없이 쓴 값은 쉼표가 키 구분자가 되므로 따옴표로 감쌉니다(gates.yaml의 description). 바꾸기 전후 YAML 구조가 같은지 확인했습니다. gate-log.jsonl은 지난 게이트의 기록이라 고치지 않습니다. `ssot/gates.yaml`은 설명 문자열과 주석만 바뀌고 단계, 명령, 인자는 그대로입니다.
+- gates-sha256: 3ce90c35d501ed98
+- 결과: 새로 쓰는 글도 "·" 대신 쉼표로 나열합니다.
+
+## D-023 시간을 재는 테스트는 전체 실행에서 따로, 하나씩 돌린다
+
+- 날짜: 2026-12-05
+- 맥락: `test.ps1`(전체)은 `dotnet test --solution`으로 lab 모듈을 동시에 돌립니다. CPU가 넘치는 동안 C20 Faster, C21 BigO와 Causal 측정에 스케줄링 지연이 섞여 실행마다 다른 테스트가 실패했습니다(같은 함수끼리 sigma 6 도달, Quadratic이 Quartic으로 판정, Causal Time%가 0.1). 장 단위 실행에서는 통과합니다.
+- 결정: 시간을 재는 테스트 클래스와 메서드에 `[Category("Timing")]`을 붙입니다. `test.ps1`은 필터 없이 전체를 돌릴 때 `[Category!=Timing]`을 먼저 병렬로 돌리고, `[Category=Timing]`을 `--max-parallel-test-modules 1 --maximum-parallel-tests 1`로 따로 돌립니다. 테스트의 단언과 속성은 바꾸지 않습니다. 합계는 두 실행의 TRX를 더합니다.
+- C21 Causal 예제는 측정할 작업을 스케줄링 지연(약 15ms)보다 길게(긴 작업 20ms, 짧은 작업 2ms) 두고, 한 번 잰 프로파일을 클래스 안 테스트가 함께 씁니다.
+- 결과: 새로 시간을 재는 테스트를 쓰면 `Category("Timing")`을 붙입니다.

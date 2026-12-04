@@ -8,7 +8,7 @@ public sealed class Cart(long discount)
     public long Discount => discount;
     public List<long> Lines { get; } = [];
 
-    /// <summary>(라인 금액, 몫) 쌍을 금액·몫 순으로 정렬해 돌려줍니다. 라인 순서와 무관하게 비교하기 위해서입니다.</summary>
+    /// <summary>(라인 금액, 몫) 쌍을 금액, 몫 순으로 정렬해 돌려줍니다. 라인 순서와 무관하게 비교하기 위해서입니다.</summary>
     public (long Line, long Share)[] Allocation(Func<long, long[], long[]> allocate)
     {
         long[] lines = [.. Lines];

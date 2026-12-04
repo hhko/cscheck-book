@@ -170,9 +170,9 @@ internal static partial class RenderCommand
         var sb = new StringBuilder();
         sb.Append($"# {c.Id}. {c.Title}\n\n");
         var project = c.IsCapstone ? $"[`{c.Project}`](../../{c.Project}/docs/business-rules.md)" : $"[`{c.Project}`](../../{c.Project}/README.md)";
-        sb.Append($"> {part.Title} · 상태 `{c.Status}` · 실습 {project}");
+        sb.Append($"> {part.Title}, 상태 `{c.Status}`, 실습 {project}");
         if (c.Prerequisites.Count > 0)
-            sb.Append(" · 선수 장 ").Append(string.Join(", ", c.Prerequisites.Select(p => s.Chapter(p)!).Select(p => $"[{p.Id}]({p.Id}-{p.Slug}.md)")));
+            sb.Append(", 선수 장 ").Append(string.Join(", ", c.Prerequisites.Select(p => s.Chapter(p)!).Select(p => $"[{p.Id}]({p.Id}-{p.Slug}.md)")));
         sb.Append("\n\n## 목적\n\n").Append(c.Purpose.Trim()).Append("\n\n## 학습목표\n\n| ID | 목표 |\n|---|---|\n");
         foreach (var o in c.Objectives) sb.Append($"| {o.Id} | {Esc(o.Text)} |\n");
         sb.Append("\n## 배경\n\n").Append(c.Background.Trim()).Append("\n\n## 새 용어\n\n");
@@ -189,7 +189,7 @@ internal static partial class RenderCommand
     static string QaBlock(Ssot s, ChapterDef c)
     {
         var items = s.Qa.Items.Where(q => q.Chapter == c.Id).ToList();
-        var sb = new StringBuilder("## Q&A·FAQ\n\n");
+        var sb = new StringBuilder("## Q&A, FAQ\n\n");
         if (items.Count == 0) return sb.Append("이 장의 문답은 아직 없습니다.\n").ToString();
         foreach (var (kind, title) in new[] { ("qa", "이해 확인"), ("faq", "자주 묻는 질문") })
         {
@@ -226,7 +226,7 @@ internal static partial class RenderCommand
     static string PracticesBlock(Ssot s, ChapterDef c)
     {
         var list = s.Practices.Practices.Where(p => p.Chapter == c.Id).ToList();
-        var sb = new StringBuilder("## 모범 사례·함정\n\n");
+        var sb = new StringBuilder("## 모범 사례, 함정\n\n");
         if (list.Count == 0) return sb.Append("이 장에서 새로 도입하는 모범 사례는 없습니다. 전체 목록은 [부록 H](../appendix/H-practices.md)에 있습니다.\n").ToString();
         foreach (var p in list)
             sb.Append($"- **{p.Id}** {p.Rule.Trim()} — {p.Why.Trim()}\n");
@@ -246,7 +246,7 @@ internal static partial class RenderCommand
 
     static string SourcesBlock(Ssot s, ChapterDef c)
     {
-        var sb = new StringBuilder("## 출처·더 읽을거리\n\n");
+        var sb = new StringBuilder("## 출처, 더 읽을거리\n\n");
         var list = c.Sources.Select(id => s.Sources.Sources.FirstOrDefault(x => x.Id == id)).OfType<SourceDef>().ToList();
         if (list.Count == 0) return sb.Append("이 장에 등록된 출처는 아직 없습니다.\n").ToString();
         foreach (var x in list)
@@ -254,7 +254,7 @@ internal static partial class RenderCommand
         return sb.ToString();
     }
 
-    // ───── 목차·README ─────
+    // ───── 목차, README ─────
 
     static string Toc(Ssot s)
     {
@@ -274,9 +274,9 @@ internal static partial class RenderCommand
 
     static readonly (string File, string Title)[] Appendices =
     [
-        ("A-releases", "부록 A. 버전 역사와 마이그레이션"), ("B-api-coverage", "부록 B. 공개 API 레퍼런스·커버리지"),
+        ("A-releases", "부록 A. 버전 역사와 마이그레이션"), ("B-api-coverage", "부록 B. 공개 API 레퍼런스, 커버리지"),
         ("C-cheatsheet", "부록 C. 치트시트"), ("D-comparison", "부록 D. 라이브러리 비교"), ("E-glossary", "부록 E. 용어집"),
-        ("F-faq", "부록 F. 통합 FAQ"), ("G-sources", "부록 G. 출처·upstream 예제 색인"), ("H-practices", "부록 H. 모범 사례·안티패턴 체크리스트"),
+        ("F-faq", "부록 F. 통합 FAQ"), ("G-sources", "부록 G. 출처, upstream 예제 색인"), ("H-practices", "부록 H. 모범 사례, 안티패턴 체크리스트"),
     ];
 
     const string BookReadmeSkeleton = "# CsCheck로 배우는 속성 기반 테스트\n\n<!-- TODO(작성): 표지와 소개 -->\n\n<!-- GENERATED:toc from ssot/curriculum.yaml — 직접 수정 금지 -->\n<!-- /GENERATED -->\n";
@@ -325,7 +325,7 @@ internal static partial class RenderCommand
     /// <summary>패키지 참조를 찾는 폴더. git이 추적하는 프로젝트가 있는 곳만 봅니다(작업 트리의 다른 파일이 표를 바꾸지 않게).</summary>
     internal static readonly string[] ProjectRoots = ["labs", "capstone", "tools"];
 
-    /// <summary>root 아래의 프로젝트·빌드 파일을 (상대 경로, 전체 경로)로 돌려줍니다. bin·obj·TestResults는 상대 경로 기준으로 뺍니다.</summary>
+    /// <summary>root 아래의 프로젝트, 빌드 파일을 (상대 경로, 전체 경로)로 돌려줍니다. bin, obj, TestResults는 상대 경로 기준으로 뺍니다.</summary>
     internal static IEnumerable<(string Rel, string Full)> ProjectFiles(string root)
     {
         static bool Build(string name) => name.EndsWith("proj", StringComparison.OrdinalIgnoreCase)
@@ -440,7 +440,7 @@ internal static partial class RenderCommand
         sb.Append($".\\scripts\\build.ps1 -Chapter {c.Id}\n.\\scripts\\test.ps1 -Chapter {c.Id}\n.\\scripts\\test.ps1 -Chapter {c.Id} -Kind Examples\n");
         foreach (var e in s.Exercises.Exercises.Where(e => e.Chapter == c.Id)) sb.Append($".\\scripts\\exercise.ps1 {e.Id}\n");
         sb.Append("```\n\n## 폴더\n\n| 폴더 | 내용 |\n|---|---|\n");
-        foreach (var (folder, what) in new[] { ("Sut", "테스트 대상(정상·버그·뮤턴트). CsCheck·TUnit을 참조하지 않는다"), ("Common", "공통 헬퍼(생성물, 수정 금지)"), ("Examples", "예제(항상 통과)"), ("Facts", "Q&A·FAQ 사실 확인 테스트"), ("Exercises", "과제 스텁([Explicit])"), ("Solutions", "정답(스포일러 주의)"), ("Specs", "명세(Part 6)") })
+        foreach (var (folder, what) in new[] { ("Sut", "테스트 대상(정상, 버그, 뮤턴트). CsCheck, TUnit을 참조하지 않는다"), ("Common", "공통 헬퍼(생성물, 수정 금지)"), ("Examples", "예제(항상 통과)"), ("Facts", "Q&A, FAQ 사실 확인 테스트"), ("Exercises", "과제 스텁([Explicit])"), ("Solutions", "정답(스포일러 주의)"), ("Specs", "명세(Part 6)") })
             sb.Append($"| `{folder}/` | {what} |\n");
         return sb.ToString();
     }
@@ -473,7 +473,7 @@ internal static partial class RenderCommand
 
     static string AppendixB(Ssot s)
     {
-        var sb = new StringBuilder("<!-- GENERATED from api/<버전>/manifest.json + coverage.json + ssot/curriculum.yaml — 직접 수정 금지 -->\n# 부록 B. 공개 API 레퍼런스·커버리지\n\n");
+        var sb = new StringBuilder("<!-- GENERATED from api/<버전>/manifest.json + coverage.json + ssot/curriculum.yaml — 직접 수정 금지 -->\n# 부록 B. 공개 API 레퍼런스, 커버리지\n\n");
         var manifestPath = System.IO.Path.Combine(Repo.ApiDir(), "manifest.json");
         if (!File.Exists(manifestPath)) return sb.Append("manifest.json이 없습니다.\n").ToString();
         var manifest = Json.Load<ApiManifest>(manifestPath);
@@ -481,9 +481,9 @@ internal static partial class RenderCommand
         var coveragePath = System.IO.Path.Combine(Repo.ApiDir(), "coverage.json");
         var coverage = File.Exists(coveragePath) ? Json.Load<CoverageReport>(coveragePath) : null;
         var planned = Scope.Planned(s);
-        sb.Append($"CsCheck {manifest.Version} ({string.Join(", ", manifest.Tfms)}) · 타입 {manifest.Members.Select(m => m.Type).Distinct().Count()}개 · 패밀리 {manifest.Families.Count}개 · 멤버 {manifest.Members.Count}개\n\n");
+        sb.Append($"CsCheck {manifest.Version} ({string.Join(", ", manifest.Tfms)}), 타입 {manifest.Members.Select(m => m.Type).Distinct().Count()}개, 패밀리 {manifest.Families.Count}개, 멤버 {manifest.Members.Count}개\n\n");
         if (coverage is not null)
-            sb.Append($"범위 안 패밀리 {coverage.InScope}개 · 계획 매핑 {coverage.Planned}개 · 코드 사용 {coverage.Used}개 ({coverage.UsedPercent.ToString("0.0", CultureInfo.InvariantCulture)}%)\n\n");
+            sb.Append($"범위 안 패밀리 {coverage.InScope}개, 계획 매핑 {coverage.Planned}개, 코드 사용 {coverage.Used}개 ({coverage.UsedPercent.ToString("0.0", CultureInfo.InvariantCulture)}%)\n\n");
         foreach (var cat in manifest.Families.GroupBy(f => f.Category).OrderBy(g => g.Key, StringComparer.Ordinal))
         {
             sb.Append($"## {cat.Key}\n\n| 패밀리 | 종류 | 오버로드 | 다루는 장 | 코드 사용 | 요약 |\n|---|---|---|---|---|---|\n");
@@ -537,7 +537,7 @@ internal static partial class RenderCommand
 
     static string AppendixG(Ssot s)
     {
-        var sb = new StringBuilder("<!-- GENERATED from ssot/sources.yaml — 직접 수정 금지 -->\n# 부록 G. 출처·upstream 예제 색인\n\n경로는 `reference/CsCheck-master/` 기준입니다.\n\n| 출처 | 위치 | 설명 | 인용한 장 |\n|---|---|---|---|\n");
+        var sb = new StringBuilder("<!-- GENERATED from ssot/sources.yaml — 직접 수정 금지 -->\n# 부록 G. 출처, upstream 예제 색인\n\n경로는 `reference/CsCheck-master/` 기준입니다.\n\n| 출처 | 위치 | 설명 | 인용한 장 |\n|---|---|---|---|\n");
         foreach (var x in s.Sources.Sources.OrderBy(x => x.Path, StringComparer.Ordinal).ThenBy(x => x.Id, StringComparer.Ordinal))
         {
             var chapters = s.Chapters.Where(c => c.Sources.Contains(x.Id)).Select(c => c.Id);
@@ -548,7 +548,7 @@ internal static partial class RenderCommand
 
     static string AppendixH(Ssot s)
     {
-        var sb = new StringBuilder("<!-- GENERATED from ssot/practices.yaml — 직접 수정 금지 -->\n# 부록 H. 모범 사례·안티패턴 체크리스트\n");
+        var sb = new StringBuilder("<!-- GENERATED from ssot/practices.yaml — 직접 수정 금지 -->\n# 부록 H. 모범 사례, 안티패턴 체크리스트\n");
         foreach (var g in s.Practices.Practices.GroupBy(p => p.Area))
         {
             sb.Append($"\n## {g.Key}\n\n| ID | 규칙 | 이유 | 장 | 검증 |\n|---|---|---|---|---|\n");
@@ -569,7 +569,7 @@ internal static partial class RenderCommand
     {
         var sb = new StringBuilder();
         sb.Append($"- 현재 단계: **{CurrentStage(log)}**\n");
-        sb.Append("- 장 상태: ").Append(string.Join(" · ", Ssot.Statuses.Select(st => $"{st} {s.Chapters.Count(c => c.Status == st)}"))).Append($" (전체 {s.Chapters.Count()})\n");
+        sb.Append("- 장 상태: ").Append(string.Join(", ", Ssot.Statuses.Select(st => $"{st} {s.Chapters.Count(c => c.Status == st)}"))).Append($" (전체 {s.Chapters.Count()})\n");
         var last = log.LastOrDefault();
         sb.Append(last is null ? "- 마지막 게이트: 없음\n" : $"- 마지막 게이트: {last.Id} {last.Level} {last.Target} **{last.Result}** ({last.Time})\n");
         return sb.ToString();
@@ -588,7 +588,7 @@ internal static partial class RenderCommand
         return sb.ToString();
     }
 
-    // ───── 솔루션·스크립트 데이터 ─────
+    // ───── 솔루션, 스크립트 데이터 ─────
 
     static string RootSlnx(Ssot s)
     {

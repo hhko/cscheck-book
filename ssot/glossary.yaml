@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=schemas/glossary.schema.json
-# 용어집 SSOT: 한글 선호 표기·영문·코드 표기·정의·허용/금지 이형. 본문은 [[t:id]]로 참조합니다.
+# 용어집 SSOT: 한글 선호 표기, 영문, 코드 표기, 정의, 허용/금지 이형. 본문은 [[t:id]]로 참조합니다.
 terms:
   - id: t:lab
     ko: "실습 프로젝트"
@@ -333,7 +333,7 @@ terms:
     ko: "확장 프로퍼티"
     en: "extension property"
     first_use: "확장 프로퍼티(extension property)"
-    definition: "C# 14 extension 블록으로 기존 타입에 붙인 프로퍼티. CsCheck 5.0의 Array·List 등이 해당합니다."
+    definition: "C# 14 extension 블록으로 기존 타입에 붙인 프로퍼티. CsCheck 5.0의 Array, List 등이 해당합니다."
     category: dotnet
     introduced_in: C06
   - id: t:nonempty
@@ -465,7 +465,7 @@ terms:
     ko: "Arb 방식"
     en: "Arbitrary"
     first_use: "Arb 방식(Arbitrary)"
-    definition: "QuickCheck·FsCheck처럼 타입마다 생성기와 축소기를 짝지어 등록하는 방식."
+    definition: "QuickCheck, FsCheck처럼 타입마다 생성기와 축소기를 짝지어 등록하는 방식."
     category: pbt-core
     introduced_in: C12
   - id: t:environment-variable
@@ -874,7 +874,7 @@ terms:
     ko: "계약 테스트"
     en: "contract test"
     first_use: "계약 테스트(contract test)"
-    definition: "API가 약속한 요청·응답 형식과 의미를 지키는지 확인하는 테스트."
+    definition: "API가 약속한 요청, 응답 형식과 의미를 지키는지 확인하는 테스트."
     category: testing
     introduced_in: C34
   - id: t:idempotency-key

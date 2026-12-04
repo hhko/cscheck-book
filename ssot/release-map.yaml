@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=schemas/release-map.schema.json
-# 릴리스 노트 항목 ↔ 장·API 매핑 SSOT. 원문은 api/<버전>/release-notes.json(수집형). 5.0.x 최종 릴리스 항목은 모두 매핑합니다.
+# 릴리스 노트 항목 ↔ 장, API 매핑 SSOT. 원문은 api/<버전>/release-notes.json(수집형). 5.0.x 최종 릴리스 항목은 모두 매핑합니다.
 items:
   - { rel: "rel:5.0.0#1", kind: added, chapters: [C00], api: [], note: "Native AOT 지원. 교재는 JIT 실행만 다룹니다." }
   - { rel: "rel:5.0.0#2", kind: added, chapters: [C25], api: ["api:Check.ConformExhaustive"] }

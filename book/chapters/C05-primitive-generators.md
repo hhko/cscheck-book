@@ -1,21 +1,21 @@
 <!-- GENERATED:head from ssot — 직접 수정 금지 -->
 # C05. 기본 생성기와 값 분포
 
-> Part 2. 생성기 완전 정복 · 상태 `verified` · 실습 [`labs/C05-primitive-generators`](../../labs/C05-primitive-generators/README.md) · 선수 장 [C04](C04-property-patterns.md)
+> Part 2. 생성기 완전 정복, 상태 `verified`, 실습 [`labs/C05-primitive-generators`](../../labs/C05-primitive-generators/README.md), 선수 장 [C04](C04-property-patterns.md)
 
 ## 목적
 
-정수·실수·문자·문자열·날짜·기타 기본 생성기와 그 분포를 익힙니다.
+정수, 실수, 문자, 문자열, 날짜, 기타 기본 생성기와 그 분포를 익힙니다.
 
 ## 학습목표
 
 | ID | 목표 |
 |---|---|
-| C05-O1 | 정수 생성기의 범위 인덱서와 Uniform·Positive·NonNegative, 5.0의 극값 분포를 사용합니다. |
-| C05-O2 | 실수 생성기의 기본 분포와 Unit·OneTwo·Special, Decimal 생성기를 사용합니다. |
-| C05-O3 | 문자·문자열 생성기의 범위와 문자 집합, AlphaNumeric을 사용합니다. |
-| C05-O4 | 날짜·시간 생성기를 사용하고 범위 지정이 없는 타입을 다룹니다. |
-| C05-O5 | Bool·Guid·Enum 생성기를 쓰고, Gen.Single(float)과 gen.Single()의 이름 혼동을 피합니다. |
+| C05-O1 | 정수 생성기의 범위 인덱서와 Uniform, Positive, NonNegative, 5.0의 극값 분포를 사용합니다. |
+| C05-O2 | 실수 생성기의 기본 분포와 Unit, OneTwo, Special, Decimal 생성기를 사용합니다. |
+| C05-O3 | 문자, 문자열 생성기의 범위와 문자 집합, AlphaNumeric을 사용합니다. |
+| C05-O4 | 날짜, 시간 생성기를 사용하고 범위 지정이 없는 타입을 다룹니다. |
+| C05-O5 | Bool, Guid, Enum 생성기를 쓰고, Gen.Single(float)과 gen.Single()의 이름 혼동을 피합니다. |
 
 ## 배경
 
@@ -41,7 +41,7 @@ CsCheck 5.0의 정수 생성기는 약 64번에 1번 극값을 내고, 실수 �
 <!-- TODO(작성): 예제 해설 -->
 
 <!-- GENERATED:qa from ssot — 직접 수정 금지 -->
-## Q&A·FAQ
+## Q&A, FAQ
 
 ### 자주 묻는 질문
 
@@ -94,7 +94,7 @@ Special 생성기로 백분율 버그를 찾습니다.
 <!-- TODO(작성): 정답 해설 -->
 
 <!-- GENERATED:practices from ssot — 직접 수정 금지 -->
-## 모범 사례·함정
+## 모범 사례, 함정
 
 이 장에서 새로 도입하는 모범 사례는 없습니다. 전체 목록은 [부록 H](../appendix/H-practices.md)에 있습니다.
 <!-- /GENERATED -->
@@ -113,9 +113,9 @@ Special 생성기로 백분율 버그를 찾습니다.
 <!-- /GENERATED -->
 
 <!-- GENERATED:sources from ssot — 직접 수정 금지 -->
-## 출처·더 읽을거리
+## 출처, 더 읽을거리
 
 - <a id="src-gentests-int-extremes"></a>`src:gentests-int-extremes` — `Tests/GenTests.cs:460-487` 5.0 정수 생성기의 극값 빈도
 - <a id="src-gentests-double-distribution"></a>`src:gentests-double-distribution` — `Tests/GenTests.cs:700-712` 실수 생성기 분포
-- <a id="src-gentests-datetime-utc-local"></a>`src:gentests-datetime-utc-local` — `Tests/GenTests.cs:872-884` DateTime Utc·Local 범위 인덱서
+- <a id="src-gentests-datetime-utc-local"></a>`src:gentests-datetime-utc-local` — `Tests/GenTests.cs:872-884` DateTime Utc, Local 범위 인덱서
 <!-- /GENERATED -->

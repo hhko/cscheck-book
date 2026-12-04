@@ -17,13 +17,13 @@ indent_size = 2
 end_of_line = crlf
 
 [*.ps1]
-# Windows PowerShell 5.1은 BOM 없는 UTF-8을 ANSI(CP949)로 읽어 한글 도움말·메시지가 깨진다.
+# Windows PowerShell 5.1은 BOM 없는 UTF-8을 ANSI(CP949)로 읽어 한글 도움말, 메시지가 깨진다.
 charset = utf-8-bom
 
 [*.cs]
 # ───── 최신 C# 문법 강제 (C# 15 기준, D-017) ─────
 # 빌드에서 검사(EnforceCodeStyleInBuild)하고 TreatWarningsAsErrors로 오류가 된다.
-# 분석기가 없는 C# 14·15 규칙(union·closed·with(...)·extension 블록·field·?.= 등)은 tool csharp가 검사한다.
+# 분석기가 없는 C# 14, 15 규칙(union, closed, with(...), extension 블록, field, ?.= 등)은 tool csharp가 검사한다.
 csharp_style_namespace_declarations = file_scoped:warning
 dotnet_diagnostic.IDE0161.severity = warning
 csharp_style_prefer_primary_constructors = true:warning
@@ -68,7 +68,7 @@ dotnet_diagnostic.IDE0054.severity = warning
 dotnet_diagnostic.IDE0074.severity = warning
 csharp_style_prefer_utf8_string_literals = true:warning
 dotnet_diagnostic.IDE0230.severity = warning
-# IDE0250·IDE0251은 C# 15 union 선언(컴파일러가 struct로 낮춤)에 오탐을 내므로 제안 수준으로 둔다(D-017).
+# IDE0250, IDE0251은 C# 15 union 선언(컴파일러가 struct로 낮춤)에 오탐을 내므로 제안 수준으로 둔다(D-017).
 csharp_style_prefer_readonly_struct = true:suggestion
 dotnet_diagnostic.IDE0250.severity = suggestion
 csharp_style_prefer_readonly_struct_member = true:suggestion

@@ -1,7 +1,7 @@
 <!-- GENERATED:head from ssot — 직접 수정 금지 -->
-# C09. 도메인 모델·재귀·경계 생성
+# C09. 도메인 모델, 재귀, 경계 생성
 
-> Part 2. 생성기 완전 정복 · 상태 `verified` · 실습 [`labs/C09-domain-and-recursive`](../../labs/C09-domain-and-recursive/README.md) · 선수 장 [C08](C08-combinators-2.md)
+> Part 2. 생성기 완전 정복, 상태 `verified`, 실습 [`labs/C09-domain-and-recursive`](../../labs/C09-domain-and-recursive/README.md), 선수 장 [C08](C08-combinators-2.md)
 
 ## 목적
 
@@ -36,7 +36,7 @@
 <!-- TODO(작성): 예제 해설 -->
 
 <!-- GENERATED:qa from ssot — 직접 수정 금지 -->
-## Q&A·FAQ
+## Q&A, FAQ
 
 이 장의 문답은 아직 없습니다.
 <!-- /GENERATED -->
@@ -77,7 +77,7 @@
 <!-- TODO(작성): 정답 해설 -->
 
 <!-- GENERATED:practices from ssot — 직접 수정 금지 -->
-## 모범 사례·함정
+## 모범 사례, 함정
 
 - **BP-005** 도메인 생성기는 테스트 유틸리티로 모아 재사용합니다. — 테스트마다 생성기를 새로 쓰면 분포와 제약이 어긋납니다.
 <!-- /GENERATED -->
@@ -89,7 +89,7 @@
 <!-- /GENERATED -->
 
 <!-- GENERATED:sources from ssot — 직접 수정 금지 -->
-## 출처·더 읽을거리
+## 출처, 더 읽을거리
 
 - <a id="src-modeltests-portfolio"></a>`src:modeltests-portfolio` — `Tests/ModelTests.cs:66-85` 도메인 모델 생성기
 - <a id="src-gentests-recursive"></a>`src:gentests-recursive` — `Tests/GenTests.cs:1260-1272` Recursive 깊이 제한

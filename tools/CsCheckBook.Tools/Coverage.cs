@@ -89,8 +89,8 @@ internal static class CoverageCommand
         var s = Ssot.Load();
         var (report, d) = Compute(s, a.Has("planned"), a.Has("check"));
         TextFile.Write(System.IO.Path.Combine(Repo.ApiDir(), "coverage.json"), Json.Serialize(report));
-        Console.WriteLine($"coverage: 범위 안 {report.InScope}개(제외 {report.Excluded}) · 계획 {report.Planned} ({report.PlannedPercent:0.0}%) · 사용 {report.Used} ({report.UsedPercent:0.0}%)");
-        foreach (var (cat, st) in report.ByCategory) Console.WriteLine($"  {cat,-12} 범위 {st.InScope,4} · 계획 {st.Planned,4} · 사용 {st.Used,4}");
+        Console.WriteLine($"coverage: 범위 안 {report.InScope}개(제외 {report.Excluded}), 계획 {report.Planned} ({report.PlannedPercent:0.0}%), 사용 {report.Used} ({report.UsedPercent:0.0}%)");
+        foreach (var (cat, st) in report.ByCategory) Console.WriteLine($"  {cat,-12} 범위 {st.InScope,4}, 계획 {st.Planned,4}, 사용 {st.Used,4}");
         return d.Report(a.Has("planned") ? "coverage --planned" : "coverage", a.Has("quiet"));
     }
 
@@ -134,7 +134,7 @@ internal static class CoverageCommand
         if (check)
         {
             if (plannedMode)
-                foreach (var k in r.Unmapped) d.Error(k, "어느 장 목표에도 매핑되지 않았고 api-scope에서 제외되지도 않았습니다(갭 루프: 예제 추가·목차 보강·사유 있는 제외)");
+                foreach (var k in r.Unmapped) d.Error(k, "어느 장 목표에도 매핑되지 않았고 api-scope에서 제외되지도 않았습니다(갭 루프: 예제 추가, 목차 보강, 사유 있는 제외)");
             else
             {
                 foreach (var k in r.Unused) d.Error(k, "교재 코드가 사용하지 않습니다");

@@ -1,6 +1,6 @@
 ﻿<#
 .SYNOPSIS
-  bin·obj·TestResults를 지웁니다(reference/는 건드리지 않음).
+  bin, obj, TestResults를 지웁니다(reference/는 건드리지 않음).
 .EXAMPLE
   .\scripts\clean.ps1 -Chapter C14
 .EXAMPLE

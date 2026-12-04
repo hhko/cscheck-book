@@ -4,7 +4,7 @@ using CsCheckBook.Common;
 
 namespace CsCheckBook.C15.Examples;
 
-/// <summary>자주 쓰는 메타모픽 관계 카탈로그: 순서 무관, 부호 대칭, 분할·병합, 단조성.</summary>
+/// <summary>자주 쓰는 메타모픽 관계 카탈로그: 순서 무관, 부호 대칭, 분할, 병합, 단조성.</summary>
 [Property("Chapter", "C15")]
 public class RelationCatalogExamples
 {

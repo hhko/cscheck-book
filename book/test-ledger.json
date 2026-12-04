@@ -1,5 +1,5 @@
 {
-  "gate": "G-0074",
+  "gate": "G-0075",
   "tests": [
     {
       "fqn": "CsCheckBook.C00.Examples.FirstSampleExamples.Adding_zero_does_not_change_an_integer",
@@ -78,7 +78,7 @@
       "categories": [],
       "explicit": false,
       "skip": false,
-      "bodySha256": "0b495639c8b9ed304a90491effb404c5dd719ee1d7a8ec0bc75e5701a6189f5a",
+      "bodySha256": "47051f2b17e011711d66216f6503630cd51ec340096d13f24bb06ff90e68f35e",
       "namespace": "CsCheckBook.C00.Facts",
       "kind": "Facts"
     },
@@ -6228,7 +6228,9 @@
           "C20-O3"
         ]
       },
-      "categories": [],
+      "categories": [
+        "Timing"
+      ],
       "explicit": false,
       "skip": false,
       "bodySha256": "50367fd07b9847917c7e96be504abaa2ff12c2cd8fb18e0bf4d13764452b77c6",
@@ -6249,7 +6251,9 @@
           "C20-O4"
         ]
       },
-      "categories": [],
+      "categories": [
+        "Timing"
+      ],
       "explicit": false,
       "skip": false,
       "bodySha256": "9a17936f198d42487cc4b0dd2ab24e2d6eff9f9baf37a51c338c788d91fcb539",
@@ -6270,7 +6274,9 @@
           "C20-O4"
         ]
       },
-      "categories": [],
+      "categories": [
+        "Timing"
+      ],
       "explicit": false,
       "skip": false,
       "bodySha256": "d747b6e61866429bdf50b9e5fbdcb01309bb1b0a78e05b9d80acecde6b4c3a91",
@@ -6291,7 +6297,9 @@
           "C20-O1"
         ]
       },
-      "categories": [],
+      "categories": [
+        "Timing"
+      ],
       "explicit": false,
       "skip": false,
       "bodySha256": "9e626f12699c8747dd4d8c9d9f0354756e5996d0d0a833ff61abc8506571b87e",
@@ -6312,7 +6320,9 @@
           "C20-O1"
         ]
       },
-      "categories": [],
+      "categories": [
+        "Timing"
+      ],
       "explicit": false,
       "skip": false,
       "bodySha256": "8a5c99d421cf83bfe64196ee5aeb9598b28e6942a47d8fee36b5946b35c0529b",
@@ -6333,7 +6343,9 @@
           "C20-O1"
         ]
       },
-      "categories": [],
+      "categories": [
+        "Timing"
+      ],
       "explicit": false,
       "skip": false,
       "bodySha256": "7aebca6e79a84c0b7719557cf05c61eac9b21a9c7d93b5521b5a41b4e0b46a82",
@@ -6354,7 +6366,9 @@
           "C20-O2"
         ]
       },
-      "categories": [],
+      "categories": [
+        "Timing"
+      ],
       "explicit": false,
       "skip": false,
       "bodySha256": "48df88baf21443ce72e851054d18f5343220f94261066d49b4409dcd03e46072",
@@ -6375,7 +6389,9 @@
           "C20-O2"
         ]
       },
-      "categories": [],
+      "categories": [
+        "Timing"
+      ],
       "explicit": false,
       "skip": false,
       "bodySha256": "a02bb40792d61157aafd03213e6bcad21693b3c515d59dd707b9d0da5b44df1a",
@@ -6396,7 +6412,9 @@
           "C20-O2"
         ]
       },
-      "categories": [],
+      "categories": [
+        "Timing"
+      ],
       "explicit": false,
       "skip": false,
       "bodySha256": "c60e4f084e26cb3ebc0f16bbb648a5a4feba1a66fa241eee3e1d052edac0ac71",
@@ -6417,7 +6435,9 @@
           "C20-O2"
         ]
       },
-      "categories": [],
+      "categories": [
+        "Timing"
+      ],
       "explicit": false,
       "skip": false,
       "bodySha256": "b8f966630f676866860f6cb3b95915762f1afc403b757578c35bb694a9f9f33e",
@@ -6475,7 +6495,9 @@
           "C20-O2"
         ]
       },
-      "categories": [],
+      "categories": [
+        "Timing"
+      ],
       "explicit": false,
       "skip": false,
       "bodySha256": "df337e853f4ed8d327d028698cfdf539112c4b8a9002dc4a3fefdd2f91bbda4e",
@@ -6497,7 +6519,9 @@
           "C20-O4"
         ]
       },
-      "categories": [],
+      "categories": [
+        "Timing"
+      ],
       "explicit": false,
       "skip": false,
       "bodySha256": "ed83c2875b88803608cdf1ac445d8c86cc93c0ff21ea2332a0fc312a2f07adc1",
@@ -6539,10 +6563,12 @@
           "C21-O1"
         ]
       },
-      "categories": [],
+      "categories": [
+        "Timing"
+      ],
       "explicit": false,
       "skip": false,
-      "bodySha256": "7932db0bfe4b52acda7275c2dbae80b0f50417c242cb6305c396818e65ff3b82",
+      "bodySha256": "338804c762fb198e874e70ea0163b37aaa2e0de7b676f14f48d7a22a68c85593",
       "namespace": "CsCheckBook.C21.Examples",
       "kind": "Examples"
     },
@@ -6570,7 +6596,7 @@
     {
       "fqn": "CsCheckBook.C21.Examples.CausalExamples.Reading_the_result",
       "file": "labs/C21-bigo-and-causal/Examples/CausalExamples.cs",
-      "line": 52,
+      "line": 58,
       "project": "labs/C21-bigo-and-causal/C21-bigo-and-causal.csproj",
       "chapter": "C21",
       "properties": {
@@ -6581,7 +6607,9 @@
           "C21-O3"
         ]
       },
-      "categories": [],
+      "categories": [
+        "Timing"
+      ],
       "explicit": false,
       "skip": false,
       "bodySha256": "9beff5183b43767324a1dcb0648d820e1aaacb1b68482ff68d9f531ff4565bf4",
@@ -6591,7 +6619,7 @@
     {
       "fqn": "CsCheckBook.C21.Examples.CausalExamples.Regions_do_nothing_outside_a_profile",
       "file": "labs/C21-bigo-and-causal/Examples/CausalExamples.cs",
-      "line": 38,
+      "line": 44,
       "project": "labs/C21-bigo-and-causal/C21-bigo-and-causal.csproj",
       "chapter": "C21",
       "properties": {
@@ -6602,7 +6630,9 @@
           "C21-O2"
         ]
       },
-      "categories": [],
+      "categories": [
+        "Timing"
+      ],
       "explicit": false,
       "skip": false,
       "bodySha256": "69d75b7da0b5ec4e93b905d7d130276caf03430855bc6fddc8c3c942322789da",
@@ -6612,7 +6642,7 @@
     {
       "fqn": "CsCheckBook.C21.Examples.CausalExamples.Speeding_up_the_short_stage_does_not_help",
       "file": "labs/C21-bigo-and-causal/Examples/CausalExamples.cs",
-      "line": 24,
+      "line": 30,
       "project": "labs/C21-bigo-and-causal/C21-bigo-and-causal.csproj",
       "chapter": "C21",
       "properties": {
@@ -6623,7 +6653,9 @@
           "C21-O2"
         ]
       },
-      "categories": [],
+      "categories": [
+        "Timing"
+      ],
       "explicit": false,
       "skip": false,
       "bodySha256": "07b08cb3eb5e0487bc3153d37cbf3338bcb238305ef880a9b7575f1178326d3e",
@@ -6681,10 +6713,12 @@
           "C21-O3"
         ]
       },
-      "categories": [],
+      "categories": [
+        "Timing"
+      ],
       "explicit": false,
       "skip": false,
-      "bodySha256": "b4d3c341abf41268ab87abf27a0f38cbf25b5ed4b3ee01b0483d8a396948b7ce",
+      "bodySha256": "f4b05cbd0df99521a3e24493fd8e88d151dc81555a6e634b9d8208625cfcf135",
       "namespace": "CsCheckBook.C21.Solutions",
       "kind": "Solutions"
     },
@@ -6702,7 +6736,9 @@
           "C21-O1"
         ]
       },
-      "categories": [],
+      "categories": [
+        "Timing"
+      ],
       "explicit": false,
       "skip": false,
       "bodySha256": "f00d42ed3a2e3796f34c582dfa94b2af4e2ba122632a9a77db2f0736e4dde2d7",

@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=schemas/exercises.schema.json
-# 코드 과제·정답 등록부 SSOT. 유형 A 속성 작성, B 버그 사냥, C 생성기 설계, D 속성 강도, E 명세 작성.
+# 코드 과제, 정답 등록부 SSOT. 유형 A 속성 작성, B 버그 사냥, C 생성기 설계, D 속성 강도, E 명세 작성.
 exercises:
   - id: C00-E1
     chapter: C00
@@ -384,7 +384,7 @@ exercises:
     type: A
     difficulty: 2
     title: "설정 우선순위"
-    summary: "인자·정적 프로퍼티·환경변수 우선순위를 확인합니다."
+    summary: "인자, 정적 프로퍼티, 환경변수 우선순위를 확인합니다."
     objectives: [C13-O1, C13-O2]
     stub: CsCheckBook.C13.Exercises.C13Exercises.Settings_priority
     solution: CsCheckBook.C13.Solutions.C13Solutions.Settings_priority
@@ -398,7 +398,7 @@ exercises:
     sut: "sut:culture-parser"
     stub: CsCheckBook.C13.Exercises.C13Exercises.Culture_bug_counterexample
     solution: CsCheckBook.C13.Solutions.C13Solutions.Culture_bug_counterexample
-    expected_counterexample: "소수점을 .로 쓰지 않는 문화권(de-DE·fr-FR)과 소수가 있는 금액(예: de-DE 0.01)"
+    expected_counterexample: "소수점을 .로 쓰지 않는 문화권(de-DE, fr-FR)과 소수가 있는 금액(예: de-DE 0.01)"
   - id: C14-E1
     chapter: C14
     type: A
@@ -626,7 +626,7 @@ exercises:
     type: E
     difficulty: 2
     title: "주문 상태 명세"
-    summary: "주문 상태 기계의 상태·전이 수를 고정합니다."
+    summary: "주문 상태 기계의 상태, 전이 수를 고정합니다."
     objectives: [C22-O1, C22-O3, C22-O4]
     sut: "sut:order-lifecycle-mini"
   - id: C23-E1

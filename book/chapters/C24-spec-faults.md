@@ -1,7 +1,7 @@
 <!-- GENERATED:head from ssot — 직접 수정 금지 -->
 # C24. 결함 주입
 
-> Part 6. 명세(Spec) 테스트 · 상태 `planned` · 실습 [`labs/C24-spec-faults`](../../labs/C24-spec-faults/README.md) · 선수 장 [C23](C23-spec-requirements.md)
+> Part 6. 명세(Spec) 테스트, 상태 `planned`, 실습 [`labs/C24-spec-faults`](../../labs/C24-spec-faults/README.md), 선수 장 [C23](C23-spec-requirements.md)
 
 ## 목적
 
@@ -11,8 +11,8 @@
 
 | ID | 목표 |
 |---|---|
-| C24-O1 | Fault를 선언하고 Faults·SampleFaults로 검사합니다. |
-| C24-O2 | FaultOutcome·CaughtBy·Unexercised로 결과를 해석합니다. |
+| C24-O1 | Fault를 선언하고 Faults, SampleFaults로 검사합니다. |
+| C24-O2 | FaultOutcome, CaughtBy, Unexercised로 결과를 해석합니다. |
 | C24-O3 | 퇴화 방지 쌍으로 요구사항이 항상 참이 되는 것을 막습니다. |
 
 ## 배경
@@ -37,7 +37,7 @@
 <!-- TODO(작성): 예제 해설 -->
 
 <!-- GENERATED:qa from ssot — 직접 수정 금지 -->
-## Q&A·FAQ
+## Q&A, FAQ
 
 ### 자주 묻는 질문
 
@@ -72,7 +72,7 @@
 <!-- TODO(작성): 정답 해설 -->
 
 <!-- GENERATED:practices from ssot — 직접 수정 금지 -->
-## 모범 사례·함정
+## 모범 사례, 함정
 
 - **BP-013** 요구사항마다 그것을 잡는 결함을 하나 이상 둡니다. — 결함을 잡지 못하는 요구사항은 아무것도 검사하지 않을 수 있습니다.
 <!-- /GENERATED -->
@@ -87,7 +87,7 @@
 <!-- /GENERATED -->
 
 <!-- GENERATED:sources from ssot — 직접 수정 금지 -->
-## 출처·더 읽을거리
+## 출처, 더 읽을거리
 
 - <a id="src-specintro-faults"></a>`src:specintro-faults` — `Tests/Specs/SpecIntroTests.cs:120-124` Spec 입문: 결함이 모두 잡힘
 <!-- /GENERATED -->

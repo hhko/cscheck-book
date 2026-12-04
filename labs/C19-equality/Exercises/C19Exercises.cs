@@ -6,7 +6,7 @@ namespace CsCheckBook.C19.Exercises;
 /// <summary>C19 과제 스텁입니다. 정답은 Solutions 폴더의 같은 이름 메서드에 있습니다.</summary>
 public class C19Exercises
 {
-    /// <summary>C19-E1: OrderLineBug1의 필드를 Compared·Ignored로 모두 선언해 Check.Equality로 Equals에서 빠진 필드를 찾으세요.</summary>
+    /// <summary>C19-E1: OrderLineBug1의 필드를 Compared, Ignored로 모두 선언해 Check.Equality로 Equals에서 빠진 필드를 찾으세요.</summary>
     [Test, Explicit, Property("Exercise", "C19-E1")]
     public void Missing_field()
     {

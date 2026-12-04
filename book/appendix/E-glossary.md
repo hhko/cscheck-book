@@ -13,7 +13,7 @@
 
 ### <a id="t-arbitrary"></a>Arb 방식 (Arbitrary)
 
-QuickCheck·FsCheck처럼 타입마다 생성기와 축소기를 짝지어 등록하는 방식.
+QuickCheck, FsCheck처럼 타입마다 생성기와 축소기를 짝지어 등록하는 방식.
 
 - 도입 장: [C12. 축소의 원리](../chapters/C12-shrinking.md)
 
@@ -43,7 +43,7 @@ C# 15 closed 한정자로 직접 파생 타입을 선언 어셈블리 안으로 
 가중치에 비례하는 확률로 여러 생성기 중 하나를 고르는 일.
 
 - 코드 표기: `Frequency`
-- 도입 장: [C07. 조합 I: Select·Where·OneOf·Frequency](../chapters/C07-combinators-1.md)
+- 도입 장: [C07. 조합 I: Select, Where, OneOf, Frequency](../chapters/C07-combinators-1.md)
 
 ### <a id="t-value-object"></a>값 객체 (value object)
 
@@ -56,7 +56,7 @@ C# 15 closed 한정자로 직접 파생 타입을 선언 어셈블리 안으로 
 축소 중 이미 찾은 반례보다 크다고 판단해 검사하지 않은 후보의 수. 오류가 아닙니다.
 
 - 코드 표기: `skipped`
-- 도입 장: [C03. 실패·축소·시드 재현](../chapters/C03-failure-shrinking-seed.md)
+- 도입 장: [C03. 실패, 축소, 시드 재현](../chapters/C03-failure-shrinking-seed.md)
 
 ### <a id="t-determinism"></a>결정론 (determinism)
 
@@ -96,13 +96,13 @@ C# 15 closed 한정자로 직접 파생 타입을 선언 어셈블리 안으로 
 실행 순서에 따라 결과가 달라지는 동시성 결함.
 
 - 쓰지 않는 표기: 레이스 컨디션
-- 도입 장: [C16. 병렬·동시성 테스트](../chapters/C16-parallel.md)
+- 도입 장: [C16. 병렬, 동시성 테스트](../chapters/C16-parallel.md)
 
 ### <a id="t-contract-test"></a>계약 테스트 (contract test)
 
-API가 약속한 요청·응답 형식과 의미를 지키는지 확인하는 테스트.
+API가 약속한 요청, 응답 형식과 의미를 지키는지 확인하는 테스트.
 
-- 도입 장: [C34. API 계약·성능·운영과 회고](../chapters/C34-capstone-api-ops.md)
+- 도입 장: [C34. API 계약, 성능, 운영과 회고](../chapters/C34-capstone-api-ops.md)
 
 ### <a id="t-tiered-compilation"></a>계층형 컴파일 (tiered compilation)
 
@@ -115,7 +115,7 @@ API가 약속한 요청·응답 형식과 의미를 지키는지 확인하는 �
 
 검사한 표본이 하나도 없어서 통과한 상태. iter: 0이 이런 결과를 냅니다.
 
-- 도입 장: [C13. 실행 설정·CI·로깅](../chapters/C13-settings-ci-logging.md)
+- 도입 장: [C13. 실행 설정, CI, 로깅](../chapters/C13-settings-ci-logging.md)
 
 ### <a id="t-deadlock"></a>교착 상태 (deadlock)
 
@@ -166,7 +166,7 @@ API가 약속한 요청·응답 형식과 의미를 지키는지 확인하는 �
 
 도메인 모델 객체를 만드는 생성기. 기본 생성기를 조합해 만듭니다.
 
-- 도입 장: [C09. 도메인 모델·재귀·경계 생성](../chapters/C09-domain-and-recursive.md)
+- 도입 장: [C09. 도메인 모델, 재귀, 경계 생성](../chapters/C09-domain-and-recursive.md)
 
 ### <a id="t-equality-contract"></a>동등성 계약 (equality contract)
 
@@ -210,7 +210,7 @@ Equals, GetHashCode, ==가 서로 일관되게 동작해야 한다는 규약.
 
 같은 요청을 여러 번 보내도 한 번만 처리되게 하는 요청 식별자.
 
-- 도입 장: [C34. API 계약·성능·운영과 회고](../chapters/C34-capstone-api-ops.md)
+- 도입 장: [C34. API 계약, 성능, 운영과 회고](../chapters/C34-capstone-api-ops.md)
 
 ### <a id="t-idempotence"></a>멱등성 (idempotence)
 
@@ -258,7 +258,7 @@ Equals, GetHashCode, ==가 서로 일관되게 동작해야 한다는 규약.
 검증된 좋은 방법.
 
 - 쓰지 않는 표기: 베스트 프랙티스
-- 도입 장: [C28. PBT·CsCheck 모범 사례와 안티패턴](../chapters/C28-best-practices.md)
+- 도입 장: [C28. PBT, CsCheck 모범 사례와 안티패턴](../chapters/C28-best-practices.md)
 
 ### <a id="t-monte-carlo-search"></a>몬테카를로 탐색 (Monte Carlo search)
 
@@ -339,7 +339,7 @@ Gen.Int[0, 9]처럼 생성 범위를 인덱서로 지정하는 CsCheck 문법.
 코드가 같아도 실행마다 결과가 달라지는 테스트.
 
 - 쓰지 않는 표기: 플래키 테스트
-- 도입 장: [C28. PBT·CsCheck 모범 사례와 안티패턴](../chapters/C28-best-practices.md)
+- 도입 장: [C28. PBT, CsCheck 모범 사례와 안티패턴](../chapters/C28-best-practices.md)
 
 ### <a id="t-nondeterminism"></a>비결정성 (nondeterminism)
 
@@ -386,7 +386,7 @@ Gen.Int[0, 9]처럼 생성 범위를 인덱서로 지정하는 CsCheck 문법.
 컬렉션의 순서를 무작위로 바꾸는 생성기.
 
 - 코드 표기: `Shuffle`
-- 도입 장: [C08. 조합 II: SelectMany·쿼리 구문·섞기](../chapters/C08-combinators-2.md)
+- 도입 장: [C08. 조합 II: SelectMany, 쿼리 구문, 섞기](../chapters/C08-combinators-2.md)
 
 ### <a id="t-selection-bias"></a>선택 편향 (selection bias)
 
@@ -398,7 +398,7 @@ Gen.Int[0, 9]처럼 생성 범위를 인덱서로 지정하는 CsCheck 문법.
 
 동시 실행 결과가 연산들을 어떤 순서로 하나씩 실행한 결과와 같다는 성질.
 
-- 도입 장: [C16. 병렬·동시성 테스트](../chapters/C16-parallel.md)
+- 도입 장: [C16. 병렬, 동시성 테스트](../chapters/C16-parallel.md)
 
 ### <a id="t-property-pbt"></a>속성 (property)
 
@@ -428,7 +428,7 @@ Gen.Int[0, 9]처럼 생성 범위를 인덱서로 지정하는 CsCheck 문법.
 
 - 코드 표기: `seed:`, `CsCheck_Seed`
 - 쓰지 않는 표기: 씨드, 씨앗값
-- 도입 장: [C03. 실패·축소·시드 재현](../chapters/C03-failure-shrinking-seed.md)
+- 도입 장: [C03. 실패, 축소, 시드 재현](../chapters/C03-failure-shrinking-seed.md)
 
 ### <a id="t-lab"></a>실습 프로젝트 (lab)
 
@@ -448,7 +448,7 @@ Gen.Int[0, 9]처럼 생성 범위를 인덱서로 지정하는 CsCheck 문법.
 흔히 쓰이지만 문제를 일으키는 방법.
 
 - 쓰지 않는 표기: 안티 패턴
-- 도입 장: [C28. PBT·CsCheck 모범 사례와 안티패턴](../chapters/C28-best-practices.md)
+- 도입 장: [C28. PBT, CsCheck 모범 사례와 안티패턴](../chapters/C28-best-practices.md)
 
 ### <a id="t-operation"></a>연산 (operation)
 
@@ -490,41 +490,41 @@ Gen.Int[0, 9]처럼 생성 범위를 인덱서로 지정하는 CsCheck 문법.
 앞서 생성한 값에 따라 다음 생성기를 고르는 생성 방식.
 
 - 코드 표기: `SelectMany`
-- 도입 장: [C08. 조합 II: SelectMany·쿼리 구문·섞기](../chapters/C08-combinators-2.md)
+- 도입 장: [C08. 조합 II: SelectMany, 쿼리 구문, 섞기](../chapters/C08-combinators-2.md)
 
 ### <a id="t-causal-profiling"></a>인과 프로파일링 (causal profiling)
 
 코드 영역을 가상으로 빠르게 했을 때 전체 시간이 얼마나 줄어드는지 측정하는 방법.
 
 - 코드 표기: `Causal.Profile`
-- 도입 장: [C21. 복잡도·인과 프로파일링](../chapters/C21-bigo-and-causal.md)
+- 도입 장: [C21. 복잡도, 인과 프로파일링](../chapters/C21-bigo-and-causal.md)
 
 ### <a id="t-recursive-generator"></a>재귀 생성기 (recursive generator)
 
 트리처럼 자기 자신을 포함하는 구조를 깊이를 제한해 만드는 생성기.
 
 - 코드 표기: `Gen.Recursive`
-- 도입 장: [C09. 도메인 모델·재귀·경계 생성](../chapters/C09-domain-and-recursive.md)
+- 도입 장: [C09. 도메인 모델, 재귀, 경계 생성](../chapters/C09-domain-and-recursive.md)
 
 ### <a id="t-replay"></a>재생 (replay)
 
 실패한 병렬 실행을 시드와 스레드 순서로 다시 실행하는 일.
 
 - 코드 표기: `replay`
-- 도입 장: [C16. 병렬·동시성 테스트](../chapters/C16-parallel.md)
+- 도입 장: [C16. 병렬, 동시성 테스트](../chapters/C16-parallel.md)
 
 ### <a id="t-reproduction"></a>재현 (reproduction)
 
 실패를 같은 입력으로 다시 일으키는 일. 시드가 있으면 결정적으로 재현됩니다.
 
-- 도입 장: [C03. 실패·축소·시드 재현](../chapters/C03-failure-shrinking-seed.md)
+- 도입 장: [C03. 실패, 축소, 시드 재현](../chapters/C03-failure-shrinking-seed.md)
 
 ### <a id="t-repository"></a>저장소 (repository)
 
 도메인 객체의 저장과 조회를 맡는 계층.
 
 - 쓰지 않는 표기: 리포지토리, 레포지토리
-- 도입 장: [C32. 애플리케이션·인프라 계층: 상태·동시성·영속성](../chapters/C32-capstone-application.md)
+- 도입 장: [C32. 애플리케이션, 인프라 계층: 상태, 동시성, 영속성](../chapters/C32-capstone-application.md)
 
 ### <a id="t-conformance"></a>적합성 (conformance)
 
@@ -547,7 +547,7 @@ Gen.Int[0, 9]처럼 생성 범위를 인덱서로 지정하는 CsCheck 문법.
 입력 크기가 커질 때 실행 시간이 늘어나는 정도.
 
 - 코드 표기: `BigO`
-- 도입 장: [C21. 복잡도·인과 프로파일링](../chapters/C21-bigo-and-causal.md)
+- 도입 장: [C21. 복잡도, 인과 프로파일링](../chapters/C21-bigo-and-causal.md)
 
 ### <a id="t-combinatorial-explosion"></a>조합 폭발 (combinatorial explosion)
 
@@ -560,7 +560,7 @@ Gen.Int[0, 9]처럼 생성 범위를 인덱서로 지정하는 CsCheck 문법.
 생성기를 받아 새 생성기를 만드는 함수. Select, Where, SelectMany 등이 있습니다.
 
 - 쓰지 않는 표기: 컴비네이터, 콤비네이터
-- 도입 장: [C07. 조합 I: Select·Where·OneOf·Frequency](../chapters/C07-combinators-1.md)
+- 도입 장: [C07. 조합 I: Select, Where, OneOf, Frequency](../chapters/C07-combinators-1.md)
 
 ### <a id="t-terminal-state"></a>종료 상태 (terminal state)
 
@@ -580,7 +580,7 @@ Gen.Int[0, 9]처럼 생성 범위를 인덱서로 지정하는 CsCheck 문법.
 측정값의 중앙값과 그 오차 범위.
 
 - 코드 표기: `MedianEstimate`
-- 도입 장: [C21. 복잡도·인과 프로파일링](../chapters/C21-bigo-and-causal.md)
+- 도입 장: [C21. 복잡도, 인과 프로파일링](../chapters/C21-bigo-and-causal.md)
 
 ### <a id="t-liveness-property"></a>진행 요구 (liveness property)
 
@@ -593,7 +593,7 @@ Gen.Int[0, 9]처럼 생성 범위를 인덱서로 지정하는 CsCheck 문법.
 
 축소가 찾은 가장 단순한 반례. 실패 메시지의 마지막 줄에 나옵니다.
 
-- 도입 장: [C03. 실패·축소·시드 재현](../chapters/C03-failure-shrinking-seed.md)
+- 도입 장: [C03. 실패, 축소, 시드 재현](../chapters/C03-failure-shrinking-seed.md)
 
 ### <a id="t-shrinking"></a>축소 (shrinking)
 
@@ -601,7 +601,7 @@ Gen.Int[0, 9]처럼 생성 범위를 인덱서로 지정하는 CsCheck 문법.
 
 - 코드 표기: `shrinks`
 - 쓰지 않는 표기: 슈링킹, 쉬링킹, 수축
-- 도입 장: [C03. 실패·축소·시드 재현](../chapters/C03-failure-shrinking-seed.md)
+- 도입 장: [C03. 실패, 축소, 시드 재현](../chapters/C03-failure-shrinking-seed.md)
 
 ### <a id="t-chi-squared-test"></a>카이제곱 검정 (chi-squared test)
 
@@ -622,7 +622,7 @@ Gen.Int[0, 9]처럼 생성 범위를 인덱서로 지정하는 CsCheck 문법.
 from … select 형태의 LINQ 문법. 생성기 조합을 읽기 쉽게 씁니다.
 
 - 허용 표기: LINQ 쿼리 구문
-- 도입 장: [C08. 조합 II: SelectMany·쿼리 구문·섞기](../chapters/C08-combinators-2.md)
+- 도입 장: [C08. 조합 II: SelectMany, 쿼리 구문, 섞기](../chapters/C08-combinators-2.md)
 
 ### <a id="t-size"></a>크기 (size)
 
@@ -733,7 +733,7 @@ NaN, 무한대, -0.0, 최소 정규수처럼 부동소수점 버그를 잘 일�
 표본과 결과를 기록하는 CsCheck 확장 지점.
 
 - 코드 표기: `ISampleLogger`
-- 도입 장: [C13. 실행 설정·CI·로깅](../chapters/C13-settings-ci-logging.md)
+- 도입 장: [C13. 실행 설정, CI, 로깅](../chapters/C13-settings-ci-logging.md)
 
 ### <a id="t-property-csharp"></a>프로퍼티 (property (C#))
 
@@ -746,7 +746,7 @@ C# 클래스의 get/set 멤버. 속성 기반 테스트의 속성과 구분하�
 조건에 맞지 않는 생성값을 버리는 일. 너무 많이 버리면 느려지고 분포가 왜곡됩니다.
 
 - 코드 표기: `Where`
-- 도입 장: [C07. 조합 I: Select·Where·OneOf·Frequency](../chapters/C07-combinators-1.md)
+- 도입 장: [C07. 조합 I: Select, Where, OneOf, Frequency](../chapters/C07-combinators-1.md)
 
 ### <a id="t-hash-check"></a>해시 회귀 검사 (hash check)
 
@@ -757,7 +757,7 @@ C# 클래스의 get/set 멤버. 속성 기반 테스트의 속성과 구분하�
 
 ### <a id="t-extension-property"></a>확장 프로퍼티 (extension property)
 
-C# 14 extension 블록으로 기존 타입에 붙인 프로퍼티. CsCheck 5.0의 Array·List 등이 해당합니다.
+C# 14 extension 블록으로 기존 타입에 붙인 프로퍼티. CsCheck 5.0의 Array, List 등이 해당합니다.
 
 - 도입 장: [C06. 컬렉션 생성기](../chapters/C06-collection-generators.md)
 
@@ -766,7 +766,7 @@ C# 14 extension 블록으로 기존 타입에 붙인 프로퍼티. CsCheck 5.0�
 프로세스에 전달되는 이름-값 설정. CsCheck_Seed처럼 테스트 설정을 코드 밖에서 바꿀 때 씁니다.
 
 - 코드 표기: `CsCheck_Iter`, `CsCheck_Time`
-- 도입 장: [C13. 실행 설정·CI·로깅](../chapters/C13-settings-ci-logging.md)
+- 도입 장: [C13. 실행 설정, CI, 로깅](../chapters/C13-settings-ci-logging.md)
 
 ### <a id="t-regression-test"></a>회귀 테스트 (regression test)
 

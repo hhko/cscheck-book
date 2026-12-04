@@ -1,11 +1,11 @@
 <!-- GENERATED from ssot/sources.yaml — 직접 수정 금지 -->
-# 부록 G. 출처·upstream 예제 색인
+# 부록 G. 출처, upstream 예제 색인
 
 경로는 `reference/CsCheck-master/` 기준입니다.
 
 | 출처 | 위치 | 설명 | 인용한 장 |
 |---|---|---|---|
-| <a id="src-agents-md"></a>`src:agents-md` | `AGENTS.md` | upstream 에이전트·기여 지침(테스트 작성 권고 포함) | C00, C28 |
+| <a id="src-agents-md"></a>`src:agents-md` | `AGENTS.md` | upstream 에이전트, 기여 지침(테스트 작성 권고 포함) | C00, C28 |
 | <a id="src-causal-cs"></a>`src:causal-cs` | `CsCheck/Causal.cs:102-183` | Causal.Profile 구현 | C21 |
 | <a id="src-readme-intro"></a>`src:readme-intro` | `README.md` | README 머리말과 기능 개요 | C01, C27 |
 | <a id="src-allocator-alabama"></a>`src:allocator-alabama` | `Tests/Allocator_Tests.cs:348-352` | Alabama paradox 없음 | C15 |
@@ -28,7 +28,7 @@
 | <a id="src-gentests-abs-minvalue"></a>`src:gentests-abs-minvalue` | `Tests/GenTests.cs:489-494` | Math.Abs(int.MinValue) 반례를 찾는 테스트 | C03 |
 | <a id="src-gentests-arrayunique-skips"></a>`src:gentests-arrayunique-skips` | `Tests/GenTests.cs:1080-1087` | ArrayUnique가 축소 중에는 건너뛰고 루트에서는 예외를 던짐 | C06 |
 | <a id="src-gentests-bool-distribution"></a>`src:gentests-bool-distribution` | `Tests/GenTests.cs:25-33` | Bool 분포 검정 | C10 |
-| <a id="src-gentests-datetime-utc-local"></a>`src:gentests-datetime-utc-local` | `Tests/GenTests.cs:872-884` | DateTime Utc·Local 범위 인덱서 | C05 |
+| <a id="src-gentests-datetime-utc-local"></a>`src:gentests-datetime-utc-local` | `Tests/GenTests.cs:872-884` | DateTime Utc, Local 범위 인덱서 | C05 |
 | <a id="src-gentests-dictionary"></a>`src:gentests-dictionary` | `Tests/GenTests.cs:1098-1104` | Dictionary 생성기 | C06 |
 | <a id="src-gentests-double-distribution"></a>`src:gentests-double-distribution` | `Tests/GenTests.cs:700-712` | 실수 생성기 분포 | C05 |
 | <a id="src-gentests-frequency"></a>`src:gentests-frequency` | `Tests/GenTests.cs:1144-1155` | Frequency 생성기 | C07 |

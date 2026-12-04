@@ -1,7 +1,7 @@
 <!-- GENERATED:head from ssot — 직접 수정 금지 -->
 # C00. 교재 안내와 실습 환경
 
-> Part 0. 시작하기 · 상태 `verified` · 실습 [`labs/C00-setup`](../../labs/C00-setup/README.md)
+> Part 0. 시작하기, 상태 `verified`, 실습 [`labs/C00-setup`](../../labs/C00-setup/README.md)
 
 ## 목적
 
@@ -11,10 +11,10 @@
 
 | ID | 목표 |
 |---|---|
-| C00-O1 | 장마다 하나인 실습 프로젝트의 폴더 구성(Sut·Examples·Facts·Exercises·Solutions)과 scripts/*.ps1로 빌드·실행·과제 실행을 합니다. |
+| C00-O1 | 장마다 하나인 실습 프로젝트의 폴더 구성(Sut, Examples, Facts, Exercises, Solutions)과 scripts/*.ps1로 빌드, 실행, 과제 실행을 합니다. |
 | C00-O2 | CsCheck의 writeLine 출력을 TUnit 테스트 출력으로 연결하고 Release로 실행하는 이유를 설명합니다. |
 | C00-O3 | 스크립트가 출력하는 dotnet test --project와 --treenode-filter 명령, [Explicit] 과제 규칙과 종료 코드를 읽습니다. |
-| C00-O4 | 용어집과 SSOT(목차·과제·문답)를 학습 자료로 활용합니다. |
+| C00-O4 | 용어집과 SSOT(목차, 과제, 문답)를 학습 자료로 활용합니다. |
 
 ## 배경
 
@@ -41,13 +41,13 @@
 <!-- TODO(작성): 예제 해설 -->
 
 <!-- GENERATED:qa from ssot — 직접 수정 금지 -->
-## Q&A·FAQ
+## Q&A, FAQ
 
 ### 자주 묻는 질문
 
 **C00-F1. 왜 Release로 실행하나요?**
 
-성능 장(C20·C21)의 측정이 Debug 빌드에서는 의미가 없고, CsCheck 반복 실행도 Release에서 빠르기 때문입니다.
+성능 장(C20, C21)의 측정이 Debug 빌드에서는 의미가 없고, CsCheck 반복 실행도 Release에서 빠르기 때문입니다.
 
 **C00-F2. 과제 테스트가 기본 실행에서 빠지는 이유는 무엇인가요?**
 
@@ -77,7 +77,7 @@
 <!-- TODO(작성): 정답 해설 -->
 
 <!-- GENERATED:practices from ssot — 직접 수정 금지 -->
-## 모범 사례·함정
+## 모범 사례, 함정
 
 이 장에서 새로 도입하는 모범 사례는 없습니다. 전체 목록은 [부록 H](../appendix/H-practices.md)에 있습니다.
 <!-- /GENERATED -->
@@ -92,8 +92,8 @@
 <!-- /GENERATED -->
 
 <!-- GENERATED:sources from ssot — 직접 수정 금지 -->
-## 출처·더 읽을거리
+## 출처, 더 읽을거리
 
 - <a id="src-tunitx-writeline"></a>`src:tunitx-writeline` — `Tests/TUnitX.cs:9-9` CsCheck 출력을 TUnit 테스트 출력으로 보내는 헬퍼
-- <a id="src-agents-md"></a>`src:agents-md` — `AGENTS.md` upstream 에이전트·기여 지침(테스트 작성 권고 포함)
+- <a id="src-agents-md"></a>`src:agents-md` — `AGENTS.md` upstream 에이전트, 기여 지침(테스트 작성 권고 포함)
 <!-- /GENERATED -->

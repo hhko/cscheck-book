@@ -2,7 +2,7 @@ namespace CsCheckBook.Tools;
 
 /// <summary>
 /// 인코딩 정책 검사(D-018): *.ps1은 UTF-8 BOM이 있어야 하고, 그 밖의 텍스트 파일은 BOM이 없어야 한다.
-/// Git은 BOM을 바꾸지 않으므로 편집기·에이전트가 BOM을 지우거나 붙이는 실수를 이 검사가 잡는다.
+/// Git은 BOM을 바꾸지 않으므로 편집기, 에이전트가 BOM을 지우거나 붙이는 실수를 이 검사가 잡는다.
 /// </summary>
 internal static partial class EncodingCommand
 {

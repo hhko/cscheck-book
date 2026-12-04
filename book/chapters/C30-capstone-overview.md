@@ -1,7 +1,7 @@
 <!-- GENERATED:head from ssot — 직접 수정 금지 -->
 # C30. 실무 예제 개요와 테스트 전략
 
-> Part 8. 최종 실무 예제: 주문 처리 서비스 OrderFlow · 상태 `planned` · 실습 [`capstone/OrderFlow`](../../capstone/OrderFlow/docs/business-rules.md) · 선수 장 [C29](C29-ai-and-test-gaps.md)
+> Part 8. 최종 실무 예제: 주문 처리 서비스 OrderFlow, 상태 `planned`, 실습 [`capstone/OrderFlow`](../../capstone/OrderFlow/docs/business-rules.md), 선수 장 [C29](C29-ai-and-test-gaps.md)
 
 ## 목적
 
@@ -37,7 +37,7 @@ OrderFlow는 주문 생성부터 결제, 출고, 취소, 환불까지를 다루�
 <!-- TODO(작성): 예제 해설 -->
 
 <!-- GENERATED:qa from ssot — 직접 수정 금지 -->
-## Q&A·FAQ
+## Q&A, FAQ
 
 이 장의 문답은 아직 없습니다.
 <!-- /GENERATED -->
@@ -53,7 +53,7 @@ OrderFlow는 주문 생성부터 결제, 출고, 취소, 환불까지를 다루�
 <!-- TODO(작성): 정답 해설 -->
 
 <!-- GENERATED:practices from ssot — 직접 수정 금지 -->
-## 모범 사례·함정
+## 모범 사례, 함정
 
 이 장에서 새로 도입하는 모범 사례는 없습니다. 전체 목록은 [부록 H](../appendix/H-practices.md)에 있습니다.
 <!-- /GENERATED -->
@@ -65,7 +65,7 @@ OrderFlow는 주문 생성부터 결제, 출고, 취소, 환불까지를 다루�
 <!-- /GENERATED -->
 
 <!-- GENERATED:sources from ssot — 직접 수정 금지 -->
-## 출처·더 읽을거리
+## 출처, 더 읽을거리
 
 이 장에 등록된 출처는 아직 없습니다.
 <!-- /GENERATED -->

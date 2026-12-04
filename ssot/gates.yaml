@@ -1,33 +1,33 @@
 # yaml-language-server: $schema=schemas/gates.schema.json
 # 검증 게이트 정의 SSOT. scripts/gate.ps1이 render가 만든 scripts/gates.json을 읽어 실행합니다.
-# 자리표시자: {target} 대상(장·Part·단계), {chapter} for_each 장, {results} 결과 폴더, {promote} 승격 상태.
+# 자리표시자: {target} 대상(장, Part, 단계), {chapter} for_each 장, {results} 결과 폴더, {promote} 승격 상태.
 # 이 파일을 바꾸면 해시가 1단계 기준선과 달라지므로, 새 해시를 gates-sha256으로 적은 D-###이 있어야 합니다.
 version: 1
 levels:
   - id: turn
     description: 매 턴 끝, 커밋 전. 정적 검사만 합니다.
     steps:
-      - { id: validate, run: tool, args: [ssot, validate, --quiet], description: SSOT 스키마·교차 참조 }
+      - { id: validate, run: tool, args: [ssot, validate, --quiet], description: "SSOT 스키마, 교차 참조" }
       - { id: render, run: tool, args: [render, --verify], description: 생성물이 최신인지 }
-      - { id: scaffold, run: tool, args: [scaffold, --verify], description: lab 구조·Common 동기화·자기완결 }
+      - { id: scaffold, run: tool, args: [scaffold, --verify], description: "lab 구조, Common 동기화, 자기완결" }
       - { id: csharp, run: tool, args: [csharp], description: C# 15 문법 강제(CB###) }
-      - { id: encoding, run: tool, args: [encoding], description: 인코딩 정책(ps1 BOM 필수·그 밖 BOM 금지) }
+      - { id: encoding, run: tool, args: [encoding], description: "인코딩 정책(ps1 BOM 필수, 그 밖 BOM 금지)" }
       - { id: terms, run: tool, args: [terms, --changed], description: 바뀐 파일의 용어 린트 }
       - { id: sources, run: tool, args: [sources, drift], description: 출처 해시 }
-      - { id: ledger, run: tool, args: [ledger], description: 테스트 원장(삭제·Skip·Explicit) }
+      - { id: ledger, run: tool, args: [ledger], description: "테스트 원장(삭제, Skip, Explicit)" }
       - { id: reference, run: tool, args: [reference], description: reference 트리 해시 }
       - { id: gates, run: tool, args: [gates], description: 게이트 정의 해시 }
       - { id: progress, run: tool, args: [progress], description: PROGRESS 완료 표시의 증거 }
   - id: chapter
-    description: 장 완료. 턴 검사에 장 빌드·테스트·계약을 더합니다.
+    description: 장 완료. 턴 검사에 장 빌드, 테스트, 계약을 더합니다.
     includes: [turn]
     steps:
       - { id: build, run: script, args: [build.ps1, -Chapter, "{target}"], description: 장 빌드 }
-      - { id: test, run: script, args: [test.ps1, -Chapter, "{target}", -ResultsDir, "{results}"], description: 장 테스트(예제·Fact·명세·정답) }
+      - { id: test, run: script, args: [test.ps1, -Chapter, "{target}", -ResultsDir, "{results}"], description: "장 테스트(예제, Fact, 명세, 정답)" }
       - { id: usage, run: tool, args: [usage, --chapter, "{target}"], description: 장 API 사용 수집 }
       - { id: contract, run: tool, args: [contract, "{target}", --trx, "{results}"], description: 장 계약 }
       - { id: terms-strict, run: tool, args: [terms, --strict, --chapter, "{target}"], when: promote=written, description: 장 본문 용어 첫 등장 규칙 }
-      - { id: book, run: tool, args: [verify-book, --chapter, "{target}"], when: promote=written, description: 장 본문 필수 섹션·링크 }
+      - { id: book, run: tool, args: [verify-book, --chapter, "{target}"], when: promote=written, description: "장 본문 필수 섹션, 링크" }
   - id: part
     description: Part 완료. Part 안 모든 장을 다시 검사합니다(회귀 시 강등).
     includes: [turn]
@@ -39,7 +39,7 @@ levels:
       - { id: usage, run: tool, args: [usage], description: 전체 API 사용 수집 }
       - { id: coverage, run: tool, args: [coverage], description: 커버리지 보고서 갱신 }
   - id: stage-1
-    description: 1단계 종료. 기준선(reference·gates 해시, 테스트 원장)을 기록합니다.
+    description: 1단계 종료. 기준선(reference, gates 해시, 테스트 원장)을 기록합니다.
     includes: [turn]
     steps:
       - { id: tools-tests, run: script, args: [test.ps1, -Tools], description: 도구 골든 테스트 }
@@ -54,7 +54,7 @@ levels:
       - { id: build-all, run: script, args: [build.ps1], description: 전체 Release 빌드 }
       - { id: test-all, run: script, args: [test.ps1, -ResultsDir, "{results}"], description: 전체 테스트 }
       - { id: usage, run: tool, args: [usage], description: 전체 API 사용 수집 }
-      - { id: coverage, run: tool, args: [coverage, --check], description: 사용 커버리지 100%·장별 주장 일치 }
+      - { id: coverage, run: tool, args: [coverage, --check], description: "사용 커버리지 100%, 장별 주장 일치" }
       - { id: status, run: tool, args: [status, --min, verified], description: 모든 장 verified 이상 }
   - id: stage-3
     description: 3단계 종료. 모든 장 written, 교재 전체 검증.
@@ -64,7 +64,7 @@ levels:
       - { id: test-all, run: script, args: [test.ps1, -ResultsDir, "{results}"], description: 전체 테스트 }
       - { id: status, run: tool, args: [status, --min, written], description: 모든 장 written }
       - { id: terms-strict, run: tool, args: [terms, --strict], description: 전체 용어 린트 }
-      - { id: book, run: tool, args: [verify-book, --appendix], description: 장·부록 본문 검증 }
+      - { id: book, run: tool, args: [verify-book, --appendix], description: "장, 부록 본문 검증" }
   - id: stage-4
     description: 최종 판정.
     includes: [turn]

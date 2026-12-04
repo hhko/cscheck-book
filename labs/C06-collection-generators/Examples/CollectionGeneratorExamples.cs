@@ -4,7 +4,7 @@ using CsCheckBook.Common;
 
 namespace CsCheckBook.C06.Examples;
 
-/// <summary>배열·리스트·집합·사전·2차원 배열 생성기입니다.</summary>
+/// <summary>배열, 리스트, 집합, 사전, 2차원 배열 생성기입니다.</summary>
 [Property("Chapter", "C06")]
 public class CollectionGeneratorExamples
 {

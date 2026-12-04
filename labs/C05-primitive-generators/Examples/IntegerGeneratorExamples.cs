@@ -2,7 +2,7 @@ using CsCheck;
 
 namespace CsCheckBook.C05.Examples;
 
-/// <summary>정수 생성기: 범위 인덱서, Uniform·Positive·NonNegative, 극값 분포입니다.</summary>
+/// <summary>정수 생성기: 범위 인덱서, Uniform, Positive, NonNegative, 극값 분포입니다.</summary>
 [Property("Chapter", "C05")]
 public class IntegerGeneratorExamples
 {

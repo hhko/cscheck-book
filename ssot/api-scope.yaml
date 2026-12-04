@@ -10,7 +10,7 @@ rules:
   - id: object-members
     pattern: '\.(Equals|GetHashCode|ToString|op_Equality|op_Inequality|Deconstruct|PrintMembers|EqualityContract|<Clone>\$)$'
     reason: object-member
-    note: "object·record가 자동으로 갖는 멤버입니다."
+    note: "object, record가 자동으로 갖는 멤버입니다."
     except: ["api:SpecReport<S>.ToString", "api:SpecFaultsReport.ToString", "api:Causal.Result.ToString", "api:PCG.ToString", "api:SpecViolation<S>.ToString", "api:Trace<S>.ToString", "api:HashStream.GetHashCode"]
   - id: gen-ctor-generate
     pattern: '^api:Gen[A-Z]\w*(<[^>]*>)?\.(\.ctor|Generate)$'

@@ -1,7 +1,7 @@
 <!-- GENERATED:head from ssot — 직접 수정 금지 -->
-# C08. 조합 II: SelectMany·쿼리 구문·섞기
+# C08. 조합 II: SelectMany, 쿼리 구문, 섞기
 
-> Part 2. 생성기 완전 정복 · 상태 `verified` · 실습 [`labs/C08-combinators-2`](../../labs/C08-combinators-2/README.md) · 선수 장 [C07](C07-combinators-1.md)
+> Part 2. 생성기 완전 정복, 상태 `verified`, 실습 [`labs/C08-combinators-2`](../../labs/C08-combinators-2/README.md), 선수 장 [C07](C07-combinators-1.md)
 
 ## 목적
 
@@ -13,7 +13,7 @@
 |---|---|
 | C08-O1 | SelectMany로 의존 생성을 하고, 5.0부터 IGen<R>을 돌려줄 수 있음을 활용합니다. |
 | C08-O2 | LINQ 쿼리 구문으로 생성기를 조합하고 축소 순서를 이해합니다. |
-| C08-O3 | Shuffle·ShuffleSelect·Clone을 사용합니다. |
+| C08-O3 | Shuffle, ShuffleSelect, Clone을 사용합니다. |
 
 ## 배경
 
@@ -37,7 +37,7 @@ SelectMany는 앞서 만든 값으로 다음 생성기를 고릅니다. 쿼리 �
 <!-- TODO(작성): 예제 해설 -->
 
 <!-- GENERATED:qa from ssot — 직접 수정 금지 -->
-## Q&A·FAQ
+## Q&A, FAQ
 
 이 장의 문답은 아직 없습니다.
 <!-- /GENERATED -->
@@ -78,7 +78,7 @@ SelectMany로 유효한 구간 목록을 만듭니다.
 <!-- TODO(작성): 정답 해설 -->
 
 <!-- GENERATED:practices from ssot — 직접 수정 금지 -->
-## 모범 사례·함정
+## 모범 사례, 함정
 
 이 장에서 새로 도입하는 모범 사례는 없습니다. 전체 목록은 [부록 H](../appendix/H-practices.md)에 있습니다.
 <!-- /GENERATED -->
@@ -92,7 +92,7 @@ SelectMany로 유효한 구간 목록을 만듭니다.
 <!-- /GENERATED -->
 
 <!-- GENERATED:sources from ssot — 직접 수정 금지 -->
-## 출처·더 읽을거리
+## 출처, 더 읽을거리
 
 - <a id="src-gentests-shuffle"></a>`src:gentests-shuffle` — `Tests/GenTests.cs:1209-1219` Shuffle 생성기
 - <a id="src-gentests-selectmany-skips"></a>`src:gentests-selectmany-skips` — `Tests/GenTests.cs:1060-1069` SelectMany 축소

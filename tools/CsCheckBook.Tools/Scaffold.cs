@@ -4,7 +4,7 @@ using Microsoft.CodeAnalysis.CSharp.Syntax;
 
 namespace CsCheckBook.Tools;
 
-/// <summary>curriculum과 ssot/templates/lab으로 lab·capstone 뼈대를 만들고(--verify는 규칙만 검사) lab 자기완결 규칙을 강제한다.</summary>
+/// <summary>curriculum과 ssot/templates/lab으로 lab, capstone 뼈대를 만들고(--verify는 규칙만 검사) lab 자기완결 규칙을 강제한다.</summary>
 internal static partial class ScaffoldCommand
 {
     public static readonly string[] DefaultHelpers = ["Out", "ShouldFail", "LabSmokeTest"];
@@ -18,7 +18,7 @@ internal static partial class ScaffoldCommand
             return Verify(s).Report("scaffold --verify", a.Has("quiet"));
         var changed = Apply(s, write: true);
         foreach (var c in changed) Console.WriteLine("  + " + c);
-        Console.WriteLine($"scaffold: {changed.Count}개 파일 생성·갱신");
+        Console.WriteLine($"scaffold: {changed.Count}개 파일 생성, 갱신");
         return 0;
     }
 
@@ -65,7 +65,7 @@ internal static partial class ScaffoldCommand
     public static Diagnostics Verify(Ssot s)
     {
         var d = new Diagnostics();
-        foreach (var p in Apply(s, write: false)) d.Error(p, "생성물이 템플릿·SSOT와 다르거나 없습니다(직접 수정 금지, tool scaffold로 재생성)");
+        foreach (var p in Apply(s, write: false)) d.Error(p, "생성물이 템플릿, SSOT와 다르거나 없습니다(직접 수정 금지, tool scaffold로 재생성)");
         var labsDir = Repo.P("labs");
         var chapterDirs = s.Chapters.Where(c => !c.IsCapstone).Select(c => c.Project).ToHashSet(StringComparer.Ordinal);
         if (Directory.Exists(labsDir))
@@ -144,11 +144,11 @@ internal static partial class ScaffoldCommand
         {
             var name = u.Name?.ToString() ?? "";
             if (name.StartsWith("CsCheck", StringComparison.Ordinal) || name.StartsWith("TUnit", StringComparison.Ordinal))
-                d.Error(f.Path, "Sut/는 CsCheck·TUnit을 참조하지 않습니다(의존 방향: 구현 → 명세 → 테스트): using " + name);
+                d.Error(f.Path, "Sut/는 CsCheck, TUnit을 참조하지 않습니다(의존 방향: 구현 → 명세 → 테스트): using " + name);
         }
         foreach (var q in root.DescendantNodes().OfType<QualifiedNameSyntax>())
             if (q.ToString().StartsWith("CsCheck.", StringComparison.Ordinal) || q.ToString().StartsWith("TUnit.", StringComparison.Ordinal))
-                d.Error(f.Path, "Sut/는 CsCheck·TUnit을 참조하지 않습니다: " + q);
+                d.Error(f.Path, "Sut/는 CsCheck, TUnit을 참조하지 않습니다: " + q);
         foreach (var a in root.DescendantNodes().OfType<AttributeSyntax>())
             if (a.Name.ToString() is "Test" or "TestAttribute") d.Error(f.Path, "Sut/에 테스트를 두지 않습니다");
     }

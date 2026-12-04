@@ -1,7 +1,7 @@
 <!-- GENERATED:head from ssot — 직접 수정 금지 -->
 # C02. 예제에서 규칙으로: 첫 속성
 
-> Part 1. 속성 기반 테스트 첫걸음 · 상태 `verified` · 실습 [`labs/C02-from-examples-to-rules`](../../labs/C02-from-examples-to-rules/README.md) · 선수 장 [C01](C01-why-pbt.md)
+> Part 1. 속성 기반 테스트 첫걸음, 상태 `verified`, 실습 [`labs/C02-from-examples-to-rules`](../../labs/C02-from-examples-to-rules/README.md), 선수 장 [C01](C01-why-pbt.md)
 
 ## 목적
 
@@ -42,7 +42,7 @@
 <!-- TODO(작성): 예제 해설 -->
 
 <!-- GENERATED:qa from ssot — 직접 수정 금지 -->
-## Q&A·FAQ
+## Q&A, FAQ
 
 ### 자주 묻는 질문
 
@@ -89,7 +89,7 @@ FizzBuzz 예제 테스트를 속성으로 바꿉니다.
 <!-- TODO(작성): 정답 해설 -->
 
 <!-- GENERATED:practices from ssot — 직접 수정 금지 -->
-## 모범 사례·함정
+## 모범 사례, 함정
 
 - **BP-002** 찾은 반례는 이름 있는 예제 테스트로 남깁니다. — 시드는 CsCheck 버전이 바뀌면 다른 값을 만들 수 있습니다.
 - **BP-014** 테스트 이름은 규칙을 문장으로 적습니다. — 실패했을 때 어떤 규칙이 깨졌는지 바로 압니다.
@@ -102,7 +102,7 @@ FizzBuzz 예제 테스트를 속성으로 바꿉니다.
 <!-- /GENERATED -->
 
 <!-- GENERATED:sources from ssot — 직접 수정 금지 -->
-## 출처·더 읽을거리
+## 출처, 더 읽을거리
 
 - <a id="src-fizzbuzz-induction"></a>`src:fizzbuzz-induction` — `Tests/FizzBuzzTests.cs:24-34` FizzBuzz 귀납 속성
 - <a id="src-gettingstarted-first"></a>`src:gettingstarted-first` — `docs/GettingStarted.md` 입문 문서 전체

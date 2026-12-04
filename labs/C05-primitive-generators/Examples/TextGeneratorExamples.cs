@@ -2,7 +2,7 @@ using CsCheck;
 
 namespace CsCheckBook.C05.Examples;
 
-/// <summary>문자·문자열 생성기: 범위, 문자 집합, AlphaNumeric입니다.</summary>
+/// <summary>문자, 문자열 생성기: 범위, 문자 집합, AlphaNumeric입니다.</summary>
 [Property("Chapter", "C05")]
 public class TextGeneratorExamples
 {

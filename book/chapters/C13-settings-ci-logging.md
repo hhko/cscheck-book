@@ -1,17 +1,17 @@
 <!-- GENERATED:head from ssot — 직접 수정 금지 -->
-# C13. 실행 설정·CI·로깅
+# C13. 실행 설정, CI, 로깅
 
-> Part 3. 엔진 원리와 운영 · 상태 `verified` · 실습 [`labs/C13-settings-ci-logging`](../../labs/C13-settings-ci-logging/README.md) · 선수 장 [C12](C12-shrinking.md)
+> Part 3. 엔진 원리와 운영, 상태 `verified`, 실습 [`labs/C13-settings-ci-logging`](../../labs/C13-settings-ci-logging/README.md), 선수 장 [C12](C12-shrinking.md)
 
 ## 목적
 
-반복 수·시간·시드·스레드 설정과 환경변수, CI 전략, 로깅을 익힙니다.
+반복 수, 시간, 시드, 스레드 설정과 환경변수, CI 전략, 로깅을 익힙니다.
 
 ## 학습목표
 
 | ID | 목표 |
 |---|---|
-| C13-O1 | iter·time·seed·threads의 우선순위와 Check 정적 프로퍼티를 사용합니다. |
+| C13-O1 | iter, time, seed, threads의 우선순위와 Check 정적 프로퍼티를 사용합니다. |
 | C13-O2 | CsCheck_* 환경변수와 5.0의 설정 검증을 확인합니다. |
 | C13-O3 | iter: 0 같은 공허한 참과 threads: 1이 필요한 경우를 구분합니다. |
 | C13-O4 | Tyche 로거와 사용자 정의 ISampleLogger로 표본을 기록합니다. |
@@ -38,7 +38,7 @@
 <!-- TODO(작성): 예제 해설 -->
 
 <!-- GENERATED:qa from ssot — 직접 수정 금지 -->
-## Q&A·FAQ
+## Q&A, FAQ
 
 ### 자주 묻는 질문
 
@@ -65,7 +65,7 @@ CsCheck 5.0부터 잘못된 설정은 예외를 던집니다.
 
 ### C13-E1. 설정 우선순위
 
-인자·정적 프로퍼티·환경변수 우선순위를 확인합니다.
+인자, 정적 프로퍼티, 환경변수 우선순위를 확인합니다.
 
 - 목표: C13-O1, C13-O2
 - 스텁: `CsCheckBook.C13.Exercises.C13Exercises.Settings_priority`
@@ -83,7 +83,7 @@ CsCheck 5.0부터 잘못된 설정은 예외를 던집니다.
 <!-- TODO(작성): 정답 해설 -->
 
 <!-- GENERATED:practices from ssot — 직접 수정 금지 -->
-## 모범 사례·함정
+## 모범 사례, 함정
 
 - **BP-007** 평소에는 기본 반복 수로 빠르게 돌리고, 야간 CI에서 CsCheck_Time으로 오래 돌립니다. — 빠른 피드백과 깊은 탐색을 함께 얻습니다.
 <!-- /GENERATED -->
@@ -102,7 +102,7 @@ CsCheck 5.0부터 잘못된 설정은 예외를 던집니다.
 <!-- /GENERATED -->
 
 <!-- GENERATED:sources from ssot — 직접 수정 금지 -->
-## 출처·더 읽을거리
+## 출처, 더 읽을거리
 
 - <a id="src-utilstests-settings-reject"></a>`src:utilstests-settings-reject` — `Tests/UtilsTests.cs:106-122` 5.0 설정 검증
 - <a id="src-utilstests-env-invariant"></a>`src:utilstests-env-invariant` — `Tests/UtilsTests.cs:124-161` 환경변수 해석

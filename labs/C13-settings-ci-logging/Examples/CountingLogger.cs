@@ -3,7 +3,7 @@ using CsCheck;
 namespace CsCheckBook.C13.Examples;
 
 // <snippet id="C13-custom-logger">
-/// <summary>사용자 정의 ISampleLogger: 검사 함수를 감싸 통과·실패 수를 셉니다. 여러 스레드가 부르므로 Interlocked를 씁니다.</summary>
+/// <summary>사용자 정의 ISampleLogger: 검사 함수를 감싸 통과, 실패 수를 셉니다. 여러 스레드가 부르므로 Interlocked를 씁니다.</summary>
 public sealed class CountingLogger : ISampleLogger
 {
     int passed, failed;

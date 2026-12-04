@@ -14,7 +14,7 @@ public class C20Exercises
         throw new NotImplementedException("과제 C20-E1을 구현하세요.");
     }
 
-    /// <summary>C20-E2: warmUp과 allocAll을 켜고 다시 재 결과 줄의 alloc·jit를 확인하고, FasterAsync로 비동기 버전도 비교하세요.</summary>
+    /// <summary>C20-E2: warmUp과 allocAll을 켜고 다시 재 결과 줄의 alloc, jit를 확인하고, FasterAsync로 비동기 버전도 비교하세요.</summary>
     [Test, Explicit, Property("Exercise", "C20-E2")]
     public void Measurement_hygiene()
     {

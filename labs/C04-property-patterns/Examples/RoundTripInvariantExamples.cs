@@ -4,7 +4,7 @@ using CsCheckBook.Common;
 
 namespace CsCheckBook.C04.Examples;
 
-/// <summary>왕복·불변식·멱등 패턴입니다.</summary>
+/// <summary>왕복, 불변식, 멱등 패턴입니다.</summary>
 [Property("Chapter", "C04")]
 public class RoundTripInvariantExamples
 {

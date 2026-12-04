@@ -1,7 +1,7 @@
 <!-- GENERATED:head from ssot — 직접 수정 금지 -->
 # C18. 회귀 테스트
 
-> Part 5. 회귀·동등성·성능 · 상태 `verified` · 실습 [`labs/C18-regression`](../../labs/C18-regression/README.md) · 선수 장 [C17](C17-async.md)
+> Part 5. 회귀, 동등성, 성능, 상태 `verified`, 실습 [`labs/C18-regression`](../../labs/C18-regression/README.md), 선수 장 [C17](C17-async.md)
 
 ## 목적
 
@@ -12,7 +12,7 @@ Single과 Check.Hash로 결과를 고정해 회귀를 잡는 법을 익힙니다
 | ID | 목표 |
 |---|---|
 | C18-O1 | Single(predicate)로 조건을 만족하는 예를 찾아 시드로 고정하고, SingleLimit을 이해합니다. |
-| C18-O2 | Check.Hash로 결과를 고정하고 반올림·캐시·첫 차이 보고를 이해합니다. |
+| C18-O2 | Check.Hash로 결과를 고정하고 반올림, 캐시, 첫 차이 보고를 이해합니다. |
 | C18-O3 | HashStream으로 직렬화 결과를 해시합니다. |
 
 ## 배경
@@ -36,7 +36,7 @@ Single과 Check.Hash로 결과를 고정해 회귀를 잡는 법을 익힙니다
 <!-- TODO(작성): 예제 해설 -->
 
 <!-- GENERATED:qa from ssot — 직접 수정 금지 -->
-## Q&A·FAQ
+## Q&A, FAQ
 
 ### 자주 묻는 질문
 
@@ -73,7 +73,7 @@ Check.Hash로 가격 엔진 결과를 고정합니다.
 <!-- TODO(작성): 정답 해설 -->
 
 <!-- GENERATED:practices from ssot — 직접 수정 금지 -->
-## 모범 사례·함정
+## 모범 사례, 함정
 
 - **BP-010** 리팩터링 전에 Check.Hash로 결과를 고정합니다. — 작은 결과 변화도 잡을 수 있습니다.
 <!-- /GENERATED -->
@@ -90,7 +90,7 @@ Check.Hash로 가격 엔진 결과를 고정합니다.
 <!-- /GENERATED -->
 
 <!-- GENERATED:sources from ssot — 직접 수정 금지 -->
-## 출처·더 읽을거리
+## 출처, 더 읽을거리
 
 - <a id="src-hashtests-example"></a>`src:hashtests-example` — `Tests/HashTests.cs:130-158` Check.Hash 예
 - <a id="src-hashtests-hashstream-parts"></a>`src:hashtests-hashstream-parts` — `Tests/HashTests.cs:160-174` HashStream 사용

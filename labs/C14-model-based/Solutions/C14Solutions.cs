@@ -5,7 +5,7 @@ using CsCheckBook.Common;
 
 namespace CsCheckBook.C14.Solutions;
 
-/// <summary>모델 클래스(RingProbe·RingModel·SieveModel)는 Examples/Models.cs의 것을 씁니다.</summary>
+/// <summary>모델 클래스(RingProbe, RingModel, SieveModel)는 Examples/Models.cs의 것을 씁니다.</summary>
 public class C14Solutions
 {
     static Gen<(RingProbe, RingModel)> Initial(Func<int, RingBuffer> create) =>

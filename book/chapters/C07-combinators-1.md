@@ -1,7 +1,7 @@
 <!-- GENERATED:head from ssot — 직접 수정 금지 -->
-# C07. 조합 I: Select·Where·OneOf·Frequency
+# C07. 조합 I: Select, Where, OneOf, Frequency
 
-> Part 2. 생성기 완전 정복 · 상태 `verified` · 실습 [`labs/C07-combinators-1`](../../labs/C07-combinators-1/README.md) · 선수 장 [C06](C06-collection-generators.md)
+> Part 2. 생성기 완전 정복, 상태 `verified`, 실습 [`labs/C07-combinators-1`](../../labs/C07-combinators-1/README.md), 선수 장 [C06](C06-collection-generators.md)
 
 ## 목적
 
@@ -13,8 +13,8 @@
 |---|---|
 | C07-O1 | Select로 값을 변환하고 생성기 2~16개를 조합합니다. |
 | C07-O2 | Where와 WhereLimit을 쓰고, 필터 대신 생성으로 조건을 만족시킵니다. |
-| C07-O3 | OneOf·Frequency로 경계값과 특수 사례를 섞습니다. |
-| C07-O4 | Const·Null·Nullable 생성기를 사용합니다. |
+| C07-O3 | OneOf, Frequency로 경계값과 특수 사례를 섞습니다. |
+| C07-O4 | Const, Null, Nullable 생성기를 사용합니다. |
 
 ## 배경
 
@@ -38,7 +38,7 @@
 <!-- TODO(작성): 예제 해설 -->
 
 <!-- GENERATED:qa from ssot — 직접 수정 금지 -->
-## Q&A·FAQ
+## Q&A, FAQ
 
 ### 자주 묻는 질문
 
@@ -83,7 +83,7 @@ Where로 거르던 생성기를 Select로 다시 만듭니다.
 <!-- TODO(작성): 정답 해설 -->
 
 <!-- GENERATED:practices from ssot — 직접 수정 금지 -->
-## 모범 사례·함정
+## 모범 사례, 함정
 
 - **BP-003** 조건은 Where로 거르기보다 Select로 만족하는 값을 직접 만듭니다. — 필터는 느리고 분포를 왜곡합니다.
 <!-- /GENERATED -->
@@ -99,7 +99,7 @@ Where로 거르던 생성기를 Select로 다시 만듭니다.
 <!-- /GENERATED -->
 
 <!-- GENERATED:sources from ssot — 직접 수정 금지 -->
-## 출처·더 읽을거리
+## 출처, 더 읽을거리
 
 - <a id="src-gentests-frequency"></a>`src:gentests-frequency` — `Tests/GenTests.cs:1144-1155` Frequency 생성기
 - <a id="src-gentests-oneof-const"></a>`src:gentests-oneof-const` — `Tests/GenTests.cs:1132-1136` OneOf 상수 오버로드(5.0에서 OneOfConst 통합)

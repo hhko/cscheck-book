@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=schemas/practices.schema.json
-# 모범 사례(BP-###)·안티패턴(AP-###) SSOT. verify: test(시연 테스트 [Property("Practice", id)]) | process(출처 필수).
+# 모범 사례(BP-###), 안티패턴(AP-###) SSOT. verify: test(시연 테스트 [Property("Practice", id)]) | process(출처 필수).
 practices:
   - id: BP-001
     area: "속성 설계"
@@ -64,7 +64,7 @@ practices:
     sources: [src:readme-intro]
     terms: []
   - id: BP-008
-    area: "상태·동시성"
+    area: "상태, 동시성"
     chapter: C14
     verify: test
     rule: "연산의 반환값은 연산 안에서 모델과 비교합니다."
@@ -73,7 +73,7 @@ practices:
     terms: [t:operation]
     demos: [CsCheckBook.C14.Examples.CoverageExamples.Return_values_are_checked_inside_the_operation, CsCheckBook.C14.Examples.CoverageExamples.Return_check_reports_the_values]
   - id: BP-009
-    area: "상태·동시성"
+    area: "상태, 동시성"
     chapter: C16
     verify: test
     rule: "병렬 테스트 실패는 replay로 재생해 확인합니다."
@@ -82,7 +82,7 @@ practices:
     terms: [t:replay]
     demos: [CsCheckBook.C16.Examples.ReplayExamples.Replay_the_failure_with_the_thread_suffix, CsCheckBook.C16.Examples.ReplayExamples.Replay_count_defaults_to_Check_Replay]
   - id: BP-010
-    area: "회귀·성능"
+    area: "회귀, 성능"
     chapter: C18
     verify: test
     rule: "리팩터링 전에 Check.Hash로 결과를 고정합니다."
@@ -91,7 +91,7 @@ practices:
     terms: [t:hash-check]
     demos: [CsCheckBook.C18.Examples.HashExamples.Pin_the_engine_output_with_a_hash, CsCheckBook.C18.Examples.HashExamples.Refactored_engine_keeps_the_same_hash]
   - id: BP-011
-    area: "회귀·성능"
+    area: "회귀, 성능"
     chapter: C20
     verify: process
     rule: "성능 비교는 Release 빌드와 warmUp으로 하고 수치는 예시로만 인용합니다."
@@ -102,7 +102,7 @@ practices:
     area: "Spec"
     chapter: C22
     verify: test
-    rule: "전수 탐색 결과의 상태·전이 수를 테스트에 고정합니다."
+    rule: "전수 탐색 결과의 상태, 전이 수를 테스트에 고정합니다."
     why: "명세가 조용히 작아지거나 커지는 것을 잡습니다."
     sources: [src:specintro-exhaustive]
     terms: [t:state-space]
@@ -150,12 +150,12 @@ practices:
     area: "결정론"
     chapter: C28
     verify: test
-    rule: "시계·전역 난수에 의존하는 SUT를 그대로 테스트합니다."
+    rule: "시계, 전역 난수에 의존하는 SUT를 그대로 테스트합니다."
     why: "같은 시드로도 실패를 재현할 수 없습니다."
     sources: [src:agents-md]
     terms: [t:determinism]
   - id: AP-005
-    area: "상태·동시성"
+    area: "상태, 동시성"
     chapter: C28
     verify: test
     rule: "반복 사이에 상태를 공유합니다."
@@ -171,7 +171,7 @@ practices:
     sources: [src:agents-md]
     terms: []
   - id: AP-007
-    area: "회귀·성능"
+    area: "회귀, 성능"
     chapter: C28
     verify: test
     rule: "Debug 빌드에서 성능을 측정합니다."

@@ -4,7 +4,7 @@ using CsCheckBook.Common;
 
 namespace CsCheckBook.C05.Examples;
 
-/// <summary>실수 생성기: 기본 분포, 범위, Unit·OneTwo·Special, Decimal입니다.</summary>
+/// <summary>실수 생성기: 기본 분포, 범위, Unit, OneTwo, Special, Decimal입니다.</summary>
 [Property("Chapter", "C05")]
 public class RealGeneratorExamples
 {
@@ -26,7 +26,7 @@ public class RealGeneratorExamples
     [Test, Property("Objective", "C05-O2")]
     public async Task Default_double_is_always_finite_and_Special_is_not()
     {
-        // 기본 Gen.Double은 유한한 값만 냅니다. NaN·무한대를 검사하려면 Special을 씁니다.
+        // 기본 Gen.Double은 유한한 값만 냅니다. NaN, 무한대를 검사하려면 Special을 씁니다.
         Gen.Double.Sample(double.IsFinite, iter: 10_000);
         Gen.Float.Sample(float.IsFinite, iter: 10_000);
         await Assert.That(Gen.Decimal.Single()).IsTypeOf<decimal>();

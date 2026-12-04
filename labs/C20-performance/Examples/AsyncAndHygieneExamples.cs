@@ -4,7 +4,7 @@ using CsCheckBook.Common;
 
 namespace CsCheckBook.C20.Examples;
 
-[Property("Chapter", "C20"), NotInParallel("Faster")]
+[Property("Chapter", "C20"), Category("Timing"), NotInParallel("Faster")]
 public class AsyncAndHygieneExamples
 {
     // <snippet id="C20-faster-async">
@@ -40,7 +40,7 @@ public class AsyncAndHygieneExamples
     [Test, Property("Objective", "C20-O4")]
     public async Task Global_defaults_are_off()
     {
-        // 기본값은 둘 다 false이고, 환경변수 CsCheck_WarmUp·CsCheck_AllocAll이나 Check.WarmUp·Check.AllocAll로 켭니다.
+        // 기본값은 둘 다 false이고, 환경변수 CsCheck_WarmUp, CsCheck_AllocAll이나 Check.WarmUp, Check.AllocAll로 켭니다.
         if (Environment.GetEnvironmentVariable("CsCheck_WarmUp") is null) await Assert.That(Check.WarmUp).IsFalse();
         if (Environment.GetEnvironmentVariable("CsCheck_AllocAll") is null) await Assert.That(Check.AllocAll).IsFalse();
     }

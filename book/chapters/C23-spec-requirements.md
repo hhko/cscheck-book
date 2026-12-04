@@ -1,7 +1,7 @@
 <!-- GENERATED:head from ssot — 직접 수정 금지 -->
 # C23. 요구사항 심화
 
-> Part 6. 명세(Spec) 테스트 · 상태 `planned` · 실습 [`labs/C23-spec-requirements`](../../labs/C23-spec-requirements/README.md) · 선수 장 [C22](C22-spec-intro.md)
+> Part 6. 명세(Spec) 테스트, 상태 `planned`, 실습 [`labs/C23-spec-requirements`](../../labs/C23-spec-requirements/README.md), 선수 장 [C22](C22-spec-intro.md)
 
 ## 목적
 
@@ -11,7 +11,7 @@
 
 | ID | 목표 |
 |---|---|
-| C23-O1 | Response·Precedes·NeverAfter·AtMost 요구사항을 쓰고 until·over의 함정을 피합니다. |
+| C23-O1 | Response, Precedes, NeverAfter, AtMost 요구사항을 쓰고 until, over의 함정을 피합니다. |
 | C23-O2 | Exhaustive(out violation)로 위반을 받아 SpecViolation을 분석합니다. |
 | C23-O3 | 큰 상태 공간은 Check.Sample로 표본 탐색하고 Boundary로 경계를 정합니다. |
 | C23-O4 | 사용자 정의 Equals와 대칭 축소가 탐색을 망치는 경우를 구분합니다. |
@@ -38,7 +38,7 @@
 <!-- TODO(작성): 예제 해설 -->
 
 <!-- GENERATED:qa from ssot — 직접 수정 금지 -->
-## Q&A·FAQ
+## Q&A, FAQ
 
 이 장의 문답은 아직 없습니다.
 <!-- /GENERATED -->
@@ -76,7 +76,7 @@ Exhaustive(out violation)로 위반 트레이스를 분석합니다.
 <!-- TODO(작성): 정답 해설 -->
 
 <!-- GENERATED:practices from ssot — 직접 수정 금지 -->
-## 모범 사례·함정
+## 모범 사례, 함정
 
 이 장에서 새로 도입하는 모범 사례는 없습니다. 전체 목록은 [부록 H](../appendix/H-practices.md)에 있습니다.
 <!-- /GENERATED -->
@@ -91,7 +91,7 @@ Exhaustive(out violation)로 위반 트레이스를 분석합니다.
 <!-- /GENERATED -->
 
 <!-- GENERATED:sources from ssot — 직접 수정 금지 -->
-## 출처·더 읽을거리
+## 출처, 더 읽을거리
 
 - <a id="src-spec-md"></a>`src:spec-md` — `docs/Spec.md` Spec 사용 설명서
 - <a id="src-specdesign-md"></a>`src:specdesign-md` — `docs/SpecDesign.md` Spec 설계 문서

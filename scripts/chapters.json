@@ -63,7 +63,7 @@
     },
     {
       "id": "P5",
-      "title": "Part 5. 회귀·동등성·성능",
+      "title": "Part 5. 회귀, 동등성, 성능",
       "chapters": [
         "C18",
         "C19",
@@ -347,7 +347,7 @@
     {
       "id": "C03",
       "part": "P1",
-      "title": "실패·축소·시드 재현",
+      "title": "실패, 축소, 시드 재현",
       "slug": "failure-shrinking-seed",
       "status": "verified",
       "kind": "lab",
@@ -742,7 +742,7 @@
     {
       "id": "C07",
       "part": "P2",
-      "title": "조합 I: Select·Where·OneOf·Frequency",
+      "title": "조합 I: Select, Where, OneOf, Frequency",
       "slug": "combinators-1",
       "status": "verified",
       "kind": "lab",
@@ -837,7 +837,7 @@
     {
       "id": "C08",
       "part": "P2",
-      "title": "조합 II: SelectMany·쿼리 구문·섞기",
+      "title": "조합 II: SelectMany, 쿼리 구문, 섞기",
       "slug": "combinators-2",
       "status": "verified",
       "kind": "lab",
@@ -932,7 +932,7 @@
     {
       "id": "C09",
       "part": "P2",
-      "title": "도메인 모델·재귀·경계 생성",
+      "title": "도메인 모델, 재귀, 경계 생성",
       "slug": "domain-and-recursive",
       "status": "verified",
       "kind": "lab",
@@ -1312,7 +1312,7 @@
     {
       "id": "C13",
       "part": "P3",
-      "title": "실행 설정·CI·로깅",
+      "title": "실행 설정, CI, 로깅",
       "slug": "settings-ci-logging",
       "status": "verified",
       "kind": "lab",
@@ -1597,7 +1597,7 @@
     {
       "id": "C16",
       "part": "P4",
-      "title": "병렬·동시성 테스트",
+      "title": "병렬, 동시성 테스트",
       "slug": "parallel",
       "status": "verified",
       "kind": "lab",
@@ -2027,7 +2027,7 @@
     {
       "id": "C21",
       "part": "P5",
-      "title": "복잡도·인과 프로파일링",
+      "title": "복잡도, 인과 프로파일링",
       "slug": "bigo-and-causal",
       "status": "verified",
       "kind": "lab",
@@ -2602,7 +2602,7 @@
     {
       "id": "C28",
       "part": "P7",
-      "title": "PBT·CsCheck 모범 사례와 안티패턴",
+      "title": "PBT, CsCheck 모범 사례와 안티패턴",
       "slug": "best-practices",
       "status": "planned",
       "kind": "lab",
@@ -2862,7 +2862,7 @@
     {
       "id": "C32",
       "part": "P8",
-      "title": "애플리케이션·인프라 계층: 상태·동시성·영속성",
+      "title": "애플리케이션, 인프라 계층: 상태, 동시성, 영속성",
       "slug": "capstone-application",
       "status": "planned",
       "kind": "capstone",
@@ -2962,7 +2962,7 @@
     {
       "id": "C34",
       "part": "P8",
-      "title": "API 계약·성능·운영과 회고",
+      "title": "API 계약, 성능, 운영과 회고",
       "slug": "capstone-api-ops",
       "status": "planned",
       "kind": "capstone",

@@ -1,12 +1,12 @@
 # yaml-language-server: $schema=schemas/qa.schema.json
-# Q&A(이해 확인)·FAQ SSOT. claim: true인 항목은 verified 전까지 Fact 테스트(backed_by)를 연결합니다.
+# Q&A(이해 확인), FAQ SSOT. claim: true인 항목은 verified 전까지 Fact 테스트(backed_by)를 연결합니다.
 items:
   - id: C00-F1
     chapter: C00
     kind: faq
     topic: "실행 환경"
     question: "왜 Release로 실행하나요?"
-    answer: "성능 장(C20·C21)의 측정이 Debug 빌드에서는 의미가 없고, CsCheck 반복 실행도 Release에서 빠르기 때문입니다."
+    answer: "성능 장(C20, C21)의 측정이 Debug 빌드에서는 의미가 없고, CsCheck 반복 실행도 Release에서 빠르기 때문입니다."
     claim: false
   - id: C00-F2
     chapter: C00
@@ -75,7 +75,7 @@ items:
     kind: faq
     topic: "생성기"
     question: "Gen.Int.Array가 CS1061 오류를 냅니다."
-    answer: "CsCheck 5.0부터 Array·List 등은 확장 프로퍼티라 파일에 using CsCheck;가 있어야 합니다."
+    answer: "CsCheck 5.0부터 Array, List 등은 확장 프로퍼티라 파일에 using CsCheck;가 있어야 합니다."
     claim: true
     backed_by: CsCheckBook.C06.Facts.C06Facts.Array_is_an_extension_property_not_a_member_of_Gen
   - id: C07-F1

@@ -28,7 +28,7 @@ public class BigOExamples
     static Gen<int[]> Input(int n) => Gen.Int[0, n].Array[n];
 
     // <snippet id="C21-bigo-measured">
-    [Test, Property("Objective", "C21-O1"), NotInParallel("Timing")]
+    [Test, Property("Objective", "C21-O1"), Category("Timing"), NotInParallel("Timing")]
     public async Task BigO_measures_the_dedupe_implementations()
     {
         // 크기마다 입력을 만들어 action 시간을 재고(중앙값), 그 시간으로 복잡도를 고릅니다. 입력 생성 시간은 재지 않습니다.

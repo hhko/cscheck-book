@@ -80,7 +80,7 @@ public class HashExamples
     [Test, Property("Objective", "C18-O2")]
     public async Task Rounding_ignores_floating_point_noise()
     {
-        // decimalPlaces(또는 significantFigures)를 주면 double·float·decimal을 반올림해 더합니다.
+        // decimalPlaces(또는 significantFigures)를 주면 double, float, decimal을 반올림해 더합니다.
         // 반올림 경계에서 가장 먼 오프셋을 골라 해시에 담으므로, 마지막 비트 차이는 해시를 바꾸지 않습니다.
         Check.Hash(h => { foreach (var s in Sums()) h.Add(s.Forward); }, SumsHash, decimalPlaces: 9);
         Check.Hash(h => { foreach (var s in Sums()) h.Add(s.Backward); }, SumsHash, decimalPlaces: 9);

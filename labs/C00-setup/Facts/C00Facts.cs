@@ -43,7 +43,7 @@ public partial class C00Facts
         foreach (var method in folders.SelectMany(TestMethods))
         {
             List<string> ids = [.. method.GetCustomAttributes<PropertyAttribute>().Where(p => keys.Contains(p.Name)).Select(p => p.Value)];
-            await Assert.That(ids).IsNotEmpty().Because(method.Name + "에는 목표·과제·문답 ID 태그가 있어야 합니다");
+            await Assert.That(ids).IsNotEmpty().Because(method.Name + "에는 목표, 과제, 문답 ID 태그가 있어야 합니다");
             foreach (var id in ids) await Assert.That(SsotId.IsMatch(id)).IsTrue().Because(id + "은(는) ssot의 C00 ID 형식이어야 합니다");
         }
     }

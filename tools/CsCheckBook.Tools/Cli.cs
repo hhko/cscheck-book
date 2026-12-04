@@ -58,7 +58,7 @@ internal static class Cli
     }
 
     const string Help = """
-        CsCheckBook.Tools — 교재 SSOT 검증·생성·API 인벤토리 도구 (scripts\tool.ps1로 실행)
+        CsCheckBook.Tools — 교재 SSOT 검증, 생성, API 인벤토리 도구 (scripts\tool.ps1로 실행)
 
         API 인벤토리
           snapshot [--version x]            공개 API 기준선(api.txt, manifest.json)
@@ -70,18 +70,18 @@ internal static class Cli
 
         SSOT
           ssot validate | ssot schema       SSOT 교차 검증 / JSON Schema 생성
-          scaffold [--verify]               lab·capstone 뼈대 생성 / 자기완결 규칙 검사
+          scaffold [--verify]               lab, capstone 뼈대 생성 / 자기완결 규칙 검사
           render [--verify]                 생성물 일괄 생성 / 최신성 검사
           terms [--changed|--chapter|--part] [--strict]   용어 린트
           sources rehash | sources drift    출처 해시 계산 / 드리프트 보고
-          rules                             OrderFlow 규칙서 ↔ 테스트·명세 인용문
-          verify-book [--chapter Cnn] [--appendix]       본문 완성도·링크
+          rules                             OrderFlow 규칙서 ↔ 테스트, 명세 인용문
+          verify-book [--chapter Cnn] [--appendix]       본문 완성도, 링크
           encoding                          인코딩 정책(*.ps1은 UTF-8 BOM, 그 밖의 텍스트는 BOM 없음)
-          csharp [--changed]                C# 15 문법 강제(CB###): goto·this 확장 메서드·new List(cap)·_ => throw·null 검사 대입·백킹 필드
+          csharp [--changed]                C# 15 문법 강제(CB###): goto, this 확장 메서드, new List(cap), _ => throw, null 검사 대입, 백킹 필드
 
         게이트
-          gate record --level L --target T --results f [--promote S]   게이트 판정·기록·상태 승격
-          ledger                            테스트 원장(삭제·Skip·Explicit)
+          gate record --level L --target T --results f [--promote S]   게이트 판정, 기록, 상태 승격
+          ledger                            테스트 원장(삭제, Skip, Explicit)
           reference [hash]                  reference 트리 해시 기준선 대조
           gates                             게이트 정의 해시 기준선 대조
           progress [--complete]             PROGRESS 완료 표시의 근거

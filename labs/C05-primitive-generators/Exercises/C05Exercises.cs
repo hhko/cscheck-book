@@ -8,7 +8,7 @@ public class C05Exercises
 {
     /// <summary>
     /// C05-E1: Percent.TryOf의 입력 생성기를 만드세요. 보통 값(Gen.Double[-1e6, 1e6])에 특수값(Gen.Double.Special)을 섞고,
-    /// 생성한 입력 중 NaN·무한대가 실제로 나오는지 확인한 뒤 "성공하면 결과는 유한" 속성을 검사하세요.
+    /// 생성한 입력 중 NaN, 무한대가 실제로 나오는지 확인한 뒤 "성공하면 결과는 유한" 속성을 검사하세요.
     /// 힌트: Gen.OneOf 또는 Gen.Frequency는 C07에서 다룹니다. 여기서는 Gen.Bool로 둘 중 하나를 고르세요.
     /// </summary>
     [Test, Explicit, Property("Exercise", "C05-E1")]

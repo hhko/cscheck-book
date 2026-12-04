@@ -1,11 +1,11 @@
 <!-- GENERATED:head from ssot — 직접 수정 금지 -->
 # C25. 구현 적합성
 
-> Part 6. 명세(Spec) 테스트 · 상태 `planned` · 실습 [`labs/C25-spec-conformance`](../../labs/C25-spec-conformance/README.md) · 선수 장 [C24](C24-spec-faults.md)
+> Part 6. 명세(Spec) 테스트, 상태 `planned`, 실습 [`labs/C25-spec-conformance`](../../labs/C25-spec-conformance/README.md), 선수 장 [C24](C24-spec-faults.md)
 
 ## 목적
 
-실제 구현이 명세를 따르는지 Conform·ConformExhaustive로 검증합니다.
+실제 구현이 명세를 따르는지 Conform, ConformExhaustive로 검증합니다.
 
 ## 학습목표
 
@@ -38,7 +38,7 @@
 <!-- TODO(작성): 예제 해설 -->
 
 <!-- GENERATED:qa from ssot — 직접 수정 금지 -->
-## Q&A·FAQ
+## Q&A, FAQ
 
 이 장의 문답은 아직 없습니다.
 <!-- /GENERATED -->
@@ -69,7 +69,7 @@ ConformExhaustive로 구현 버그를 찾습니다.
 <!-- TODO(작성): 정답 해설 -->
 
 <!-- GENERATED:practices from ssot — 직접 수정 금지 -->
-## 모범 사례·함정
+## 모범 사례, 함정
 
 이 장에서 새로 도입하는 모범 사례는 없습니다. 전체 목록은 [부록 H](../appendix/H-practices.md)에 있습니다.
 <!-- /GENERATED -->
@@ -85,7 +85,7 @@ ConformExhaustive로 구현 버그를 찾습니다.
 <!-- /GENERATED -->
 
 <!-- GENERATED:sources from ssot — 직접 수정 금지 -->
-## 출처·더 읽을거리
+## 출처, 더 읽을거리
 
 - <a id="src-blockingqueue-tests"></a>`src:blockingqueue-tests` — `Tests/Specs/BlockingQueueTests.cs` BlockingQueue 명세 테스트와 적합성
 - <a id="src-spec-md"></a>`src:spec-md` — `docs/Spec.md` Spec 사용 설명서

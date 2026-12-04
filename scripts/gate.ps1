@@ -3,7 +3,7 @@
   검증 게이트를 실행하고 book/gate-log.jsonl에 기록합니다. 통과하면 장 상태를 승격합니다.
 .DESCRIPTION
   검사 목록은 ssot/gates.yaml에서 생성한 scripts/gates.json에서 읽습니다. 모든 단계를 실행한 뒤
-  tool gate record가 판정·기록·승격(또는 회귀 강등)을 합니다. 하나라도 실패하면 exit 1입니다.
+  tool gate record가 판정, 기록, 승격(또는 회귀 강등)을 합니다. 하나라도 실패하면 exit 1입니다.
 .EXAMPLE
   .\scripts\gate.ps1 -Turn
 .EXAMPLE

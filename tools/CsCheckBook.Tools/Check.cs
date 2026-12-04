@@ -51,9 +51,9 @@ internal static class CheckCommand
             var (cov, _) = CoverageCommand.Compute(s, true, false);
             var tests = Inventory.Tests(Inventory.Parse());
             Console.WriteLine();
-            Console.WriteLine($"단계: {stage} · 장 상태: {string.Join(" · ", Ssot.Statuses.Select(st => $"{st} {s.Chapters.Count(c => c.Status == st)}"))}");
-            Console.WriteLine($"API: 범위 {cov.InScope} · 계획 {cov.Planned} ({cov.PlannedPercent:0.0}%) · 사용 {cov.Used} ({cov.UsedPercent:0.0}%)");
-            Console.WriteLine($"SSOT: 용어 {s.Glossary.Terms.Count} · 과제 {s.Exercises.Exercises.Count} · 문답 {s.Qa.Items.Count} · 모범 사례 {s.Practices.Practices.Count} · 출처 {s.Sources.Sources.Count} · 결정 {s.Decisions.Count}");
+            Console.WriteLine($"단계: {stage}, 장 상태: {string.Join(", ", Ssot.Statuses.Select(st => $"{st} {s.Chapters.Count(c => c.Status == st)}"))}");
+            Console.WriteLine($"API: 범위 {cov.InScope}, 계획 {cov.Planned} ({cov.PlannedPercent:0.0}%), 사용 {cov.Used} ({cov.UsedPercent:0.0}%)");
+            Console.WriteLine($"SSOT: 용어 {s.Glossary.Terms.Count}, 과제 {s.Exercises.Exercises.Count}, 문답 {s.Qa.Items.Count}, 모범 사례 {s.Practices.Practices.Count}, 출처 {s.Sources.Sources.Count}, 결정 {s.Decisions.Count}");
             Console.WriteLine($"테스트: {tests.Count}개 (과제 스텁 {tests.Count(t => t.Fqn.Contains(".Exercises.", StringComparison.Ordinal))}, Slow {tests.Count(t => t.Categories.Contains("Slow"))})");
             if (log.LastOrDefault() is { } last) Console.WriteLine($"마지막 게이트: {last.Id} {last.Level} {last.Target} {last.Result} ({last.Time})");
         }

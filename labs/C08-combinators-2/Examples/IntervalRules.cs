@@ -3,7 +3,7 @@ using CsCheckBook.C08.Sut;
 
 namespace CsCheckBook.C08.Examples;
 
-/// <summary>구간 생성기와 병합 규칙입니다. 예제·정답 밖의 다른 테스트에서도 씁니다.</summary>
+/// <summary>구간 생성기와 병합 규칙입니다. 예제, 정답 밖의 다른 테스트에서도 씁니다.</summary>
 public static class IntervalRules
 {
     // <snippet id="C08-dependent-interval">

@@ -8,7 +8,7 @@ public class C17Exercises
 {
     /// <summary>
     /// C17-E1: SampleAsync로 AsyncStore의 "Set 뒤 Get은 같은 값" 성질을 검사하고,
-    /// SampleModelBasedAsync로 Set·Remove 연산을 Dictionary 모델과 비교하세요.
+    /// SampleModelBasedAsync로 Set, Remove 연산을 Dictionary 모델과 비교하세요.
     /// </summary>
     [Test, Explicit, Property("Exercise", "C17-E1")]
     public async Task Async_store_properties()

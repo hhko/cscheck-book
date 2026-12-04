@@ -2,7 +2,7 @@ using CsCheck;
 
 namespace CsCheckBook.C05.Examples;
 
-/// <summary>Bool·Guid·Enum 생성기와 Gen.Single·gen.Single()입니다.</summary>
+/// <summary>Bool, Guid, Enum 생성기와 Gen.Single, gen.Single()입니다.</summary>
 [Property("Chapter", "C05")]
 public class MiscGeneratorExamples
 {

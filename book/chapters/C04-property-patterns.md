@@ -1,7 +1,7 @@
 <!-- GENERATED:head from ssot — 직접 수정 금지 -->
 # C04. 좋은 속성 찾기: 패턴 카탈로그
 
-> Part 1. 속성 기반 테스트 첫걸음 · 상태 `verified` · 실습 [`labs/C04-property-patterns`](../../labs/C04-property-patterns/README.md) · 선수 장 [C03](C03-failure-shrinking-seed.md)
+> Part 1. 속성 기반 테스트 첫걸음, 상태 `verified`, 실습 [`labs/C04-property-patterns`](../../labs/C04-property-patterns/README.md), 선수 장 [C03](C03-failure-shrinking-seed.md)
 
 ## 목적
 
@@ -11,8 +11,8 @@
 
 | ID | 목표 |
 |---|---|
-| C04-O1 | 왕복·불변식·멱등 패턴으로 속성을 작성합니다. |
-| C04-O2 | 오라클·귀납·대수 법칙 패턴을 쓰고, 부동소수점은 AreClose·Ulps로 근사 비교합니다. |
+| C04-O1 | 왕복, 불변식, 멱등 패턴으로 속성을 작성합니다. |
+| C04-O2 | 오라클, 귀납, 대수 법칙 패턴을 쓰고, 부동소수점은 AreClose, Ulps로 근사 비교합니다. |
 | C04-O3 | 답을 먼저 생성하는 속성과 "예외 없음" 속성을 작성합니다. |
 | C04-O4 | 동어반복 속성과 공유된 버그 맹점을 피하고, 오라클 자체를 검증합니다. |
 
@@ -43,7 +43,7 @@
 <!-- TODO(작성): 예제 해설 -->
 
 <!-- GENERATED:qa from ssot — 직접 수정 금지 -->
-## Q&A·FAQ
+## Q&A, FAQ
 
 이 장의 문답은 아직 없습니다.
 <!-- /GENERATED -->
@@ -92,7 +92,7 @@ Varint 왕복과 Slug 멱등 속성을 작성합니다.
 <!-- TODO(작성): 정답 해설 -->
 
 <!-- GENERATED:practices from ssot — 직접 수정 금지 -->
-## 모범 사례·함정
+## 모범 사례, 함정
 
 - **BP-001** 구현을 다시 계산하지 말고 구현과 독립적인 규칙(왕복, 불변식, 오라클)을 검사합니다. — 구현을 복제한 속성은 구현과 같은 버그를 공유합니다.
 <!-- /GENERATED -->
@@ -104,7 +104,7 @@ Varint 왕복과 Slug 멱등 속성을 작성합니다.
 <!-- /GENERATED -->
 
 <!-- GENERATED:sources from ssot — 직접 수정 금지 -->
-## 출처·더 읽을거리
+## 출처, 더 읽을거리
 
 - <a id="src-arrayserializer-varint"></a>`src:arrayserializer-varint` — `Tests/ArraySerializerTests.cs:9-20` Varint 왕복
 - <a id="src-checktests-commutative"></a>`src:checktests-commutative` — `Tests/CheckTests.cs:24-37` 덧셈 교환 법칙

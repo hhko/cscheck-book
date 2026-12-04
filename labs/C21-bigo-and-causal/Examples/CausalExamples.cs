@@ -5,7 +5,7 @@ using CsCheckBook.Common;
 namespace CsCheckBook.C21.Examples;
 
 /// <summary>Causal의 상태는 전역이라 한 번에 하나만 프로파일합니다. 다른 측정과도 겹치지 않게 같은 키로 묶습니다.</summary>
-[Property("Chapter", "C21"), NotInParallel("Timing")]
+[Property("Chapter", "C21"), Category("Timing"), NotInParallel("Timing")]
 public class CausalExamples
 {
     /// <summary>작업마다 Causal 영역을 표시합니다.</summary>
@@ -16,7 +16,13 @@ public class CausalExamples
         Causal.RegionEnd(region);
     }
 
-    internal static Causal.Result Profile() => Causal.Profile(() => TwoStagePipeline.Run(longMs: 4, shortMs: 1, Marked), iter: 30);
+    /// <summary>
+    /// 측정할 작업은 스레드 시작과 스케줄링 지연(Windows에서 약 15ms)보다 길어야 합니다. 작업이 그보다 짧으면 다른 프로세스가 CPU를 쓰는 동안
+    /// 전체 시간이 지연에 묻혀 결과가 흔들립니다. 프로파일은 오래 걸리므로 한 번 재서 이 클래스의 테스트가 함께 씁니다.
+    /// </summary>
+    static readonly Lazy<Causal.Result> Shared = new(() => Causal.Profile(() => TwoStagePipeline.Run(longMs: 20, shortMs: 2, Marked), iter: 30));
+
+    internal static Causal.Result Profile() => Shared.Value;
 
     internal static Causal.Result.Row Row(Causal.Result result, string region) => result.Rows.Single(r => r.Region == region);
 
@@ -58,7 +64,7 @@ public class CausalExamples
         await Assert.That(string.Join('\n', lines)).Contains("Region");
 
         // Count: 한 실행에서 영역에 들어간 횟수, Time: 모든 코어 시간 중 그 영역의 비율(%).
-        // P10·P5: 영역을 10%·5% 느리게 했을 때, N5~N20: 5~20% 빠르게 했을 때 전체 중앙값 시간이 줄어든 비율(%)입니다.
+        // P10, P5: 영역을 10%, 5% 느리게 했을 때, N5~N20: 5~20% 빠르게 했을 때 전체 중앙값 시간이 줄어든 비율(%)입니다.
         var row = Row(result, "Long");
         await Assert.That(row.Count).IsEqualTo(1);
         await Assert.That(row.Time).IsGreaterThan(0.0);

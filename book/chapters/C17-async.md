@@ -1,7 +1,7 @@
 <!-- GENERATED:head from ssot — 직접 수정 금지 -->
 # C17. 비동기 코드 테스트
 
-> Part 4. 상태가 있는 시스템 · 상태 `verified` · 실습 [`labs/C17-async`](../../labs/C17-async/README.md) · 선수 장 [C16](C16-parallel.md)
+> Part 4. 상태가 있는 시스템, 상태 `verified`, 실습 [`labs/C17-async`](../../labs/C17-async/README.md), 선수 장 [C16](C16-parallel.md)
 
 ## 목적
 
@@ -36,7 +36,7 @@ async 코드는 대기 중 다른 작업이 끼어듭니다. SampleAsync와 Samp
 <!-- TODO(작성): 예제 해설 -->
 
 <!-- GENERATED:qa from ssot — 직접 수정 금지 -->
-## Q&A·FAQ
+## Q&A, FAQ
 
 ### 자주 묻는 질문
 
@@ -75,7 +75,7 @@ SampleAsync로 비동기 저장소를 검사합니다.
 <!-- TODO(작성): 정답 해설 -->
 
 <!-- GENERATED:practices from ssot — 직접 수정 금지 -->
-## 모범 사례·함정
+## 모범 사례, 함정
 
 이 장에서 새로 도입하는 모범 사례는 없습니다. 전체 목록은 [부록 H](../appendix/H-practices.md)에 있습니다.
 <!-- /GENERATED -->
@@ -89,7 +89,7 @@ SampleAsync로 비동기 저장소를 검사합니다.
 <!-- /GENERATED -->
 
 <!-- GENERATED:sources from ssot — 직접 수정 금지 -->
-## 출처·더 읽을거리
+## 출처, 더 읽을거리
 
 - <a id="src-cachetests-stampede"></a>`src:cachetests-stampede` — `Tests/CacheTests.cs:30-54` 캐시 쇄도 없음 검증
 - <a id="src-checktests-modelbasedasync"></a>`src:checktests-modelbasedasync` — `Tests/CheckTests.cs:396-405` 비동기 모델 기반 테스트

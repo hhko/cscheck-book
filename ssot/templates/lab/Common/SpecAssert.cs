@@ -7,7 +7,7 @@ namespace CsCheckBook.Common;
 /// </summary>
 internal static class SpecAssert
 {
-    /// <summary>전수 탐색이 닫혔고 교착 상태가 없으며 상태·전이 수가 기대와 같은지 확인합니다.</summary>
+    /// <summary>전수 탐색이 닫혔고 교착 상태가 없으며 상태, 전이 수가 기대와 같은지 확인합니다.</summary>
     public static void ClosedWith<S>(SpecReport<S> report, int states, long transitions)
     {
         Out.WriteLine(report.ToString());

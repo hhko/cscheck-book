@@ -1,11 +1,11 @@
 <!-- GENERATED:head from ssot — 직접 수정 금지 -->
 # C11. 사용자 정의 생성기
 
-> Part 2. 생성기 완전 정복 · 상태 `verified` · 실습 [`labs/C11-custom-generators`](../../labs/C11-custom-generators/README.md) · 선수 장 [C10](C10-distribution.md)
+> Part 2. 생성기 완전 정복, 상태 `verified`, 실습 [`labs/C11-custom-generators`](../../labs/C11-custom-generators/README.md), 선수 장 [C10](C10-distribution.md)
 
 ## 목적
 
-Gen<T>를 직접 구현하는 규약과 PCG·Size를 익힙니다.
+Gen<T>를 직접 구현하는 규약과 PCG, Size를 익힙니다.
 
 ## 학습목표
 
@@ -38,7 +38,7 @@ Gen<T>를 직접 구현하는 규약과 PCG·Size를 익힙니다.
 <!-- TODO(작성): 예제 해설 -->
 
 <!-- GENERATED:qa from ssot — 직접 수정 금지 -->
-## Q&A·FAQ
+## Q&A, FAQ
 
 이 장의 문답은 아직 없습니다.
 <!-- /GENERATED -->
@@ -79,7 +79,7 @@ PCG로 결정적인 값을 뽑고 시드를 왕복합니다.
 <!-- TODO(작성): 정답 해설 -->
 
 <!-- GENERATED:practices from ssot — 직접 수정 금지 -->
-## 모범 사례·함정
+## 모범 사례, 함정
 
 이 장에서 새로 도입하는 모범 사례는 없습니다. 전체 목록은 [부록 H](../appendix/H-practices.md)에 있습니다.
 <!-- /GENERATED -->
@@ -93,7 +93,7 @@ PCG로 결정적인 값을 뽑고 시드를 왕복합니다.
 <!-- /GENERATED -->
 
 <!-- GENERATED:sources from ssot — 직접 수정 금지 -->
-## 출처·더 읽을거리
+## 출처, 더 읽을거리
 
 - <a id="src-pcgtests-demo"></a>`src:pcgtests-demo` — `Tests/PCGTests.cs:12-36` PCG 사용 예
 - <a id="src-pcgtests-tostring-roundtrip"></a>`src:pcgtests-tostring-roundtrip` — `Tests/PCGTests.cs:201-210` PCG 시드 문자열 왕복

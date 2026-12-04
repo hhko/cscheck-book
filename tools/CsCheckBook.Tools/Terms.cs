@@ -2,7 +2,7 @@ using System.Text.RegularExpressions;
 
 namespace CsCheckBook.Tools;
 
-/// <summary>용어 린트: 금지 이형, 미등록 [[t:id]]·[[src:id]] 참조, (strict) 도입 장 첫 등장 형식.</summary>
+/// <summary>용어 린트: 금지 이형, 미등록 [[t:id]], [[src:id]] 참조, (strict) 도입 장 첫 등장 형식.</summary>
 internal static partial class TermsCommand
 {
     public static int Run(Args a)

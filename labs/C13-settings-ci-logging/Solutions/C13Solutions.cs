@@ -55,7 +55,7 @@ public class C13Solutions
         ShouldFail.With(() => cases.Sample((c, a) => ParsesUnder(c, a, CultureParserBug1.Parse), threads: 1, iter: 1_000,
             print: t => { counterexample = t; return t.Item1 + " " + t.Item2.ToString(CultureInfo.InvariantCulture); }));
 
-        // 반례: 소수점을 "."로 쓰지 않는 문화권(de-DE·fr-FR)과 소수가 있는 금액.
+        // 반례: 소수점을 "."로 쓰지 않는 문화권(de-DE, fr-FR)과 소수가 있는 금액.
         await Assert.That(counterexample.Culture).IsNotEqualTo("en-US").And.IsNotEqualTo("ko-KR");
         await Assert.That(decimal.Truncate(counterexample.Amount)).IsNotEqualTo(counterexample.Amount);
     }

@@ -71,7 +71,7 @@ CsCheck 5.0부터 약 64번에 1번 최솟값이나 최댓값을 냅니다.
 
 **Gen.Int.Array가 CS1061 오류를 냅니다.** <sub>(C06-F1, [C06](../chapters/C06-collection-generators.md))</sub>
 
-CsCheck 5.0부터 Array·List 등은 확장 프로퍼티라 파일에 using CsCheck;가 있어야 합니다.
+CsCheck 5.0부터 Array, List 등은 확장 프로퍼티라 파일에 using CsCheck;가 있어야 합니다.
 
 **Where를 많이 쓰면 어떻게 되나요?** <sub>(C07-F1, [C07](../chapters/C07-combinators-1.md))</sub>
 
@@ -107,7 +107,7 @@ CsCheck 5.0부터 잘못된 설정은 예외를 던집니다.
 
 **왜 Release로 실행하나요?** <sub>(C00-F1, [C00](../chapters/C00-setup.md))</sub>
 
-성능 장(C20·C21)의 측정이 Debug 빌드에서는 의미가 없고, CsCheck 반복 실행도 Release에서 빠르기 때문입니다.
+성능 장(C20, C21)의 측정이 Debug 빌드에서는 의미가 없고, CsCheck 반복 실행도 Release에서 빠르기 때문입니다.
 
 **과제 테스트가 기본 실행에서 빠지는 이유는 무엇인가요?** <sub>(C00-F2, [C00](../chapters/C00-setup.md))</sub>
 

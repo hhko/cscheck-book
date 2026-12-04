@@ -1,7 +1,7 @@
 <!-- GENERATED:head from ssot — 직접 수정 금지 -->
 # C22. Spec 입문
 
-> Part 6. 명세(Spec) 테스트 · 상태 `coded` · 실습 [`labs/C22-spec-intro`](../../labs/C22-spec-intro/README.md) · 선수 장 [C21](C21-bigo-and-causal.md)
+> Part 6. 명세(Spec) 테스트, 상태 `coded`, 실습 [`labs/C22-spec-intro`](../../labs/C22-spec-intro/README.md), 선수 장 [C21](C21-bigo-and-causal.md)
 
 ## 목적
 
@@ -11,9 +11,9 @@
 
 | ID | 목표 |
 |---|---|
-| C22-O1 | Spec.From·Action·Terminal로 요구사항을 상태 기계로 옮깁니다. |
-| C22-O2 | Invariant·Reachable·Never·Rule 요구사항과 Print를 사용합니다. |
-| C22-O3 | Check.Exhaustive 결과(SpecReport)를 읽고 상태·전이 수를 테스트에 고정합니다. |
+| C22-O1 | Spec.From, Action, Terminal로 요구사항을 상태 기계로 옮깁니다. |
+| C22-O2 | Invariant, Reachable, Never, Rule 요구사항과 Print를 사용합니다. |
+| C22-O3 | Check.Exhaustive 결과(SpecReport)를 읽고 상태, 전이 수를 테스트에 고정합니다. |
 | C22-O4 | Check.Mermaid로 상태도를 문서에 넣습니다. |
 
 ## 배경
@@ -43,7 +43,7 @@
 <!-- TODO(작성): 예제 해설 -->
 
 <!-- GENERATED:qa from ssot — 직접 수정 금지 -->
-## Q&A·FAQ
+## Q&A, FAQ
 
 ### 자주 묻는 질문
 
@@ -68,7 +68,7 @@ Boundary로 탐색 경계를 정하거나 Check.Sample로 표본 탐색을 합�
 
 ### C22-E2. 주문 상태 명세
 
-주문 상태 기계의 상태·전이 수를 고정합니다.
+주문 상태 기계의 상태, 전이 수를 고정합니다.
 
 - 목표: C22-O1, C22-O3, C22-O4
 <!-- /GENERATED -->
@@ -78,9 +78,9 @@ Boundary로 탐색 경계를 정하거나 Check.Sample로 표본 탐색을 합�
 <!-- TODO(작성): 정답 해설 -->
 
 <!-- GENERATED:practices from ssot — 직접 수정 금지 -->
-## 모범 사례·함정
+## 모범 사례, 함정
 
-- **BP-012** 전수 탐색 결과의 상태·전이 수를 테스트에 고정합니다. — 명세가 조용히 작아지거나 커지는 것을 잡습니다.
+- **BP-012** 전수 탐색 결과의 상태, 전이 수를 테스트에 고정합니다. — 명세가 조용히 작아지거나 커지는 것을 잡습니다.
 <!-- /GENERATED -->
 
 <!-- GENERATED:releases from ssot — 직접 수정 금지 -->
@@ -93,7 +93,7 @@ Boundary로 탐색 경계를 정하거나 Check.Sample로 표본 탐색을 합�
 <!-- /GENERATED -->
 
 <!-- GENERATED:sources from ssot — 직접 수정 금지 -->
-## 출처·더 읽을거리
+## 출처, 더 읽을거리
 
 - <a id="src-specintro-exhaustive"></a>`src:specintro-exhaustive` — `Tests/Specs/SpecIntroTests.cs:101-114` Spec 입문: 전수 탐색 증명
 - <a id="src-specintro-mermaid"></a>`src:specintro-mermaid` — `Tests/Specs/SpecIntroTests.cs:155-172` Spec 입문: Mermaid 상태도

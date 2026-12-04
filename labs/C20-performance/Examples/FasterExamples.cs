@@ -5,7 +5,7 @@ using CsCheckBook.Common;
 namespace CsCheckBook.C20.Examples;
 
 /// <summary>측정끼리 코어를 다투지 않도록 이 장의 Faster 테스트는 하나씩 돌립니다.</summary>
-[Property("Chapter", "C20"), NotInParallel("Faster")]
+[Property("Chapter", "C20"), Category("Timing"), NotInParallel("Faster")]
 public class FasterExamples
 {
     // <snippet id="C20-faster">

@@ -1,7 +1,7 @@
 <!-- GENERATED:head from ssot — 직접 수정 금지 -->
 # C15. 메타모픽 테스트
 
-> Part 4. 상태가 있는 시스템 · 상태 `verified` · 실습 [`labs/C15-metamorphic`](../../labs/C15-metamorphic/README.md) · 선수 장 [C14](C14-model-based.md)
+> Part 4. 상태가 있는 시스템, 상태 `verified`, 실습 [`labs/C15-metamorphic`](../../labs/C15-metamorphic/README.md), 선수 장 [C14](C14-model-based.md)
 
 ## 목적
 
@@ -12,7 +12,7 @@
 | ID | 목표 |
 |---|---|
 | C15-O1 | SampleMetamorphic과 Gen.Metamorphic으로 메타모픽 테스트를 작성합니다. |
-| C15-O2 | 메타모픽 관계 카탈로그(순서 무관, 부호 대칭, 분할·병합, 단조성)를 적용합니다. |
+| C15-O2 | 메타모픽 관계 카탈로그(순서 무관, 부호 대칭, 분할, 병합, 단조성)를 적용합니다. |
 | C15-O3 | Sample로 메타모픽 관계를 직접 검사하고, Alabama paradox 같은 사례를 다룹니다. |
 
 ## 배경
@@ -36,7 +36,7 @@
 <!-- TODO(작성): 예제 해설 -->
 
 <!-- GENERATED:qa from ssot — 직접 수정 금지 -->
-## Q&A·FAQ
+## Q&A, FAQ
 
 이 장의 문답은 아직 없습니다.
 <!-- /GENERATED -->
@@ -77,7 +77,7 @@
 <!-- TODO(작성): 정답 해설 -->
 
 <!-- GENERATED:practices from ssot — 직접 수정 금지 -->
-## 모범 사례·함정
+## 모범 사례, 함정
 
 이 장에서 새로 도입하는 모범 사례는 없습니다. 전체 목록은 [부록 H](../appendix/H-practices.md)에 있습니다.
 <!-- /GENERATED -->
@@ -89,7 +89,7 @@
 <!-- /GENERATED -->
 
 <!-- GENERATED:sources from ssot — 직접 수정 금지 -->
-## 출처·더 읽을거리
+## 출처, 더 읽을거리
 
 - <a id="src-slimcollections-metamorphic"></a>`src:slimcollections-metamorphic` — `Tests/SlimCollectionsTests.cs:105-115` MapSlim 메타모픽 테스트
 - <a id="src-allocator-alabama"></a>`src:allocator-alabama` — `Tests/Allocator_Tests.cs:348-352` Alabama paradox 없음

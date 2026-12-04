@@ -35,7 +35,7 @@ public class ContractExamples
     [Test, Property("Objective", "C19-O1")]
     public async Task Contract_alone_does_not_see_a_missing_field()
     {
-        // Equals와 GetHashCode가 같은 필드를 빠뜨리면 계약(대칭·해시 일관성)은 지켜집니다. 필드 선언이 필요한 이유입니다.
+        // Equals와 GetHashCode가 같은 필드를 빠뜨리면 계약(대칭, 해시 일관성)은 지켜집니다. 필드 선언이 필요한 이유입니다.
         Gens.OrderLineBug1.Equality();
         await Assert.That(new OrderLineBug1("A", 1, new Money(1m, "KRW"), "")).IsEqualTo(new OrderLineBug1("A", 2, new Money(1m, "KRW"), ""));
     }

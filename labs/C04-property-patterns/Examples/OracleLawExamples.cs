@@ -3,7 +3,7 @@ using CsCheckBook.C04.Sut;
 
 namespace CsCheckBook.C04.Examples;
 
-/// <summary>오라클·귀납·대수 법칙 패턴과 부동소수점 근사 비교입니다.</summary>
+/// <summary>오라클, 귀납, 대수 법칙 패턴과 부동소수점 근사 비교입니다.</summary>
 [Property("Chapter", "C04")]
 public class OracleLawExamples
 {
@@ -28,7 +28,7 @@ public class OracleLawExamples
     [Test, Property("Objective", "C04-O2")]
     public void Integer_addition_is_commutative_and_associative()
     {
-        // 대수 법칙: 정수 덧셈은 넘쳐도(되돌아도) 교환·결합 법칙이 성립합니다.
+        // 대수 법칙: 정수 덧셈은 넘쳐도(되돌아도) 교환, 결합 법칙이 성립합니다.
         Gen.Select(Gen.Long, Gen.Long, Gen.Long).Sample((a, b, c) =>
             unchecked(a + b == b + a && (a + b) + c == a + (b + c)));
     }
@@ -36,7 +36,7 @@ public class OracleLawExamples
     [Test, Property("Objective", "C04-O2")]
     public void Double_addition_is_only_approximately_associative()
     {
-        // 부동소수점 덧셈은 결합 법칙이 정확히 성립하지 않으므로 상대·절대 오차로 근사 비교합니다.
+        // 부동소수점 덧셈은 결합 법칙이 정확히 성립하지 않으므로 상대, 절대 오차로 근사 비교합니다.
         var gen = Gen.Double[-1e6, 1e6];
         Gen.Select(gen, gen, gen).Sample((a, b, c) =>
             Check.AreClose(1e-9, 1e-9, (a + b) + c, a + (b + c)));

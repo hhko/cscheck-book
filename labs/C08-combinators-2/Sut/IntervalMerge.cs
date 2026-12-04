@@ -35,7 +35,7 @@ public static class IntervalMergeBug1
         IntervalMerge.Core(intervals, sort: true, touching: false, keepLongerEnd: true, dropLast: false);
 }
 
-/// <summary>비교·끝점·정렬·경계를 한 군데씩 바꾼 뮤턴트입니다.</summary>
+/// <summary>비교, 끝점, 정렬, 경계를 한 군데씩 바꾼 뮤턴트입니다.</summary>
 public static class IntervalMergeMutants
 {
     public static IReadOnlyList<(string Name, Func<IEnumerable<Interval>, Interval[]> Merge)> All { get; } =

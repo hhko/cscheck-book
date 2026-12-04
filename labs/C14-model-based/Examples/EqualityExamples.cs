@@ -10,7 +10,7 @@ public class EqualityExamples
     [Test, Property("Objective", "C14-O2")]
     public async Task Equal_follows_the_collection_kind()
     {
-        // Check.Equal은 컬렉션 종류에 맞게 비교합니다. 배열·List는 순서까지, 집합은 원소만, 백(ConcurrentBag)은 중복 개수까지 봅니다.
+        // Check.Equal은 컬렉션 종류에 맞게 비교합니다. 배열, List는 순서까지, 집합은 원소만, 백(ConcurrentBag)은 중복 개수까지 봅니다.
         int[] a = [1, 2, 3], b = [3, 2, 1];
         await Assert.That(Check.Equal(a, b)).IsFalse();
         await Assert.That(Check.Equal<HashSet<int>>([1, 2, 3], [3, 2, 1])).IsTrue();

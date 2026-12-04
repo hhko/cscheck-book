@@ -1,4 +1,4 @@
-# CI: SSOT·생성물 검사 → 전체 빌드(Release) → 테스트
+# CI: SSOT, 생성물 검사 → 전체 빌드(Release) → 테스트
 # 로컬의 scripts\*.ps1을 그대로 호출합니다. 게이트(gate.ps1)는 gate-log에 기록하므로 CI에서는 돌리지 않습니다.
 name: CI
 
@@ -59,7 +59,7 @@ jobs:
       # tool check --summary와 같은 검사입니다. reference 해시 검사만 뺍니다:
       # 로컬 원본이 바뀌지 않았는지 지키는 검사인데, CI는 원본을 매번 새로 받고 zip 바이트도 재현할 수 없습니다.
       # 인용 출처의 내용 해시는 ssot validate와 sources drift가 위 커밋으로 검사합니다.
-      - name: SSOT·생성물 검사
+      - name: SSOT, 생성물 검사
         run: |
           $checks = @(
             @('ssot', 'validate'), @('scaffold', '--verify'), @('render', '--verify'), @('terms'),
@@ -76,7 +76,7 @@ jobs:
       - name: 빌드 (Release)
         run: ./scripts/build.ps1
 
-      - name: 테스트 (과제 스텁·Slow 제외)
+      - name: 테스트 (과제 스텁, Slow 제외)
         run: ./scripts/test.ps1 -NoBuild -ResultsDir TestResults/ci
 
       - name: 테스트 결과 올리기

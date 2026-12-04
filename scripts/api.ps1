@@ -2,7 +2,7 @@
 .SYNOPSIS
   CsCheck 공개 API 인벤토리와 커버리지. 기본은 빌드 → usage → coverage.
 .DESCRIPTION
-  -Refresh는 snapshot·release-notes·release-map suggest부터 다시 수집합니다.
+  -Refresh는 snapshot, release-notes, release-map suggest부터 다시 수집합니다.
   -Version과 -DiffFrom은 새 버전을 수집하고 현재 버전과의 공개 API 차이를 api/diff-*.md로 냅니다.
 .EXAMPLE
   .\scripts\api.ps1

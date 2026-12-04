@@ -1,6 +1,6 @@
 ﻿<#
 .SYNOPSIS
-  장·Part 목록과 장 상태(curriculum status), 프로젝트 경로, 과제 수를 보여 줍니다.
+  장, Part 목록과 장 상태(curriculum status), 프로젝트 경로, 과제 수를 보여 줍니다.
 .EXAMPLE
   .\scripts\list.ps1
 .EXAMPLE

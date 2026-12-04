@@ -1,7 +1,7 @@
 <!-- GENERATED:head from ssot — 직접 수정 금지 -->
-# C32. 애플리케이션·인프라 계층: 상태·동시성·영속성
+# C32. 애플리케이션, 인프라 계층: 상태, 동시성, 영속성
 
-> Part 8. 최종 실무 예제: 주문 처리 서비스 OrderFlow · 상태 `planned` · 실습 [`capstone/OrderFlow`](../../capstone/OrderFlow/docs/business-rules.md) · 선수 장 [C31](C31-capstone-domain.md)
+> Part 8. 최종 실무 예제: 주문 처리 서비스 OrderFlow, 상태 `planned`, 실습 [`capstone/OrderFlow`](../../capstone/OrderFlow/docs/business-rules.md), 선수 장 [C31](C31-capstone-domain.md)
 
 ## 목적
 
@@ -14,7 +14,7 @@
 | C32-O1 | 재고 예약을 모델 기반으로 검증합니다. |
 | C32-O2 | 동시 예약의 선형화 가능성을 검사해 초과 예약 버그를 찾습니다. |
 | C32-O3 | 비동기 저장소와 중복 호출 병합 캐시를 검증합니다. |
-| C32-O4 | JSON DTO와 EF Core·SQLite 저장소의 왕복을 검증하고 decimal·DateTimeOffset 표현 함정을 찾습니다. |
+| C32-O4 | JSON DTO와 EF Core, SQLite 저장소의 왕복을 검증하고 decimal, DateTimeOffset 표현 함정을 찾습니다. |
 
 ## 배경
 
@@ -36,7 +36,7 @@
 <!-- TODO(작성): 예제 해설 -->
 
 <!-- GENERATED:qa from ssot — 직접 수정 금지 -->
-## Q&A·FAQ
+## Q&A, FAQ
 
 이 장의 문답은 아직 없습니다.
 <!-- /GENERATED -->
@@ -52,7 +52,7 @@
 <!-- TODO(작성): 정답 해설 -->
 
 <!-- GENERATED:practices from ssot — 직접 수정 금지 -->
-## 모범 사례·함정
+## 모범 사례, 함정
 
 이 장에서 새로 도입하는 모범 사례는 없습니다. 전체 목록은 [부록 H](../appendix/H-practices.md)에 있습니다.
 <!-- /GENERATED -->
@@ -64,7 +64,7 @@
 <!-- /GENERATED -->
 
 <!-- GENERATED:sources from ssot — 직접 수정 금지 -->
-## 출처·더 읽을거리
+## 출처, 더 읽을거리
 
 이 장에 등록된 출처는 아직 없습니다.
 <!-- /GENERATED -->

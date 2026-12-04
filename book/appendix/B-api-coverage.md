@@ -1,9 +1,9 @@
 <!-- GENERATED from api/<버전>/manifest.json + coverage.json + ssot/curriculum.yaml — 직접 수정 금지 -->
-# 부록 B. 공개 API 레퍼런스·커버리지
+# 부록 B. 공개 API 레퍼런스, 커버리지
 
-CsCheck 5.0.2 (net10.0, net11.0) · 타입 73개 · 패밀리 458개 · 멤버 761개
+CsCheck 5.0.2 (net10.0, net11.0), 타입 73개, 패밀리 458개, 멤버 761개
 
-범위 안 패밀리 273개 · 계획 매핑 273개 · 코드 사용 203개 (74.4%)
+범위 안 패밀리 273개, 계획 매핑 273개, 코드 사용 203개 (74.4%)
 
 ## causal
 
@@ -391,7 +391,7 @@ CsCheck 5.0.2 (net10.0, net11.0) · 타입 73개 · 패밀리 458개 · 멤버 7
 | `MedianEstimate` | type | 1 | 제외: mechanical: 타입 패밀리는 멤버 사용으로 다룹니다(타입 자체는 멤버가 쓰이면 사용된 것으로 봅니다). | ✓ | Median estimate with error. Supports mathematical operators. |
 | `MedianEstimate.Error` | field | 1 | C21 | ✓ |  |
 | `MedianEstimate.Median` | field | 1 | C21 | ✓ |  |
-| `MedianEstimate.ToString` | method | 1 | 제외: object-member: object·record가 자동으로 갖는 멤버입니다. | — |  |
+| `MedianEstimate.ToString` | method | 1 | 제외: object-member: object, record가 자동으로 갖는 멤버입니다. | — |  |
 | `MedianEstimate.op_Division` | operator | 1 | C21 | ✓ |  |
 | `MedianEstimate.op_Multiply` | operator | 1 | C21 | ✓ |  |
 | `MedianEstimate.op_Subtraction` | operator | 1 | C21 | ✓ |  |
@@ -402,7 +402,7 @@ CsCheck 5.0.2 (net10.0, net11.0) · 타입 73개 · 패밀리 458개 · 멤버 7
 |---|---|---|---|---|---|
 | `Hash` | type | 1 | 제외: mechanical: 타입 패밀리는 멤버 사용으로 다룹니다(타입 자체는 멤버가 쓰이면 사용된 것으로 봅니다). | ✓ | Functionality for hash testing data with detailed information of any changes. |
 | `Hash.Add` | method | 36 | C18 | ✓ |  |
-| `Hash.GetHashCode` | method | 1 | 제외: object-member: object·record가 자동으로 갖는 멤버입니다. | — |  |
+| `Hash.GetHashCode` | method | 1 | 제외: object-member: object, record가 자동으로 갖는 멤버입니다. | — |  |
 | `Hash.OFFSET_SIZE` | field | 1 | 제외: internal-detail: Hash 파일 형식의 내부 상수입니다. | — |  |
 | `HashStream` | type | 1 | 제외: mechanical: 타입 패밀리는 멤버 사용으로 다룹니다(타입 자체는 멤버가 쓰이면 사용된 것으로 봅니다). | ✓ | A stream for hash testing. |
 | `HashStream..ctor` | constructor | 1 | C18 | ✓ |  |
@@ -448,15 +448,15 @@ CsCheck 5.0.2 (net10.0, net11.0) · 타입 73개 · 패밀리 458개 · 멤버 7
 | `SpecFaultResult` | type | 1 | 제외: mechanical: 타입 패밀리는 멤버 사용으로 다룹니다(타입 자체는 멤버가 쓰이면 사용된 것으로 봅니다). | — | What became of one declared CsCheck.Spec`1.Fault(System.String,System.Func{`0,`0,System.Boolean},System.Func{`0,`0,`0}): the outcome of the search, the requirement whose counterexample was shortest when caught, and how many steps that took. |
 | `SpecFaultResult..ctor` | constructor | 1 | 제외: compiler-generated: record의 위치 생성자는 라이브러리가 만들어 돌려줍니다. | — | What became of one declared CsCheck.Spec`1.Fault(System.String,System.Func{`0,`0,System.Boolean},System.Func{`0,`0,`0}): the outcome of the search, the requirement whose counterexample was shortest when caught, and how many steps that took. |
 | `SpecFaultResult.CaughtBy` | property | 1 | C24 | ✗ |  |
-| `SpecFaultResult.Deconstruct` | method | 1 | 제외: object-member: object·record가 자동으로 갖는 멤버입니다. | — |  |
-| `SpecFaultResult.Equals` | method | 2 | 제외: object-member: object·record가 자동으로 갖는 멤버입니다. | — |  |
+| `SpecFaultResult.Deconstruct` | method | 1 | 제외: object-member: object, record가 자동으로 갖는 멤버입니다. | — |  |
+| `SpecFaultResult.Equals` | method | 2 | 제외: object-member: object, record가 자동으로 갖는 멤버입니다. | — |  |
 | `SpecFaultResult.Fault` | property | 1 | C24 | ✗ |  |
-| `SpecFaultResult.GetHashCode` | method | 1 | 제외: object-member: object·record가 자동으로 갖는 멤버입니다. | — |  |
+| `SpecFaultResult.GetHashCode` | method | 1 | 제외: object-member: object, record가 자동으로 갖는 멤버입니다. | — |  |
 | `SpecFaultResult.Outcome` | property | 1 | C24 | ✗ |  |
 | `SpecFaultResult.Steps` | property | 1 | C24 | ✗ |  |
-| `SpecFaultResult.ToString` | method | 1 | 제외: object-member: object·record가 자동으로 갖는 멤버입니다. | — |  |
-| `SpecFaultResult.op_Equality` | operator | 1 | 제외: object-member: object·record가 자동으로 갖는 멤버입니다. | — |  |
-| `SpecFaultResult.op_Inequality` | operator | 1 | 제외: object-member: object·record가 자동으로 갖는 멤버입니다. | — |  |
+| `SpecFaultResult.ToString` | method | 1 | 제외: object-member: object, record가 자동으로 갖는 멤버입니다. | — |  |
+| `SpecFaultResult.op_Equality` | operator | 1 | 제외: object-member: object, record가 자동으로 갖는 멤버입니다. | — |  |
+| `SpecFaultResult.op_Inequality` | operator | 1 | 제외: object-member: object, record가 자동으로 갖는 멤버입니다. | — |  |
 | `SpecFaultsReport` | type | 1 | 제외: mechanical: 타입 패밀리는 멤버 사용으로 다룹니다(타입 자체는 멤버가 쓰이면 사용된 것으로 봅니다). | — | The result of CsCheck.Check.Faults``1(CsCheck.Spec{``0},System.Action{System.String},System.Int32,System.Int32,System.Int32,System.Boolean). Its System.Object.ToString is the table, so a caller that only wants to read it can pass no writeLine and print this instead. |
 | `SpecFaultsReport.CaughtBy` | method | 1 | C24 | ✗ | The requirement that caught , or null when the outcome is anything other than CsCheck.FaultOutcome.Caught. Throws when no fault of that name was declared, so a renamed or mistyped fault fails loudly rather than looking uncaught. |
 | `SpecFaultsReport.Inconclusive` | property | 1 | C24 | ✗ | Faults whose exhaustive search gave up before the state space closed, so it is not known whether the fault is detectable. These are not thrown on, because the search was incomplete; they show as NOT CLOSED in the table. Declare a CsCheck.Spec`1.Boundary(System.Func{`0,System.Boolean}) or reduce the model to make the search conclusive. |
@@ -505,11 +505,11 @@ CsCheck 5.0.2 (net10.0, net11.0) · 타입 73개 · 패밀리 458개 · 멤버 7
 | `Transition<S>.Arg` | property | 1 | C25 | ✗ | The argument rendered by System.Object.ToString, or empty for an action declared without one. |
 | `Transition<S>.ArgIndex` | property | 1 | C25 | ✗ | Index into the array passed as the action's domain, so a conformance test can recover the typed argument as domain[]. Zero for an action declared without one. |
 | `Transition<S>.Before` | property | 1 | C25 | ✗ | The model state the action was applied to. |
-| `Transition<S>.Deconstruct` | method | 1 | 제외: object-member: object·record가 자동으로 갖는 멤버입니다. | — |  |
-| `Transition<S>.Equals` | method | 2 | 제외: object-member: object·record가 자동으로 갖는 멤버입니다. | — |  |
-| `Transition<S>.GetHashCode` | method | 1 | 제외: object-member: object·record가 자동으로 갖는 멤버입니다. | — |  |
+| `Transition<S>.Deconstruct` | method | 1 | 제외: object-member: object, record가 자동으로 갖는 멤버입니다. | — |  |
+| `Transition<S>.Equals` | method | 2 | 제외: object-member: object, record가 자동으로 갖는 멤버입니다. | — |  |
+| `Transition<S>.GetHashCode` | method | 1 | 제외: object-member: object, record가 자동으로 갖는 멤버입니다. | — |  |
 | `Transition<S>.Index` | property | 1 | C25 | ✗ | Zero based position of this step in the trace. |
-| `Transition<S>.ToString` | method | 1 | 제외: object-member: object·record가 자동으로 갖는 멤버입니다. | — | The action as it appears in a trace: Name, or Name(Arg) when it has an argument. |
-| `Transition<S>.op_Equality` | operator | 1 | 제외: object-member: object·record가 자동으로 갖는 멤버입니다. | — |  |
-| `Transition<S>.op_Inequality` | operator | 1 | 제외: object-member: object·record가 자동으로 갖는 멤버입니다. | — |  |
+| `Transition<S>.ToString` | method | 1 | 제외: object-member: object, record가 자동으로 갖는 멤버입니다. | — | The action as it appears in a trace: Name, or Name(Arg) when it has an argument. |
+| `Transition<S>.op_Equality` | operator | 1 | 제외: object-member: object, record가 자동으로 갖는 멤버입니다. | — |  |
+| `Transition<S>.op_Inequality` | operator | 1 | 제외: object-member: object, record가 자동으로 갖는 멤버입니다. | — |  |
 

@@ -1,9 +1,9 @@
 <Project>
   <!--
     모든 프로젝트 공통 빌드 설정. 패키지 버전은 Directory.Packages.props가 SSOT다.
-    기준: .NET 11(net11.0) + C# 15. LangVersion은 latest·preview가 아니라 15로 고정한다(D-002, D-017).
+    기준: .NET 11(net11.0) + C# 15. LangVersion은 latest, preview가 아니라 15로 고정한다(D-002, D-017).
     최신 문법 강제: .editorconfig의 IDE 규칙을 빌드에서 검사(EnforceCodeStyleInBuild)하고 경고를 오류로 다룬다.
-    분석기가 다루지 않는 C# 14·15 규칙은 tool csharp가 검사한다(턴 게이트).
+    분석기가 다루지 않는 C# 14, 15 규칙은 tool csharp가 검사한다(턴 게이트).
   -->
   <PropertyGroup>
     <TargetFramework>net11.0</TargetFramework>

@@ -1,15 +1,15 @@
 # CsCheck Book for Property-Based Testing
 
-.NET용 속성 기반 테스트(Property-Based Testing, PBT) 라이브러리 [CsCheck](https://github.com/AnthonyLloyd/CsCheck)를 처음부터 실무 수준까지 익히는 저장소입니다. 장마다 실행할 수 있는 실습 프로젝트와 과제·정답이 있고, 마지막에 실무 예제를 하나 완성합니다.
+.NET용 속성 기반 테스트(Property-Based Testing, PBT) 라이브러리 [CsCheck](https://github.com/AnthonyLloyd/CsCheck)를 처음부터 실무 수준까지 익히는 저장소입니다. 장마다 실행할 수 있는 실습 프로젝트와 과제, 정답이 있고, 마지막에 실무 예제를 하나 완성합니다.
 
 - **대상 독자**: PBT를 처음 접하는 C# 실무자
-- **기준 환경**: .NET 11(`net11.0`) · C# 15 · CsCheck 5.0.2 · TUnit(Microsoft Testing Platform)
+- **기준 환경**: .NET 11(`net11.0`), C# 15, CsCheck 5.0.2, TUnit(Microsoft Testing Platform)
 
 > 진행 중인 프로젝트입니다. 현재 단계와 장별 상태는 [book/PROGRESS.md](book/PROGRESS.md)와 [book/TOC.md](book/TOC.md)를 봅니다.
 
 ## 왜 지금 속성 기반 테스트인가
 
-AI가 코드를 쓰는 비용은 내려갔고, 그 코드가 맞는지 판단하는 비용이 남았습니다. Claude Code 팀은 코드의 약 90%를 Claude에게 맡기며, 검증 루프가 있어야 에이전트를 여럿 돌릴 수 있다고 말합니다([출처](https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/)). 그 팀이 투자하라고 꼽은 테스트 중 둘이 여기서 다루는 속성 테스트와 차등 테스트입니다.
+AI가 코드를 쓰는 비용은 내려갔고, 그 코드가 맞는지 판단하는 비용이 남았습니다. Claude Code 팀은 코드의 약 90%를 Claude에게 맡기며, 검증 루프가 있어야 에이전트를 여럿 돌릴 수 있다고 말합니다([출처](https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/)). 그 팀이 투자하라고 꼽은 테스트 가운데 하나가 여기서 다루는 속성 기반 테스트입니다.
 
 - **같은 맹점을 피합니다.** 에이전트가 구현과 함께 쓴 예제 테스트는 같은 편향을 갖기 쉽지만, 생성기가 만든 입력은 그 편향을 따르지 않습니다.
 - **diff 대신 규칙을 검토합니다.** "디코딩하면 원래 값", "잔액은 음수가 아님" 같은 한 줄 속성이 사람이 정하는 완료 기준입니다.
@@ -20,8 +20,8 @@ AI가 코드를 쓰는 비용은 내려갔고, 그 코드가 맞는지 판단하
 
 | 문서 | 내용 |
 |---|---|
-| [book/README.md](book/README.md) | 표지, Part별 목차, 학습 경로(입문·실무 빠른 경로·Spec 심화) |
-| [book/TOC.md](book/TOC.md) | 장별 목표·과제 수·상태·실습 폴더 표 |
+| [book/README.md](book/README.md) | 표지, Part별 목차, 학습 경로(입문, 실무 빠른 경로, Spec 심화) |
+| [book/TOC.md](book/TOC.md) | 장별 목표, 과제 수, 상태, 실습 폴더 표 |
 | [book/chapters/](book/chapters/) | 본문 C00~C34 |
 | [book/appendix/](book/appendix/) | 부록 A~H: 버전 역사, API 커버리지, 치트시트, 라이브러리 비교, 용어집, FAQ, 출처 색인, 모범 사례 체크리스트 |
 
@@ -33,7 +33,7 @@ AI가 코드를 쓰는 비용은 내려갔고, 그 코드가 맞는지 판단하
 | 2 | 생성기 완전 정복 | C05~C11 |
 | 3 | 엔진 원리와 운영 | C12~C13 |
 | 4 | 상태가 있는 시스템 | C14~C17 |
-| 5 | 회귀·동등성·성능 | C18~C21 |
+| 5 | 회귀, 동등성, 성능 | C18~C21 |
 | 6 | 명세(Spec) 테스트 | C22~C26 |
 | 7 | 실전 모범 사례와 생태계 | C27~C29 |
 | 8 | 최종 실무 예제: 주문 처리 서비스 OrderFlow | C30~C34 |
@@ -88,12 +88,12 @@ powershell -ExecutionPolicy Bypass -File .\scripts\build.ps1
 | `.\scripts\build.ps1 [-Chapter C14 \| -Part P4 \| -Capstone \| -Tools]` | 빌드(기본 전체, Release) |
 | `.\scripts\test.ps1 [-Chapter C14] [-Kind Examples\|Facts\|Specs\|Solutions\|Exercises] [-Slow]` | 테스트(과제 스텁과 Slow는 기본 제외) |
 | `.\scripts\exercise.ps1 C14-E1 [-Solution]` | 과제 하나 실행 |
-| `.\scripts\list.ps1 [-Part P4] [-Chapter C14]` | 장·과제·상태 목록 |
+| `.\scripts\list.ps1 [-Part P4] [-Chapter C14]` | 장, 과제, 상태 목록 |
 | `.\scripts\check.ps1 [-Summary]` | 수시 점검(기록 없음). 인자가 없으면 빌드 → 전체 테스트 → 전체 검사 |
 | `.\scripts\gate.ps1 -Turn \| -Chapter Cnn -Promote verified\|written \| -Part Pn \| -Stage n` | 검증 게이트(`book/gate-log.jsonl`에 기록하고 장 상태를 승격) |
-| `.\scripts\tool.ps1 <명령>` | 도구 CLI(ssot·render·scaffold·terms·csharp·coverage 등) |
+| `.\scripts\tool.ps1 <명령>` | 도구 CLI(ssot, render, scaffold, terms, csharp, coverage 등) |
 | `.\scripts\api.ps1 [-Refresh]` | CsCheck 공개 API 인벤토리와 커버리지 |
-| `.\scripts\clean.ps1 [-Chapter C14]` | bin·obj·TestResults 삭제(`reference/`는 건드리지 않음) |
+| `.\scripts\clean.ps1 [-Chapter C14]` | bin, obj, TestResults 삭제(`reference/`는 건드리지 않음) |
 
 ## 폴더 구조
 
@@ -103,9 +103,9 @@ cscheck-book/
 ├─ labs/            장마다 하나인 실습 프로젝트 C00~C29 (서로 파일을 공유하지 않음)
 ├─ capstone/
 │  └─ OrderFlow/    최종 실무 예제(C30~C34): src 4계층 + tests 3프로젝트, 규칙서와 테스트 전략
-├─ ssot/            단일 진실 원천(SSOT): 목차·용어·과제·문답·출처·모범 사례·게이트·결정 로그
+├─ ssot/            단일 진실 원천(SSOT): 목차, 용어, 과제, 문답, 출처, 모범 사례, 게이트, 결정 로그
 ├─ api/             (수집형) CsCheck 공개 API 인벤토리와 커버리지
-├─ tools/           검증·생성 도구(CsCheckBook.Tools)와 테스트
+├─ tools/           검증, 생성 도구(CsCheckBook.Tools)와 테스트
 ├─ scripts/         실행 CLI(PowerShell)
 └─ reference/       upstream CsCheck 원본(읽기 전용, git 제외)
 ```
@@ -116,10 +116,10 @@ cscheck-book/
 
 | 폴더 | 내용 |
 |---|---|
-| `Sut/` | 테스트 대상(정상·버그·뮤턴트 변형). CsCheck·TUnit을 참조하지 않습니다. |
+| `Sut/` | 테스트 대상(정상, 버그, 뮤턴트 변형). CsCheck, TUnit을 참조하지 않습니다. |
 | `Common/` | 공통 헬퍼(생성물, 수정 금지) |
 | `Examples/` | 예제(항상 통과) |
-| `Facts/` | Q&A·FAQ의 사실 주장을 확인하는 테스트 |
+| `Facts/` | Q&A, FAQ의 사실 주장을 확인하는 테스트 |
 | `Exercises/` | 과제 스텁(`[Explicit]`) |
 | `Solutions/` | 정답(스포일러 주의) |
 | `Specs/` | 명세(Part 6) |

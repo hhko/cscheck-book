@@ -54,7 +54,7 @@ internal static partial class GateCommands
             if (Ssot.Rank(c.Status) < Ssot.Rank(promote) - 1) { record.Result = "FAIL"; record.Steps.Add(new GateStepResult { Id = "promote", Result = "FAIL", Detail = $"{c.Status}에서 {promote}로 건너뛸 수 없습니다" }); }
             else if (c.Status != promote) record.Promote = new StatusChange { Chapter = c.Id, From = c.Status, To = promote };
         }
-        // 회귀 강등: Part·단계 게이트에서 장 단위 단계가 실패하면 verified 이상인 장을 coded로 내린다.
+        // 회귀 강등: Part, 단계 게이트에서 장 단위 단계가 실패하면 verified 이상인 장을 coded로 내린다.
         foreach (var failed in steps.Where(x => x.Result == "FAIL" && x.Id.Contains(':', StringComparison.Ordinal)))
         {
             var chapterId = failed.Id[(failed.Id.IndexOf(':', StringComparison.Ordinal) + 1)..];
@@ -97,7 +97,7 @@ internal static partial class GateCommands
         if (!File.Exists(path)) return;
         var body = new System.Text.StringBuilder($"{r.Id} {r.Level} {r.Target} **{r.Result}** ({r.Time})\n\n| 단계 | 결과 | 시간(초) |\n|---|---|---|\n");
         foreach (var x in r.Steps) body.Append($"| {x.Id} | {x.Result} | {x.Ms / 1000.0:0.0} |\n");
-        if (r.Tests is { } t) body.Append($"\n테스트: 전체 {t.Total} · 통과 {t.Passed} · 실패 {t.Failed} · 건너뜀 {t.Skipped}\n");
+        if (r.Tests is { } t) body.Append($"\n테스트: 전체 {t.Total}, 통과 {t.Passed}, 실패 {t.Failed}, 건너뜀 {t.Skipped}\n");
         var text = Blocks.Replace(File.ReadAllText(path), name => name == "last-check" ? body.ToString() : null, out _);
         TextFile.Write(path, text);
     }
@@ -135,7 +135,7 @@ internal static partial class GateCommands
             var guarded = Ssot.Rank(status.GetValueOrDefault(old.Chapter, "planned")) >= 2;
             if (!now.TryGetValue(Key(old), out var cur))
             {
-                if (guarded && !removes.Contains(old.Fqn)) d.Error(old.Fqn, $"승격된 장({old.Chapter})의 테스트가 사라졌습니다. 삭제·이름 변경은 결정(D-###의 removes:)이 필요합니다");
+                if (guarded && !removes.Contains(old.Fqn)) d.Error(old.Fqn, $"승격된 장({old.Chapter})의 테스트가 사라졌습니다. 삭제, 이름 변경은 결정(D-###의 removes:)이 필요합니다");
                 continue;
             }
             if (guarded && cur.BodySha256 != old.BodySha256) d.Warn(old.Fqn, "승격된 장의 테스트 본문이 바뀌었습니다(속성 약화가 아닌지 확인)");
@@ -292,7 +292,7 @@ internal static partial class GateCommands
 
         foreach (var e in s.Exercises.Exercises.Where(e => e.Chapter == c.Id))
         {
-            if (e.Stub is null || e.Solution is null) { d.Error(e.Id, "stub·solution FQN이 exercises.yaml에 없습니다"); continue; }
+            if (e.Stub is null || e.Solution is null) { d.Error(e.Id, "stub, solution FQN이 exercises.yaml에 없습니다"); continue; }
             var stub = inventory.FirstOrDefault(t => t.Fqn == e.Stub);
             if (stub is null || !stub.Explicit) d.Error(e.Id, "[Explicit] 스텁이 없습니다: " + e.Stub);
             if (!Passed(e.Solution)) d.Error(e.Id, "정답이 통과하지 않았습니다: " + e.Solution);

@@ -13,7 +13,7 @@ public class C05Solutions
     {
         var value = Gen.Bool.SelectMany(special => special ? Gen.Double.Special : Gen.Double[-1e6, 1e6]);
 
-        // 생성기 확인: 섞은 입력에 보통 값과 NaN·무한대가 모두 나옵니다.
+        // 생성기 확인: 섞은 입력에 보통 값과 NaN, 무한대가 모두 나옵니다.
         var sample = value.Array[2_000].Single();
         await Assert.That(sample.Any(double.IsNaN)).IsTrue();
         await Assert.That(sample.Any(double.IsInfinity)).IsTrue();

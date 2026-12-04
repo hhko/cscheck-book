@@ -4,7 +4,7 @@ using CsCheckBook.Common;
 
 namespace CsCheckBook.C20.Examples;
 
-[Property("Chapter", "C20"), NotInParallel("Faster")]
+[Property("Chapter", "C20"), Category("Timing"), NotInParallel("Faster")]
 public class OptionsExamples
 {
     // <snippet id="C20-options">

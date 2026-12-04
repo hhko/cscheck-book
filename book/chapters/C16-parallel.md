@@ -1,7 +1,7 @@
 <!-- GENERATED:head from ssot — 직접 수정 금지 -->
-# C16. 병렬·동시성 테스트
+# C16. 병렬, 동시성 테스트
 
-> Part 4. 상태가 있는 시스템 · 상태 `verified` · 실습 [`labs/C16-parallel`](../../labs/C16-parallel/README.md) · 선수 장 [C15](C15-metamorphic.md)
+> Part 4. 상태가 있는 시스템, 상태 `verified`, 실습 [`labs/C16-parallel`](../../labs/C16-parallel/README.md), 선수 장 [C15](C15-metamorphic.md)
 
 ## 목적
 
@@ -38,7 +38,7 @@
 <!-- TODO(작성): 예제 해설 -->
 
 <!-- GENERATED:qa from ssot — 직접 수정 금지 -->
-## Q&A·FAQ
+## Q&A, FAQ
 
 ### 자주 묻는 질문
 
@@ -83,7 +83,7 @@ SampleParallel로 경쟁 조건을 찾습니다.
 <!-- TODO(작성): 정답 해설 -->
 
 <!-- GENERATED:practices from ssot — 직접 수정 금지 -->
-## 모범 사례·함정
+## 모범 사례, 함정
 
 - **BP-009** 병렬 테스트 실패는 replay로 재생해 확인합니다. — 동시성 실패는 다시 돌리면 사라질 수 있습니다.
 <!-- /GENERATED -->
@@ -98,7 +98,7 @@ SampleParallel로 경쟁 조건을 찾습니다.
 <!-- /GENERATED -->
 
 <!-- GENERATED:sources from ssot — 직접 수정 금지 -->
-## 출처·더 읽을거리
+## 출처, 더 읽을거리
 
 - <a id="src-checktests-sampleparallel-dictionary"></a>`src:checktests-sampleparallel-dictionary` — `Tests/CheckTests.cs:589-600` SampleParallel 기본
 - <a id="src-checktests-sampleparallel-replay"></a>`src:checktests-sampleparallel-replay` — `Tests/CheckTests.cs:846-853` 병렬 실패 재생

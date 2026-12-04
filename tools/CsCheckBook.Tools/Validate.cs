@@ -60,7 +60,7 @@ internal static partial class ValidateCommand
             expected++;
             if (!parts.Contains(c.Part)) d.Error(w, "없는 Part: " + c.Part);
             if (!SlugPattern().IsMatch(c.Slug)) d.Error(w, "slug 형식(kebab-case) 위반: " + c.Slug);
-            if (c.Title.Length == 0 || c.Purpose.Length == 0 || c.Background.Length == 0) d.Error(w, "title·purpose·background는 비울 수 없습니다");
+            if (c.Title.Length == 0 || c.Purpose.Length == 0 || c.Background.Length == 0) d.Error(w, "title, purpose, background는 비울 수 없습니다");
             var expectedProject = c.IsCapstone ? "capstone/OrderFlow" : "labs/" + c.Id + "-" + c.Slug;
             if (c.Project != expectedProject) d.Error(w, $"project 경로는 {expectedProject} 이어야 합니다");
             if (!c.IsCapstone && Ssot.Rank(c.Status) >= 1 && !Directory.Exists(Repo.P(c.Project))) d.Error(w, "project 폴더가 없습니다(scaffold 필요): " + c.Project);
@@ -96,13 +96,13 @@ internal static partial class ValidateCommand
         {
             var w = gf + " " + t.Id;
             if (!TermPattern().IsMatch(t.Id)) d.Error(w, "용어 ID 형식은 t:kebab-case");
-            if (t.Ko.Length == 0 || t.En.Length == 0 || t.Definition.Length == 0) d.Error(w, "ko·en·definition은 비울 수 없습니다");
+            if (t.Ko.Length == 0 || t.En.Length == 0 || t.Definition.Length == 0) d.Error(w, "ko, en, definition은 비울 수 없습니다");
             if (!TermCategories.Contains(t.Category)) d.Error(w, "알 수 없는 category: " + t.Category);
             if (t.IntroducedIn.Length > 0) ChapterRef(w, t.IntroducedIn);
             if (t.FirstUse.Length > 0 && !t.FirstUse.Contains(t.Ko, StringComparison.Ordinal)) d.Error(w, "first_use에 ko 표기가 들어 있어야 합니다");
             foreach (var f in t.Forbidden)
             {
-                if (f == t.Ko || t.Allowed.Contains(f)) d.Error(w, "금지 이형이 선호·허용 표기와 같습니다: " + f);
+                if (f == t.Ko || t.Allowed.Contains(f)) d.Error(w, "금지 이형이 선호, 허용 표기와 같습니다: " + f);
                 if (allForms.TryGetValue(f, out var other) && other != t.Id) d.Warn(w, $"금지 이형 '{f}'이 {other}에도 있습니다");
                 allForms[f] = t.Id;
             }
@@ -134,7 +134,7 @@ internal static partial class ValidateCommand
             foreach (var o in e.Objectives) if (!o.StartsWith(e.Chapter + "-", StringComparison.Ordinal) || !objectiveSet.Contains(o)) d.Error(w, "그 장에 없는 목표: " + o);
             if (e.Sut is not null && !suts.Contains(e.Sut)) d.Error(w, "sut-catalog에 없는 SUT: " + e.Sut);
             var ch = chapters.GetValueOrDefault(e.Chapter);
-            if (ch is not null && Ssot.Rank(ch.Status) >= 2 && (e.Stub is null || e.Solution is null)) d.Error(w, "verified 장의 과제는 stub·solution FQN이 있어야 합니다");
+            if (ch is not null && Ssot.Rank(ch.Status) >= 2 && (e.Stub is null || e.Solution is null)) d.Error(w, "verified 장의 과제는 stub, solution FQN이 있어야 합니다");
             if (e.Stub is not null && ch is not null && !ch.IsCapstone && !e.Stub.StartsWith(ch.Namespace + ".Exercises.", StringComparison.Ordinal)) d.Error(w, "stub은 " + ch.Namespace + ".Exercises 네임스페이스여야 합니다");
             if (e.Solution is not null && ch is not null && !ch.IsCapstone && !e.Solution.StartsWith(ch.Namespace + ".Solutions.", StringComparison.Ordinal)) d.Error(w, "solution은 " + ch.Namespace + ".Solutions 네임스페이스여야 합니다");
             if (e.Type == "B" && ch is not null && Ssot.Rank(ch.Status) >= 2 && string.IsNullOrEmpty(e.ExpectedCounterexample)) d.Error(w, "B 유형은 expected_counterexample이 필요합니다");
@@ -199,7 +199,7 @@ internal static partial class ValidateCommand
             if (!ReleaseKinds.Contains(x.Kind)) d.Error(w, "알 수 없는 kind: " + x.Kind);
             foreach (var c in x.Chapters) ChapterRef(w, c);
             Api(w, x.Api);
-            if (x.Kind is "breaking" or "removed" && x.Chapters.Count == 0) d.Error(w, "브레이킹·제거 항목은 장에 매핑되어야 합니다");
+            if (x.Kind is "breaking" or "removed" && x.Chapters.Count == 0) d.Error(w, "브레이킹, 제거 항목은 장에 매핑되어야 합니다");
         }
         if (releaseIds is not null)
         {

@@ -22,7 +22,7 @@ public static class Sorting
     }
 }
 
-/// <summary>삽입 정렬의 비교·경계·교환을 한 군데씩 바꾼 뮤턴트입니다.</summary>
+/// <summary>삽입 정렬의 비교, 경계, 교환을 한 군데씩 바꾼 뮤턴트입니다.</summary>
 public static class SortingMutants
 {
     public static IReadOnlyList<(string Name, Func<int[], int[]> Sort)> All { get; } =

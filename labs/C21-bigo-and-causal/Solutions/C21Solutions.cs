@@ -3,7 +3,7 @@ using CsCheckBook.C21.Sut;
 
 namespace CsCheckBook.C21.Solutions;
 
-[NotInParallel("Timing")]
+[Category("Timing"), NotInParallel("Timing")]
 public class C21Solutions
 {
     [Test, Property("Exercise", "C21-E1"), Property("Objective", "C21-O1")]
@@ -24,8 +24,8 @@ public class C21Solutions
             work();
             Causal.RegionEnd(r);
         }
-        // 생성기 오버로드: 실행마다 짧은 작업의 길이를 바꿔도 결론은 같습니다.
-        var result = Gen.Double[0.5, 1.5].Profile(shortMs => TwoStagePipeline.Run(4, shortMs, Marked), iter: 30);
+        // 생성기 오버로드: 실행마다 짧은 작업의 길이를 바꿔도 결론은 같습니다. 작업은 스케줄링 지연보다 길게 둡니다.
+        var result = Gen.Double[1.0, 3.0].Profile(shortMs => TwoStagePipeline.Run(20, shortMs, Marked), iter: 30);
         var rows = result.Rows.ToDictionary(r => r.Region);
 
         // 긴 작업을 빠르게 하면 전체가 줄고, 짧은 작업은 거의 영향이 없습니다.

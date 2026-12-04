@@ -19,7 +19,7 @@ suts:
   - id: "sut:string-codec"
     chapter: C02
     type: StringCodec
-    purpose: "문자열 이스케이프 인코딩·디코딩."
+    purpose: "문자열 이스케이프 인코딩, 디코딩."
     variants:
       - { name: StringCodec, kind: correct }
       - { name: StringCodecBug1, kind: bug, description: "이스케이프 문자 자체를 처리하지 않음", caught_by: CsCheckBook.C02.Examples.RoundTripExamples.Round_trip_finds_the_unescaped_backslash }
@@ -68,7 +68,7 @@ suts:
     purpose: "정렬 구현과 변형."
     variants:
       - { name: InsertionSort, kind: correct }
-      - { name: SortingMutants, kind: mutant, description: "비교·경계·교환 변형" }
+      - { name: SortingMutants, kind: mutant, description: "비교, 경계, 교환 변형" }
   - id: "sut:quadratic-solver"
     chapter: C04
     type: QuadraticSolver
@@ -87,7 +87,7 @@ suts:
     purpose: "백분율 계산."
     variants:
       - { name: Percent, kind: correct }
-      - { name: PercentBug1, kind: bug, description: "NaN·무한대 처리 누락", caught_by: CsCheckBook.C05.Examples.RealGeneratorExamples.Special_values_find_the_percent_bug }
+      - { name: PercentBug1, kind: bug, description: "NaN, 무한대 처리 누락", caught_by: CsCheckBook.C05.Examples.RealGeneratorExamples.Special_values_find_the_percent_bug }
   - id: "sut:date-range"
     chapter: C05
     type: DateRange
@@ -111,7 +111,7 @@ suts:
   - id: "sut:shipping-fee"
     chapter: C07
     type: ShippingFee
-    purpose: "무게·금액 구간별 배송비."
+    purpose: "무게, 금액 구간별 배송비."
     variants:
       - { name: ShippingFee, kind: correct }
       - { name: ShippingFeeBug1, kind: bug, description: "구간 경계 포함 여부 오류", caught_by: CsCheckBook.C07.Examples.ChoiceExamples.Boundary_values_find_the_shipping_fee_bug }
@@ -140,7 +140,7 @@ suts:
   - id: "sut:semver"
     chapter: C11
     type: SemVer
-    purpose: "시맨틱 버전 파싱·비교."
+    purpose: "시맨틱 버전 파싱, 비교."
     variants:
       - { name: SemVer, kind: correct }
       - { name: SemVerMutants, kind: mutant, description: "프리릴리스 비교 변형" }
@@ -224,7 +224,7 @@ suts:
   - id: "sut:dedupe-complexity"
     chapter: C21
     type: DedupeComplexity
-    purpose: "선형·이차 중복 제거."
+    purpose: "선형, 이차 중복 제거."
     variants:
       - { name: DedupeComplexity, kind: correct }
   - id: "sut:order-lifecycle-mini"
@@ -255,7 +255,7 @@ suts:
   - id: "sut:legacy-calculator"
     chapter: C27
     type: LegacyCalculator
-    purpose: "구버전·신버전 계산기."
+    purpose: "구버전, 신버전 계산기."
     variants:
       - { name: LegacyCalculator, kind: correct }
       - { name: ModernCalculator, kind: correct }

@@ -1,7 +1,7 @@
 <!-- GENERATED:head from ssot — 직접 수정 금지 -->
 # C27. 실전 도입 전략
 
-> Part 7. 실전 모범 사례와 생태계 · 상태 `planned` · 실습 [`labs/C27-practical-strategies`](../../labs/C27-practical-strategies/README.md) · 선수 장 [C26](C26-spec-case-studies.md)
+> Part 7. 실전 모범 사례와 생태계, 상태 `planned`, 실습 [`labs/C27-practical-strategies`](../../labs/C27-practical-strategies/README.md), 선수 장 [C26](C26-spec-case-studies.md)
 
 ## 목적
 
@@ -11,7 +11,7 @@
 
 | ID | 목표 |
 |---|---|
-| C27-O1 | 문제 유형별로 Sample·ModelBased·Metamorphic·Parallel·Hash·Faster·Spec 중 알맞은 기법을 고릅니다. |
+| C27-O1 | 문제 유형별로 Sample, ModelBased, Metamorphic, Parallel, Hash, Faster, Spec 중 알맞은 기법을 고릅니다. |
 | C27-O2 | 기존 테스트 스위트에 PBT를 들이는 순서와 예제 테스트와의 공존 방식을 정합니다. |
 | C27-O3 | 장시간 실행과 뮤턴트로 통과한 테스트를 믿을 근거를 만듭니다. |
 | C27-O4 | 구버전을 오라클로 삼고 Faster로 성능까지 확인하는 리팩터링 안전망을 만듭니다. |
@@ -36,7 +36,7 @@
 <!-- TODO(작성): 예제 해설 -->
 
 <!-- GENERATED:qa from ssot — 직접 수정 금지 -->
-## Q&A·FAQ
+## Q&A, FAQ
 
 이 장의 문답은 아직 없습니다.
 <!-- /GENERATED -->
@@ -67,7 +67,7 @@
 <!-- TODO(작성): 정답 해설 -->
 
 <!-- GENERATED:practices from ssot — 직접 수정 금지 -->
-## 모범 사례·함정
+## 모범 사례, 함정
 
 이 장에서 새로 도입하는 모범 사례는 없습니다. 전체 목록은 [부록 H](../appendix/H-practices.md)에 있습니다.
 <!-- /GENERATED -->
@@ -79,7 +79,7 @@
 <!-- /GENERATED -->
 
 <!-- GENERATED:sources from ssot — 직접 수정 금지 -->
-## 출처·더 읽을거리
+## 출처, 더 읽을거리
 
 - <a id="src-gettingstarted-when"></a>`src:gettingstarted-when` — `docs/GettingStarted.md:113-117` CsCheck를 쓸 상황
 - <a id="src-readme-intro"></a>`src:readme-intro` — `README.md` README 머리말과 기능 개요

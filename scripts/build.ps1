@@ -1,6 +1,6 @@
 ﻿<#
 .SYNOPSIS
-  솔루션·장·Part·실무 예제·도구를 빌드합니다(기본 Release).
+  솔루션, 장, Part, 실무 예제, 도구를 빌드합니다(기본 Release).
 .DESCRIPTION
   인자가 없으면 CsCheckBook.slnx 전체를 빌드합니다. 실행할 dotnet 명령을 먼저 출력합니다.
 .EXAMPLE

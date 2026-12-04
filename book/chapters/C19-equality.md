@@ -1,19 +1,19 @@
 <!-- GENERATED:head from ssot — 직접 수정 금지 -->
 # C19. 동등성 계약 테스트
 
-> Part 5. 회귀·동등성·성능 · 상태 `verified` · 실습 [`labs/C19-equality`](../../labs/C19-equality/README.md) · 선수 장 [C18](C18-regression.md)
+> Part 5. 회귀, 동등성, 성능, 상태 `verified`, 실습 [`labs/C19-equality`](../../labs/C19-equality/README.md), 선수 장 [C18](C18-regression.md)
 
 ## 목적
 
-Equals·GetHashCode·== 계약과 필드 완전성을 Check.Equality로 검증합니다.
+Equals, GetHashCode, == 계약과 필드 완전성을 Check.Equality로 검증합니다.
 
 ## 학습목표
 
 | ID | 목표 |
 |---|---|
 | C19-O1 | Check.Equality로 동등성 계약을 검사합니다. |
-| C19-O2 | Compared·Ignored로 필드를 선언하고, 세터 오버로드 함정을 피합니다. |
-| C19-O3 | IEqualityComparer와 Case·Union으로 공용체 타입을 검사하고, C# 15 union 타입은 UnionFields로 검사합니다. |
+| C19-O2 | Compared, Ignored로 필드를 선언하고, 세터 오버로드 함정을 피합니다. |
+| C19-O3 | IEqualityComparer와 Case, Union으로 공용체 타입을 검사하고, C# 15 union 타입은 UnionFields로 검사합니다. |
 | C19-O4 | CompareTo처럼 Equality가 다루지 않는 계약은 Sample로 검사합니다. |
 
 ## 배경
@@ -38,7 +38,7 @@ Equals·GetHashCode·== 계약과 필드 완전성을 Check.Equality로 검증�
 <!-- TODO(작성): 예제 해설 -->
 
 <!-- GENERATED:qa from ssot — 직접 수정 금지 -->
-## Q&A·FAQ
+## Q&A, FAQ
 
 이 장의 문답은 아직 없습니다.
 <!-- /GENERATED -->
@@ -79,7 +79,7 @@ Case로 공용체 타입의 동등성을 검사합니다.
 <!-- TODO(작성): 정답 해설 -->
 
 <!-- GENERATED:practices from ssot — 직접 수정 금지 -->
-## 모범 사례·함정
+## 모범 사례, 함정
 
 이 장에서 새로 도입하는 모범 사례는 없습니다. 전체 목록은 [부록 H](../appendix/H-practices.md)에 있습니다.
 <!-- /GENERATED -->
@@ -95,7 +95,7 @@ Case로 공용체 타입의 동등성을 검사합니다.
 <!-- /GENERATED -->
 
 <!-- GENERATED:sources from ssot — 직접 수정 금지 -->
-## 출처·더 읽을거리
+## 출처, 더 읽을거리
 
 - <a id="src-checktests-equality-fields"></a>`src:checktests-equality-fields` — `Tests/CheckTests.cs:997-1003` Check.Equality 필드 선언
 - <a id="src-checktests-equality-either"></a>`src:checktests-equality-either` — `Tests/CheckTests.cs:1135-1139` Check.Equality 공용체(Either)

@@ -1,7 +1,7 @@
 <!-- GENERATED:head from ssot — 직접 수정 금지 -->
 # C20. 성능 테스트
 
-> Part 5. 회귀·동등성·성능 · 상태 `verified` · 실습 [`labs/C20-performance`](../../labs/C20-performance/README.md) · 선수 장 [C19](C19-equality.md)
+> Part 5. 회귀, 동등성, 성능, 상태 `verified`, 실습 [`labs/C20-performance`](../../labs/C20-performance/README.md), 선수 장 [C19](C19-equality.md)
 
 ## 목적
 
@@ -12,7 +12,7 @@ Faster로 두 구현의 속도를 통계적으로 비교하는 법을 익힙니�
 | ID | 목표 |
 |---|---|
 | C20-O1 | Faster를 실행하고 출력(배율, sigma)을 해석합니다. |
-| C20-O2 | repeat·timeout·raiseexception과 EqualSkip, IInvoke를 사용합니다. |
+| C20-O2 | repeat, timeout, raiseexception과 EqualSkip, IInvoke를 사용합니다. |
 | C20-O3 | FasterAsync로 비동기 코드를 비교합니다. |
 | C20-O4 | 계층형 컴파일과 warmUp, allocAll로 측정을 정확하게 합니다. |
 
@@ -39,7 +39,7 @@ Faster로 두 구현의 속도를 통계적으로 비교하는 법을 익힙니�
 <!-- TODO(작성): 예제 해설 -->
 
 <!-- GENERATED:qa from ssot — 직접 수정 금지 -->
-## Q&A·FAQ
+## Q&A, FAQ
 
 ### 자주 묻는 질문
 
@@ -76,7 +76,7 @@ warmUp과 allocAll로 측정을 정확하게 합니다.
 <!-- TODO(작성): 정답 해설 -->
 
 <!-- GENERATED:practices from ssot — 직접 수정 금지 -->
-## 모범 사례·함정
+## 모범 사례, 함정
 
 - **BP-011** 성능 비교는 Release 빌드와 warmUp으로 하고 수치는 예시로만 인용합니다. — 측정 환경에 따라 결과가 달라집니다.
 <!-- /GENERATED -->
@@ -95,7 +95,7 @@ warmUp과 allocAll로 측정을 정확하게 합니다.
 <!-- /GENERATED -->
 
 <!-- GENERATED:sources from ssot — 직접 수정 금지 -->
-## 출처·더 읽을거리
+## 출처, 더 읽을거리
 
 - <a id="src-checktests-faster-matrix"></a>`src:checktests-faster-matrix` — `Tests/CheckTests.cs:138-148` Faster 기본 예
 - <a id="src-checktests-faster-warmup"></a>`src:checktests-faster-warmup` — `Tests/CheckTests.cs:626-638` Faster warmUp

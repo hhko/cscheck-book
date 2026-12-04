@@ -2,23 +2,23 @@
 
 하나의 사실은 아래 파일 하나만 소유합니다. 다른 곳은 ID로 참조하거나 `tool render`가 생성합니다.
 
-| 파일 | 소유하는 사실 | 생성·소비처 | 검증 |
+| 파일 | 소유하는 사실 | 생성, 소비처 | 검증 |
 |---|---|---|---|
-| `curriculum.yaml` | Part·장·학습목표(API)·도입 용어·출처·릴리스·장 상태·학습 경로·장 템플릿 | TOC, 장 머리 블록, lab 뼈대, slnx, `scripts/chapters.json` | ssot validate, 게이트 기록 대조 |
-| `glossary.yaml` | 용어(한글·영문·코드 표기·정의·허용/금지 이형·도입 장) | 부록 E, 용어 린트 | ssot validate, terms |
-| `exercises.yaml` | 과제(유형 A~E·난이도·목표·SUT·스텁/정답 FQN) | 장 과제 블록 | 장 계약 |
-| `qa.yaml` | Q&A·FAQ와 뒷받침 Fact 테스트 | 장 문답 블록, 부록 F | 장 계약 |
-| `sut-catalog.yaml` | 테스트 대상과 정상·버그·뮤턴트 변형 | 과제·정답 해설 | 장 계약 |
-| `sources.yaml` | upstream 인용 출처(경로·줄·해시) | `[[src:id]]`, 부록 G | sources drift |
-| `release-map.yaml` | 릴리스 항목 ↔ 장·API | 장 릴리스 블록, 부록 A | ssot validate |
-| `practices.yaml` | 모범 사례 BP·안티패턴 AP와 시연 테스트 | 장 모범 사례 블록, 부록 H | 장 계약 |
+| `curriculum.yaml` | Part, 장, 학습목표(API), 도입 용어, 출처, 릴리스, 장 상태, 학습 경로, 장 템플릿 | TOC, 장 머리 블록, lab 뼈대, slnx, `scripts/chapters.json` | ssot validate, 게이트 기록 대조 |
+| `glossary.yaml` | 용어(한글, 영문, 코드 표기, 정의, 허용/금지 이형, 도입 장) | 부록 E, 용어 린트 | ssot validate, terms |
+| `exercises.yaml` | 과제(유형 A~E, 난이도, 목표, SUT, 스텁/정답 FQN) | 장 과제 블록 | 장 계약 |
+| `qa.yaml` | Q&A, FAQ와 뒷받침 Fact 테스트 | 장 문답 블록, 부록 F | 장 계약 |
+| `sut-catalog.yaml` | 테스트 대상과 정상, 버그, 뮤턴트 변형 | 과제, 정답 해설 | 장 계약 |
+| `sources.yaml` | upstream 인용 출처(경로, 줄, 해시) | `[[src:id]]`, 부록 G | sources drift |
+| `release-map.yaml` | 릴리스 항목 ↔ 장, API | 장 릴리스 블록, 부록 A | ssot validate |
+| `practices.yaml` | 모범 사례 BP, 안티패턴 AP와 시연 테스트 | 장 모범 사례 블록, 부록 H | 장 계약 |
 | `api-scope.yaml` | API 커버리지 제외 규칙과 사유 | coverage | ssot validate |
 | `gates.yaml` | 게이트 수준별 검사 | `scripts/gates.json` | 해시 기준선 + D-### |
-| `decisions.md` | 결정 로그 D-### | PLAN·PROGRESS 참조 | 번호 연속 |
-| `STYLE-GUIDE.md` | 문체·장 템플릿·C# 15 코드 규칙·명명 | verify-book, csharp | — |
+| `decisions.md` | 결정 로그 D-### | PLAN, PROGRESS 참조 | 번호 연속 |
+| `STYLE-GUIDE.md` | 문체, 장 템플릿, C# 15 코드 규칙, 명명 | verify-book, csharp | — |
 | `templates/lab/` | lab csproj 뼈대, 공통 헬퍼 원본 | 각 lab의 `Common/` | scaffold --verify |
 | `schemas/` | (생성) YAML JSON Schema | 편집기 검증 | `tool ssot schema` |
 
-SSOT 밖의 원천: 빌드·버전(`global.json`, `Directory.Build.props`, `Directory.Packages.props`), 실무 예제 규칙서(`capstone/OrderFlow/docs/business-rules.md`), 운영 규칙(`CLAUDE.md`), 진행(`book/PROGRESS.md`), 수집형(`api/`, `book/gate-log.jsonl`).
+SSOT 밖의 원천: 빌드, 버전(`global.json`, `Directory.Build.props`, `Directory.Packages.props`), 실무 예제 규칙서(`capstone/OrderFlow/docs/business-rules.md`), 운영 규칙(`CLAUDE.md`), 진행(`book/PROGRESS.md`), 수집형(`api/`, `book/gate-log.jsonl`).
 
-변경 순서: SSOT 수정 → `tool ssot validate` → `tool render` → 코드·본문 → `gate.ps1 -Turn`.
+변경 순서: SSOT 수정 → `tool ssot validate` → `tool render` → 코드, 본문 → `gate.ps1 -Turn`.

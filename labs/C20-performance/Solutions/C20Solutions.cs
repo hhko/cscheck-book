@@ -4,7 +4,7 @@ using CsCheckBook.C20.Sut;
 
 namespace CsCheckBook.C20.Solutions;
 
-[NotInParallel("Faster")]
+[Category("Timing"), NotInParallel("Faster")]
 public class C20Solutions
 {
     [Test, Property("Exercise", "C20-E1"), Property("Objective", "C20-O1"), Property("Objective", "C20-O2")]

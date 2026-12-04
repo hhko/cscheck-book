@@ -1,7 +1,7 @@
 <!-- GENERATED:head from ssot — 직접 수정 금지 -->
-# C03. 실패·축소·시드 재현
+# C03. 실패, 축소, 시드 재현
 
-> Part 1. 속성 기반 테스트 첫걸음 · 상태 `verified` · 실습 [`labs/C03-failure-shrinking-seed`](../../labs/C03-failure-shrinking-seed/README.md) · 선수 장 [C02](C02-from-examples-to-rules.md)
+> Part 1. 속성 기반 테스트 첫걸음, 상태 `verified`, 실습 [`labs/C03-failure-shrinking-seed`](../../labs/C03-failure-shrinking-seed/README.md), 선수 장 [C02](C02-from-examples-to-rules.md)
 
 ## 목적
 
@@ -40,7 +40,7 @@
 <!-- TODO(작성): 예제 해설 -->
 
 <!-- GENERATED:qa from ssot — 직접 수정 금지 -->
-## Q&A·FAQ
+## Q&A, FAQ
 
 ### 자주 묻는 질문
 
@@ -91,7 +91,7 @@
 <!-- TODO(작성): 정답 해설 -->
 
 <!-- GENERATED:practices from ssot — 직접 수정 금지 -->
-## 모범 사례·함정
+## 모범 사례, 함정
 
 - **BP-006** 실패 메시지의 시드로 재현한 뒤 원인을 고칩니다. — 재현 없이 고치면 고쳐졌는지 확인할 수 없습니다.
 <!-- /GENERATED -->
@@ -108,7 +108,7 @@
 <!-- /GENERATED -->
 
 <!-- GENERATED:sources from ssot — 직접 수정 금지 -->
-## 출처·더 읽을거리
+## 출처, 더 읽을거리
 
 - <a id="src-gentests-abs-minvalue"></a>`src:gentests-abs-minvalue` — `Tests/GenTests.cs:489-494` Math.Abs(int.MinValue) 반례를 찾는 테스트
 - <a id="src-checktests-throwing-generator-seed"></a>`src:checktests-throwing-generator-seed` — `Tests/CheckTests.cs:332-346` 생성기 예외도 시드로 재현

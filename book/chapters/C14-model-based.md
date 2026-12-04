@@ -1,7 +1,7 @@
 <!-- GENERATED:head from ssot — 직접 수정 금지 -->
 # C14. 모델 기반 테스트
 
-> Part 4. 상태가 있는 시스템 · 상태 `verified` · 실습 [`labs/C14-model-based`](../../labs/C14-model-based/README.md) · 선수 장 [C13](C13-settings-ci-logging.md)
+> Part 4. 상태가 있는 시스템, 상태 `verified`, 실습 [`labs/C14-model-based`](../../labs/C14-model-based/README.md), 선수 장 [C13](C13-settings-ci-logging.md)
 
 ## 목적
 
@@ -37,7 +37,7 @@
 <!-- TODO(작성): 예제 해설 -->
 
 <!-- GENERATED:qa from ssot — 직접 수정 금지 -->
-## Q&A·FAQ
+## Q&A, FAQ
 
 ### 자주 묻는 질문
 
@@ -90,7 +90,7 @@ SIEVE 캐시의 축출 버그를 찾습니다.
 <!-- TODO(작성): 정답 해설 -->
 
 <!-- GENERATED:practices from ssot — 직접 수정 금지 -->
-## 모범 사례·함정
+## 모범 사례, 함정
 
 - **BP-008** 연산의 반환값은 연산 안에서 모델과 비교합니다. — 최종 상태만 비교하면 반환값 버그를 놓칩니다.
 <!-- /GENERATED -->
@@ -110,7 +110,7 @@ SIEVE 캐시의 축출 버그를 찾습니다.
 <!-- /GENERATED -->
 
 <!-- GENERATED:sources from ssot — 직접 수정 금지 -->
-## 출처·더 읽을거리
+## 출처, 더 읽을거리
 
 - <a id="src-sievelru-modelbased"></a>`src:sievelru-modelbased` — `Tests/SieveLruCacheTests.cs:86-98` SIEVE LRU 캐시 모델 기반 테스트
 - <a id="src-checktests-modelbased-classify"></a>`src:checktests-modelbased-classify` — `Tests/CheckTests.cs:412-429` 모델 기반 테스트의 연산 분류 표

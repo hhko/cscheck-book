@@ -1,7 +1,7 @@
 <!-- GENERATED:head from ssot — 직접 수정 금지 -->
 # C01. 기존 테스트의 한계와 PBT가 필요한 이유
 
-> Part 1. 속성 기반 테스트 첫걸음 · 상태 `verified` · 실습 [`labs/C01-why-pbt`](../../labs/C01-why-pbt/README.md) · 선수 장 [C00](C00-setup.md)
+> Part 1. 속성 기반 테스트 첫걸음, 상태 `verified`, 실습 [`labs/C01-why-pbt`](../../labs/C01-why-pbt/README.md), 선수 장 [C00](C00-setup.md)
 
 ## 목적
 
@@ -47,7 +47,7 @@
 <!-- TODO(작성): 예제 해설 -->
 
 <!-- GENERATED:qa from ssot — 직접 수정 금지 -->
-## Q&A·FAQ
+## Q&A, FAQ
 
 ### 자주 묻는 질문
 
@@ -90,7 +90,7 @@
 <!-- TODO(작성): 정답 해설 -->
 
 <!-- GENERATED:practices from ssot — 직접 수정 금지 -->
-## 모범 사례·함정
+## 모범 사례, 함정
 
 이 장에서 새로 도입하는 모범 사례는 없습니다. 전체 목록은 [부록 H](../appendix/H-practices.md)에 있습니다.
 <!-- /GENERATED -->
@@ -102,7 +102,7 @@
 <!-- /GENERATED -->
 
 <!-- GENERATED:sources from ssot — 직접 수정 금지 -->
-## 출처·더 읽을거리
+## 출처, 더 읽을거리
 
 - <a id="src-gettingstarted-why"></a>`src:gettingstarted-why` — `docs/GettingStarted.md:5-32` 예제 테스트와 함께 PBT를 쓰는 이유
 - <a id="src-gettingstarted-when"></a>`src:gettingstarted-when` — `docs/GettingStarted.md:113-117` CsCheck를 쓸 상황

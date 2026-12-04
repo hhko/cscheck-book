@@ -26,7 +26,7 @@ public class CoverageExamples
     [Test, Property("Objective", "C14-O3"), Property("Practice", "BP-008")]
     public async Task Return_check_reports_the_values()
     {
-        // 반환값 비교가 실패하면 예외 메시지(실제·모델 값)가 실패 메시지의 Exception 줄에 남습니다.
+        // 반환값 비교가 실패하면 예외 메시지(실제, 모델 값)가 실패 메시지의 Exception 줄에 남습니다.
         var e = ShouldFail.With(() => ModelBasedExamples.Initial(c => new RingBuffer(c) { })
             .SampleModelBased(ModelBasedExamples.Put, Gen.Operation<RingProbe, RingModel>("Take", a => a.LastTake = -1, m => m.Take()),
                 equal: ModelBasedExamples.SameContents, iter: 1_000));
@@ -37,7 +37,7 @@ public class CoverageExamples
     [Test, Property("Objective", "C14-O3")]
     public async Task Classify_and_print_show_operation_coverage()
     {
-        // classify는 연산이 적용되기 직전의 모델 상태로 분류합니다. 표에서 연산마다 빈·가득 찬 상태에 몇 번 닿았는지 봅니다.
+        // classify는 연산이 적용되기 직전의 모델 상태로 분류합니다. 표에서 연산마다 빈, 가득 찬 상태에 몇 번 닿았는지 봅니다.
         List<string> lines = [];
         ModelBasedExamples.Initial(c => new RingBuffer(c)).SampleModelBased(ModelBasedExamples.Put, ModelBasedExamples.Take,
             equal: ModelBasedExamples.SameContents,
