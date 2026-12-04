@@ -5,13 +5,13 @@
 
 <!-- GENERATED:status from ssot/curriculum.yaml + book/gate-log.jsonl — 직접 수정 금지 -->
 - 현재 단계: **2단계**
-- 장 상태: planned 26 · coded 0 · verified 9 · written 0 (전체 35)
-- 마지막 게이트: G-0034 turn  **PASS** (2026-12-04 23:09:05)
+- 장 상태: planned 25 · coded 0 · verified 10 · written 0 (전체 35)
+- 마지막 게이트: G-0036 turn  **PASS** (2026-12-04 23:12:59)
 <!-- /GENERATED -->
 
 ## 현재 초점
 
-- 2단계 진행 중. Part 0(C00) 완료(G-0011 장, G-0012 Part). Part I(C01~C04) 완료(G-0016·G-0020·G-0022·G-0024 장, G-0025 Part). Part II: C05 verified(G-0027), C06 verified(G-0029), C07 verified(G-0031), C08 verified(G-0033), 다음은 C09.
+- 2단계 진행 중. Part 0(C00) 완료(G-0011 장, G-0012 Part). Part I(C01~C04) 완료(G-0016·G-0020·G-0022·G-0024 장, G-0025 Part). Part II: C05 verified(G-0027), C06 verified(G-0029), C07 verified(G-0031), C08 verified(G-0033), C09 verified(G-0035), 다음은 C10.
 - 장을 시작할 때 curriculum 상태를 planned → coded로 손으로 바꿉니다(D-009). 게이트는 planned에서 verified로 건너뛰지 못합니다(G-0015).
 - verified 장에만 걸리는 validate 규칙(D 유형 mutants 목록 등)은 장 게이트가 승격 전에 검사하지 못합니다. 장 게이트 전에 exercises·qa 항목을 모두 채웁니다(G-0017).
 - Bash heredoc은 C# 문자열의 백슬래시 시퀀스를 바꿀 수 있습니다. 백슬래시가 있는 C# 파일은 Write 도구로 씁니다.
@@ -66,12 +66,14 @@
 
 ## 다음 할 일
 
-1. S2-P2 C09 도메인·재귀 생성기: SUT·예제·Fact·과제·정답
-2. C10~C11(C11은 helpers에 MutantAssert 추가 필요, D-020), Part II 게이트
+1. S2-P2 C10 분포 확인: SUT·예제·Fact·과제·정답
+2. C11(C11은 helpers에 MutantAssert 추가 필요, D-020), Part II 게이트
 
 <!-- GENERATED:gates from book/gate-log.jsonl — 직접 수정 금지 -->
 | 게이트 | 수준 | 대상 | 결과 | 시각 | 커밋 | 상태 변경 |
 |---|---|---|---|---|---|---|
+| G-0036 | turn |  | PASS | 2026-12-04 23:12:59 | 537ed94069+ |  |
+| G-0035 | chapter | C09 | PASS | 2026-12-04 23:12:39 | 537ed94069+ | C09 coded→verified |
 | G-0034 | turn |  | PASS | 2026-12-04 23:09:05 | beeb42e2e2+ |  |
 | G-0033 | chapter | C08 | PASS | 2026-12-04 23:08:45 | beeb42e2e2+ | C08 coded→verified |
 | G-0032 | turn |  | PASS | 2026-12-04 23:04:53 | edc203b3dd+ |  |
@@ -80,18 +82,16 @@
 | G-0029 | chapter | C06 | PASS | 2026-12-04 23:00:52 | 7418e8c247+ | C06 coded→verified |
 | G-0028 | turn |  | PASS | 2026-12-04 22:57:05 | 9455297a59+ |  |
 | G-0027 | chapter | C05 | PASS | 2026-12-04 22:56:46 | 9455297a59+ | C05 coded→verified |
-| G-0026 | turn |  | PASS | 2026-12-04 22:52:19 | c33442b862+ |  |
-| G-0025 | part | P1 | PASS | 2026-12-04 22:51:55 | c33442b862+ |  |
 <!-- /GENERATED -->
 
 <!-- GENERATED:last-check from tool gate record — 직접 수정 금지 -->
-G-0034 turn  **PASS** (2026-12-04 23:09:05)
+G-0036 turn  **PASS** (2026-12-04 23:12:59)
 
 | 단계 | 결과 | 시간(초) |
 |---|---|---|
 | validate | PASS | 0.6 |
 | render | PASS | 1.3 |
-| scaffold | PASS | 1.2 |
+| scaffold | PASS | 1.3 |
 | csharp | PASS | 1.2 |
 | encoding | PASS | 0.3 |
 | terms | PASS | 0.6 |
@@ -99,5 +99,5 @@ G-0034 turn  **PASS** (2026-12-04 23:09:05)
 | ledger | PASS | 1.0 |
 | reference | PASS | 0.2 |
 | gates | PASS | 0.4 |
-| progress | PASS | 0.2 |
+| progress | PASS | 0.1 |
 <!-- /GENERATED -->

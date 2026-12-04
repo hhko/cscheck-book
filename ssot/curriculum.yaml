@@ -311,7 +311,7 @@ chapters:
     terms: [t:domain-generator, t:recursive-generator]
     sources: [src:modeltests-portfolio, src:gentests-recursive, src:shrinking-binheap]
     releases: []
-    status: planned
+    status: verified
   - id: C10
     part: P2
     slug: distribution

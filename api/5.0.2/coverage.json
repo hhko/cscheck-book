@@ -4,9 +4,9 @@
   "inScope": 273,
   "excluded": 185,
   "planned": 273,
-  "used": 117,
+  "used": 118,
   "plannedPercent": 100,
-  "usedPercent": 42.857142857142854,
+  "usedPercent": 43.223443223443226,
   "byCategory": {
     "causal": {
       "inScope": 16,
@@ -31,7 +31,7 @@
     "generators": {
       "inScope": 107,
       "planned": 107,
-      "used": 98
+      "used": 99
     },
     "logging": {
       "inScope": 2,
@@ -109,20 +109,16 @@
       "missingClaims": []
     },
     "C08": {
-      "status": "coded",
+      "status": "verified",
       "claimed": 6,
       "used": 27,
       "missingClaims": []
     },
     "C09": {
-      "status": "planned",
+      "status": "coded",
       "claimed": 3,
-      "used": 0,
-      "missingClaims": [
-        "api:Gen.Select",
-        "api:Gen.Recursive",
-        "api:Gen.OneOf"
-      ]
+      "used": 24,
+      "missingClaims": []
     },
     "C10": {
       "status": "planned",
@@ -549,7 +545,6 @@
     "api:FaultOutcome.NotDetected",
     "api:FaultOutcome.NotFound",
     "api:Gen.Operation",
-    "api:Gen.Recursive",
     "api:Gen.Seed",
     "api:Gen<T>.Generate",
     "api:Gen<T>.Metamorphic",
@@ -777,6 +772,9 @@
     "api:IGen<T>.Generate",
     "api:PCG",
     "api:PCG.ThreadPCG",
+    "api:Gen.Recursive",
+    "api:GenMap<T>",
+    "api:Size",
     "api:GenInt",
     "api:GenChar",
     "api:GenString",

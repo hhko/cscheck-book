@@ -1,7 +1,7 @@
 <!-- GENERATED:head from ssot — 직접 수정 금지 -->
 # C09. 도메인 모델·재귀·경계 생성
 
-> Part II. 생성기 완전 정복 · 상태 `planned` · 실습 [`labs/C09-domain-and-recursive`](../../labs/C09-domain-and-recursive/README.md) · 선수 장 [C08](C08-combinators-2.md)
+> Part II. 생성기 완전 정복 · 상태 `verified` · 실습 [`labs/C09-domain-and-recursive`](../../labs/C09-domain-and-recursive/README.md) · 선수 장 [C08](C08-combinators-2.md)
 
 ## 목적
 
@@ -55,18 +55,21 @@
 포트폴리오 도메인 생성기를 구성으로 만듭니다.
 
 - 목표: C09-O1
+- 스텁: `CsCheckBook.C09.Exercises.C09Exercises.Portfolio_generator_meets_its_constraints`
 
 ### C09-E2. 수식 단순화 버그
 
 재귀 생성기로 수식 트리 버그를 찾습니다.
 
 - 목표: C09-O2
+- 스텁: `CsCheckBook.C09.Exercises.C09Exercises.Recursive_generator_finds_the_simplify_bug`
 
 ### C09-E3. 같은 값 다른 표현
 
 1m과 1.00m 같은 표현 차이를 생성합니다.
 
 - 목표: C09-O3
+- 스텁: `CsCheckBook.C09.Exercises.C09Exercises.Same_value_different_representation_generator`
 <!-- /GENERATED -->
 
 ## 정답 해설

@@ -1,5 +1,5 @@
 {
-  "gate": "G-0034",
+  "gate": "G-0036",
   "tests": [
     {
       "fqn": "CsCheckBook.C00.Examples.FirstSampleExamples.Adding_zero_does_not_change_an_integer",
@@ -2924,6 +2924,294 @@
       "skip": false,
       "bodySha256": "fc34a41ac9365e62bbfc76e00fe3a6b033a7031241ba448fac0d63e01d644395",
       "namespace": "CsCheckBook.C08.Solutions",
+      "kind": "Solutions"
+    },
+    {
+      "fqn": "CsCheckBook.C09.Examples.DomainGeneratorExamples.Composed_generator_always_meets_the_constraints",
+      "file": "labs/C09-domain-and-recursive/Examples/DomainGeneratorExamples.cs",
+      "line": 8,
+      "project": "labs/C09-domain-and-recursive/C09-domain-and-recursive.csproj",
+      "chapter": "C09",
+      "properties": {
+        "Chapter": [
+          "C09"
+        ],
+        "Objective": [
+          "C09-O1"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "46601f02efce50c87516dc577485e9046ae654aa142129e612b1bba977c6ddeb",
+      "namespace": "CsCheckBook.C09.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C09.Examples.DomainGeneratorExamples.One_domain_generator_serves_many_properties",
+      "file": "labs/C09-domain-and-recursive/Examples/DomainGeneratorExamples.cs",
+      "line": 18,
+      "project": "labs/C09-domain-and-recursive/C09-domain-and-recursive.csproj",
+      "chapter": "C09",
+      "properties": {
+        "Chapter": [
+          "C09"
+        ],
+        "Objective": [
+          "C09-O1"
+        ],
+        "Practice": [
+          "BP-005"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "8038d82aa6e65556ac24e284bd78e87ba1c919ad4ba286816f125c8e1b3a7ed4",
+      "namespace": "CsCheckBook.C09.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C09.Examples.RecursiveExamples.GenMap_rewrites_each_recursive_child",
+      "file": "labs/C09-domain-and-recursive/Examples/RecursiveExamples.cs",
+      "line": 54,
+      "project": "labs/C09-domain-and-recursive/C09-domain-and-recursive.csproj",
+      "chapter": "C09",
+      "properties": {
+        "Chapter": [
+          "C09"
+        ],
+        "Objective": [
+          "C09-O2"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "e0c9b5f0ad95540151c4a302347afdc154db33ed4eeb2859cf97b2fa8e1cdd35",
+      "namespace": "CsCheckBook.C09.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C09.Examples.RecursiveExamples.Recursive_expressions_find_the_zero_multiplication_bug",
+      "file": "labs/C09-domain-and-recursive/Examples/RecursiveExamples.cs",
+      "line": 45,
+      "project": "labs/C09-domain-and-recursive/C09-domain-and-recursive.csproj",
+      "chapter": "C09",
+      "properties": {
+        "Chapter": [
+          "C09"
+        ],
+        "Objective": [
+          "C09-O2"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "dff0d29687958cc20143cedc07c91a77bd9404fb2a85def768cc220b5e957268",
+      "namespace": "CsCheckBook.C09.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C09.Examples.RecursiveExamples.Recursive_generator_respects_the_depth_limit",
+      "file": "labs/C09-domain-and-recursive/Examples/RecursiveExamples.cs",
+      "line": 31,
+      "project": "labs/C09-domain-and-recursive/C09-domain-and-recursive.csproj",
+      "chapter": "C09",
+      "properties": {
+        "Chapter": [
+          "C09"
+        ],
+        "Objective": [
+          "C09-O2"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "a2fa16c5b59f90f5c08a506e221fda723b37c63d9034a6dbd0aaf84648d3b8fc",
+      "namespace": "CsCheckBook.C09.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C09.Examples.RecursiveExamples.Simplify_keeps_the_value_and_never_grows",
+      "file": "labs/C09-domain-and-recursive/Examples/RecursiveExamples.cs",
+      "line": 37,
+      "project": "labs/C09-domain-and-recursive/C09-domain-and-recursive.csproj",
+      "chapter": "C09",
+      "properties": {
+        "Chapter": [
+          "C09"
+        ],
+        "Objective": [
+          "C09-O2"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "89bff94c812661fc890222fcc98a7ada78281ed0d141adfd7b83ff7247c4fa06",
+      "namespace": "CsCheckBook.C09.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C09.Examples.RepresentationExamples.Same_value_in_different_forms_breaks_string_keys",
+      "file": "labs/C09-domain-and-recursive/Examples/RepresentationExamples.cs",
+      "line": 22,
+      "project": "labs/C09-domain-and-recursive/C09-domain-and-recursive.csproj",
+      "chapter": "C09",
+      "properties": {
+        "Chapter": [
+          "C09"
+        ],
+        "Objective": [
+          "C09-O3"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "ebbcc048c2cec1658fcb9f776a3303634cff7479544738c5b7788e330c9938c2",
+      "namespace": "CsCheckBook.C09.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C09.Examples.RepresentationExamples.Ties_are_generated_on_purpose",
+      "file": "labs/C09-domain-and-recursive/Examples/RepresentationExamples.cs",
+      "line": 34,
+      "project": "labs/C09-domain-and-recursive/C09-domain-and-recursive.csproj",
+      "chapter": "C09",
+      "properties": {
+        "Chapter": [
+          "C09"
+        ],
+        "Objective": [
+          "C09-O3"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "7cd8f827ccea2ec48a8a1b8db974825767ae8aa47478401585bf11765efceb2f",
+      "namespace": "CsCheckBook.C09.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C09.Exercises.C09Exercises.Portfolio_generator_meets_its_constraints",
+      "file": "labs/C09-domain-and-recursive/Exercises/C09Exercises.cs",
+      "line": 13,
+      "project": "labs/C09-domain-and-recursive/C09-domain-and-recursive.csproj",
+      "chapter": "C09",
+      "properties": {
+        "Exercise": [
+          "C09-E1"
+        ]
+      },
+      "categories": [],
+      "explicit": true,
+      "skip": false,
+      "bodySha256": "5dd6256c46a55e2a437491e42e76e2de028736bb29ff9bdec51b4007262c739a",
+      "namespace": "CsCheckBook.C09.Exercises",
+      "kind": "Exercises"
+    },
+    {
+      "fqn": "CsCheckBook.C09.Exercises.C09Exercises.Recursive_generator_finds_the_simplify_bug",
+      "file": "labs/C09-domain-and-recursive/Exercises/C09Exercises.cs",
+      "line": 23,
+      "project": "labs/C09-domain-and-recursive/C09-domain-and-recursive.csproj",
+      "chapter": "C09",
+      "properties": {
+        "Exercise": [
+          "C09-E2"
+        ]
+      },
+      "categories": [],
+      "explicit": true,
+      "skip": false,
+      "bodySha256": "3e646779863a0038e4068b17868d60b13609df2445c4f3780166f3b51a2edfa2",
+      "namespace": "CsCheckBook.C09.Exercises",
+      "kind": "Exercises"
+    },
+    {
+      "fqn": "CsCheckBook.C09.Exercises.C09Exercises.Same_value_different_representation_generator",
+      "file": "labs/C09-domain-and-recursive/Exercises/C09Exercises.cs",
+      "line": 34,
+      "project": "labs/C09-domain-and-recursive/C09-domain-and-recursive.csproj",
+      "chapter": "C09",
+      "properties": {
+        "Exercise": [
+          "C09-E3"
+        ]
+      },
+      "categories": [],
+      "explicit": true,
+      "skip": false,
+      "bodySha256": "a2786442324b2eaf0e9c91e22598e8ba8aa9eeac0f6e90dff1a5e89d88675392",
+      "namespace": "CsCheckBook.C09.Exercises",
+      "kind": "Exercises"
+    },
+    {
+      "fqn": "CsCheckBook.C09.Solutions.C09Solutions.Portfolio_generator_meets_its_constraints",
+      "file": "labs/C09-domain-and-recursive/Solutions/C09Solutions.cs",
+      "line": 12,
+      "project": "labs/C09-domain-and-recursive/C09-domain-and-recursive.csproj",
+      "chapter": "C09",
+      "properties": {
+        "Exercise": [
+          "C09-E1"
+        ],
+        "Objective": [
+          "C09-O1"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "df7c85a05be8dc95189c0d1d7b5d02058b54bf56370e49db4212e14d699e6bf5",
+      "namespace": "CsCheckBook.C09.Solutions",
+      "kind": "Solutions"
+    },
+    {
+      "fqn": "CsCheckBook.C09.Solutions.C09Solutions.Recursive_generator_finds_the_simplify_bug",
+      "file": "labs/C09-domain-and-recursive/Solutions/C09Solutions.cs",
+      "line": 27,
+      "project": "labs/C09-domain-and-recursive/C09-domain-and-recursive.csproj",
+      "chapter": "C09",
+      "properties": {
+        "Exercise": [
+          "C09-E2"
+        ],
+        "Objective": [
+          "C09-O2"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "f0a7e11449dabacd9493ba0ad83793a773c3471f5d8129fa6264621209d6610e",
+      "namespace": "CsCheckBook.C09.Solutions",
+      "kind": "Solutions"
+    },
+    {
+      "fqn": "CsCheckBook.C09.Solutions.C09Solutions.Same_value_different_representation_generator",
+      "file": "labs/C09-domain-and-recursive/Solutions/C09Solutions.cs",
+      "line": 44,
+      "project": "labs/C09-domain-and-recursive/C09-domain-and-recursive.csproj",
+      "chapter": "C09",
+      "properties": {
+        "Exercise": [
+          "C09-E3"
+        ],
+        "Objective": [
+          "C09-O3"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "ec0fcf688832762076ee1d745b09003482cbef35f1977fdc6242f5f22bab2062",
+      "namespace": "CsCheckBook.C09.Solutions",
       "kind": "Solutions"
     },
     {

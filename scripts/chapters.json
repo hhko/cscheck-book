@@ -934,7 +934,7 @@
       "part": "P2",
       "title": "도메인 모델·재귀·경계 생성",
       "slug": "domain-and-recursive",
-      "status": "planned",
+      "status": "verified",
       "kind": "lab",
       "dir": "labs/C09-domain-and-recursive",
       "project": "labs/C09-domain-and-recursive/C09-domain-and-recursive.csproj",

@@ -3,7 +3,7 @@
 
 CsCheck 5.0.2 (net10.0, net11.0) · 타입 73개 · 패밀리 458개 · 멤버 761개
 
-범위 안 패밀리 273개 · 계획 매핑 273개 · 코드 사용 117개 (42.9%)
+범위 안 패밀리 273개 · 계획 매핑 273개 · 코드 사용 118개 (43.2%)
 
 ## causal
 
@@ -93,7 +93,7 @@ CsCheck 5.0.2 (net10.0, net11.0) · 타입 73개 · 패밀리 458개 · 멤버 7
 | `PCG.Stream` | property | 1 | C11 | ✗ |  |
 | `PCG.ThreadPCG` | property | 1 | C11 | ✓ |  |
 | `PCG.ToString` | method | 2 | C11 | ✗ |  |
-| `Size` | type | 1 | 제외: mechanical: 타입 패밀리는 멤버 사용으로 다룹니다(타입 자체는 멤버가 쓰이면 사용된 것으로 봅니다). | — | Size representation of Gen generated data. |
+| `Size` | type | 1 | 제외: mechanical: 타입 패밀리는 멤버 사용으로 다룹니다(타입 자체는 멤버가 쓰이면 사용된 것으로 봅니다). | ✓ | Size representation of Gen generated data. |
 | `Size..ctor` | constructor | 2 | C11 | ✗ |  |
 | `Size.Add` | method | 1 | C11 | ✗ |  |
 | `Size.Append` | method | 1 | C11 | ✗ |  |
@@ -141,7 +141,7 @@ CsCheck 5.0.2 (net10.0, net11.0) · 타입 73개 · 패밀리 458개 · 멤버 7
 | `Gen.Nullable` | method | 1 | C07 | ✓ | Create a generator making the struct element nullable. |
 | `Gen.OneOf` | method | 2 | C07, C09 | ✓ | Create a generator where the element is generated from one of the generators. |
 | `Gen.Operation` | method | 8 | C14, C16 | ✗ |  |
-| `Gen.Recursive` | method | 4 | C09 | ✗ | Recursively generate a type. |
+| `Gen.Recursive` | method | 4 | C09 | ✓ | Recursively generate a type. |
 | `Gen.SByte` | field | 1 | C05 | ✓ | Generator for sbyte. |
 | `Gen.Seed` | field | 1 | C11 | ✗ | Generator for a PCG seed. |
 | `Gen.Select` | method | 30 | C04, C07, C08, C09, C30 | ✓ | Projects each element of a generator into a new form. |
@@ -276,7 +276,7 @@ CsCheck 5.0.2 (net10.0, net11.0) · 타입 73개 · 패밀리 458개 · 멤버 7
 | `GenLong.Generate` | method | 1 | 제외: mechanical: Gen.* 프로퍼티가 돌려주는 생성기 타입의 생성자와 Generate 재정의입니다. 사용자는 Gen.Int 같은 진입점을 씁니다. | — |  |
 | `GenLong.Uniform` | field | 1 | C05 | ✓ | Generate a long uniformly distributed with all values. |
 | `GenLong.this[]` | indexer | 1 | C05 | ✓ | Generate long uniformly distributed in the range to both inclusive. |
-| `GenMap<T>` | type | 1 | 제외: mechanical: 타입 패밀리는 멤버 사용으로 다룹니다(타입 자체는 멤버가 쓰이면 사용된 것으로 봅니다). | — |  |
+| `GenMap<T>` | type | 1 | 제외: mechanical: 타입 패밀리는 멤버 사용으로 다룹니다(타입 자체는 멤버가 쓰이면 사용된 것으로 봅니다). | ✓ |  |
 | `GenMap<T>..ctor` | constructor | 1 | 제외: mechanical: Gen.* 프로퍼티가 돌려주는 생성기 타입의 생성자와 Generate 재정의입니다. 사용자는 Gen.Int 같은 진입점을 씁니다. | — |  |
 | `GenMap<T>.BeginInvoke` | method | 1 | 제외: compiler-generated: 대리자 타입에 컴파일러가 만드는 멤버입니다. | — |  |
 | `GenMap<T>.EndInvoke` | method | 1 | 제외: compiler-generated: 대리자 타입에 컴파일러가 만드는 멤버입니다. | — |  |

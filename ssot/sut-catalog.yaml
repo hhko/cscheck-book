@@ -129,7 +129,7 @@ suts:
     purpose: "수식 트리 평가와 단순화."
     variants:
       - { name: ExprTree, kind: correct }
-      - { name: ExprTreeBug1, kind: bug, description: "0으로 곱하기 단순화 오류" }
+      - { name: ExprTreeBug1, kind: bug, description: "0으로 곱하기 단순화 오류", caught_by: CsCheckBook.C09.Examples.RecursiveExamples.Recursive_expressions_find_the_zero_multiplication_bug }
   - id: "sut:reservoir-sampler"
     chapter: C10
     type: ReservoirSampler

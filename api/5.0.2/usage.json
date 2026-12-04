@@ -279,10 +279,10 @@
       ],
       "families": {
         "api:Check": 2,
-        "api:Check.Print": 2,
-        "api:Check.Sample": 16,
         "api:Check.iter": 1,
         "api:Check.print": 2,
+        "api:Check.Print": 2,
+        "api:Check.Sample": 16,
         "api:CsCheckException": 1,
         "api:Gen": 20,
         "api:Gen.Clone": 1,
@@ -301,6 +301,33 @@
         "api:IGen<T>.Generate": 1,
         "api:PCG": 1,
         "api:PCG.ThreadPCG": 1
+      }
+    },
+    "C09": {
+      "projects": [
+        "labs/C09-domain-and-recursive"
+      ],
+      "families": {
+        "api:Check.Sample": 14,
+        "api:Check.Single": 1,
+        "api:Check.iter": 2,
+        "api:CsCheckException": 3,
+        "api:Gen": 39,
+        "api:Gen.Const": 3,
+        "api:Gen.Enum": 1,
+        "api:Gen.Frequency": 2,
+        "api:Gen.Int": 16,
+        "api:Gen.OneOf": 3,
+        "api:Gen.Recursive": 3,
+        "api:Gen.Select": 16,
+        "api:Gen.SelectMany": 2,
+        "api:Gen.Shuffle": 2,
+        "api:Gen<T>": 14,
+        "api:GenArray<T>.this[]": 4,
+        "api:GenExtensions.Array": 4,
+        "api:GenInt.this[]": 16,
+        "api:GenMap<T>": 1,
+        "api:Size": 1
       }
     }
   }

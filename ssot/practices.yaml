@@ -44,6 +44,7 @@ practices:
     why: "테스트마다 생성기를 새로 쓰면 분포와 제약이 어긋납니다."
     sources: [src:modeltests-portfolio]
     terms: [t:domain-generator]
+    demos: [CsCheckBook.C09.Examples.DomainGeneratorExamples.One_domain_generator_serves_many_properties]
   - id: BP-006
     area: "실패와 재현"
     chapter: C03
