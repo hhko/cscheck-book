@@ -1,5 +1,5 @@
 {
-  "gate": "G-0026",
+  "gate": "G-0028",
   "tests": [
     {
       "fqn": "CsCheckBook.C00.Examples.FirstSampleExamples.Adding_zero_does_not_change_an_integer",
@@ -1601,6 +1601,486 @@
       "skip": false,
       "bodySha256": "ee9939f58595d6326648d8b9f306637f3b8b9a23703d03a04beebd823296e9b2",
       "namespace": "CsCheckBook.C04.Solutions",
+      "kind": "Solutions"
+    },
+    {
+      "fqn": "CsCheckBook.C05.Examples.DateTimeGeneratorExamples.DateTimeOffset_has_no_range_so_build_one_with_Select",
+      "file": "labs/C05-primitive-generators/Examples/DateTimeGeneratorExamples.cs",
+      "line": 41,
+      "project": "labs/C05-primitive-generators/C05-primitive-generators.csproj",
+      "chapter": "C05",
+      "properties": {
+        "Chapter": [
+          "C05"
+        ],
+        "Objective": [
+          "C05-O4"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "862c438ade334d3535d3d633f57b8f910d3581b6c85e6a8947242c3ac4b883a2",
+      "namespace": "CsCheckBook.C05.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C05.Examples.DateTimeGeneratorExamples.Date_and_time_generators_with_ranges",
+      "file": "labs/C05-primitive-generators/Examples/DateTimeGeneratorExamples.cs",
+      "line": 14,
+      "project": "labs/C05-primitive-generators/C05-primitive-generators.csproj",
+      "chapter": "C05",
+      "properties": {
+        "Chapter": [
+          "C05"
+        ],
+        "Objective": [
+          "C05-O4"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "22bbd64c2840f9e72717b62219500f0861b837c19c80b503ab76629b7643740c",
+      "namespace": "CsCheckBook.C05.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C05.Examples.DateTimeGeneratorExamples.Leap_day_generator_finds_the_date_range_bug",
+      "file": "labs/C05-primitive-generators/Examples/DateTimeGeneratorExamples.cs",
+      "line": 52,
+      "project": "labs/C05-primitive-generators/C05-primitive-generators.csproj",
+      "chapter": "C05",
+      "properties": {
+        "Chapter": [
+          "C05"
+        ],
+        "Objective": [
+          "C05-O4"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "68329cccd64c1dbe3eac70c3f2a351e2c73e40ca2aae7f393f1ad4adc7b1f23a",
+      "namespace": "CsCheckBook.C05.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C05.Examples.DateTimeGeneratorExamples.Utc_and_Local_set_the_kind",
+      "file": "labs/C05-primitive-generators/Examples/DateTimeGeneratorExamples.cs",
+      "line": 30,
+      "project": "labs/C05-primitive-generators/C05-primitive-generators.csproj",
+      "chapter": "C05",
+      "properties": {
+        "Chapter": [
+          "C05"
+        ],
+        "Objective": [
+          "C05-O4"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "d8f26902e5b415eb2d3617de2c393704eb45acbd0bae289c2a05163caf4b4711",
+      "namespace": "CsCheckBook.C05.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C05.Examples.IntegerGeneratorExamples.Default_favours_small_values_but_Uniform_does_not",
+      "file": "labs/C05-primitive-generators/Examples/IntegerGeneratorExamples.cs",
+      "line": 49,
+      "project": "labs/C05-primitive-generators/C05-primitive-generators.csproj",
+      "chapter": "C05",
+      "properties": {
+        "Chapter": [
+          "C05"
+        ],
+        "Objective": [
+          "C05-O1"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "9754ca89aad5eee71fab92b66acfbb2aa751a2d118e8ba6898aff56e767cb2bd",
+      "namespace": "CsCheckBook.C05.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C05.Examples.IntegerGeneratorExamples.Default_generators_cover_their_whole_type",
+      "file": "labs/C05-primitive-generators/Examples/IntegerGeneratorExamples.cs",
+      "line": 27,
+      "project": "labs/C05-primitive-generators/C05-primitive-generators.csproj",
+      "chapter": "C05",
+      "properties": {
+        "Chapter": [
+          "C05"
+        ],
+        "Objective": [
+          "C05-O1"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "1f057933c30c5c36e6f311fc6e786d3b6f03bc49f02875461b899112808d1420",
+      "namespace": "CsCheckBook.C05.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C05.Examples.IntegerGeneratorExamples.Positive_and_NonNegative_restrict_the_sign",
+      "file": "labs/C05-primitive-generators/Examples/IntegerGeneratorExamples.cs",
+      "line": 41,
+      "project": "labs/C05-primitive-generators/C05-primitive-generators.csproj",
+      "chapter": "C05",
+      "properties": {
+        "Chapter": [
+          "C05"
+        ],
+        "Objective": [
+          "C05-O1"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "836adf803da7c5d754a1e2aee0c207c430a8ca56815ae28365ac432cb2ca98c6",
+      "namespace": "CsCheckBook.C05.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C05.Examples.IntegerGeneratorExamples.Range_indexers_include_both_ends",
+      "file": "labs/C05-primitive-generators/Examples/IntegerGeneratorExamples.cs",
+      "line": 10,
+      "project": "labs/C05-primitive-generators/C05-primitive-generators.csproj",
+      "chapter": "C05",
+      "properties": {
+        "Chapter": [
+          "C05"
+        ],
+        "Objective": [
+          "C05-O1"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "d85ca64fd6fd7ca2df17ddc6effe78ef0e1c5c65973ec2122ee9f320fed1904b",
+      "namespace": "CsCheckBook.C05.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C05.Examples.IntegerGeneratorExamples.Uniform_puts_about_half_the_values_in_the_upper_half",
+      "file": "labs/C05-primitive-generators/Examples/IntegerGeneratorExamples.cs",
+      "line": 59,
+      "project": "labs/C05-primitive-generators/C05-primitive-generators.csproj",
+      "chapter": "C05",
+      "properties": {
+        "Chapter": [
+          "C05"
+        ],
+        "Objective": [
+          "C05-O1"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "b26872ac373bd97b9e4c51aebf6792e1a21098722e2b78ff25b13a0fb9468c63",
+      "namespace": "CsCheckBook.C05.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C05.Examples.MiscGeneratorExamples.Bool_Guid_and_Enum_generators",
+      "file": "labs/C05-primitive-generators/Examples/MiscGeneratorExamples.cs",
+      "line": 12,
+      "project": "labs/C05-primitive-generators/C05-primitive-generators.csproj",
+      "chapter": "C05",
+      "properties": {
+        "Chapter": [
+          "C05"
+        ],
+        "Objective": [
+          "C05-O5"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "a15ede38177c4e5a893f3e4fb716416949df4999188f192292cd971b32093c00",
+      "namespace": "CsCheckBook.C05.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C05.Examples.MiscGeneratorExamples.Gen_Single_is_a_float_generator_and_Single_draws_a_value",
+      "file": "labs/C05-primitive-generators/Examples/MiscGeneratorExamples.cs",
+      "line": 22,
+      "project": "labs/C05-primitive-generators/C05-primitive-generators.csproj",
+      "chapter": "C05",
+      "properties": {
+        "Chapter": [
+          "C05"
+        ],
+        "Objective": [
+          "C05-O5"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "ed54b5c28eec193087c1a43372b7d995718657f6066f1c297fb1ca07d2ac5514",
+      "namespace": "CsCheckBook.C05.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C05.Examples.RealGeneratorExamples.Default_double_is_always_finite_and_Special_is_not",
+      "file": "labs/C05-primitive-generators/Examples/RealGeneratorExamples.cs",
+      "line": 26,
+      "project": "labs/C05-primitive-generators/C05-primitive-generators.csproj",
+      "chapter": "C05",
+      "properties": {
+        "Chapter": [
+          "C05"
+        ],
+        "Objective": [
+          "C05-O2"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "f65e40a8fb168113817ac314e6974a09a599b1d0a304e51077b9f09dd9e2a2cf",
+      "namespace": "CsCheckBook.C05.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C05.Examples.RealGeneratorExamples.Double_ranges_and_named_distributions",
+      "file": "labs/C05-primitive-generators/Examples/RealGeneratorExamples.cs",
+      "line": 12,
+      "project": "labs/C05-primitive-generators/C05-primitive-generators.csproj",
+      "chapter": "C05",
+      "properties": {
+        "Chapter": [
+          "C05"
+        ],
+        "Objective": [
+          "C05-O2"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "addb18c3c039fb1578260ed47673ff56799a3ac4a9af1871829ce545bd3c87df",
+      "namespace": "CsCheckBook.C05.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C05.Examples.RealGeneratorExamples.Special_values_find_the_percent_bug",
+      "file": "labs/C05-primitive-generators/Examples/RealGeneratorExamples.cs",
+      "line": 42,
+      "project": "labs/C05-primitive-generators/C05-primitive-generators.csproj",
+      "chapter": "C05",
+      "properties": {
+        "Chapter": [
+          "C05"
+        ],
+        "Objective": [
+          "C05-O2"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "65cda2e2bcb38af917bbd6add9abd5fcc6607920d35e92da925d21482b2e9eba",
+      "namespace": "CsCheckBook.C05.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C05.Examples.TextGeneratorExamples.Char_and_string_generators",
+      "file": "labs/C05-primitive-generators/Examples/TextGeneratorExamples.cs",
+      "line": 10,
+      "project": "labs/C05-primitive-generators/C05-primitive-generators.csproj",
+      "chapter": "C05",
+      "properties": {
+        "Chapter": [
+          "C05"
+        ],
+        "Objective": [
+          "C05-O3"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "16a4b06063ee1efa67c8687325cb4274254940d7e90c23ccebae1e678093e341",
+      "namespace": "CsCheckBook.C05.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C05.Exercises.C05Exercises.Date_generator_finds_the_leap_year_bug",
+      "file": "labs/C05-primitive-generators/Exercises/C05Exercises.cs",
+      "line": 34,
+      "project": "labs/C05-primitive-generators/C05-primitive-generators.csproj",
+      "chapter": "C05",
+      "properties": {
+        "Exercise": [
+          "C05-E3"
+        ]
+      },
+      "categories": [],
+      "explicit": true,
+      "skip": false,
+      "bodySha256": "6c4411c674813452741c2e30f7d9d99b3d0dd5210ac752440f8f1dfa91ed3a85",
+      "namespace": "CsCheckBook.C05.Exercises",
+      "kind": "Exercises"
+    },
+    {
+      "fqn": "CsCheckBook.C05.Exercises.C05Exercises.Percent_inputs_mix_normal_and_special_values",
+      "file": "labs/C05-primitive-generators/Exercises/C05Exercises.cs",
+      "line": 14,
+      "project": "labs/C05-primitive-generators/C05-primitive-generators.csproj",
+      "chapter": "C05",
+      "properties": {
+        "Exercise": [
+          "C05-E1"
+        ]
+      },
+      "categories": [],
+      "explicit": true,
+      "skip": false,
+      "bodySha256": "13ff484557cde01145c87652d9de4fc0a454ea95111e621c1d5e0550a6a99afb",
+      "namespace": "CsCheckBook.C05.Exercises",
+      "kind": "Exercises"
+    },
+    {
+      "fqn": "CsCheckBook.C05.Exercises.C05Exercises.Special_values_break_the_percent_bug",
+      "file": "labs/C05-primitive-generators/Exercises/C05Exercises.cs",
+      "line": 22,
+      "project": "labs/C05-primitive-generators/C05-primitive-generators.csproj",
+      "chapter": "C05",
+      "properties": {
+        "Exercise": [
+          "C05-E2"
+        ]
+      },
+      "categories": [],
+      "explicit": true,
+      "skip": false,
+      "bodySha256": "72ddedc63f270acab4a26797ef1ba496b38490a470c11ddfd90cae9312d7a910",
+      "namespace": "CsCheckBook.C05.Exercises",
+      "kind": "Exercises"
+    },
+    {
+      "fqn": "CsCheckBook.C05.Facts.C05Facts.Gen_Single_and_the_Single_extension_are_different_things",
+      "file": "labs/C05-primitive-generators/Facts/C05Facts.cs",
+      "line": 17,
+      "project": "labs/C05-primitive-generators/C05-primitive-generators.csproj",
+      "chapter": "C05",
+      "properties": {
+        "Chapter": [
+          "C05"
+        ],
+        "Qa": [
+          "C05-F2"
+        ],
+        "Objective": [
+          "C05-O5"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "0e95502332b41190d98d9b65c674058e239c264a75fbb238440a5cbd22bbfbe0",
+      "namespace": "CsCheckBook.C05.Facts",
+      "kind": "Facts"
+    },
+    {
+      "fqn": "CsCheckBook.C05.Facts.C05Facts.Int_returns_an_extreme_about_once_in_64_draws",
+      "file": "labs/C05-primitive-generators/Facts/C05Facts.cs",
+      "line": 8,
+      "project": "labs/C05-primitive-generators/C05-primitive-generators.csproj",
+      "chapter": "C05",
+      "properties": {
+        "Chapter": [
+          "C05"
+        ],
+        "Qa": [
+          "C05-F1"
+        ],
+        "Objective": [
+          "C05-O1"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "f9d9b0b45cd787cf0dd898d87184b04b2ba6c9e3e5eeb7d63f6785f510bfa883",
+      "namespace": "CsCheckBook.C05.Facts",
+      "kind": "Facts"
+    },
+    {
+      "fqn": "CsCheckBook.C05.Solutions.C05Solutions.Date_generator_finds_the_leap_year_bug",
+      "file": "labs/C05-primitive-generators/Solutions/C05Solutions.cs",
+      "line": 36,
+      "project": "labs/C05-primitive-generators/C05-primitive-generators.csproj",
+      "chapter": "C05",
+      "properties": {
+        "Exercise": [
+          "C05-E3"
+        ],
+        "Objective": [
+          "C05-O4"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "ac4a668a730a2b5f670c08147422ec14f0d65cbcc39f3af6eab205538408f6ab",
+      "namespace": "CsCheckBook.C05.Solutions",
+      "kind": "Solutions"
+    },
+    {
+      "fqn": "CsCheckBook.C05.Solutions.C05Solutions.Percent_inputs_mix_normal_and_special_values",
+      "file": "labs/C05-primitive-generators/Solutions/C05Solutions.cs",
+      "line": 11,
+      "project": "labs/C05-primitive-generators/C05-primitive-generators.csproj",
+      "chapter": "C05",
+      "properties": {
+        "Exercise": [
+          "C05-E1"
+        ],
+        "Objective": [
+          "C05-O2"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "26f26e06dca8e527774e36a7393a7700508e3fde297c49fa979388d95fe1f2d2",
+      "namespace": "CsCheckBook.C05.Solutions",
+      "kind": "Solutions"
+    },
+    {
+      "fqn": "CsCheckBook.C05.Solutions.C05Solutions.Special_values_break_the_percent_bug",
+      "file": "labs/C05-primitive-generators/Solutions/C05Solutions.cs",
+      "line": 25,
+      "project": "labs/C05-primitive-generators/C05-primitive-generators.csproj",
+      "chapter": "C05",
+      "properties": {
+        "Exercise": [
+          "C05-E2"
+        ],
+        "Objective": [
+          "C05-O2"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "be82af6ad7d415773fa845205ca8f5bf349f9e13bf0d9043bdbe09207ff5eb5e",
+      "namespace": "CsCheckBook.C05.Solutions",
       "kind": "Solutions"
     },
     {

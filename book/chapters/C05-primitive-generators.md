@@ -1,7 +1,7 @@
 <!-- GENERATED:head from ssot — 직접 수정 금지 -->
 # C05. 기본 생성기와 값 분포
 
-> Part II. 생성기 완전 정복 · 상태 `planned` · 실습 [`labs/C05-primitive-generators`](../../labs/C05-primitive-generators/README.md) · 선수 장 [C04](C04-property-patterns.md)
+> Part II. 생성기 완전 정복 · 상태 `verified` · 실습 [`labs/C05-primitive-generators`](../../labs/C05-primitive-generators/README.md) · 선수 장 [C04](C04-property-patterns.md)
 
 ## 목적
 
@@ -49,9 +49,13 @@ CsCheck 5.0의 정수 생성기는 약 64번에 1번 극값을 내고, 실수 �
 
 CsCheck 5.0부터 약 64번에 1번 최솟값이나 최댓값을 냅니다.
 
+<sub>확인 테스트: `CsCheckBook.C05.Facts.C05Facts.Int_returns_an_extreme_about_once_in_64_draws`</sub>
+
 **C05-F2. Gen.Single과 gen.Single()은 같은 것인가요?**
 
 다릅니다. Gen.Single은 float 생성기이고, gen.Single()은 생성기에서 값 하나를 뽑는 확장 메서드입니다.
+
+<sub>확인 테스트: `CsCheckBook.C05.Facts.C05Facts.Gen_Single_and_the_Single_extension_are_different_things`</sub>
 <!-- /GENERATED -->
 
 <!-- GENERATED:exercises from ssot — 직접 수정 금지 -->
@@ -68,18 +72,21 @@ CsCheck 5.0부터 약 64번에 1번 최솟값이나 최댓값을 냅니다.
 백분율 입력 생성기에 특수값을 섞고 분포를 확인합니다.
 
 - 목표: C05-O2
+- 스텁: `CsCheckBook.C05.Exercises.C05Exercises.Percent_inputs_mix_normal_and_special_values`
 
 ### C05-E2. 특수값 버그
 
 Special 생성기로 백분율 버그를 찾습니다.
 
 - 목표: C05-O2
+- 스텁: `CsCheckBook.C05.Exercises.C05Exercises.Special_values_break_the_percent_bug`
 
 ### C05-E3. 윤년 버그
 
 날짜 생성기로 윤년 버그를 찾습니다.
 
 - 목표: C05-O4
+- 스텁: `CsCheckBook.C05.Exercises.C05Exercises.Date_generator_finds_the_leap_year_bug`
 <!-- /GENERATED -->
 
 ## 정답 해설

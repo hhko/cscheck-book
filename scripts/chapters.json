@@ -554,7 +554,7 @@
       "part": "P2",
       "title": "기본 생성기와 값 분포",
       "slug": "primitive-generators",
-      "status": "planned",
+      "status": "verified",
       "kind": "lab",
       "dir": "labs/C05-primitive-generators",
       "project": "labs/C05-primitive-generators/C05-primitive-generators.csproj",

@@ -213,7 +213,7 @@ chapters:
     terms: [t:range-indexer, t:distribution, t:uniform-distribution, t:extreme-value, t:special-value]
     sources: [src:gentests-int-extremes, src:gentests-double-distribution, src:gentests-datetime-utc-local]
     releases: ["rel:5.0.0#7", "rel:5.0.0#8", "rel:5.0.0#19", "rel:5.0.0#38", "rel:5.0.0#47", "rel:5.0.0#48"]
-    status: planned
+    status: verified
   - id: C06
     part: P2
     slug: collection-generators

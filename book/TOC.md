@@ -3,9 +3,9 @@
 
 | 상태 | 장 수 |
 |---|---|
-| planned | 30 |
+| planned | 29 |
 | coded | 0 |
-| verified | 5 |
+| verified | 6 |
 | written | 0 |
 
 ## Part 0. 시작하기
@@ -33,7 +33,7 @@
 
 | 장 | 제목 | 목표 | 과제 | 상태 | 실습 |
 |---|---|---|---|---|---|
-| C05 | [기본 생성기와 값 분포](chapters/C05-primitive-generators.md) | 5 | 3 | planned | `labs/C05-primitive-generators` |
+| C05 | [기본 생성기와 값 분포](chapters/C05-primitive-generators.md) | 5 | 3 | verified | `labs/C05-primitive-generators` |
 | C06 | [컬렉션 생성기](chapters/C06-collection-generators.md) | 4 | 3 | planned | `labs/C06-collection-generators` |
 | C07 | [조합 I: Select·Where·OneOf·Frequency](chapters/C07-combinators-1.md) | 4 | 3 | planned | `labs/C07-combinators-1` |
 | C08 | [조합 II: SelectMany·쿼리 구문·섞기](chapters/C08-combinators-2.md) | 3 | 3 | planned | `labs/C08-combinators-2` |
