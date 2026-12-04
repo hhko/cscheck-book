@@ -45,7 +45,7 @@ AI가 코드를 쓰는 비용은 내려갔고, 그 코드가 맞는지 판단하
 - **Windows PowerShell 5.1 또는 PowerShell 7**: 실행 스크립트는 두 버전에서 모두 도는 문법만 씁니다.
 - **upstream 원본**: `reference/CsCheck-master/`에 CsCheck 소스를 받아 둡니다. 도구가 출처 해시 검사에 쓰므로 고치지 않고, git에도 올리지 않습니다.
 
-패키지 버전은 [Directory.Packages.props](Directory.Packages.props)에서 중앙 관리합니다.
+패키지 버전은 [Directory.Packages.props](Directory.Packages.props) 한 곳에서 정합니다.
 
 ### 처음 실행
 
