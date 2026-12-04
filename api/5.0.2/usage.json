@@ -25,11 +25,11 @@
         "api:Check.Equality": 1,
         "api:Check.Faster": 1,
         "api:Check.Hash": 1,
+        "api:Check.iter": 8,
         "api:Check.Sample": 9,
         "api:Check.SampleMetamorphic": 1,
         "api:Check.SampleModelBased": 1,
         "api:Check.SampleParallel": 1,
-        "api:Check.iter": 8,
         "api:Check.seed": 1,
         "api:CsCheckException": 4,
         "api:Gen": 12,
@@ -43,6 +43,25 @@
         "api:GenString.this[]": 2,
         "api:Spec": 2,
         "api:Spec.From": 1
+      }
+    },
+    "C02": {
+      "projects": [
+        "labs/C02-from-examples-to-rules"
+      ],
+      "families": {
+        "api:Check.Sample": 18,
+        "api:Check.iter": 3,
+        "api:CsCheckException": 4,
+        "api:Gen": 16,
+        "api:Gen.Char": 3,
+        "api:Gen.Int": 9,
+        "api:Gen.Select": 1,
+        "api:Gen.String": 4,
+        "api:Gen<T>": 2,
+        "api:GenChar.this[]": 3,
+        "api:GenInt.this[]": 7,
+        "api:GenString.this[]": 3
       }
     }
   }

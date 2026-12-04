@@ -40,6 +40,8 @@ exercises:
     summary: "FizzBuzz 예제 테스트를 속성으로 바꿉니다."
     objectives: [C02-O1]
     sut: "sut:fizzbuzz"
+    stub: CsCheckBook.C02.Exercises.C02E1_FizzBuzzRulesExercise.FizzBuzz_follows_its_rules_for_all_inputs
+    solution: CsCheckBook.C02.Solutions.C02E1_FizzBuzzRulesSolution.FizzBuzz_follows_its_rules_for_all_inputs
   - id: C02-E2
     chapter: C02
     type: A
@@ -48,6 +50,8 @@ exercises:
     summary: "문자열 코덱의 왕복 속성을 작성합니다."
     objectives: [C02-O3]
     sut: "sut:string-codec"
+    stub: CsCheckBook.C02.Exercises.C02E2_CodecRoundTripExercise.Decode_after_encode_returns_the_original
+    solution: CsCheckBook.C02.Solutions.C02E2_CodecRoundTripSolution.Decode_after_encode_returns_the_original
   - id: C02-E3
     chapter: C02
     type: B
@@ -56,6 +60,9 @@ exercises:
     summary: "왕복 속성으로 코덱 버그의 반례를 찾습니다."
     objectives: [C02-O3, C02-O4]
     sut: "sut:string-codec"
+    stub: CsCheckBook.C02.Exercises.C02E3_CodecBugHuntExercise.Round_trip_finds_the_codec_bug
+    solution: CsCheckBook.C02.Solutions.C02E3_CodecBugHuntSolution.Round_trip_finds_the_codec_bug
+    expected_counterexample: "백슬래시 한 글자로 된 문자열(디코딩이 FormatException)"
   - id: C03-E1
     chapter: C03
     type: B

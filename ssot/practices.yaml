@@ -17,6 +17,7 @@ practices:
     why: "시드는 CsCheck 버전이 바뀌면 다른 값을 만들 수 있습니다."
     sources: [src:comparison-md]
     terms: [t:counterexample]
+    demos: [CsCheckBook.C02.Examples.CounterexampleRegressionExamples.Single_backslash_survives_the_round_trip]
   - id: BP-003
     area: "생성기 설계"
     chapter: C07

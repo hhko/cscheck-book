@@ -38,6 +38,7 @@ items:
     question: "Sample은 몇 번 반복하나요?"
     answer: "기본 100회입니다. iter 인자나 CsCheck_Iter 환경변수로 바꿉니다."
     claim: true
+    backed_by: CsCheckBook.C02.Facts.C02Facts.Sample_runs_one_hundred_iterations_by_default
   - id: C03-F1
     chapter: C03
     kind: faq

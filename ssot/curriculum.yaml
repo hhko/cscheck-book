@@ -132,7 +132,7 @@ chapters:
     terms: [t:property-pbt, t:property-csharp, t:generator, t:sample, t:iteration, t:round-trip, t:counterexample]
     sources: [src:fizzbuzz-induction, src:gettingstarted-first]
     releases: []
-    status: planned
+    status: verified
   - id: C03
     part: P1
     slug: failure-shrinking-seed

@@ -67,22 +67,16 @@
       "missingClaims": []
     },
     "C01": {
-      "status": "planned",
+      "status": "verified",
       "claimed": 4,
       "used": 27,
       "missingClaims": []
     },
     "C02": {
-      "status": "planned",
+      "status": "coded",
       "claimed": 5,
-      "used": 0,
-      "missingClaims": [
-        "api:Check.Sample",
-        "api:Gen.Int",
-        "api:Gen.String",
-        "api:GenString.this[]",
-        "api:Gen.Char"
-      ]
+      "used": 16,
+      "missingClaims": []
     },
     "C03": {
       "status": "planned",

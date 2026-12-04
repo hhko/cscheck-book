@@ -1,5 +1,5 @@
 {
-  "gate": "G-0019",
+  "gate": "G-0021",
   "tests": [
     {
       "fqn": "CsCheckBook.C00.Examples.FirstSampleExamples.Adding_zero_does_not_change_an_integer",
@@ -374,6 +374,361 @@
       "skip": false,
       "bodySha256": "8daf2c754939ad9f5d6e5acd2683350d8154876d5f9d669f9085bccc33a445bb",
       "namespace": "CsCheckBook.C01.Solutions",
+      "kind": "Solutions"
+    },
+    {
+      "fqn": "CsCheckBook.C02.Examples.CounterexampleRegressionExamples.Property_and_named_example_run_together",
+      "file": "labs/C02-from-examples-to-rules/Examples/CounterexampleRegressionExamples.cs",
+      "line": 21,
+      "project": "labs/C02-from-examples-to-rules/C02-from-examples-to-rules.csproj",
+      "chapter": "C02",
+      "properties": {
+        "Chapter": [
+          "C02"
+        ],
+        "Objective": [
+          "C02-O4"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "ee3d5a7bed320cf3812dc81064be18dd9847339f9b4f7f1cff9686de78e7f421",
+      "namespace": "CsCheckBook.C02.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C02.Examples.CounterexampleRegressionExamples.Single_backslash_survives_the_round_trip",
+      "file": "labs/C02-from-examples-to-rules/Examples/CounterexampleRegressionExamples.cs",
+      "line": 11,
+      "project": "labs/C02-from-examples-to-rules/C02-from-examples-to-rules.csproj",
+      "chapter": "C02",
+      "properties": {
+        "Chapter": [
+          "C02"
+        ],
+        "Objective": [
+          "C02-O4"
+        ],
+        "Practice": [
+          "BP-002"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "a01b250ca64674c77838f7cd9ad25162cc4b1cb68ab0c3b4bfe455020141d690",
+      "namespace": "CsCheckBook.C02.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C02.Examples.FizzBuzzExamples.Every_multiple_of_fifteen_is_FizzBuzz",
+      "file": "labs/C02-from-examples-to-rules/Examples/FizzBuzzExamples.cs",
+      "line": 17,
+      "project": "labs/C02-from-examples-to-rules/C02-from-examples-to-rules.csproj",
+      "chapter": "C02",
+      "properties": {
+        "Chapter": [
+          "C02"
+        ],
+        "Objective": [
+          "C02-O1"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "794b2507245f4cc6dc86ca8db58f9bcf22c049990bde9f01254cb9082d53759d",
+      "namespace": "CsCheckBook.C02.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C02.Examples.FizzBuzzExamples.Example_fifteen_is_FizzBuzz",
+      "file": "labs/C02-from-examples-to-rules/Examples/FizzBuzzExamples.cs",
+      "line": 10,
+      "project": "labs/C02-from-examples-to-rules/C02-from-examples-to-rules.csproj",
+      "chapter": "C02",
+      "properties": {
+        "Chapter": [
+          "C02"
+        ],
+        "Objective": [
+          "C02-O1"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "25895130ebfa7d6141d11f3b5c08a98fecec24c2219e0a72016dfbe3d737ab23",
+      "namespace": "CsCheckBook.C02.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C02.Examples.RoundTripExamples.Decode_after_encode_returns_the_original",
+      "file": "labs/C02-from-examples-to-rules/Examples/RoundTripExamples.cs",
+      "line": 14,
+      "project": "labs/C02-from-examples-to-rules/C02-from-examples-to-rules.csproj",
+      "chapter": "C02",
+      "properties": {
+        "Chapter": [
+          "C02"
+        ],
+        "Objective": [
+          "C02-O3"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "2dbe973b56ad2937fd30a81483d8b58ece3dcbb3f247de99309eae239734364d",
+      "namespace": "CsCheckBook.C02.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C02.Examples.RoundTripExamples.Encoded_text_has_no_newline",
+      "file": "labs/C02-from-examples-to-rules/Examples/RoundTripExamples.cs",
+      "line": 21,
+      "project": "labs/C02-from-examples-to-rules/C02-from-examples-to-rules.csproj",
+      "chapter": "C02",
+      "properties": {
+        "Chapter": [
+          "C02"
+        ],
+        "Objective": [
+          "C02-O3"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "eca384d3b72af672a4968ec6ff3a35fa250b4741c0b5ad7dee63019e6c6a05bd",
+      "namespace": "CsCheckBook.C02.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C02.Examples.RoundTripExamples.Round_trip_finds_the_unescaped_backslash",
+      "file": "labs/C02-from-examples-to-rules/Examples/RoundTripExamples.cs",
+      "line": 29,
+      "project": "labs/C02-from-examples-to-rules/C02-from-examples-to-rules.csproj",
+      "chapter": "C02",
+      "properties": {
+        "Chapter": [
+          "C02"
+        ],
+        "Objective": [
+          "C02-O3"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "979f6f82302b40bb5fcccb77c49e27ae8dc12f39ea9d8bd279550e5fcc560420",
+      "namespace": "CsCheckBook.C02.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C02.Examples.SampleFormExamples.Action_form_fails_by_throwing",
+      "file": "labs/C02-from-examples-to-rules/Examples/SampleFormExamples.cs",
+      "line": 18,
+      "project": "labs/C02-from-examples-to-rules/C02-from-examples-to-rules.csproj",
+      "chapter": "C02",
+      "properties": {
+        "Chapter": [
+          "C02"
+        ],
+        "Objective": [
+          "C02-O2"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "1125ff3fd4dc06e30a1afd210d6660e1af26cea3fa9d55f64ab5ee554c92e69c",
+      "namespace": "CsCheckBook.C02.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C02.Examples.SampleFormExamples.Bool_form_returns_whether_the_rule_holds",
+      "file": "labs/C02-from-examples-to-rules/Examples/SampleFormExamples.cs",
+      "line": 11,
+      "project": "labs/C02-from-examples-to-rules/C02-from-examples-to-rules.csproj",
+      "chapter": "C02",
+      "properties": {
+        "Chapter": [
+          "C02"
+        ],
+        "Objective": [
+          "C02-O2"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "01d193b67b8f8f6a3c0c26982feed8524e198db9eb69d2904b3ed61fcd1c6e22",
+      "namespace": "CsCheckBook.C02.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C02.Examples.SampleFormExamples.Both_forms_report_failures_as_CsCheckException",
+      "file": "labs/C02-from-examples-to-rules/Examples/SampleFormExamples.cs",
+      "line": 31,
+      "project": "labs/C02-from-examples-to-rules/C02-from-examples-to-rules.csproj",
+      "chapter": "C02",
+      "properties": {
+        "Chapter": [
+          "C02"
+        ],
+        "Objective": [
+          "C02-O2"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "099d7a72a3765412017411722cd99493c61d30256e8da64cdba9e6f8d5a45f5a",
+      "namespace": "CsCheckBook.C02.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C02.Exercises.C02E1_FizzBuzzRulesExercise.FizzBuzz_follows_its_rules_for_all_inputs",
+      "file": "labs/C02-from-examples-to-rules/Exercises/C02E1_FizzBuzzRulesExercise.cs",
+      "line": 13,
+      "project": "labs/C02-from-examples-to-rules/C02-from-examples-to-rules.csproj",
+      "chapter": "C02",
+      "properties": {
+        "Exercise": [
+          "C02-E1"
+        ]
+      },
+      "categories": [],
+      "explicit": true,
+      "skip": false,
+      "bodySha256": "8c9e2b14e1d70565aeadaa08f969684b448d9c7d0a9f1c1bb035ec6d92885cdc",
+      "namespace": "CsCheckBook.C02.Exercises",
+      "kind": "Exercises"
+    },
+    {
+      "fqn": "CsCheckBook.C02.Exercises.C02E2_CodecRoundTripExercise.Decode_after_encode_returns_the_original",
+      "file": "labs/C02-from-examples-to-rules/Exercises/C02E2_CodecRoundTripExercise.cs",
+      "line": 12,
+      "project": "labs/C02-from-examples-to-rules/C02-from-examples-to-rules.csproj",
+      "chapter": "C02",
+      "properties": {
+        "Exercise": [
+          "C02-E2"
+        ]
+      },
+      "categories": [],
+      "explicit": true,
+      "skip": false,
+      "bodySha256": "cd0f04ab8c8abd8f38082499d73f5ca5f550d8d227a58b2f86c3189d2a32c267",
+      "namespace": "CsCheckBook.C02.Exercises",
+      "kind": "Exercises"
+    },
+    {
+      "fqn": "CsCheckBook.C02.Exercises.C02E3_CodecBugHuntExercise.Round_trip_finds_the_codec_bug",
+      "file": "labs/C02-from-examples-to-rules/Exercises/C02E3_CodecBugHuntExercise.cs",
+      "line": 12,
+      "project": "labs/C02-from-examples-to-rules/C02-from-examples-to-rules.csproj",
+      "chapter": "C02",
+      "properties": {
+        "Exercise": [
+          "C02-E3"
+        ]
+      },
+      "categories": [],
+      "explicit": true,
+      "skip": false,
+      "bodySha256": "ccf087a742b9699480f2c4acc856a67d15a46a251ef9d4d78da5f648c71b43e0",
+      "namespace": "CsCheckBook.C02.Exercises",
+      "kind": "Exercises"
+    },
+    {
+      "fqn": "CsCheckBook.C02.Facts.C02Facts.Sample_runs_one_hundred_iterations_by_default",
+      "file": "labs/C02-from-examples-to-rules/Facts/C02Facts.cs",
+      "line": 8,
+      "project": "labs/C02-from-examples-to-rules/C02-from-examples-to-rules.csproj",
+      "chapter": "C02",
+      "properties": {
+        "Chapter": [
+          "C02"
+        ],
+        "Qa": [
+          "C02-F1"
+        ],
+        "Objective": [
+          "C02-O2"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "baa77f54e151f748b596df6d7ec33ee933eafc8519ef38e4982deb011f0128ae",
+      "namespace": "CsCheckBook.C02.Facts",
+      "kind": "Facts"
+    },
+    {
+      "fqn": "CsCheckBook.C02.Solutions.C02E1_FizzBuzzRulesSolution.FizzBuzz_follows_its_rules_for_all_inputs",
+      "file": "labs/C02-from-examples-to-rules/Solutions/C02E1_FizzBuzzRulesSolution.cs",
+      "line": 9,
+      "project": "labs/C02-from-examples-to-rules/C02-from-examples-to-rules.csproj",
+      "chapter": "C02",
+      "properties": {
+        "Exercise": [
+          "C02-E1"
+        ],
+        "Objective": [
+          "C02-O1"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "5795a56708e225f055724404774b158752203a65db8301473f9fcbc399a59d76",
+      "namespace": "CsCheckBook.C02.Solutions",
+      "kind": "Solutions"
+    },
+    {
+      "fqn": "CsCheckBook.C02.Solutions.C02E2_CodecRoundTripSolution.Decode_after_encode_returns_the_original",
+      "file": "labs/C02-from-examples-to-rules/Solutions/C02E2_CodecRoundTripSolution.cs",
+      "line": 8,
+      "project": "labs/C02-from-examples-to-rules/C02-from-examples-to-rules.csproj",
+      "chapter": "C02",
+      "properties": {
+        "Exercise": [
+          "C02-E2"
+        ],
+        "Objective": [
+          "C02-O3"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "18d522243915b78f6cb071650d043f2f0eb8b2ef2030d8974acf6d8d67cc7c9d",
+      "namespace": "CsCheckBook.C02.Solutions",
+      "kind": "Solutions"
+    },
+    {
+      "fqn": "CsCheckBook.C02.Solutions.C02E3_CodecBugHuntSolution.Round_trip_finds_the_codec_bug",
+      "file": "labs/C02-from-examples-to-rules/Solutions/C02E3_CodecBugHuntSolution.cs",
+      "line": 9,
+      "project": "labs/C02-from-examples-to-rules/C02-from-examples-to-rules.csproj",
+      "chapter": "C02",
+      "properties": {
+        "Exercise": [
+          "C02-E3"
+        ],
+        "Objective": [
+          "C02-O3",
+          "C02-O4"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "66b940f5b828c0968cac5c12aa19a745378bde95935f747378ac88925e954ff3",
+      "namespace": "CsCheckBook.C02.Solutions",
       "kind": "Solutions"
     },
     {

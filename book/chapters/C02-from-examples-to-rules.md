@@ -1,7 +1,7 @@
 <!-- GENERATED:head from ssot — 직접 수정 금지 -->
 # C02. 예제에서 규칙으로: 첫 속성
 
-> Part I. 속성 기반 테스트 첫걸음 · 상태 `planned` · 실습 [`labs/C02-from-examples-to-rules`](../../labs/C02-from-examples-to-rules/README.md) · 선수 장 [C01](C01-why-pbt.md)
+> Part I. 속성 기반 테스트 첫걸음 · 상태 `verified` · 실습 [`labs/C02-from-examples-to-rules`](../../labs/C02-from-examples-to-rules/README.md) · 선수 장 [C01](C01-why-pbt.md)
 
 ## 목적
 
@@ -49,6 +49,8 @@
 **C02-F1. Sample은 몇 번 반복하나요?**
 
 기본 100회입니다. iter 인자나 CsCheck_Iter 환경변수로 바꿉니다.
+
+<sub>확인 테스트: `CsCheckBook.C02.Facts.C02Facts.Sample_runs_one_hundred_iterations_by_default`</sub>
 <!-- /GENERATED -->
 
 <!-- GENERATED:exercises from ssot — 직접 수정 금지 -->
@@ -65,18 +67,21 @@
 FizzBuzz 예제 테스트를 속성으로 바꿉니다.
 
 - 목표: C02-O1
+- 스텁: `CsCheckBook.C02.Exercises.C02E1_FizzBuzzRulesExercise.FizzBuzz_follows_its_rules_for_all_inputs`
 
 ### C02-E2. 왕복 속성
 
 문자열 코덱의 왕복 속성을 작성합니다.
 
 - 목표: C02-O3
+- 스텁: `CsCheckBook.C02.Exercises.C02E2_CodecRoundTripExercise.Decode_after_encode_returns_the_original`
 
 ### C02-E3. 코덱 버그 찾기
 
 왕복 속성으로 코덱 버그의 반례를 찾습니다.
 
 - 목표: C02-O3, C02-O4
+- 스텁: `CsCheckBook.C02.Exercises.C02E3_CodecBugHuntExercise.Round_trip_finds_the_codec_bug`
 <!-- /GENERATED -->
 
 ## 정답 해설

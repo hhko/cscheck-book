@@ -22,7 +22,7 @@ suts:
     purpose: "문자열 이스케이프 인코딩·디코딩."
     variants:
       - { name: StringCodec, kind: correct }
-      - { name: StringCodecBug1, kind: bug, description: "이스케이프 문자 자체를 처리하지 않음" }
+      - { name: StringCodecBug1, kind: bug, description: "이스케이프 문자 자체를 처리하지 않음", caught_by: CsCheckBook.C02.Examples.RoundTripExamples.Round_trip_finds_the_unescaped_backslash }
   - id: "sut:fizzbuzz"
     chapter: C02
     type: FizzBuzz
