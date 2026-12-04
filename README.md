@@ -109,27 +109,3 @@ cscheck-book/
 | `Exercises/` | 과제 스텁(`[Explicit]`) |
 | `Solutions/` | 정답(스포일러 주의) |
 | `Specs/` | 명세(Part VI) |
-
-## 만드는 방식
-
-이 저장소는 **코드로 검증한 목차**를 먼저 확정하고 본문을 나중에 씁니다. 전체 계획은 [book/PLAN.md](book/PLAN.md)에 있습니다.
-
-| 단계 | 내용 |
-|---|---|
-| 1단계 | 기반 구축: SSOT, 도구, lab 뼈대, 실행 스크립트 |
-| 2단계 | 코드 우선 구현: 장마다 SUT·예제·Fact·과제·정답을 만들고 장 상태를 `verified`로 올립니다. |
-| 3단계 | MD 본문 작성: 장 본문을 쓰고 장 상태를 `written`으로 올립니다. |
-| 4단계 | 최종 검증: README 완성과 지표 요약 |
-
-장 상태(`planned → coded → verified → written`)는 게이트만 바꿉니다.
-
-### 기여 규칙 요약
-
-- **SSOT 우선**: 하나의 사실은 한 파일만 소유합니다. 지도는 [ssot/README.md](ssot/README.md)입니다. 변경 순서는 SSOT 수정 → `.\scripts\tool.ps1 ssot validate` → `.\scripts\tool.ps1 render` → 코드·본문 → `.\scripts\gate.ps1 -Turn`입니다.
-- **생성물은 직접 고치지 않습니다**: `GENERATED` 표식이 있는 블록과 파일(목차, lab README, `Common/`, `CsCheckBook.slnx`, `scripts/chapters.json` 등)은 `render`·`scaffold`가 만듭니다.
-- **C# 15 문법 강제**: 옛 문법은 빌드나 `tool csharp`가 오류로 막습니다. 규칙은 [ssot/STYLE-GUIDE.md](ssot/STYLE-GUIDE.md)에 있습니다.
-- **글쓰기**: 본문과 주석은 한국어 합니다체, 식별자는 영어로 씁니다. 용어는 [ssot/glossary.yaml](ssot/glossary.yaml)의 표기를 따릅니다.
-- **인코딩**: `*.ps1`은 UTF-8 BOM + CRLF, 그 밖의 파일은 UTF-8(BOM 없음) + LF입니다.
-- **판단 기록**: 판단이 필요한 변경은 [ssot/decisions.md](ssot/decisions.md)에 D-###으로 남깁니다.
-
-에이전트(Claude Code) 운영 규칙은 [CLAUDE.md](CLAUDE.md), 2~4단계 시작 방법은 [book/GOAL-PROMPTS.md](book/GOAL-PROMPTS.md)에 있습니다.
