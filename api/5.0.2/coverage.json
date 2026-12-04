@@ -133,13 +133,10 @@
       "missingClaims": []
     },
     "C12": {
-      "status": "planned",
+      "status": "coded",
       "claimed": 2,
-      "used": 0,
-      "missingClaims": [
-        "api:Check.Sample",
-        "api:Check.Seed"
-      ]
+      "used": 19,
+      "missingClaims": []
     },
     "C13": {
       "status": "planned",

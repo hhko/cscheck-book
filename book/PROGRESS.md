@@ -5,13 +5,13 @@
 
 <!-- GENERATED:status from ssot/curriculum.yaml + book/gate-log.jsonl — 직접 수정 금지 -->
 - 현재 단계: **2단계**
-- 장 상태: planned 23 · coded 0 · verified 12 · written 0 (전체 35)
-- 마지막 게이트: G-0043 turn  **PASS** (2026-12-04 23:25:17)
+- 장 상태: planned 22 · coded 0 · verified 13 · written 0 (전체 35)
+- 마지막 게이트: G-0045 turn  **PASS** (2026-12-04 23:30:18)
 <!-- /GENERATED -->
 
 ## 현재 초점
 
-- 2단계 진행 중. Part 0(C00) 완료(G-0011 장, G-0012 Part). Part I(C01~C04) 완료(G-0016·G-0020·G-0022·G-0024 장, G-0025 Part). Part II(C05~C11) 완료(G-0027·G-0029·G-0031·G-0033·G-0035·G-0037·G-0040 장, G-0042 Part). Part III: 다음은 C12.
+- 2단계 진행 중. Part 0(C00) 완료(G-0011 장, G-0012 Part). Part I(C01~C04) 완료(G-0016·G-0020·G-0022·G-0024 장, G-0025 Part). Part II(C05~C11) 완료(G-0027·G-0029·G-0031·G-0033·G-0035·G-0037·G-0040 장, G-0042 Part). Part III: C12 verified(G-0044), 다음은 C13.
 - 장을 시작할 때 curriculum 상태를 planned → coded로 손으로 바꿉니다(D-009). 게이트는 planned에서 verified로 건너뛰지 못합니다(G-0015).
 - verified 장에만 걸리는 validate 규칙(D 유형 mutants 목록 등)은 장 게이트가 승격 전에 검사하지 못합니다. 장 게이트 전에 exercises·qa 항목을 모두 채웁니다(G-0017).
 - Bash heredoc은 C# 문자열의 백슬래시 시퀀스를 바꿀 수 있습니다. 백슬래시가 있는 C# 파일은 Write 도구로 씁니다.
@@ -70,12 +70,14 @@
 
 ## 다음 할 일
 
-1. S2-P3 C12 축소의 원리: SUT·예제·Fact·과제·정답
-2. C13, Part III 게이트
+1. S2-P3 C13: SUT·예제·Fact·과제·정답
+2. Part III 게이트
 
 <!-- GENERATED:gates from book/gate-log.jsonl — 직접 수정 금지 -->
 | 게이트 | 수준 | 대상 | 결과 | 시각 | 커밋 | 상태 변경 |
 |---|---|---|---|---|---|---|
+| G-0045 | turn |  | PASS | 2026-12-04 23:30:18 | 7d35a85a54+ |  |
+| G-0044 | chapter | C12 | PASS | 2026-12-04 23:30:02 | 7d35a85a54+ | C12 coded→verified |
 | G-0043 | turn |  | PASS | 2026-12-04 23:25:17 | 193b5915f3+ |  |
 | G-0042 | part | P2 | PASS | 2026-12-04 23:24:51 | 193b5915f3+ |  |
 | G-0041 | turn |  | PASS | 2026-12-04 23:23:15 | c3379d889d+ |  |
@@ -84,21 +86,19 @@
 | G-0038 | turn |  | PASS | 2026-12-04 23:17:31 | a4f69b19e1+ |  |
 | G-0037 | chapter | C10 | PASS | 2026-12-04 23:17:05 | a4f69b19e1+ | C10 coded→verified |
 | G-0036 | turn |  | PASS | 2026-12-04 23:12:59 | 537ed94069+ |  |
-| G-0035 | chapter | C09 | PASS | 2026-12-04 23:12:39 | 537ed94069+ | C09 coded→verified |
-| G-0034 | turn |  | PASS | 2026-12-04 23:09:05 | beeb42e2e2+ |  |
 <!-- /GENERATED -->
 
 <!-- GENERATED:last-check from tool gate record — 직접 수정 금지 -->
-G-0043 turn  **PASS** (2026-12-04 23:25:17)
+G-0045 turn  **PASS** (2026-12-04 23:30:18)
 
 | 단계 | 결과 | 시간(초) |
 |---|---|---|
 | validate | PASS | 0.6 |
-| render | PASS | 1.6 |
-| scaffold | PASS | 1.5 |
-| csharp | PASS | 1.5 |
-| encoding | PASS | 0.4 |
-| terms | PASS | 0.8 |
+| render | PASS | 1.5 |
+| scaffold | PASS | 1.3 |
+| csharp | PASS | 1.2 |
+| encoding | PASS | 0.3 |
+| terms | PASS | 0.6 |
 | sources | PASS | 0.4 |
 | ledger | PASS | 1.2 |
 | reference | PASS | 0.2 |

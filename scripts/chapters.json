@@ -1219,7 +1219,7 @@
       "part": "P3",
       "title": "축소의 원리",
       "slug": "shrinking",
-      "status": "planned",
+      "status": "verified",
       "kind": "lab",
       "dir": "labs/C12-shrinking",
       "project": "labs/C12-shrinking/C12-shrinking.csproj",

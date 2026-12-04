@@ -3,9 +3,9 @@
 
 | 상태 | 장 수 |
 |---|---|
-| planned | 23 |
+| planned | 22 |
 | coded | 0 |
-| verified | 12 |
+| verified | 13 |
 | written | 0 |
 
 ## Part 0. 시작하기
@@ -47,7 +47,7 @@
 
 | 장 | 제목 | 목표 | 과제 | 상태 | 실습 |
 |---|---|---|---|---|---|
-| C12 | [축소의 원리](chapters/C12-shrinking.md) | 3 | 3 | planned | `labs/C12-shrinking` |
+| C12 | [축소의 원리](chapters/C12-shrinking.md) | 3 | 3 | verified | `labs/C12-shrinking` |
 | C13 | [실행 설정·CI·로깅](chapters/C13-settings-ci-logging.md) | 4 | 2 | planned | `labs/C13-settings-ci-logging` |
 
 ## Part IV. 상태가 있는 시스템

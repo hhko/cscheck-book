@@ -1,5 +1,5 @@
 {
-  "gate": "G-0043",
+  "gate": "G-0045",
   "tests": [
     {
       "fqn": "CsCheckBook.C00.Examples.FirstSampleExamples.Adding_zero_does_not_change_an_integer",
@@ -3832,6 +3832,229 @@
       "skip": false,
       "bodySha256": "8ebabff1f0140ae827a625ce97ff91d247e9cf93c4e1e28ee4514724dabc2d32",
       "namespace": "CsCheckBook.C11.Solutions",
+      "kind": "Solutions"
+    },
+    {
+      "fqn": "CsCheckBook.C12.Examples.ContinueShrinkExamples.Default_seed_comes_from_the_environment",
+      "file": "labs/C12-shrinking/Examples/ContinueShrinkExamples.cs",
+      "line": 28,
+      "project": "labs/C12-shrinking/C12-shrinking.csproj",
+      "chapter": "C12",
+      "properties": {
+        "Chapter": [
+          "C12"
+        ],
+        "Objective": [
+          "C12-O3"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "8f9059b3c5fb50fa9e9055564b775bf77d307f1e523a04f3c2fad81875947290",
+      "namespace": "CsCheckBook.C12.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C12.Examples.ContinueShrinkExamples.Seed_continues_shrinking_from_the_last_failure",
+      "file": "labs/C12-shrinking/Examples/ContinueShrinkExamples.cs",
+      "line": 11,
+      "project": "labs/C12-shrinking/C12-shrinking.csproj",
+      "chapter": "C12",
+      "properties": {
+        "Chapter": [
+          "C12"
+        ],
+        "Objective": [
+          "C12-O3"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "87830cbd104024b02af68b0cbc19a7c939e00754158c5bc2244554645a78ef5b",
+      "namespace": "CsCheckBook.C12.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C12.Examples.MonteCarloShrinkExamples.Shrinking_keeps_generating_and_shares_the_smallest_failure",
+      "file": "labs/C12-shrinking/Examples/MonteCarloShrinkExamples.cs",
+      "line": 13,
+      "project": "labs/C12-shrinking/C12-shrinking.csproj",
+      "chapter": "C12",
+      "properties": {
+        "Chapter": [
+          "C12"
+        ],
+        "Objective": [
+          "C12-O1"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "6a185f552c75af25b7cb8c0925089ef26e552784163098b6ee77939ed7ba5830",
+      "namespace": "CsCheckBook.C12.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C12.Examples.MonteCarloShrinkExamples.Single_thread_shrinks_to_the_same_minimum",
+      "file": "labs/C12-shrinking/Examples/MonteCarloShrinkExamples.cs",
+      "line": 29,
+      "project": "labs/C12-shrinking/C12-shrinking.csproj",
+      "chapter": "C12",
+      "properties": {
+        "Chapter": [
+          "C12"
+        ],
+        "Objective": [
+          "C12-O1"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "0a30131d9afdeb38d8a7cb7425781d5f6bbd85dcf0731a8cd6c037ce5bae0461",
+      "namespace": "CsCheckBook.C12.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C12.Examples.ShrinkStyleExamples.Monte_carlo_shrinks_where_axis_shrinking_gets_stuck",
+      "file": "labs/C12-shrinking/Examples/ShrinkStyleExamples.cs",
+      "line": 29,
+      "project": "labs/C12-shrinking/C12-shrinking.csproj",
+      "chapter": "C12",
+      "properties": {
+        "Chapter": [
+          "C12"
+        ],
+        "Objective": [
+          "C12-O2"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "6748fb9d4d9d1c7d0a00f31f0f0f90f5b27767d1f873bb38f9e334df5d05aab3",
+      "namespace": "CsCheckBook.C12.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C12.Exercises.C12Exercises.Continue_shrinking_with_the_seed",
+      "file": "labs/C12-shrinking/Exercises/C12Exercises.cs",
+      "line": 21,
+      "project": "labs/C12-shrinking/C12-shrinking.csproj",
+      "chapter": "C12",
+      "properties": {
+        "Exercise": [
+          "C12-E2"
+        ]
+      },
+      "categories": [],
+      "explicit": true,
+      "skip": false,
+      "bodySha256": "1eac5f42e3a494ba341d3a03037e06990ec07df162524a9f90ed643ac1a52c2a",
+      "namespace": "CsCheckBook.C12.Exercises",
+      "kind": "Exercises"
+    },
+    {
+      "fqn": "CsCheckBook.C12.Exercises.C12Exercises.Generator_shape_changes_the_minimum",
+      "file": "labs/C12-shrinking/Exercises/C12Exercises.cs",
+      "line": 31,
+      "project": "labs/C12-shrinking/C12-shrinking.csproj",
+      "chapter": "C12",
+      "properties": {
+        "Exercise": [
+          "C12-E3"
+        ]
+      },
+      "categories": [],
+      "explicit": true,
+      "skip": false,
+      "bodySha256": "2fd44c34c52a6b5cf69295d7a99fd49c96d61a3d192025d89fb33979a0198381",
+      "namespace": "CsCheckBook.C12.Exercises",
+      "kind": "Exercises"
+    },
+    {
+      "fqn": "CsCheckBook.C12.Exercises.C12Exercises.Shrinking_challenge_minimums",
+      "file": "labs/C12-shrinking/Exercises/C12Exercises.cs",
+      "line": 13,
+      "project": "labs/C12-shrinking/C12-shrinking.csproj",
+      "chapter": "C12",
+      "properties": {
+        "Exercise": [
+          "C12-E1"
+        ]
+      },
+      "categories": [],
+      "explicit": true,
+      "skip": false,
+      "bodySha256": "ffa3598fb3257d2bc5f007a41b6df62a6bafc23802eb4b485af8d6e46c40ad58",
+      "namespace": "CsCheckBook.C12.Exercises",
+      "kind": "Exercises"
+    },
+    {
+      "fqn": "CsCheckBook.C12.Solutions.C12Solutions.Continue_shrinking_with_the_seed",
+      "file": "labs/C12-shrinking/Solutions/C12Solutions.cs",
+      "line": 25,
+      "project": "labs/C12-shrinking/C12-shrinking.csproj",
+      "chapter": "C12",
+      "properties": {
+        "Exercise": [
+          "C12-E2"
+        ],
+        "Objective": [
+          "C12-O1",
+          "C12-O3"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "694a45b55acf2146f9554301c3f2461780418055a632c84261077aa7dbcb2380",
+      "namespace": "CsCheckBook.C12.Solutions",
+      "kind": "Solutions"
+    },
+    {
+      "fqn": "CsCheckBook.C12.Solutions.C12Solutions.Generator_shape_changes_the_minimum",
+      "file": "labs/C12-shrinking/Solutions/C12Solutions.cs",
+      "line": 39,
+      "project": "labs/C12-shrinking/C12-shrinking.csproj",
+      "chapter": "C12",
+      "properties": {
+        "Exercise": [
+          "C12-E3"
+        ],
+        "Objective": [
+          "C12-O2"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "84dba48f38d4bb7d5e8cfe2f4459ef42eb61b6b0fbd7103b705080d109686ee4",
+      "namespace": "CsCheckBook.C12.Solutions",
+      "kind": "Solutions"
+    },
+    {
+      "fqn": "CsCheckBook.C12.Solutions.C12Solutions.Shrinking_challenge_minimums",
+      "file": "labs/C12-shrinking/Solutions/C12Solutions.cs",
+      "line": 13,
+      "project": "labs/C12-shrinking/C12-shrinking.csproj",
+      "chapter": "C12",
+      "properties": {
+        "Exercise": [
+          "C12-E1"
+        ],
+        "Objective": [
+          "C12-O3"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "45a2d3204bff701b4855264855ce09d68b8f1d897686233fb2d179aab69c2605",
+      "namespace": "CsCheckBook.C12.Solutions",
       "kind": "Solutions"
     },
     {

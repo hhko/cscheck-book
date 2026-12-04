@@ -1,7 +1,7 @@
 <!-- GENERATED:head from ssot — 직접 수정 금지 -->
 # C12. 축소의 원리
 
-> Part III. 엔진 원리와 운영 · 상태 `planned` · 실습 [`labs/C12-shrinking`](../../labs/C12-shrinking/README.md) · 선수 장 [C11](C11-custom-generators.md)
+> Part III. 엔진 원리와 운영 · 상태 `verified` · 실습 [`labs/C12-shrinking`](../../labs/C12-shrinking/README.md) · 선수 장 [C11](C11-custom-generators.md)
 
 ## 목적
 
@@ -56,18 +56,21 @@ CsCheck는 축소기를 따로 두지 않고, 여러 스레드가 무작위로 �
 Shrinking Challenge 문제의 최소 반례를 단언합니다.
 
 - 목표: C12-O3
+- 스텁: `CsCheckBook.C12.Exercises.C12Exercises.Shrinking_challenge_minimums`
 
 ### C12-E2. 축소 이어가기
 
 시드로 축소를 이어 가 더 작은 반례를 얻습니다.
 
 - 목표: C12-O1, C12-O3
+- 스텁: `CsCheckBook.C12.Exercises.C12Exercises.Continue_shrinking_with_the_seed`
 
 ### C12-E3. 축소 방식 비교
 
 생성기 구성에 따라 축소 결과가 달라지는 것을 확인합니다.
 
 - 목표: C12-O2
+- 스텁: `CsCheckBook.C12.Exercises.C12Exercises.Generator_shape_changes_the_minimum`
 <!-- /GENERATED -->
 
 ## 정답 해설

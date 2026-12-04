@@ -383,7 +383,7 @@ chapters:
     terms: [t:integrated-shrinking, t:monte-carlo-search, t:arbitrary]
     sources: [src:shrinking-challenge, src:comparison-md]
     releases: []
-    status: planned
+    status: verified
   - id: C13
     part: P3
     slug: settings-ci-logging

@@ -357,6 +357,8 @@ exercises:
     summary: "Shrinking Challenge 문제의 최소 반례를 단언합니다."
     objectives: [C12-O3]
     sut: "sut:shrink-targets"
+    stub: CsCheckBook.C12.Exercises.C12Exercises.Shrinking_challenge_minimums
+    solution: CsCheckBook.C12.Solutions.C12Solutions.Shrinking_challenge_minimums
   - id: C12-E2
     chapter: C12
     type: A
@@ -365,6 +367,8 @@ exercises:
     summary: "시드로 축소를 이어 가 더 작은 반례를 얻습니다."
     objectives: [C12-O1, C12-O3]
     sut: "sut:shrink-targets"
+    stub: CsCheckBook.C12.Exercises.C12Exercises.Continue_shrinking_with_the_seed
+    solution: CsCheckBook.C12.Solutions.C12Solutions.Continue_shrinking_with_the_seed
   - id: C12-E3
     chapter: C12
     type: A
@@ -373,6 +377,8 @@ exercises:
     summary: "생성기 구성에 따라 축소 결과가 달라지는 것을 확인합니다."
     objectives: [C12-O2]
     sut: "sut:shrink-targets"
+    stub: CsCheckBook.C12.Exercises.C12Exercises.Generator_shape_changes_the_minimum
+    solution: CsCheckBook.C12.Solutions.C12Solutions.Generator_shape_changes_the_minimum
   - id: C13-E1
     chapter: C13
     type: A
