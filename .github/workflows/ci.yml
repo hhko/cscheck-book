@@ -1,0 +1,88 @@
+# CI: SSOT·생성물 검사 → 전체 빌드(Release) → 테스트
+# 로컬의 scripts\*.ps1을 그대로 호출합니다. 게이트(gate.ps1)는 gate-log에 기록하므로 CI에서는 돌리지 않습니다.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  DOTNET_NOLOGO: true
+  DOTNET_CLI_TELEMETRY_OPTOUT: true
+  DOTNET_SKIP_FIRST_TIME_EXPERIENCE: true
+  # reference/CsCheck-master의 upstream 커밋. git에 올리지 않은 원본을 CI에서 같은 내용으로 받습니다.
+  CSCHECK_COMMIT: d32f57134bf24ad86cee1bdc13262def8de62764
+
+jobs:
+  build-test:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: pwsh
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: .NET SDK (global.json)
+        uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+
+      - name: NuGet 캐시
+        uses: actions/cache@v6
+        with:
+          path: ~/.nuget/packages
+          key: nuget-${{ runner.os }}-${{ hashFiles('global.json', 'Directory.Packages.props', '**/*.csproj') }}
+          restore-keys: nuget-${{ runner.os }}-
+
+      - name: upstream 원본 받기 (reference/CsCheck-master)
+        run: |
+          $zip = Join-Path $env:RUNNER_TEMP 'cscheck.zip'
+          $out = Join-Path $env:RUNNER_TEMP 'cscheck'
+          Invoke-WebRequest "https://codeload.github.com/AnthonyLloyd/CsCheck/zip/$env:CSCHECK_COMMIT" -OutFile $zip
+          Expand-Archive $zip -DestinationPath $out
+          New-Item -ItemType Directory -Force reference | Out-Null
+          Move-Item (Join-Path $out "CsCheck-$env:CSCHECK_COMMIT") reference/CsCheck-master
+          Get-ChildItem reference/CsCheck-master | Select-Object -ExpandProperty Name
+
+      # tool check --summary와 같은 검사입니다. reference 해시 검사만 뺍니다:
+      # 로컬 원본이 바뀌지 않았는지 지키는 검사인데, CI는 원본을 매번 새로 받고 zip 바이트도 재현할 수 없습니다.
+      # 인용 출처의 내용 해시는 ssot validate와 sources drift가 위 커밋으로 검사합니다.
+      - name: SSOT·생성물 검사
+        run: |
+          $checks = @(
+            @('ssot', 'validate'), @('scaffold', '--verify'), @('render', '--verify'), @('terms'),
+            @('sources', 'drift'), @('ledger'), @('gates'), @('progress'), @('rules'),
+            @('csharp'), @('encoding'), @('coverage', '--planned', '--check')
+          )
+          $failed = @()
+          foreach ($c in $checks) {
+            & ./scripts/tool.ps1 @c
+            if ($LASTEXITCODE -ne 0) { $failed += ($c -join ' ') }
+          }
+          if ($failed.Count -gt 0) { Write-Error ("실패한 검사: " + ($failed -join ', ')); exit 1 }
+
+      - name: 빌드 (Release)
+        run: ./scripts/build.ps1
+
+      - name: 테스트 (과제 스텁·Slow 제외)
+        run: ./scripts/test.ps1 -NoBuild -ResultsDir TestResults/ci
+
+      - name: 테스트 결과 올리기
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: test-results
+          path: TestResults/ci
+          if-no-files-found: ignore
