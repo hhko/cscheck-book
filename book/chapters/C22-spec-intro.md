@@ -1,7 +1,7 @@
 <!-- GENERATED:head from ssot — 직접 수정 금지 -->
 # C22. Spec 입문
 
-> Part 6. 명세(Spec) 테스트, 상태 `coded`, 실습 [`labs/C22-spec-intro`](../../labs/C22-spec-intro/README.md), 선수 장 [C21](C21-bigo-and-causal.md)
+> Part 6. 명세(Spec) 테스트, 상태 `verified`, 실습 [`labs/C22-spec-intro`](../../labs/C22-spec-intro/README.md), 선수 장 [C21](C21-bigo-and-causal.md)
 
 ## 목적
 
@@ -65,12 +65,14 @@ Boundary로 탐색 경계를 정하거나 Check.Sample로 표본 탐색을 합�
 신호등 상태 기계를 명세로 옮겨 증명합니다.
 
 - 목표: C22-O1, C22-O2, C22-O3
+- 스텁: `CsCheckBook.C22.Exercises.C22Exercises.Traffic_light_spec`
 
 ### C22-E2. 주문 상태 명세
 
 주문 상태 기계의 상태, 전이 수를 고정합니다.
 
 - 목표: C22-O1, C22-O3, C22-O4
+- 스텁: `CsCheckBook.C22.Exercises.C22Exercises.Order_state_spec`
 <!-- /GENERATED -->
 
 ## 정답 해설

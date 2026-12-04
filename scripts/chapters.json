@@ -2109,7 +2109,7 @@
       "part": "P6",
       "title": "Spec 입문",
       "slug": "spec-intro",
-      "status": "coded",
+      "status": "verified",
       "kind": "lab",
       "dir": "labs/C22-spec-intro",
       "project": "labs/C22-spec-intro/C22-spec-intro.csproj",

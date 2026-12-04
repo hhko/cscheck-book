@@ -628,7 +628,7 @@ chapters:
     terms: [t:specification, t:state-machine, t:requirement, t:model-checking, t:exhaustive-search, t:state-space, t:deadlock, t:terminal-state]
     sources: [src:specintro-exhaustive, src:specintro-mermaid, src:spec-md]
     releases: ["rel:5.0.0#3", "rel:5.0.0#45"]
-    status: coded
+    status: verified
   - id: C23
     part: P6
     slug: spec-requirements

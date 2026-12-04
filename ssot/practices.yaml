@@ -106,6 +106,7 @@ practices:
     why: "명세가 조용히 작아지거나 커지는 것을 잡습니다."
     sources: [src:specintro-exhaustive]
     terms: [t:state-space]
+    demos: [CsCheckBook.C22.Specs.OrderSpecTests.Pin_the_size_of_the_space, CsCheckBook.C22.Specs.OrderSpecTests.Report_says_when_nothing_is_proved]
   - id: BP-013
     area: "Spec"
     chapter: C24

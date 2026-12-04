@@ -621,6 +621,8 @@ exercises:
     title: "신호등 명세"
     summary: "신호등 상태 기계를 명세로 옮겨 증명합니다."
     objectives: [C22-O1, C22-O2, C22-O3]
+    stub: CsCheckBook.C22.Exercises.C22Exercises.Traffic_light_spec
+    solution: CsCheckBook.C22.Solutions.C22Solutions.Traffic_light_spec
   - id: C22-E2
     chapter: C22
     type: E
@@ -629,6 +631,8 @@ exercises:
     summary: "주문 상태 기계의 상태, 전이 수를 고정합니다."
     objectives: [C22-O1, C22-O3, C22-O4]
     sut: "sut:order-lifecycle-mini"
+    stub: CsCheckBook.C22.Exercises.C22Exercises.Order_state_spec
+    solution: CsCheckBook.C22.Solutions.C22Solutions.Order_state_spec
   - id: C23-E1
     chapter: C23
     type: E
