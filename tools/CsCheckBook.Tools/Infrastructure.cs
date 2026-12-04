@@ -16,7 +16,7 @@ internal sealed class Args
     [
         with(StringComparer.Ordinal),
         "version", "from", "to", "chapter", "part", "stage", "level", "results", "promote", "project",
-        "out", "tfm", "config", "kind", "id", "files", "log", "target", "configuration",
+        "out", "tfm", "config", "kind", "id", "files", "log", "target", "configuration", "trx", "min",
     ];
 
     readonly Dictionary<string, string?> _options = [with(StringComparer.Ordinal)];

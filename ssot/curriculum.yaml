@@ -77,7 +77,7 @@ chapters:
     terms: [t:lab, t:ssot, t:test-filter, t:explicit-test, t:attribute-csharp, t:test-output]
     sources: [src:tunitx-writeline, src:agents-md]
     releases: ["rel:5.0.0#1", "rel:5.0.0#37"]
-    status: coded
+    status: verified
   - id: C01
     part: P1
     slug: why-pbt

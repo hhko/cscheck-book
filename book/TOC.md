@@ -4,8 +4,8 @@
 | 상태 | 장 수 |
 |---|---|
 | planned | 34 |
-| coded | 1 |
-| verified | 0 |
+| coded | 0 |
+| verified | 1 |
 | written | 0 |
 
 ## Part 0. 시작하기
@@ -14,7 +14,7 @@
 
 | 장 | 제목 | 목표 | 과제 | 상태 | 실습 |
 |---|---|---|---|---|---|
-| C00 | [교재 안내와 실습 환경](chapters/C00-setup.md) | 4 | 1 | coded | `labs/C00-setup` |
+| C00 | [교재 안내와 실습 환경](chapters/C00-setup.md) | 4 | 1 | verified | `labs/C00-setup` |
 
 ## Part I. 속성 기반 테스트 첫걸음
 

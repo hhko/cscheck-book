@@ -4,9 +4,9 @@
   "inScope": 273,
   "excluded": 185,
   "planned": 273,
-  "used": 0,
+  "used": 3,
   "plannedPercent": 100,
-  "usedPercent": 0,
+  "usedPercent": 1.098901098901099,
   "byCategory": {
     "causal": {
       "inScope": 16,
@@ -16,7 +16,7 @@
     "check": {
       "inScope": 37,
       "planned": 37,
-      "used": 0
+      "used": 1
     },
     "engine": {
       "inScope": 17,
@@ -31,7 +31,7 @@
     "generators": {
       "inScope": 107,
       "planned": 107,
-      "used": 0
+      "used": 2
     },
     "logging": {
       "inScope": 2,
@@ -61,14 +61,10 @@
   },
   "byChapter": {
     "C00": {
-      "status": "coded",
+      "status": "verified",
       "claimed": 3,
-      "used": 0,
-      "missingClaims": [
-        "api:Check.Sample",
-        "api:Gen.Int",
-        "api:GenInt.this[]"
-      ]
+      "used": 8,
+      "missingClaims": []
     },
     "C01": {
       "status": "planned",
@@ -672,7 +668,6 @@
     "api:Check.Mermaid",
     "api:Check.Print",
     "api:Check.Replay",
-    "api:Check.Sample",
     "api:Check.SampleAsync",
     "api:Check.SampleFaults",
     "api:Check.SampleMetamorphic",
@@ -715,7 +710,6 @@
     "api:Gen.Float",
     "api:Gen.Frequency",
     "api:Gen.Guid",
-    "api:Gen.Int",
     "api:Gen.Int128",
     "api:Gen.Long",
     "api:Gen.Null",
@@ -781,7 +775,6 @@
     "api:GenInt.NonNegative",
     "api:GenInt.Positive",
     "api:GenInt.Uniform",
-    "api:GenInt.this[]",
     "api:GenInt128.Uniform",
     "api:GenInt128.this[]",
     "api:GenList<T>.Nonempty",
@@ -903,5 +896,12 @@
     "api:UnionFields<T>.Case",
     "api:UnionFields<T>.op_Implicit"
   ],
-  "usedFamilies": []
+  "usedFamilies": [
+    "api:Check.Sample",
+    "api:Gen",
+    "api:Gen.Int",
+    "api:GenInt.this[]",
+    "api:Check",
+    "api:GenInt"
+  ]
 }

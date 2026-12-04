@@ -109,7 +109,7 @@
       "part": "P0",
       "title": "교재 안내와 실습 환경",
       "slug": "setup",
-      "status": "coded",
+      "status": "verified",
       "kind": "lab",
       "dir": "labs/C00-setup",
       "project": "labs/C00-setup/C00-setup.csproj",

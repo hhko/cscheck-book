@@ -1,5 +1,5 @@
 {
-  "gate": "G-0009",
+  "gate": "G-0013",
   "tests": [
     {
       "fqn": "CsCheckBook.C00.Examples.FirstSampleExamples.Adding_zero_does_not_change_an_integer",
@@ -60,6 +60,72 @@
       "bodySha256": "7a444aae8e4bf252e6adcd303ac2ecfb9ff42ebd1c0041ab8ae53b16bcbbaf0e",
       "namespace": "CsCheckBook.C00.Exercises",
       "kind": "Exercises"
+    },
+    {
+      "fqn": "CsCheckBook.C00.Facts.C00Facts.Every_test_links_to_an_ssot_id",
+      "file": "labs/C00-setup/Facts/C00Facts.cs",
+      "line": 38,
+      "project": "labs/C00-setup/C00-setup.csproj",
+      "chapter": "C00",
+      "properties": {
+        "Chapter": [
+          "C00"
+        ],
+        "Objective": [
+          "C00-O4"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "0b495639c8b9ed304a90491effb404c5dd719ee1d7a8ec0bc75e5701a6189f5a",
+      "namespace": "CsCheckBook.C00.Facts",
+      "kind": "Facts"
+    },
+    {
+      "fqn": "CsCheckBook.C00.Facts.C00Facts.Exercise_stubs_are_explicit_and_share_names_with_solutions",
+      "file": "labs/C00-setup/Facts/C00Facts.cs",
+      "line": 21,
+      "project": "labs/C00-setup/C00-setup.csproj",
+      "chapter": "C00",
+      "properties": {
+        "Chapter": [
+          "C00"
+        ],
+        "Objective": [
+          "C00-O3"
+        ],
+        "Qa": [
+          "C00-F2"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "891fdd73b4fe3ab39ff77a70d32922df320c4b4e44a8c2d758d969966852a80d",
+      "namespace": "CsCheckBook.C00.Facts",
+      "kind": "Facts"
+    },
+    {
+      "fqn": "CsCheckBook.C00.Facts.C00Facts.Lab_is_built_with_the_jit_optimizer_enabled",
+      "file": "labs/C00-setup/Facts/C00Facts.cs",
+      "line": 51,
+      "project": "labs/C00-setup/C00-setup.csproj",
+      "chapter": "C00",
+      "properties": {
+        "Chapter": [
+          "C00"
+        ],
+        "Objective": [
+          "C00-O2"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "9cae9fd3559a5b125a048059bcd5cc48bc692d2b2e7f75f1a4f9d2971e7c8590",
+      "namespace": "CsCheckBook.C00.Facts",
+      "kind": "Facts"
     },
     {
       "fqn": "CsCheckBook.C00.Solutions.C00E1_FirstPropertySolution.Adding_zero_is_identity",

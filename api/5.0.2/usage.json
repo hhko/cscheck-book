@@ -1,0 +1,18 @@
+{
+  "version": "5.0.2",
+  "chapters": {
+    "C00": {
+      "projects": [
+        "labs/C00-setup"
+      ],
+      "families": {
+        "api:Check.Sample": 3,
+        "api:Check.iter": 1,
+        "api:Check.writeLine": 1,
+        "api:Gen": 3,
+        "api:Gen.Int": 3,
+        "api:GenInt.this[]": 1
+      }
+    }
+  }
+}

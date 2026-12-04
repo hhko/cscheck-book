@@ -119,3 +119,10 @@
 - 맥락: Windows PowerShell 5.1은 BOM 없는 UTF-8 스크립트를 ANSI(CP949)로 읽어 한글이 깨집니다. Git(.gitattributes)은 줄 끝만 바꾸고 BOM은 바이트 그대로 저장하므로, BOM이 지워지거나 다른 파일에 붙는 실수를 Git 설정만으로는 막을 수 없습니다.
 - 결정: `*.ps1`은 UTF-8 BOM + CRLF, 그 밖의 텍스트는 UTF-8(BOM 없음) + LF입니다. 세 겹으로 강제합니다. (1) `.gitattributes`: `* text=auto eol=lf`, `*.ps1 text eol=crlf`로 줄 끝을 저장소에서 고정합니다. (2) `.editorconfig`: `charset = utf-8-bom`(ps1)·`utf-8`과 `end_of_line`으로 편집기 저장 형식을 맞춥니다. (3) `tool encoding`: BOM 유무를 검사하고 턴 게이트와 `check`에 포함합니다.
 - 결과: selftest에 "ps1 BOM 제거" 시나리오를 둡니다.
+
+## D-019 도구 인자 해석 수정(--trx, --min)
+
+- 날짜: 2026-12-04
+- 맥락: `Args`가 값을 받는 옵션 목록에 `trx`와 `min`이 없어 `contract Cnn --trx <폴더>`와 `status --min verified`의 값이 버려졌습니다. `ssot/gates.yaml`의 장 게이트(contract)와 2단계 게이트(status)가 이 형식을 쓰므로, 두 게이트는 검사 내용과 무관하게 실패할 상태였습니다. 1단계 selftest는 이 두 단계를 거치지 않아 드러나지 않았습니다.
+- 결정: `tools/CsCheckBook.Tools/Infrastructure.cs`의 값 옵션 목록에 `trx`, `min`을 더합니다. 검사 기준은 바꾸지 않습니다(게이트 정의 해시 불변). `tools/CsCheckBook.Tools.Tests/ArgsTests.cs`에 회귀 테스트를 둡니다.
+- 결과: 도구가 `a.Get("…")`으로 읽는 옵션은 모두 값 옵션 목록에 있습니다.

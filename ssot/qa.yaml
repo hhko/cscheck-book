@@ -14,7 +14,8 @@ items:
     topic: "실행 환경"
     question: "과제 테스트가 기본 실행에서 빠지는 이유는 무엇인가요?"
     answer: "과제 스텁은 [Explicit]이라 필터로 직접 고를 때만 실행됩니다. 구현 전에는 실패하는 것이 정상이기 때문입니다."
-    claim: false
+    claim: true
+    backed_by: CsCheckBook.C00.Facts.C00Facts.Exercise_stubs_are_explicit_and_share_names_with_solutions
   - id: C01-F1
     chapter: C01
     kind: faq

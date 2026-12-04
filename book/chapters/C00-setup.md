@@ -1,7 +1,7 @@
 <!-- GENERATED:head from ssot — 직접 수정 금지 -->
 # C00. 교재 안내와 실습 환경
 
-> Part 0. 시작하기 · 상태 `coded` · 실습 [`labs/C00-setup`](../../labs/C00-setup/README.md)
+> Part 0. 시작하기 · 상태 `verified` · 실습 [`labs/C00-setup`](../../labs/C00-setup/README.md)
 
 ## 목적
 
@@ -52,6 +52,8 @@
 **C00-F2. 과제 테스트가 기본 실행에서 빠지는 이유는 무엇인가요?**
 
 과제 스텁은 [Explicit]이라 필터로 직접 고를 때만 실행됩니다. 구현 전에는 실패하는 것이 정상이기 때문입니다.
+
+<sub>확인 테스트: `CsCheckBook.C00.Facts.C00Facts.Exercise_stubs_are_explicit_and_share_names_with_solutions`</sub>
 <!-- /GENERATED -->
 
 <!-- GENERATED:exercises from ssot — 직접 수정 금지 -->
