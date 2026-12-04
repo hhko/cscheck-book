@@ -337,12 +337,12 @@
       "families": {
         "api:Check": 10,
         "api:Check.ChiSquared": 8,
-        "api:Check.Print": 2,
-        "api:Check.Sample": 11,
-        "api:Check.Single": 4,
         "api:Check.classify": 3,
         "api:Check.iter": 8,
         "api:Check.print": 1,
+        "api:Check.Print": 2,
+        "api:Check.Sample": 11,
+        "api:Check.Single": 4,
         "api:Check.writeLine": 3,
         "api:CsCheckException": 5,
         "api:Gen": 15,
@@ -359,6 +359,49 @@
         "api:GenFloat.this[]": 1,
         "api:GenInt.this[]": 8,
         "api:GenString.this[]": 1
+      }
+    },
+    "C11": {
+      "projects": [
+        "labs/C11-custom-generators"
+      ],
+      "families": {
+        "api:Check.Sample": 12,
+        "api:Check.Single": 1,
+        "api:Check.iter": 1,
+        "api:CsCheckException": 1,
+        "api:Gen": 7,
+        "api:Gen.Int": 3,
+        "api:Gen.Seed": 3,
+        "api:Gen.Select": 3,
+        "api:Gen<T>": 4,
+        "api:Gen<T>.Generate": 1,
+        "api:GenArray<T>.this[]": 1,
+        "api:GenExtensions.Array": 1,
+        "api:GenInt.this[]": 3,
+        "api:IGen<T>": 1,
+        "api:IGen<T>.Generate": 1,
+        "api:PCG": 29,
+        "api:PCG..ctor": 2,
+        "api:PCG.Next": 21,
+        "api:PCG.Next128": 3,
+        "api:PCG.Next64": 5,
+        "api:PCG.Parse": 14,
+        "api:PCG.Seed": 1,
+        "api:PCG.State": 3,
+        "api:PCG.Stream": 3,
+        "api:PCG.ThreadPCG": 3,
+        "api:PCG.ToString": 6,
+        "api:PCG.seed": 1,
+        "api:PCG.stream": 1,
+        "api:Size": 55,
+        "api:Size..ctor": 32,
+        "api:Size.Add": 5,
+        "api:Size.Append": 5,
+        "api:Size.Below": 2,
+        "api:Size.I": 7,
+        "api:Size.IsLessThan": 8,
+        "api:Size.Next": 2
       }
     }
   }

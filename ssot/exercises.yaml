@@ -327,6 +327,8 @@ exercises:
     summary: "Gen<T>를 상속해 SemVer 생성기를 구현합니다."
     objectives: [C11-O1, C11-O3]
     sut: "sut:semver"
+    stub: CsCheckBook.C11.Exercises.C11Exercises.Custom_semver_generator
+    solution: CsCheckBook.C11.Solutions.C11Solutions.Custom_semver_generator
   - id: C11-E2
     chapter: C11
     type: A
@@ -334,6 +336,8 @@ exercises:
     title: "PCG 다루기"
     summary: "PCG로 결정적인 값을 뽑고 시드를 왕복합니다."
     objectives: [C11-O2, C11-O4]
+    stub: CsCheckBook.C11.Exercises.C11Exercises.Pcg_replays_from_its_seed
+    solution: CsCheckBook.C11.Solutions.C11Solutions.Pcg_replays_from_its_seed
   - id: C11-E3
     chapter: C11
     type: D
@@ -342,6 +346,9 @@ exercises:
     summary: "사용자 정의 생성기로 SemVer 뮤턴트를 잡습니다."
     objectives: [C11-O1]
     sut: "sut:semver"
+    stub: CsCheckBook.C11.Exercises.C11Exercises.Properties_kill_all_semver_mutants
+    solution: CsCheckBook.C11.Solutions.C11Solutions.Properties_kill_all_semver_mutants
+    mutants: ["릴리스가 프리릴리스보다 작음", "숫자 식별자를 문자열로 비교", "짧은 프리릴리스가 더 큼", "숫자 식별자가 문자 식별자보다 큼"]
   - id: C12-E1
     chapter: C12
     type: A

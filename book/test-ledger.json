@@ -1,5 +1,5 @@
 {
-  "gate": "G-0038",
+  "gate": "G-0041",
   "tests": [
     {
       "fqn": "CsCheckBook.C00.Examples.FirstSampleExamples.Adding_zero_does_not_change_an_integer",
@@ -3503,6 +3503,335 @@
       "skip": false,
       "bodySha256": "5859614dc076c27146972cef5d3f838d65d4c8d71f144e18083a0a17d4d7121f",
       "namespace": "CsCheckBook.C10.Solutions",
+      "kind": "Solutions"
+    },
+    {
+      "fqn": "CsCheckBook.C11.Examples.CustomGeneratorExamples.Custom_generator_works_with_every_combinator",
+      "file": "labs/C11-custom-generators/Examples/CustomGeneratorExamples.cs",
+      "line": 11,
+      "project": "labs/C11-custom-generators/C11-custom-generators.csproj",
+      "chapter": "C11",
+      "properties": {
+        "Chapter": [
+          "C11"
+        ],
+        "Objective": [
+          "C11-O1"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "1a97a115f13f542115ab956b1836d019fe557977a211ac4ceec6c36b306b4f8a",
+      "namespace": "CsCheckBook.C11.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C11.Examples.CustomGeneratorExamples.Generate_returns_a_value_and_its_size",
+      "file": "labs/C11-custom-generators/Examples/CustomGeneratorExamples.cs",
+      "line": 23,
+      "project": "labs/C11-custom-generators/C11-custom-generators.csproj",
+      "chapter": "C11",
+      "properties": {
+        "Chapter": [
+          "C11"
+        ],
+        "Objective": [
+          "C11-O1"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "6b4391ccb0da2f3a695c72848550e32b931942a16c507df8bf88ffc5ace8bbcd",
+      "namespace": "CsCheckBook.C11.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C11.Examples.CustomGeneratorExamples.Shrinking_reaches_the_simplest_failing_version",
+      "file": "labs/C11-custom-generators/Examples/CustomGeneratorExamples.cs",
+      "line": 37,
+      "project": "labs/C11-custom-generators/C11-custom-generators.csproj",
+      "chapter": "C11",
+      "properties": {
+        "Chapter": [
+          "C11"
+        ],
+        "Objective": [
+          "C11-O1"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "3380d5379fae80344fd9f5c94cb835b329a0db909c97010351672dd7f3eb935f",
+      "namespace": "CsCheckBook.C11.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C11.Examples.DeterminismExamples.Outside_randomness_breaks_replay",
+      "file": "labs/C11-custom-generators/Examples/DeterminismExamples.cs",
+      "line": 32,
+      "project": "labs/C11-custom-generators/C11-custom-generators.csproj",
+      "chapter": "C11",
+      "properties": {
+        "Chapter": [
+          "C11"
+        ],
+        "Objective": [
+          "C11-O4"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "e7c08b00ae2b2f76dfae0c47bfe1872496360c26cda2151984d89809716a3e06",
+      "namespace": "CsCheckBook.C11.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C11.Examples.DeterminismExamples.Same_seed_gives_the_same_value",
+      "file": "labs/C11-custom-generators/Examples/DeterminismExamples.cs",
+      "line": 21,
+      "project": "labs/C11-custom-generators/C11-custom-generators.csproj",
+      "chapter": "C11",
+      "properties": {
+        "Chapter": [
+          "C11"
+        ],
+        "Objective": [
+          "C11-O4"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "7e9109dc1d7dd682732ed4bd48fefc82865bc576b369a8685657ce158a88a938",
+      "namespace": "CsCheckBook.C11.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C11.Examples.DeterminismExamples.Version_order_is_consistent",
+      "file": "labs/C11-custom-generators/Examples/DeterminismExamples.cs",
+      "line": 42,
+      "project": "labs/C11-custom-generators/C11-custom-generators.csproj",
+      "chapter": "C11",
+      "properties": {
+        "Chapter": [
+          "C11"
+        ],
+        "Objective": [
+          "C11-O4"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "2c78393ba3885ff32f9d1a710dc4deeb5f3c419ef7a7234b16956ababe968b14",
+      "namespace": "CsCheckBook.C11.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C11.Examples.PcgExamples.Earlier_state_can_be_printed_for_replay",
+      "file": "labs/C11-custom-generators/Examples/PcgExamples.cs",
+      "line": 30,
+      "project": "labs/C11-custom-generators/C11-custom-generators.csproj",
+      "chapter": "C11",
+      "properties": {
+        "Chapter": [
+          "C11"
+        ],
+        "Objective": [
+          "C11-O2"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "6303101c11b9421cbea107800b35069288cb394214469a1541b2e07d4e29da63",
+      "namespace": "CsCheckBook.C11.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C11.Examples.PcgExamples.Pcg_state_round_trips_through_its_seed_string",
+      "file": "labs/C11-custom-generators/Examples/PcgExamples.cs",
+      "line": 9,
+      "project": "labs/C11-custom-generators/C11-custom-generators.csproj",
+      "chapter": "C11",
+      "properties": {
+        "Chapter": [
+          "C11"
+        ],
+        "Objective": [
+          "C11-O2"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "b44517e236258ff2032c131e7f0bc09c7b36e8165c7163c40798689882bd440a",
+      "namespace": "CsCheckBook.C11.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C11.Examples.SizeExamples.Generate_stops_early_when_already_larger_than_min",
+      "file": "labs/C11-custom-generators/Examples/SizeExamples.cs",
+      "line": 35,
+      "project": "labs/C11-custom-generators/C11-custom-generators.csproj",
+      "chapter": "C11",
+      "properties": {
+        "Chapter": [
+          "C11"
+        ],
+        "Objective": [
+          "C11-O3"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "ab403eacac11a25b6306f4e49296d89fdf313c61e5d82350bb9d620b5da4505f",
+      "namespace": "CsCheckBook.C11.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C11.Examples.SizeExamples.Size_compares_level_by_level",
+      "file": "labs/C11-custom-generators/Examples/SizeExamples.cs",
+      "line": 9,
+      "project": "labs/C11-custom-generators/C11-custom-generators.csproj",
+      "chapter": "C11",
+      "properties": {
+        "Chapter": [
+          "C11"
+        ],
+        "Objective": [
+          "C11-O3"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "cdda9e76b96f7d499b245bb69024b25aee54f698cdbc199392d7473e71c7d0b5",
+      "namespace": "CsCheckBook.C11.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C11.Exercises.C11Exercises.Custom_semver_generator",
+      "file": "labs/C11-custom-generators/Exercises/C11Exercises.cs",
+      "line": 13,
+      "project": "labs/C11-custom-generators/C11-custom-generators.csproj",
+      "chapter": "C11",
+      "properties": {
+        "Exercise": [
+          "C11-E1"
+        ]
+      },
+      "categories": [],
+      "explicit": true,
+      "skip": false,
+      "bodySha256": "f26611b415a64ce5e18d7ec2a4d92185e6d9953a59d3d0136d92ab80ebd2f40f",
+      "namespace": "CsCheckBook.C11.Exercises",
+      "kind": "Exercises"
+    },
+    {
+      "fqn": "CsCheckBook.C11.Exercises.C11Exercises.Pcg_replays_from_its_seed",
+      "file": "labs/C11-custom-generators/Exercises/C11Exercises.cs",
+      "line": 21,
+      "project": "labs/C11-custom-generators/C11-custom-generators.csproj",
+      "chapter": "C11",
+      "properties": {
+        "Exercise": [
+          "C11-E2"
+        ]
+      },
+      "categories": [],
+      "explicit": true,
+      "skip": false,
+      "bodySha256": "9056605c7ccdb82a212eb5738bbf1423e99828f6348985b617dc4d689a24e885",
+      "namespace": "CsCheckBook.C11.Exercises",
+      "kind": "Exercises"
+    },
+    {
+      "fqn": "CsCheckBook.C11.Exercises.C11Exercises.Properties_kill_all_semver_mutants",
+      "file": "labs/C11-custom-generators/Exercises/C11Exercises.cs",
+      "line": 28,
+      "project": "labs/C11-custom-generators/C11-custom-generators.csproj",
+      "chapter": "C11",
+      "properties": {
+        "Exercise": [
+          "C11-E3"
+        ]
+      },
+      "categories": [],
+      "explicit": true,
+      "skip": false,
+      "bodySha256": "79fb107f11c63e7d0808a8200f9786fbeafed5015611ea47f0cf993beaa82eb5",
+      "namespace": "CsCheckBook.C11.Exercises",
+      "kind": "Exercises"
+    },
+    {
+      "fqn": "CsCheckBook.C11.Solutions.C11Solutions.Custom_semver_generator",
+      "file": "labs/C11-custom-generators/Solutions/C11Solutions.cs",
+      "line": 37,
+      "project": "labs/C11-custom-generators/C11-custom-generators.csproj",
+      "chapter": "C11",
+      "properties": {
+        "Exercise": [
+          "C11-E1"
+        ],
+        "Objective": [
+          "C11-O1",
+          "C11-O3"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "7e33ec3361dfeb1b6c852b5152507ca0ea7170f0b93fecf1ee366f11f8e597d8",
+      "namespace": "CsCheckBook.C11.Solutions",
+      "kind": "Solutions"
+    },
+    {
+      "fqn": "CsCheckBook.C11.Solutions.C11Solutions.Pcg_replays_from_its_seed",
+      "file": "labs/C11-custom-generators/Solutions/C11Solutions.cs",
+      "line": 43,
+      "project": "labs/C11-custom-generators/C11-custom-generators.csproj",
+      "chapter": "C11",
+      "properties": {
+        "Exercise": [
+          "C11-E2"
+        ],
+        "Objective": [
+          "C11-O2",
+          "C11-O4"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "197bb4fd880cdc87bfb892ca9c97cf953a973d9c1ab54072db7424226ba73c9c",
+      "namespace": "CsCheckBook.C11.Solutions",
+      "kind": "Solutions"
+    },
+    {
+      "fqn": "CsCheckBook.C11.Solutions.C11Solutions.Properties_kill_all_semver_mutants",
+      "file": "labs/C11-custom-generators/Solutions/C11Solutions.cs",
+      "line": 61,
+      "project": "labs/C11-custom-generators/C11-custom-generators.csproj",
+      "chapter": "C11",
+      "properties": {
+        "Exercise": [
+          "C11-E3"
+        ],
+        "Objective": [
+          "C11-O1"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "8ebabff1f0140ae827a625ce97ff91d247e9cf93c4e1e28ee4514724dabc2d32",
+      "namespace": "CsCheckBook.C11.Solutions",
       "kind": "Solutions"
     },
     {

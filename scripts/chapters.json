@@ -1124,7 +1124,7 @@
       "part": "P2",
       "title": "사용자 정의 생성기",
       "slug": "custom-generators",
-      "status": "planned",
+      "status": "verified",
       "kind": "lab",
       "dir": "labs/C11-custom-generators",
       "project": "labs/C11-custom-generators/C11-custom-generators.csproj",

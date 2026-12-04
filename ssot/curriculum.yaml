@@ -340,7 +340,7 @@ chapters:
     slug: custom-generators
     title: "사용자 정의 생성기"
     project: labs/C11-custom-generators
-    helpers: []
+    helpers: [MutantAssert]
     purpose: "Gen<T>를 직접 구현하는 규약과 PCG·Size를 익힙니다."
     background: "대부분의 생성기는 조합으로 충분하지만, 성능이나 특수한 축소 순서가 필요하면 Generate(PCG, Size?, out Size)를 직접 구현합니다."
     prerequisites: [C10]
@@ -360,7 +360,7 @@ chapters:
     terms: [t:pcg, t:size, t:determinism]
     sources: [src:pcgtests-demo, src:pcgtests-tostring-roundtrip]
     releases: ["rel:5.0.0#7"]
-    status: planned
+    status: verified
   - id: C12
     part: P3
     slug: shrinking

@@ -1,7 +1,7 @@
 <!-- GENERATED:head from ssot — 직접 수정 금지 -->
 # C11. 사용자 정의 생성기
 
-> Part II. 생성기 완전 정복 · 상태 `planned` · 실습 [`labs/C11-custom-generators`](../../labs/C11-custom-generators/README.md) · 선수 장 [C10](C10-distribution.md)
+> Part II. 생성기 완전 정복 · 상태 `verified` · 실습 [`labs/C11-custom-generators`](../../labs/C11-custom-generators/README.md) · 선수 장 [C10](C10-distribution.md)
 
 ## 목적
 
@@ -57,18 +57,21 @@ Gen<T>를 직접 구현하는 규약과 PCG·Size를 익힙니다.
 Gen<T>를 상속해 SemVer 생성기를 구현합니다.
 
 - 목표: C11-O1, C11-O3
+- 스텁: `CsCheckBook.C11.Exercises.C11Exercises.Custom_semver_generator`
 
 ### C11-E2. PCG 다루기
 
 PCG로 결정적인 값을 뽑고 시드를 왕복합니다.
 
 - 목표: C11-O2, C11-O4
+- 스텁: `CsCheckBook.C11.Exercises.C11Exercises.Pcg_replays_from_its_seed`
 
 ### C11-E3. 버전 비교 뮤턴트
 
 사용자 정의 생성기로 SemVer 뮤턴트를 잡습니다.
 
 - 목표: C11-O1
+- 스텁: `CsCheckBook.C11.Exercises.C11Exercises.Properties_kill_all_semver_mutants`
 <!-- /GENERATED -->
 
 ## 정답 해설

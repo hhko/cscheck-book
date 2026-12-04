@@ -4,9 +4,9 @@
   "inScope": 273,
   "excluded": 185,
   "planned": 273,
-  "used": 119,
+  "used": 137,
   "plannedPercent": 100,
-  "usedPercent": 43.58974358974359,
+  "usedPercent": 50.18315018315018,
   "byCategory": {
     "causal": {
       "inScope": 16,
@@ -21,7 +21,7 @@
     "engine": {
       "inScope": 17,
       "planned": 17,
-      "used": 1
+      "used": 17
     },
     "equality": {
       "inScope": 4,
@@ -31,7 +31,7 @@
     "generators": {
       "inScope": 107,
       "planned": 107,
-      "used": 99
+      "used": 101
     },
     "logging": {
       "inScope": 2,
@@ -121,37 +121,16 @@
       "missingClaims": []
     },
     "C10": {
-      "status": "coded",
+      "status": "verified",
       "claimed": 3,
       "used": 29,
       "missingClaims": []
     },
     "C11": {
-      "status": "planned",
+      "status": "coded",
       "claimed": 20,
-      "used": 0,
-      "missingClaims": [
-        "api:Gen<T>.Generate",
-        "api:IGen<T>.Generate",
-        "api:PCG..ctor",
-        "api:PCG.Next",
-        "api:PCG.Next64",
-        "api:PCG.Next128",
-        "api:PCG.Parse",
-        "api:PCG.Seed",
-        "api:PCG.State",
-        "api:PCG.Stream",
-        "api:PCG.ThreadPCG",
-        "api:PCG.ToString",
-        "api:Size..ctor",
-        "api:Size.Add",
-        "api:Size.Append",
-        "api:Size.Below",
-        "api:Size.I",
-        "api:Size.IsLessThan",
-        "api:Size.Next",
-        "api:Gen.Seed"
-      ]
+      "used": 40,
+      "missingClaims": []
     },
     "C12": {
       "status": "planned",
@@ -540,8 +519,6 @@
     "api:FaultOutcome.NotDetected",
     "api:FaultOutcome.NotFound",
     "api:Gen.Operation",
-    "api:Gen.Seed",
-    "api:Gen<T>.Generate",
     "api:Gen<T>.Metamorphic",
     "api:Gen<T>.Operation",
     "api:GenMetamorphic.Create",
@@ -560,22 +537,6 @@
     "api:MedianEstimate.op_Division",
     "api:MedianEstimate.op_Multiply",
     "api:MedianEstimate.op_Subtraction",
-    "api:PCG..ctor",
-    "api:PCG.Next",
-    "api:PCG.Next128",
-    "api:PCG.Next64",
-    "api:PCG.Parse",
-    "api:PCG.Seed",
-    "api:PCG.State",
-    "api:PCG.Stream",
-    "api:PCG.ToString",
-    "api:Size..ctor",
-    "api:Size.Add",
-    "api:Size.Append",
-    "api:Size.Below",
-    "api:Size.I",
-    "api:Size.IsLessThan",
-    "api:Size.Next",
     "api:Spec<S>.Action",
     "api:Spec<S>.AtMost",
     "api:Spec<S>.Boundary",
@@ -771,6 +732,24 @@
     "api:GenMap<T>",
     "api:Size",
     "api:Check.ChiSquared",
+    "api:Gen.Seed",
+    "api:Gen<T>.Generate",
+    "api:PCG..ctor",
+    "api:PCG.Next",
+    "api:PCG.Next128",
+    "api:PCG.Next64",
+    "api:PCG.Parse",
+    "api:PCG.Seed",
+    "api:PCG.State",
+    "api:PCG.Stream",
+    "api:PCG.ToString",
+    "api:Size..ctor",
+    "api:Size.Add",
+    "api:Size.Append",
+    "api:Size.Below",
+    "api:Size.I",
+    "api:Size.IsLessThan",
+    "api:Size.Next",
     "api:GenInt",
     "api:GenChar",
     "api:GenString",

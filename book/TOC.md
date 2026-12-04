@@ -3,9 +3,9 @@
 
 | 상태 | 장 수 |
 |---|---|
-| planned | 24 |
+| planned | 23 |
 | coded | 0 |
-| verified | 11 |
+| verified | 12 |
 | written | 0 |
 
 ## Part 0. 시작하기
@@ -39,7 +39,7 @@
 | C08 | [조합 II: SelectMany·쿼리 구문·섞기](chapters/C08-combinators-2.md) | 3 | 3 | verified | `labs/C08-combinators-2` |
 | C09 | [도메인 모델·재귀·경계 생성](chapters/C09-domain-and-recursive.md) | 3 | 3 | verified | `labs/C09-domain-and-recursive` |
 | C10 | [분포 확인](chapters/C10-distribution.md) | 3 | 3 | verified | `labs/C10-distribution` |
-| C11 | [사용자 정의 생성기](chapters/C11-custom-generators.md) | 4 | 3 | planned | `labs/C11-custom-generators` |
+| C11 | [사용자 정의 생성기](chapters/C11-custom-generators.md) | 4 | 3 | verified | `labs/C11-custom-generators` |
 
 ## Part III. 엔진 원리와 운영
 

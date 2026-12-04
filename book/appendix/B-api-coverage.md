@@ -3,7 +3,7 @@
 
 CsCheck 5.0.2 (net10.0, net11.0) · 타입 73개 · 패밀리 458개 · 멤버 761개
 
-범위 안 패밀리 273개 · 계획 매핑 273개 · 코드 사용 119개 (43.6%)
+범위 안 패밀리 273개 · 계획 매핑 273개 · 코드 사용 137개 (50.2%)
 
 ## causal
 
@@ -83,24 +83,24 @@ CsCheck 5.0.2 (net10.0, net11.0) · 타입 73개 · 패밀리 458개 · 멤버 7
 | 패밀리 | 종류 | 오버로드 | 다루는 장 | 코드 사용 | 요약 |
 |---|---|---|---|---|---|
 | `PCG` | type | 1 | 제외: mechanical: 타입 패밀리는 멤버 사용으로 다룹니다(타입 자체는 멤버가 쓰이면 사용된 것으로 봅니다). | ✓ | PCG is a family of simple fast space-efficient statistically good algorithms for random number generation. |
-| `PCG..ctor` | constructor | 2 | C11 | ✗ |  |
-| `PCG.Next` | method | 2 | C11 | ✗ |  |
-| `PCG.Next128` | method | 2 | C11 | ✗ |  |
-| `PCG.Next64` | method | 2 | C11 | ✗ |  |
-| `PCG.Parse` | method | 1 | C11 | ✗ |  |
-| `PCG.Seed` | property | 1 | C11 | ✗ |  |
-| `PCG.State` | field | 1 | C11 | ✗ |  |
-| `PCG.Stream` | property | 1 | C11 | ✗ |  |
+| `PCG..ctor` | constructor | 2 | C11 | ✓ |  |
+| `PCG.Next` | method | 2 | C11 | ✓ |  |
+| `PCG.Next128` | method | 2 | C11 | ✓ |  |
+| `PCG.Next64` | method | 2 | C11 | ✓ |  |
+| `PCG.Parse` | method | 1 | C11 | ✓ |  |
+| `PCG.Seed` | property | 1 | C11 | ✓ |  |
+| `PCG.State` | field | 1 | C11 | ✓ |  |
+| `PCG.Stream` | property | 1 | C11 | ✓ |  |
 | `PCG.ThreadPCG` | property | 1 | C11 | ✓ |  |
-| `PCG.ToString` | method | 2 | C11 | ✗ |  |
+| `PCG.ToString` | method | 2 | C11 | ✓ |  |
 | `Size` | type | 1 | 제외: mechanical: 타입 패밀리는 멤버 사용으로 다룹니다(타입 자체는 멤버가 쓰이면 사용된 것으로 봅니다). | ✓ | Size representation of Gen generated data. |
-| `Size..ctor` | constructor | 2 | C11 | ✗ |  |
-| `Size.Add` | method | 1 | C11 | ✗ |  |
-| `Size.Append` | method | 1 | C11 | ✗ |  |
-| `Size.Below` | method | 1 | C11 | ✗ |  |
-| `Size.I` | field | 1 | C11 | ✗ |  |
-| `Size.IsLessThan` | method | 1 | C11 | ✗ |  |
-| `Size.Next` | field | 1 | C11 | ✗ |  |
+| `Size..ctor` | constructor | 2 | C11 | ✓ |  |
+| `Size.Add` | method | 1 | C11 | ✓ |  |
+| `Size.Append` | method | 1 | C11 | ✓ |  |
+| `Size.Below` | method | 1 | C11 | ✓ |  |
+| `Size.I` | field | 1 | C11 | ✓ |  |
+| `Size.IsLessThan` | method | 1 | C11 | ✓ |  |
+| `Size.Next` | field | 1 | C11 | ✓ |  |
 
 ## equality
 
@@ -143,7 +143,7 @@ CsCheck 5.0.2 (net10.0, net11.0) · 타입 73개 · 패밀리 458개 · 멤버 7
 | `Gen.Operation` | method | 8 | C14, C16 | ✗ |  |
 | `Gen.Recursive` | method | 4 | C09 | ✓ | Recursively generate a type. |
 | `Gen.SByte` | field | 1 | C05 | ✓ | Generator for sbyte. |
-| `Gen.Seed` | field | 1 | C11 | ✗ | Generator for a PCG seed. |
+| `Gen.Seed` | field | 1 | C11 | ✓ | Generator for a PCG seed. |
 | `Gen.Select` | method | 30 | C04, C07, C08, C09, C30 | ✓ | Projects each element of a generator into a new form. |
 | `Gen.SelectMany` | method | 17 | C08 | ✓ | Projects each element of a generator to a new generator and flattens into one generator. |
 | `Gen.Short` | field | 1 | C05 | ✓ | Generator for short, with MinValue or MaxValue on about 1 draw in 64. |
@@ -161,7 +161,7 @@ CsCheck 5.0.2 (net10.0, net11.0) · 타입 73개 · 패밀리 458개 · 멤버 7
 | `Gen.Where` | method | 8 | C03, C07 | ✓ | Filters the elements of a generator based on a predicate. |
 | `Gen<T>` | type | 1 | 제외: mechanical: 타입 패밀리는 멤버 사용으로 다룹니다(타입 자체는 멤버가 쓰이면 사용된 것으로 봅니다). | ✓ | Data and Size generator from a PCG random number generator. |
 | `Gen<T>..ctor` | constructor | 1 | 제외: mechanical: 추상 클래스의 생성자이며 상속할 때 암묵적으로 호출됩니다. | — |  |
-| `Gen<T>.Generate` | method | 1 | C11 | ✗ |  |
+| `Gen<T>.Generate` | method | 1 | C11 | ✓ |  |
 | `Gen<T>.Metamorphic` | method | 2 | C15 | ✗ |  |
 | `Gen<T>.Operation` | method | 8 | C14 | ✗ |  |
 | `GenArray2D<T>` | type | 1 | 제외: mechanical: 타입 패밀리는 멤버 사용으로 다룹니다(타입 자체는 멤버가 쓰이면 사용된 것으로 봅니다). | ✓ |  |
