@@ -4,9 +4,9 @@
   "inScope": 273,
   "excluded": 185,
   "planned": 273,
-  "used": 166,
+  "used": 174,
   "plannedPercent": 100,
-  "usedPercent": 60.8058608058608,
+  "usedPercent": 63.73626373626374,
   "byCategory": {
     "causal": {
       "inScope": 16,
@@ -16,7 +16,7 @@
     "check": {
       "inScope": 37,
       "planned": 37,
-      "used": 24
+      "used": 30
     },
     "engine": {
       "inScope": 17,
@@ -46,7 +46,7 @@
     "performance": {
       "inScope": 7,
       "planned": 7,
-      "used": 0
+      "used": 2
     },
     "regression": {
       "inScope": 4,
@@ -175,26 +175,16 @@
       "missingClaims": []
     },
     "C19": {
-      "status": "coded",
+      "status": "verified",
       "claimed": 10,
       "used": 29,
       "missingClaims": []
     },
     "C20": {
-      "status": "planned",
+      "status": "coded",
       "claimed": 9,
-      "used": 0,
-      "missingClaims": [
-        "api:Check.Faster",
-        "api:Check.Sigma",
-        "api:Check.Timeout",
-        "api:Check.EqualSkip",
-        "api:IInvoke.Invoke",
-        "api:IInvoke<T, R>.Invoke",
-        "api:Check.FasterAsync",
-        "api:Check.WarmUp",
-        "api:Check.AllocAll"
-      ]
+      "used": 30,
+      "missingClaims": []
     },
     "C21": {
       "status": "planned",
@@ -439,25 +429,17 @@
     "api:Causal.Result.Row.Time",
     "api:Causal.Result.Rows",
     "api:Causal.Result.ToString",
-    "api:Check.AllocAll",
     "api:Check.BigO",
     "api:Check.Conform",
     "api:Check.ConformExhaustive",
-    "api:Check.EqualSkip",
     "api:Check.Exhaustive",
-    "api:Check.FasterAsync",
     "api:Check.Faults",
     "api:Check.Mermaid",
     "api:Check.SampleFaults",
-    "api:Check.Sigma",
-    "api:Check.Timeout",
-    "api:Check.WarmUp",
     "api:FaultOutcome.Caught",
     "api:FaultOutcome.Inconclusive",
     "api:FaultOutcome.NotDetected",
     "api:FaultOutcome.NotFound",
-    "api:IInvoke.Invoke",
-    "api:IInvoke<T, R>.Invoke",
     "api:MedianEstimate.Error",
     "api:MedianEstimate.Median",
     "api:MedianEstimate.op_Division",
@@ -713,6 +695,16 @@
     "api:UnionFields<T, TField>.op_Implicit",
     "api:UnionFields<T>.Case",
     "api:UnionFields<T>.op_Implicit",
+    "api:Check.AllocAll",
+    "api:Check.EqualSkip",
+    "api:Check.FasterAsync",
+    "api:Check.Sigma",
+    "api:Check.Timeout",
+    "api:Check.WarmUp",
+    "api:IInvoke",
+    "api:IInvoke.Invoke",
+    "api:IInvoke<T, R>",
+    "api:IInvoke<T, R>.Invoke",
     "api:GenInt",
     "api:GenChar",
     "api:GenString",

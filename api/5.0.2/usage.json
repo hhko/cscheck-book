@@ -630,8 +630,8 @@
         "api:EqualityFields<T>.Case": 6,
         "api:EqualityFields<T>.Compared": 43,
         "api:EqualityFields<T>.Ignored": 9,
-        "api:EqualityFields<T>.Union": 1,
         "api:EqualityFields<T>.name": 40,
+        "api:EqualityFields<T>.Union": 1,
         "api:Gen": 31,
         "api:Gen.Char": 2,
         "api:Gen.Int": 9,
@@ -646,6 +646,40 @@
         "api:UnionFields<T, TField>.op_Implicit": 1,
         "api:UnionFields<T>.Case": 4,
         "api:UnionFields<T>.op_Implicit": 2
+      }
+    },
+    "C20": {
+      "projects": [
+        "labs/C20-performance"
+      ],
+      "families": {
+        "api:Check": 6,
+        "api:Check.AllocAll": 1,
+        "api:Check.EqualSkip": 1,
+        "api:Check.Faster": 14,
+        "api:Check.FasterAsync": 2,
+        "api:Check.Sigma": 1,
+        "api:Check.Timeout": 1,
+        "api:Check.WarmUp": 1,
+        "api:Check.allocAll": 2,
+        "api:Check.equal": 1,
+        "api:Check.raiseexception": 1,
+        "api:Check.repeat": 1,
+        "api:Check.threads": 16,
+        "api:Check.timeout": 2,
+        "api:Check.warmUp": 3,
+        "api:Check.writeLine": 8,
+        "api:CsCheckException": 3,
+        "api:Gen": 2,
+        "api:Gen.Int": 2,
+        "api:Gen<T>": 1,
+        "api:GenArray<T>.this[]": 2,
+        "api:GenExtensions.Array": 2,
+        "api:GenInt.this[]": 2,
+        "api:IInvoke": 3,
+        "api:IInvoke.Invoke": 1,
+        "api:IInvoke<T, R>": 3,
+        "api:IInvoke<T, R>.Invoke": 1
       }
     }
   }

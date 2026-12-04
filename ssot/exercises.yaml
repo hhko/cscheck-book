@@ -583,6 +583,8 @@ exercises:
     summary: "Faster로 두 합계 구현을 비교합니다."
     objectives: [C20-O1, C20-O2]
     sut: "sut:sum-variants"
+    stub: CsCheckBook.C20.Exercises.C20Exercises.Compare_two_sums
+    solution: CsCheckBook.C20.Solutions.C20Solutions.Compare_two_sums
   - id: C20-E2
     chapter: C20
     type: A
@@ -591,6 +593,8 @@ exercises:
     summary: "warmUp과 allocAll로 측정을 정확하게 합니다."
     objectives: [C20-O3, C20-O4]
     sut: "sut:sum-variants"
+    stub: CsCheckBook.C20.Exercises.C20Exercises.Measurement_hygiene
+    solution: CsCheckBook.C20.Solutions.C20Solutions.Measurement_hygiene
   - id: C21-E1
     chapter: C21
     type: A

@@ -1949,7 +1949,7 @@
       "part": "P5",
       "title": "성능 테스트",
       "slug": "performance",
-      "status": "planned",
+      "status": "verified",
       "kind": "lab",
       "dir": "labs/C20-performance",
       "project": "labs/C20-performance/C20-performance.csproj",

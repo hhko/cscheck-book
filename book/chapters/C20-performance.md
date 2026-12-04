@@ -1,7 +1,7 @@
 <!-- GENERATED:head from ssot — 직접 수정 금지 -->
 # C20. 성능 테스트
 
-> Part V. 회귀·동등성·성능 · 상태 `planned` · 실습 [`labs/C20-performance`](../../labs/C20-performance/README.md) · 선수 장 [C19](C19-equality.md)
+> Part V. 회귀·동등성·성능 · 상태 `verified` · 실습 [`labs/C20-performance`](../../labs/C20-performance/README.md) · 선수 장 [C19](C19-equality.md)
 
 ## 목적
 
@@ -61,12 +61,14 @@ Faster로 두 구현의 속도를 통계적으로 비교하는 법을 익힙니�
 Faster로 두 합계 구현을 비교합니다.
 
 - 목표: C20-O1, C20-O2
+- 스텁: `CsCheckBook.C20.Exercises.C20Exercises.Compare_two_sums`
 
 ### C20-E2. 측정 위생
 
 warmUp과 allocAll로 측정을 정확하게 합니다.
 
 - 목표: C20-O3, C20-O4
+- 스텁: `CsCheckBook.C20.Exercises.C20Exercises.Measurement_hygiene`
 <!-- /GENERATED -->
 
 ## 정답 해설

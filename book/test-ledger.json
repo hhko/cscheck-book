@@ -1,5 +1,5 @@
 {
-  "gate": "G-0066",
+  "gate": "G-0068",
   "tests": [
     {
       "fqn": "CsCheckBook.C00.Examples.FirstSampleExamples.Adding_zero_does_not_change_an_integer",
@@ -6212,6 +6212,296 @@
       "skip": false,
       "bodySha256": "0058e148cd3f448180b73ffd7dc7cf23ac288fae453842ee2b4e1439e6482a39",
       "namespace": "CsCheckBook.C19.Solutions",
+      "kind": "Solutions"
+    },
+    {
+      "fqn": "CsCheckBook.C20.Examples.AsyncAndHygieneExamples.FasterAsync_compares_async_code",
+      "file": "labs/C20-performance/Examples/AsyncAndHygieneExamples.cs",
+      "line": 11,
+      "project": "labs/C20-performance/C20-performance.csproj",
+      "chapter": "C20",
+      "properties": {
+        "Chapter": [
+          "C20"
+        ],
+        "Objective": [
+          "C20-O3"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "50367fd07b9847917c7e96be504abaa2ff12c2cd8fb18e0bf4d13764452b77c6",
+      "namespace": "CsCheckBook.C20.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C20.Examples.AsyncAndHygieneExamples.Global_defaults_are_off",
+      "file": "labs/C20-performance/Examples/AsyncAndHygieneExamples.cs",
+      "line": 40,
+      "project": "labs/C20-performance/C20-performance.csproj",
+      "chapter": "C20",
+      "properties": {
+        "Chapter": [
+          "C20"
+        ],
+        "Objective": [
+          "C20-O4"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "9a17936f198d42487cc4b0dd2ab24e2d6eff9f9baf37a51c338c788d91fcb539",
+      "namespace": "CsCheckBook.C20.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C20.Examples.AsyncAndHygieneExamples.WarmUp_and_allocAll",
+      "file": "labs/C20-performance/Examples/AsyncAndHygieneExamples.cs",
+      "line": 25,
+      "project": "labs/C20-performance/C20-performance.csproj",
+      "chapter": "C20",
+      "properties": {
+        "Chapter": [
+          "C20"
+        ],
+        "Objective": [
+          "C20-O4"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "d747b6e61866429bdf50b9e5fbdcb01309bb1b0a78e05b9d80acecde6b4c3a91",
+      "namespace": "CsCheckBook.C20.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C20.Examples.FasterExamples.Faster_compares_two_implementations",
+      "file": "labs/C20-performance/Examples/FasterExamples.cs",
+      "line": 12,
+      "project": "labs/C20-performance/C20-performance.csproj",
+      "chapter": "C20",
+      "properties": {
+        "Chapter": [
+          "C20"
+        ],
+        "Objective": [
+          "C20-O1"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "9e626f12699c8747dd4d8c9d9f0354756e5996d0d0a833ff61abc8506571b87e",
+      "namespace": "CsCheckBook.C20.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C20.Examples.FasterExamples.Return_values_must_agree",
+      "file": "labs/C20-performance/Examples/FasterExamples.cs",
+      "line": 40,
+      "project": "labs/C20-performance/C20-performance.csproj",
+      "chapter": "C20",
+      "properties": {
+        "Chapter": [
+          "C20"
+        ],
+        "Objective": [
+          "C20-O1"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "8a5c99d421cf83bfe64196ee5aeb9598b28e6942a47d8fee36b5946b35c0529b",
+      "namespace": "CsCheckBook.C20.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C20.Examples.FasterExamples.Slower_is_a_failure",
+      "file": "labs/C20-performance/Examples/FasterExamples.cs",
+      "line": 28,
+      "project": "labs/C20-performance/C20-performance.csproj",
+      "chapter": "C20",
+      "properties": {
+        "Chapter": [
+          "C20"
+        ],
+        "Objective": [
+          "C20-O1"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "7aebca6e79a84c0b7719557cf05c61eac9b21a9c7d93b5521b5a41b4e0b46a82",
+      "namespace": "CsCheckBook.C20.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C20.Examples.OptionsExamples.EqualSkip_skips_the_output_check",
+      "file": "labs/C20-performance/Examples/OptionsExamples.cs",
+      "line": 35,
+      "project": "labs/C20-performance/C20-performance.csproj",
+      "chapter": "C20",
+      "properties": {
+        "Chapter": [
+          "C20"
+        ],
+        "Objective": [
+          "C20-O2"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "48df88baf21443ce72e851054d18f5343220f94261066d49b4409dcd03e46072",
+      "namespace": "CsCheckBook.C20.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C20.Examples.OptionsExamples.IInvoke_avoids_delegate_calls",
+      "file": "labs/C20-performance/Examples/OptionsExamples.cs",
+      "line": 45,
+      "project": "labs/C20-performance/C20-performance.csproj",
+      "chapter": "C20",
+      "properties": {
+        "Chapter": [
+          "C20"
+        ],
+        "Objective": [
+          "C20-O2"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "a02bb40792d61157aafd03213e6bcad21693b3c515d59dd707b9d0da5b44df1a",
+      "namespace": "CsCheckBook.C20.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C20.Examples.OptionsExamples.Repeat_batches_tiny_work",
+      "file": "labs/C20-performance/Examples/OptionsExamples.cs",
+      "line": 28,
+      "project": "labs/C20-performance/C20-performance.csproj",
+      "chapter": "C20",
+      "properties": {
+        "Chapter": [
+          "C20"
+        ],
+        "Objective": [
+          "C20-O2"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "c60e4f084e26cb3ebc0f16bbb648a5a4feba1a66fa241eee3e1d052edac0ac71",
+      "namespace": "CsCheckBook.C20.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C20.Examples.OptionsExamples.Timeout_and_raiseexception",
+      "file": "labs/C20-performance/Examples/OptionsExamples.cs",
+      "line": 11,
+      "project": "labs/C20-performance/C20-performance.csproj",
+      "chapter": "C20",
+      "properties": {
+        "Chapter": [
+          "C20"
+        ],
+        "Objective": [
+          "C20-O2"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "b8f966630f676866860f6cb3b95915762f1afc403b757578c35bb694a9f9f33e",
+      "namespace": "CsCheckBook.C20.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C20.Exercises.C20Exercises.Compare_two_sums",
+      "file": "labs/C20-performance/Exercises/C20Exercises.cs",
+      "line": 10,
+      "project": "labs/C20-performance/C20-performance.csproj",
+      "chapter": "C20",
+      "properties": {
+        "Exercise": [
+          "C20-E1"
+        ]
+      },
+      "categories": [],
+      "explicit": true,
+      "skip": false,
+      "bodySha256": "6ecad6bbe3cfe613e51054b0251cae5a175d0560bdadee21b6e5c6c984cd5936",
+      "namespace": "CsCheckBook.C20.Exercises",
+      "kind": "Exercises"
+    },
+    {
+      "fqn": "CsCheckBook.C20.Exercises.C20Exercises.Measurement_hygiene",
+      "file": "labs/C20-performance/Exercises/C20Exercises.cs",
+      "line": 18,
+      "project": "labs/C20-performance/C20-performance.csproj",
+      "chapter": "C20",
+      "properties": {
+        "Exercise": [
+          "C20-E2"
+        ]
+      },
+      "categories": [],
+      "explicit": true,
+      "skip": false,
+      "bodySha256": "d84e656c56b7ce2655078638707fb030f598a3891764cf0d9784aa459be0dc45",
+      "namespace": "CsCheckBook.C20.Exercises",
+      "kind": "Exercises"
+    },
+    {
+      "fqn": "CsCheckBook.C20.Solutions.C20Solutions.Compare_two_sums",
+      "file": "labs/C20-performance/Solutions/C20Solutions.cs",
+      "line": 10,
+      "project": "labs/C20-performance/C20-performance.csproj",
+      "chapter": "C20",
+      "properties": {
+        "Exercise": [
+          "C20-E1"
+        ],
+        "Objective": [
+          "C20-O1",
+          "C20-O2"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "df337e853f4ed8d327d028698cfdf539112c4b8a9002dc4a3fefdd2f91bbda4e",
+      "namespace": "CsCheckBook.C20.Solutions",
+      "kind": "Solutions"
+    },
+    {
+      "fqn": "CsCheckBook.C20.Solutions.C20Solutions.Measurement_hygiene",
+      "file": "labs/C20-performance/Solutions/C20Solutions.cs",
+      "line": 21,
+      "project": "labs/C20-performance/C20-performance.csproj",
+      "chapter": "C20",
+      "properties": {
+        "Exercise": [
+          "C20-E2"
+        ],
+        "Objective": [
+          "C20-O3",
+          "C20-O4"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "ed83c2875b88803608cdf1ac445d8c86cc93c0ff21ea2332a0fc312a2f07adc1",
+      "namespace": "CsCheckBook.C20.Solutions",
       "kind": "Solutions"
     },
     {

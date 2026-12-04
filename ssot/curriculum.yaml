@@ -579,7 +579,7 @@ chapters:
     terms: [t:sign-test, t:sigma, t:tiered-compilation, t:warm-up]
     sources: [src:checktests-faster-matrix, src:checktests-faster-warmup, src:perf-md]
     releases: ["rel:5.0.0#4", "rel:5.0.0#16", "rel:5.0.0#32", "rel:5.0.0#33", "rel:5.0.0#34", "rel:5.0.0#35"]
-    status: planned
+    status: verified
   - id: C21
     part: P5
     slug: bigo-and-causal

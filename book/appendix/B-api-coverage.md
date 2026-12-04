@@ -3,7 +3,7 @@
 
 CsCheck 5.0.2 (net10.0, net11.0) · 타입 73개 · 패밀리 458개 · 멤버 761개
 
-범위 안 패밀리 273개 · 계획 매핑 273개 · 코드 사용 166개 (60.8%)
+범위 안 패밀리 273개 · 계획 매핑 273개 · 코드 사용 174개 (63.7%)
 
 ## causal
 
@@ -40,19 +40,19 @@ CsCheck 5.0.2 (net10.0, net11.0) · 타입 73개 · 패밀리 458개 · 멤버 7
 | 패밀리 | 종류 | 오버로드 | 다루는 장 | 코드 사용 | 요약 |
 |---|---|---|---|---|---|
 | `Check` | type | 1 | 제외: mechanical: 타입 패밀리는 멤버 사용으로 다룹니다(타입 자체는 멤버가 쓰이면 사용된 것으로 봅니다). | ✓ | Main random testing Check functions. |
-| `Check.AllocAll` | property | 1 | C20 | ✗ | Measure Faster allocations across all threads rather than just the measuring thread (default false). |
+| `Check.AllocAll` | property | 1 | C20 | ✓ | Measure Faster allocations across all threads rather than just the measuring thread (default false). |
 | `Check.AreClose` | method | 3 | C04 | ✓ | Check if two doubles are within the given absolute and relative tolerance. |
 | `Check.BigO` | method | 2 | C21, C34 | ✗ |  |
 | `Check.ChiSquared` | method | 1 | C10 | ✓ | Assert actual is in line with expected using a chi-squared test to sigma. |
 | `Check.Conform` | method | 2 | C25 | ✗ | Check a real implementation conforms to the specification on sampled traces. The same random walk drives both; after every step performs the action on the implementation and returns whether what it did agrees with the model state the specification reached. Any disagreement shrinks to the shortest trace. This is testing, not refinement: compares whichever fields you choose, over the traces generated, so a clean run means no counterexample was found rather than none exists. |
 | `Check.ConformExhaustive` | method | 2 | C25, C33 | ✗ | Check a real implementation conforms to the specification on every transition of its reachable state space, rather than on sampled traces. The space is enumerated as CsCheck.Check.Exhaustive``1(CsCheck.Spec{``0},System.Action{System.String},System.Int32,System.Int32,System.Int32,System.Boolean) enumerates it, proving the requirements on the way, and then for every state in breadth first order a fresh implementation is driven down a shortest path to it and one step further on each action enabled there, with comparing it to the model after every step. So a clean run means the implementation took every transition the model has and agreed on each, and a divergence is reported on a shortest path to it, with no shrinking needed. |
 | `Check.Equal` | method | 1 | C14 | ✓ | Default equal implementation. Handles most collections ordered unless the type is well known Set or Dictionary or elements are KeyValuePairs. |
-| `Check.EqualSkip` | method | 1 | C20 | ✗ | Don't check equality just return true. |
+| `Check.EqualSkip` | method | 1 | C20 | ✓ | Don't check equality just return true. |
 | `Check.EqualUnordered` | method | 1 | C14 | ✓ | Equal check unordered. |
 | `Check.Equality` | method | 3 | C19, C31 | ✓ | Check an System.Collections.Generic.IEqualityComparer`1 Equals and GetHashCode are consistent. |
 | `Check.Exhaustive` | method | 2 | C22, C26, C33 | ✗ | Enumerate the whole reachable state space breadth first, returning any violation with a shortest path to it instead of throwing. Use this to assert that a requirement is genuinely falsifiable. |
 | `Check.Faster` | method | 20 | C20, C27, C34 | ✓ | Assert the first function is faster than the second to a given sigma. |
-| `Check.FasterAsync` | method | 18 | C20 | ✗ | Assert the first function is faster than the second to a given sigma. |
+| `Check.FasterAsync` | method | 18 | C20 | ✓ | Assert the first function is faster than the second to a given sigma. |
 | `Check.Faults` | method | 1 | C24, C33 | ✗ | Mutation testing for the specification itself. Each declared CsCheck.Spec`1.Fault(System.String,System.Func{`0,`0,System.Boolean},System.Func{`0,`0,`0}) is injected in turn and the state space re-explored. A fault that no requirement catches means a requirement is missing; a requirement that catches no fault is a candidate for being too weak. |
 | `Check.Hash` | method | 1 | C18, C31 | ✓ | Check a hash of a series of values. Cache values on a correct run and fail with stack trace at first difference. |
 | `Check.Iter` | property | 1 | C13 | ✓ | The number of iterations to run in the sample (default 100). |
@@ -67,15 +67,15 @@ CsCheck 5.0.2 (net10.0, net11.0) · 타입 73개 · 패밀리 458개 · 멤버 7
 | `Check.SampleModelBasedAsync` | method | 7 | C17 | ✓ | Sample model-based operations on a random initial state checking that actual and model are equal. If not the failing initial state and sequence will be shrunk down to the shortest and simplest. |
 | `Check.SampleParallel` | method | 14 | C16, C32 | ✓ | Sample operations on a random initial state in parallel. The result is compared against the result of the possible sequential permutations. At least one of these permutations result must be equal for the parallel execution to have been linearized successfully. If not the failing initial state and sequence will be shrunk down to the shortest and simplest. |
 | `Check.Seed` | property | 1 | C03, C12 | ✓ | The initial seed to use for the first iteration. |
-| `Check.Sigma` | property | 1 | C20 | ✗ | The sigma to use for Faster (default 6). |
+| `Check.Sigma` | property | 1 | C20 | ✓ | The sigma to use for Faster (default 6). |
 | `Check.Single` | method | 3 | C18, C31 | ✓ | Generate a single random example. |
 | `Check.SingleLimit` | property | 1 | C18 | ✓ | The number of Single Gen iterations before throwing an exception. |
 | `Check.Threads` | property | 1 | C13 | ✓ | The number of threads to run the sample on (default number logical CPUs). |
 | `Check.Time` | property | 1 | C13 | ✓ | The number of seconds to run the sample, or -1 to run Iter iterations (default -1). |
-| `Check.Timeout` | property | 1 | C20 | ✗ | The timeout in seconds to use for Faster (default 60 seconds). |
+| `Check.Timeout` | property | 1 | C20 | ✓ | The timeout in seconds to use for Faster (default 60 seconds). |
 | `Check.Ulps` | property | 1 | C04 | ✓ | The number of ulps to approximate to when printing doubles and floats. |
 | `Check.UlpsBetween` | method | 1 | C04 | ✓ | Absolute difference between two doubles in ulps. |
-| `Check.WarmUp` | property | 1 | C20 | ✗ | Warm up Faster code until the JIT has finished optimising it before measuring (default false). |
+| `Check.WarmUp` | property | 1 | C20 | ✓ | Warm up Faster code until the JIT has finished optimising it before measuring (default false). |
 | `Check.WhereLimit` | property | 1 | C07 | ✓ | The number of Where Gen iterations before throwing an exception. |
 
 ## engine
@@ -384,10 +384,10 @@ CsCheck 5.0.2 (net10.0, net11.0) · 타입 73개 · 패밀리 458개 · 멤버 7
 
 | 패밀리 | 종류 | 오버로드 | 다루는 장 | 코드 사용 | 요약 |
 |---|---|---|---|---|---|
-| `IInvoke` | type | 1 | 제외: mechanical: 타입 패밀리는 멤버 사용으로 다룹니다(타입 자체는 멤버가 쓰이면 사용된 것으로 봅니다). | — |  |
-| `IInvoke.Invoke` | method | 1 | C20 | ✗ |  |
-| `IInvoke<T, R>` | type | 1 | 제외: mechanical: 타입 패밀리는 멤버 사용으로 다룹니다(타입 자체는 멤버가 쓰이면 사용된 것으로 봅니다). | — |  |
-| `IInvoke<T, R>.Invoke` | method | 1 | C20 | ✗ |  |
+| `IInvoke` | type | 1 | 제외: mechanical: 타입 패밀리는 멤버 사용으로 다룹니다(타입 자체는 멤버가 쓰이면 사용된 것으로 봅니다). | ✓ |  |
+| `IInvoke.Invoke` | method | 1 | C20 | ✓ |  |
+| `IInvoke<T, R>` | type | 1 | 제외: mechanical: 타입 패밀리는 멤버 사용으로 다룹니다(타입 자체는 멤버가 쓰이면 사용된 것으로 봅니다). | ✓ |  |
+| `IInvoke<T, R>.Invoke` | method | 1 | C20 | ✓ |  |
 | `MedianEstimate` | type | 1 | 제외: mechanical: 타입 패밀리는 멤버 사용으로 다룹니다(타입 자체는 멤버가 쓰이면 사용된 것으로 봅니다). | — | Median estimate with error. Supports mathematical operators. |
 | `MedianEstimate.Error` | field | 1 | C21 | ✗ |  |
 | `MedianEstimate.Median` | field | 1 | C21 | ✗ |  |
