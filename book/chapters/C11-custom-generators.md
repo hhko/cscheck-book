@@ -1,7 +1,7 @@
 <!-- GENERATED:head from ssot — 직접 수정 금지 -->
 # C11. 사용자 정의 생성기
 
-> Part II. 생성기 완전 정복 · 상태 `verified` · 실습 [`labs/C11-custom-generators`](../../labs/C11-custom-generators/README.md) · 선수 장 [C10](C10-distribution.md)
+> Part 2. 생성기 완전 정복 · 상태 `verified` · 실습 [`labs/C11-custom-generators`](../../labs/C11-custom-generators/README.md) · 선수 장 [C10](C10-distribution.md)
 
 ## 목적
 

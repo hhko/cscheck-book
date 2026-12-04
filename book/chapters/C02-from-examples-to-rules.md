@@ -1,7 +1,7 @@
 <!-- GENERATED:head from ssot — 직접 수정 금지 -->
 # C02. 예제에서 규칙으로: 첫 속성
 
-> Part I. 속성 기반 테스트 첫걸음 · 상태 `verified` · 실습 [`labs/C02-from-examples-to-rules`](../../labs/C02-from-examples-to-rules/README.md) · 선수 장 [C01](C01-why-pbt.md)
+> Part 1. 속성 기반 테스트 첫걸음 · 상태 `verified` · 실습 [`labs/C02-from-examples-to-rules`](../../labs/C02-from-examples-to-rules/README.md) · 선수 장 [C01](C01-why-pbt.md)
 
 ## 목적
 

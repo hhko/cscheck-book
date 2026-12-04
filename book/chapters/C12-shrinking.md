@@ -1,7 +1,7 @@
 <!-- GENERATED:head from ssot — 직접 수정 금지 -->
 # C12. 축소의 원리
 
-> Part III. 엔진 원리와 운영 · 상태 `verified` · 실습 [`labs/C12-shrinking`](../../labs/C12-shrinking/README.md) · 선수 장 [C11](C11-custom-generators.md)
+> Part 3. 엔진 원리와 운영 · 상태 `verified` · 실습 [`labs/C12-shrinking`](../../labs/C12-shrinking/README.md) · 선수 장 [C11](C11-custom-generators.md)
 
 ## 목적
 

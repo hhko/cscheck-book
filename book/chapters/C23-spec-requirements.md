@@ -1,7 +1,7 @@
 <!-- GENERATED:head from ssot — 직접 수정 금지 -->
 # C23. 요구사항 심화
 
-> Part VI. 명세(Spec) 테스트 · 상태 `planned` · 실습 [`labs/C23-spec-requirements`](../../labs/C23-spec-requirements/README.md) · 선수 장 [C22](C22-spec-intro.md)
+> Part 6. 명세(Spec) 테스트 · 상태 `planned` · 실습 [`labs/C23-spec-requirements`](../../labs/C23-spec-requirements/README.md) · 선수 장 [C22](C22-spec-intro.md)
 
 ## 목적
 

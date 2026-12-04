@@ -1,7 +1,7 @@
 <!-- GENERATED:head from ssot — 직접 수정 금지 -->
 # C27. 실전 도입 전략
 
-> Part VII. 실전 모범 사례와 생태계 · 상태 `planned` · 실습 [`labs/C27-practical-strategies`](../../labs/C27-practical-strategies/README.md) · 선수 장 [C26](C26-spec-case-studies.md)
+> Part 7. 실전 모범 사례와 생태계 · 상태 `planned` · 실습 [`labs/C27-practical-strategies`](../../labs/C27-practical-strategies/README.md) · 선수 장 [C26](C26-spec-case-studies.md)
 
 ## 목적
 

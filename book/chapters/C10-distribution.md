@@ -1,7 +1,7 @@
 <!-- GENERATED:head from ssot — 직접 수정 금지 -->
 # C10. 분포 확인
 
-> Part II. 생성기 완전 정복 · 상태 `verified` · 실습 [`labs/C10-distribution`](../../labs/C10-distribution/README.md) · 선수 장 [C09](C09-domain-and-recursive.md)
+> Part 2. 생성기 완전 정복 · 상태 `verified` · 실습 [`labs/C10-distribution`](../../labs/C10-distribution/README.md) · 선수 장 [C09](C09-domain-and-recursive.md)
 
 ## 목적
 

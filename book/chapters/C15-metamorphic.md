@@ -1,7 +1,7 @@
 <!-- GENERATED:head from ssot — 직접 수정 금지 -->
 # C15. 메타모픽 테스트
 
-> Part IV. 상태가 있는 시스템 · 상태 `verified` · 실습 [`labs/C15-metamorphic`](../../labs/C15-metamorphic/README.md) · 선수 장 [C14](C14-model-based.md)
+> Part 4. 상태가 있는 시스템 · 상태 `verified` · 실습 [`labs/C15-metamorphic`](../../labs/C15-metamorphic/README.md) · 선수 장 [C14](C14-model-based.md)
 
 ## 목적
 

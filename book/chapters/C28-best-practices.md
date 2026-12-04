@@ -1,7 +1,7 @@
 <!-- GENERATED:head from ssot — 직접 수정 금지 -->
 # C28. PBT·CsCheck 모범 사례와 안티패턴
 
-> Part VII. 실전 모범 사례와 생태계 · 상태 `planned` · 실습 [`labs/C28-best-practices`](../../labs/C28-best-practices/README.md) · 선수 장 [C27](C27-practical-strategies.md)
+> Part 7. 실전 모범 사례와 생태계 · 상태 `planned` · 실습 [`labs/C28-best-practices`](../../labs/C28-best-practices/README.md) · 선수 장 [C27](C27-practical-strategies.md)
 
 ## 목적
 

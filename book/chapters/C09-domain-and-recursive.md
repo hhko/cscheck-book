@@ -1,7 +1,7 @@
 <!-- GENERATED:head from ssot — 직접 수정 금지 -->
 # C09. 도메인 모델·재귀·경계 생성
 
-> Part II. 생성기 완전 정복 · 상태 `verified` · 실습 [`labs/C09-domain-and-recursive`](../../labs/C09-domain-and-recursive/README.md) · 선수 장 [C08](C08-combinators-2.md)
+> Part 2. 생성기 완전 정복 · 상태 `verified` · 실습 [`labs/C09-domain-and-recursive`](../../labs/C09-domain-and-recursive/README.md) · 선수 장 [C08](C08-combinators-2.md)
 
 ## 목적
 

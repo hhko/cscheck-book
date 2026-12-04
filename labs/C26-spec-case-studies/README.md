@@ -30,4 +30,4 @@ upstream의 명세 사례를 읽고 축소판을 다시 구현합니다.
 | `Facts/` | Q&A·FAQ 사실 확인 테스트 |
 | `Exercises/` | 과제 스텁([Explicit]) |
 | `Solutions/` | 정답(스포일러 주의) |
-| `Specs/` | 명세(Part VI) |
+| `Specs/` | 명세(Part 6) |

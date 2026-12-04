@@ -1,7 +1,7 @@
 <!-- GENERATED:head from ssot — 직접 수정 금지 -->
 # C29. AI 에이전트와 테스트 갭
 
-> Part VII. 실전 모범 사례와 생태계 · 상태 `planned` · 실습 [`labs/C29-ai-and-test-gaps`](../../labs/C29-ai-and-test-gaps/README.md) · 선수 장 [C28](C28-best-practices.md)
+> Part 7. 실전 모범 사례와 생태계 · 상태 `planned` · 실습 [`labs/C29-ai-and-test-gaps`](../../labs/C29-ai-and-test-gaps/README.md) · 선수 장 [C28](C28-best-practices.md)
 
 ## 목적
 

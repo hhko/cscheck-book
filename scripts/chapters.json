@@ -22,7 +22,7 @@
     },
     {
       "id": "P1",
-      "title": "Part I. 속성 기반 테스트 첫걸음",
+      "title": "Part 1. 속성 기반 테스트 첫걸음",
       "chapters": [
         "C01",
         "C02",
@@ -32,7 +32,7 @@
     },
     {
       "id": "P2",
-      "title": "Part II. 생성기 완전 정복",
+      "title": "Part 2. 생성기 완전 정복",
       "chapters": [
         "C05",
         "C06",
@@ -45,7 +45,7 @@
     },
     {
       "id": "P3",
-      "title": "Part III. 엔진 원리와 운영",
+      "title": "Part 3. 엔진 원리와 운영",
       "chapters": [
         "C12",
         "C13"
@@ -53,7 +53,7 @@
     },
     {
       "id": "P4",
-      "title": "Part IV. 상태가 있는 시스템",
+      "title": "Part 4. 상태가 있는 시스템",
       "chapters": [
         "C14",
         "C15",
@@ -63,7 +63,7 @@
     },
     {
       "id": "P5",
-      "title": "Part V. 회귀·동등성·성능",
+      "title": "Part 5. 회귀·동등성·성능",
       "chapters": [
         "C18",
         "C19",
@@ -73,7 +73,7 @@
     },
     {
       "id": "P6",
-      "title": "Part VI. 명세(Spec) 테스트",
+      "title": "Part 6. 명세(Spec) 테스트",
       "chapters": [
         "C22",
         "C23",
@@ -84,7 +84,7 @@
     },
     {
       "id": "P7",
-      "title": "Part VII. 실전 모범 사례와 생태계",
+      "title": "Part 7. 실전 모범 사례와 생태계",
       "chapters": [
         "C27",
         "C28",
@@ -93,7 +93,7 @@
     },
     {
       "id": "P8",
-      "title": "Part VIII. 최종 실무 예제: 주문 처리 서비스 OrderFlow",
+      "title": "Part 8. 최종 실무 예제: 주문 처리 서비스 OrderFlow",
       "chapters": [
         "C30",
         "C31",
@@ -2109,7 +2109,7 @@
       "part": "P6",
       "title": "Spec 입문",
       "slug": "spec-intro",
-      "status": "planned",
+      "status": "coded",
       "kind": "lab",
       "dir": "labs/C22-spec-intro",
       "project": "labs/C22-spec-intro/C22-spec-intro.csproj",

@@ -14,7 +14,7 @@
   4. 이 기준 데이터는 CsCheck 버전업 때 다시 돌릴 수 있도록 **프로그램으로 수집**한다.
   5. 작업에 필요한 사실은 모두 **SSOT(단일 진실 원천)**에서 관리한다. 용어집, 진행 상황, 목차 등이 해당한다.
   6. **장마다 자기완결 실습 프로젝트**를 둔다. SUT와 테스트 헬퍼까지 그 장의 lab 폴더 안에 두고, 장 사이에 공유하는 코드 폴더는 두지 않는다. 장별·전체 빌드와 실행은 `scripts/*.ps1`로 한다. 7절에서 구성 규칙, 장별 표, 스크립트를 정한다.
-  7. 마지막 목차는 **최종 실무 예제**(Part VIII, OrderFlow)다.
+  7. 마지막 목차는 **최종 실무 예제**(Part 8, OrderFlow)다.
   8. 목차는 **기존 테스트의 한계와 PBT의 필요성**(C01)에서 시작하고, **PBT·CsCheck 모범 사례와 안티패턴**(C28)을 별도 장으로 둔다. 모범 사례는 `ssot/practices.yaml`에서 관리하고 시연 테스트로 검증한다.
   9. /goal로 자동 진행하는 동안 **완료 단계마다 스크립트(`scripts/gate.ps1`)로 SSOT 준수를 검증**하고, 통과해야 다음으로 넘어간다. 중간에 생긴 실수를 그 자리에서 바로잡기 위해서다.
   10. 루트 **`CLAUDE.md`**에 운영 지침을 둔다. 세션마다 자동으로 읽혀 자동 진행과 컨텍스트 압축 뒤 재개를 이끈다.
@@ -29,7 +29,7 @@
 | 코드 문법 | 모든 C# 코드는 **C# 15 최신 문법**으로 쓴다. LangVersion 15 고정 + IDE 규칙 빌드 오류화 + `tool csharp`(CB###)로 강제한다(D-017, STYLE-GUIDE 3절) |
 | 언어 | 본문·주석은 한국어(합니다체), 식별자는 영어. 표기는 모두 용어집 SSOT를 따른다 |
 | 범위 측정 | 공개 API 인벤토리 프로그램(PublicApiGenerator + Roslyn). 버전업 때 다시 실행 |
-| 목차 규모 | 장 35개(C00~C34) + 부록 8개(A~H). C01은 기존 테스트의 한계와 PBT의 필요성, C28은 모범 사례·안티패턴, 마지막 Part VIII(C30~C34)이 최종 실무 예제 |
+| 목차 규모 | 장 35개(C00~C34) + 부록 8개(A~H). C01은 기존 테스트의 한계와 PBT의 필요성, C28은 모범 사례·안티패턴, 마지막 Part 8(C30~C34)이 최종 실무 예제 |
 | 코드 구성 | 1장 = 1 자기완결 실습 프로젝트(`labs/Cnn-*`): SUT·헬퍼·예제·Fact·과제·정답이 장 폴더에 모두 있다. 공유 코드 폴더 없음, 공통 헬퍼는 템플릿에서 생성한 복사본. 실무 예제는 레이어드 솔루션(`capstone/OrderFlow/`) |
 | 실행 CLI | `scripts/*.ps1`: 장별·Part별·전체 빌드와 실행, 과제 실행, 완료 판정, API 인벤토리. Windows PowerShell 5.1과 PowerShell 7 겸용(이 PC: 5.1.19041, 7.6.9, 실행 정책 RemoteSigned) |
 | 검증 게이트 | 턴·장·Part·단계마다 `scripts/gate.ps1`로 SSOT 준수와 코드 상태를 검증하고 기록한다. 통과해야 다음으로 진행하며, 장 상태는 게이트만 바꾼다(5.8절) |
@@ -112,7 +112,7 @@ E:\2026\GitHub\cscheck-book\
 ├─ labs\                            ★ 장별 자기완결 실습 프로젝트: 1장 = 1 TUnit 프로젝트 (C00~C29, 7절)
 │  ├─ Directory.Build.props         공통 빌드 설정 (코드는 공유하지 않음)
 │  └─ C00-setup\ … C29-ai-and-test-gaps\   각각 Sut\ Common\ Examples\ Facts\ Exercises\ Solutions\ (Specs\)
-├─ capstone\OrderFlow\              ★ 최종 실무 예제: 실무형 레이어드 솔루션 (Part VIII, C30~C34, 7.6절)
+├─ capstone\OrderFlow\              ★ 최종 실무 예제: 실무형 레이어드 솔루션 (Part 8, C30~C34, 7.6절)
 ├─ api\<version>\                   ★ 수집형 SSOT: CsCheck.<tfm>.api.txt, manifest.json, release-notes.json, usage.json, coverage.json
 ├─ tools\CsCheckBook.Tools\         scaffold·SSOT 검증·렌더링·API 인벤토리·커버리지·교재 검증 CLI
 ├─ tools\CsCheckBook.Tools.Tests\   도구 골든 테스트 (렌더·용어 린트·커버리지 계산)
@@ -355,7 +355,7 @@ E:\2026\GitHub\cscheck-book\
     - SSOT와 용어집 사용법(학습자용)
   - 출처: AGENTS.md, Tests/TUnitX.cs
 
-### Part I. Property-based testing 첫걸음
+### Part 1. Property-based testing 첫걸음
 - **01 기존 테스트의 한계와 PBT가 필요한 이유**
   - 목표:
     - 예제 기반 테스트가 보장하는 것과 놓치는 것: 작성자가 떠올린 입력만 검사한다(선택 편향), 경계값을 빠뜨린다, 입력 조합이 폭발한다, 테스트와 구현이 같은 오해를 공유한다
@@ -384,7 +384,7 @@ E:\2026\GitHub\cscheck-book\
     - 오라클 자체를 검증하기 (BigRational 버그 사례)
   - 출처: ArraySerializerTests, HashTests, CheckTests.cs:18-77, SolveRootTests, MathXTests, Allocator_Tests
 
-### Part II. 생성기(Gen) 완전 정복
+### Part 2. 생성기(Gen) 완전 정복
 - **05 기본 생성기와 값 분포**
   - 목표:
     - 정수: `[min,max]`, Uniform, Positive, NonNegative, 5.0 분포(극값 약 1/64)
@@ -423,7 +423,7 @@ E:\2026\GitHub\cscheck-book\
     - PCG 공개 멤버, Size와 min 기반 조기 중단
     - 결정론, Gen.Seed, IGen<T> 공변성
 
-### Part III. 엔진 원리와 운영
+### Part 3. 엔진 원리와 운영
 - **12 축소의 원리**
   - 목표:
     - 병렬 워커와 공유 최소값, skipped
@@ -436,7 +436,7 @@ E:\2026\GitHub\cscheck-book\
     - 장시간 실행 전략
     - logger:와 Tyche, 사용자 정의 ISampleLogger
 
-### Part IV. 상태가 있는 시스템
+### Part 4. 상태가 있는 시스템
 - **14 모델 기반 테스트**
   - 목표:
     - SampleModelBased와 Operation<A,M>
@@ -455,7 +455,7 @@ E:\2026\GitHub\cscheck-book\
     - SampleAsync, SampleModelBasedAsync/GenOperationAsync
     - single-flight 캐시 검증, async Operation이 금지된 이유
 
-### Part V. 회귀·동등성·성능
+### Part 5. 회귀·동등성·성능
 - **18 회귀 테스트**
   - 목표:
     - Single(pred)로 시드를 얻고 Single(pred, seed)로 고정, SingleLimit
@@ -476,7 +476,7 @@ E:\2026\GitHub\cscheck-book\
     - Check.BigO(문서화 안 됨)
     - Causal.Profile/Region과 Result 해석, MedianEstimate
 
-### Part VI. 명세(Spec) 테스트
+### Part 6. 명세(Spec) 테스트
 - **22 Spec 입문**
   - 목표:
     - 문서를 요구사항으로, 요구사항을 상태 기계로
@@ -502,7 +502,7 @@ E:\2026\GitHub\cscheck-book\
     - BlockingQueue, Fencing, RefreshCache, AlternatingBit, FIX, Disruptor, EWD998, SpecScale를 읽어 나가는 가이드
     - 축소판 재구현 과제
 
-### Part VII. 실전 모범 사례와 생태계
+### Part 7. 실전 모범 사례와 생태계
 - **27 실전 도입 전략**
   - 목표:
     - 기법 선택표: 문제 유형별로 Sample·ModelBased·Metamorphic·Parallel·Hash·Faster·Spec 중 무엇을 쓰는가
@@ -521,7 +521,7 @@ E:\2026\GitHub\cscheck-book\
     - llms.txt/AGENTS.md, 플러그인 스킬 3종
     - uncovered/candidates/mutants로 SUT의 갭을 측정하는 실습 (선택 실행)
 
-### Part VIII. 최종 실무 예제: 주문 처리 서비스 OrderFlow
+### Part 8. 최종 실무 예제: 주문 처리 서비스 OrderFlow
 실무형 레이어드 솔루션(7.6절)에 앞의 모든 기법을 적용한다. 요구사항의 원천은 `business-rules.md`의 BR-###이다.
 - **30 실무 예제 개요와 테스트 전략**
   - 목표:
@@ -600,7 +600,7 @@ labs\C14-model-based\
 ├─ Facts\       C14Facts.cs                                                namespace CsCheckBook.C14.Facts      Q&A/FAQ 사실 검증
 ├─ Exercises\   C14E1_RingBufferExercise.cs                                namespace CsCheckBook.C14.Exercises  [Explicit] 스텁
 ├─ Solutions\   C14E1_RingBufferSolution.cs                                namespace CsCheckBook.C14.Solutions  정답, 스포일러 주의
-└─ Specs\       (Part VI 장만) <이름>Spec.cs + <이름>SpecTests.cs           namespace CsCheckBook.Cnn.Specs
+└─ Specs\       (Part 6 장만) <이름>Spec.cs + <이름>SpecTests.cs           namespace CsCheckBook.Cnn.Specs
 ```
 - **공통 헬퍼** (`ssot/templates/lab/Common/`, 모두 `internal`)
 
@@ -618,7 +618,7 @@ labs\C14-model-based\
   - `[Property("Exercise","C14-E1")]`: 스텁과 정답 모두. 스크립트가 과제 하나를 고를 때 쓴다
   - `[Property("Qa","C14-F2")]`
   - `[Property("Practice","AP-003")]`: 모범 사례·안티패턴 시연 테스트
-  - `[Property("Rule","BR-012")]`, `[Property("Chapter","C31")]` (Part VIII)
+  - `[Property("Rule","BR-012")]`, `[Property("Chapter","C31")]` (Part 8)
   - `[Category("Slow")]` + `[Explicit]`
 - **스니펫**: `// <snippet id="C14-ringbuffer-model">` … `// </snippet>`
 - **`using CsCheck;`는 파일마다 명시한다.** global using을 쓰지 않는 이유는, 확장 속성에 using이 필요하다는 것(CS1061)이 C06의 학습 포인트이기 때문이다.
@@ -672,7 +672,7 @@ labs\C14-model-based\
 | C28 | C28-best-practices | 안티패턴 시연 대상(시계 의존 함수, 반복 사이 공유 상태, 치우친 생성기 대상 등) | AP마다 문제 재현과 고친 버전, BP 체크리스트 예제, 약한 테스트 리뷰 | A, D×2 | MutantAssert | 시연 테스트에 `[Property("Practice","AP-003")]` |
 | C29 | C29-ai-and-test-gaps | GapTarget 라이브러리 | 스크립트 실행 가이드와 기록 | A | — | upstream 스크립트는 선택 실행, 기본 스위트에서 제외 |
 
-### 7.6 최종 실무 예제 솔루션 (Part VIII, `capstone/OrderFlow/`)
+### 7.6 최종 실무 예제 솔루션 (Part 8, `capstone/OrderFlow/`)
 ```
 capstone\OrderFlow\
 ├─ OrderFlow.slnx                  실무 저장소처럼 단독으로 여는 솔루션 (루트 slnx에도 포함)
@@ -714,7 +714,7 @@ capstone\OrderFlow\
 .\scripts\test.ps1 -Chapter C14 -Kind Examples   # C14 예제만
 .\scripts\exercise.ps1 C14-E1                    # 과제 스텁 (구현 전에는 실패가 정상)
 .\scripts\exercise.ps1 C14-E1 -Solution          # 정답
-.\scripts\test.ps1 -Part P6                      # Part VI(C22~C26)를 장마다 빌드·실행하고 결과 표 출력
+.\scripts\test.ps1 -Part P6                      # Part 6(C22~C26)를 장마다 빌드·실행하고 결과 표 출력
 .\scripts\test.ps1 -Chapter C32                  # capstone 장 ([Chapter=C32] 필터)
 .\scripts\test.ps1 -Slow                         # Slow 범주만
 .\scripts\check.ps1                              # 빌드 + 전체 테스트 + tools check --all

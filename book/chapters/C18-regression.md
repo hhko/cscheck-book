@@ -1,7 +1,7 @@
 <!-- GENERATED:head from ssot — 직접 수정 금지 -->
 # C18. 회귀 테스트
 
-> Part V. 회귀·동등성·성능 · 상태 `verified` · 실습 [`labs/C18-regression`](../../labs/C18-regression/README.md) · 선수 장 [C17](C17-async.md)
+> Part 5. 회귀·동등성·성능 · 상태 `verified` · 실습 [`labs/C18-regression`](../../labs/C18-regression/README.md) · 선수 장 [C17](C17-async.md)
 
 ## 목적
 

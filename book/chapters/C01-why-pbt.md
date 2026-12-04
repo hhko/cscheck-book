@@ -1,7 +1,7 @@
 <!-- GENERATED:head from ssot — 직접 수정 금지 -->
 # C01. 기존 테스트의 한계와 PBT가 필요한 이유
 
-> Part I. 속성 기반 테스트 첫걸음 · 상태 `verified` · 실습 [`labs/C01-why-pbt`](../../labs/C01-why-pbt/README.md) · 선수 장 [C00](C00-setup.md)
+> Part 1. 속성 기반 테스트 첫걸음 · 상태 `verified` · 실습 [`labs/C01-why-pbt`](../../labs/C01-why-pbt/README.md) · 선수 장 [C00](C00-setup.md)
 
 ## 목적
 

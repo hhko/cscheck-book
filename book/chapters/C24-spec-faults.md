@@ -1,7 +1,7 @@
 <!-- GENERATED:head from ssot — 직접 수정 금지 -->
 # C24. 결함 주입
 
-> Part VI. 명세(Spec) 테스트 · 상태 `planned` · 실습 [`labs/C24-spec-faults`](../../labs/C24-spec-faults/README.md) · 선수 장 [C23](C23-spec-requirements.md)
+> Part 6. 명세(Spec) 테스트 · 상태 `planned` · 실습 [`labs/C24-spec-faults`](../../labs/C24-spec-faults/README.md) · 선수 장 [C23](C23-spec-requirements.md)
 
 ## 목적
 

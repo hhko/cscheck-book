@@ -31,4 +31,4 @@ Single과 Check.Hash로 결과를 고정해 회귀를 잡는 법을 익힙니다
 | `Facts/` | Q&A·FAQ 사실 확인 테스트 |
 | `Exercises/` | 과제 스텁([Explicit]) |
 | `Solutions/` | 정답(스포일러 주의) |
-| `Specs/` | 명세(Part VI) |
+| `Specs/` | 명세(Part 6) |

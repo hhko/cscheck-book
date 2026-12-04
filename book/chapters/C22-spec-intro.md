@@ -1,7 +1,7 @@
 <!-- GENERATED:head from ssot — 직접 수정 금지 -->
 # C22. Spec 입문
 
-> Part VI. 명세(Spec) 테스트 · 상태 `planned` · 실습 [`labs/C22-spec-intro`](../../labs/C22-spec-intro/README.md) · 선수 장 [C21](C21-bigo-and-causal.md)
+> Part 6. 명세(Spec) 테스트 · 상태 `coded` · 실습 [`labs/C22-spec-intro`](../../labs/C22-spec-intro/README.md) · 선수 장 [C21](C21-bigo-and-causal.md)
 
 ## 목적
 

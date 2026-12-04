@@ -3,8 +3,8 @@
 
 | 상태 | 장 수 |
 |---|---|
-| planned | 13 |
-| coded | 0 |
+| planned | 12 |
+| coded | 1 |
 | verified | 22 |
 | written | 0 |
 
@@ -16,7 +16,7 @@
 |---|---|---|---|---|---|
 | C00 | [교재 안내와 실습 환경](chapters/C00-setup.md) | 4 | 1 | verified | `labs/C00-setup` |
 
-## Part I. 속성 기반 테스트 첫걸음
+## Part 1. 속성 기반 테스트 첫걸음
 
 기존 테스트의 한계에서 출발해 첫 속성을 쓰고, 실패를 읽고 재현하고, 좋은 속성을 찾는 패턴을 익힙니다.
 
@@ -27,7 +27,7 @@
 | C03 | [실패·축소·시드 재현](chapters/C03-failure-shrinking-seed.md) | 4 | 3 | verified | `labs/C03-failure-shrinking-seed` |
 | C04 | [좋은 속성 찾기: 패턴 카탈로그](chapters/C04-property-patterns.md) | 4 | 4 | verified | `labs/C04-property-patterns` |
 
-## Part II. 생성기 완전 정복
+## Part 2. 생성기 완전 정복
 
 기본 생성기부터 컬렉션, 조합자, 도메인·재귀 생성기, 분포 확인, 사용자 정의 생성기까지 다룹니다.
 
@@ -41,7 +41,7 @@
 | C10 | [분포 확인](chapters/C10-distribution.md) | 3 | 3 | verified | `labs/C10-distribution` |
 | C11 | [사용자 정의 생성기](chapters/C11-custom-generators.md) | 4 | 3 | verified | `labs/C11-custom-generators` |
 
-## Part III. 엔진 원리와 운영
+## Part 3. 엔진 원리와 운영
 
 축소가 어떻게 동작하는지와 실행 설정, CI, 로깅을 다룹니다.
 
@@ -50,7 +50,7 @@
 | C12 | [축소의 원리](chapters/C12-shrinking.md) | 3 | 3 | verified | `labs/C12-shrinking` |
 | C13 | [실행 설정·CI·로깅](chapters/C13-settings-ci-logging.md) | 4 | 2 | verified | `labs/C13-settings-ci-logging` |
 
-## Part IV. 상태가 있는 시스템
+## Part 4. 상태가 있는 시스템
 
 모델 기반, 메타모픽, 병렬, 비동기 테스트로 상태와 동시성을 검증합니다.
 
@@ -61,7 +61,7 @@
 | C16 | [병렬·동시성 테스트](chapters/C16-parallel.md) | 4 | 3 | verified | `labs/C16-parallel` |
 | C17 | [비동기 코드 테스트](chapters/C17-async.md) | 3 | 2 | verified | `labs/C17-async` |
 
-## Part V. 회귀·동등성·성능
+## Part 5. 회귀·동등성·성능
 
 회귀 고정, 동등성 계약, 성능 비교, 복잡도와 인과 프로파일링을 다룹니다.
 
@@ -72,19 +72,19 @@
 | C20 | [성능 테스트](chapters/C20-performance.md) | 4 | 2 | verified | `labs/C20-performance` |
 | C21 | [복잡도·인과 프로파일링](chapters/C21-bigo-and-causal.md) | 3 | 2 | verified | `labs/C21-bigo-and-causal` |
 
-## Part VI. 명세(Spec) 테스트
+## Part 6. 명세(Spec) 테스트
 
 요구사항을 상태 기계로 옮겨 전수 탐색으로 증명하고, 결함 주입과 구현 적합성까지 확인합니다.
 
 | 장 | 제목 | 목표 | 과제 | 상태 | 실습 |
 |---|---|---|---|---|---|
-| C22 | [Spec 입문](chapters/C22-spec-intro.md) | 4 | 2 | planned | `labs/C22-spec-intro` |
+| C22 | [Spec 입문](chapters/C22-spec-intro.md) | 4 | 2 | coded | `labs/C22-spec-intro` |
 | C23 | [요구사항 심화](chapters/C23-spec-requirements.md) | 4 | 3 | planned | `labs/C23-spec-requirements` |
 | C24 | [결함 주입](chapters/C24-spec-faults.md) | 3 | 2 | planned | `labs/C24-spec-faults` |
 | C25 | [구현 적합성](chapters/C25-spec-conformance.md) | 4 | 2 | planned | `labs/C25-spec-conformance` |
 | C26 | [Spec 사례 연구](chapters/C26-spec-case-studies.md) | 2 | 2 | planned | `labs/C26-spec-case-studies` |
 
-## Part VII. 실전 모범 사례와 생태계
+## Part 7. 실전 모범 사례와 생태계
 
 실전 도입 전략, 모범 사례와 안티패턴, AI 에이전트와 테스트 갭을 다룹니다.
 
@@ -94,7 +94,7 @@
 | C28 | [PBT·CsCheck 모범 사례와 안티패턴](chapters/C28-best-practices.md) | 4 | 3 | planned | `labs/C28-best-practices` |
 | C29 | [AI 에이전트와 테스트 갭](chapters/C29-ai-and-test-gaps.md) | 2 | 1 | planned | `labs/C29-ai-and-test-gaps` |
 
-## Part VIII. 최종 실무 예제: 주문 처리 서비스 OrderFlow
+## Part 8. 최종 실무 예제: 주문 처리 서비스 OrderFlow
 
 레이어드 솔루션 하나에 앞의 모든 기법을 적용합니다.
 

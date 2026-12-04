@@ -1,7 +1,7 @@
 <!-- GENERATED:head from ssot — 직접 수정 금지 -->
 # C04. 좋은 속성 찾기: 패턴 카탈로그
 
-> Part I. 속성 기반 테스트 첫걸음 · 상태 `verified` · 실습 [`labs/C04-property-patterns`](../../labs/C04-property-patterns/README.md) · 선수 장 [C03](C03-failure-shrinking-seed.md)
+> Part 1. 속성 기반 테스트 첫걸음 · 상태 `verified` · 실습 [`labs/C04-property-patterns`](../../labs/C04-property-patterns/README.md) · 선수 장 [C03](C03-failure-shrinking-seed.md)
 
 ## 목적
 

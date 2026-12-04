@@ -1,7 +1,7 @@
 <!-- GENERATED:head from ssot — 직접 수정 금지 -->
 # C13. 실행 설정·CI·로깅
 
-> Part III. 엔진 원리와 운영 · 상태 `verified` · 실습 [`labs/C13-settings-ci-logging`](../../labs/C13-settings-ci-logging/README.md) · 선수 장 [C12](C12-shrinking.md)
+> Part 3. 엔진 원리와 운영 · 상태 `verified` · 실습 [`labs/C13-settings-ci-logging`](../../labs/C13-settings-ci-logging/README.md) · 선수 장 [C12](C12-shrinking.md)
 
 ## 목적
 

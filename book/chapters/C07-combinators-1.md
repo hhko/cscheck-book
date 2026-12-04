@@ -1,7 +1,7 @@
 <!-- GENERATED:head from ssot — 직접 수정 금지 -->
 # C07. 조합 I: Select·Where·OneOf·Frequency
 
-> Part II. 생성기 완전 정복 · 상태 `verified` · 실습 [`labs/C07-combinators-1`](../../labs/C07-combinators-1/README.md) · 선수 장 [C06](C06-collection-generators.md)
+> Part 2. 생성기 완전 정복 · 상태 `verified` · 실습 [`labs/C07-combinators-1`](../../labs/C07-combinators-1/README.md) · 선수 장 [C06](C06-collection-generators.md)
 
 ## 목적
 

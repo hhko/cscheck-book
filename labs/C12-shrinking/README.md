@@ -32,4 +32,4 @@ CsCheck의 축소가 어떻게 동작하는지 이해하고 축소 품질을 판
 | `Facts/` | Q&A·FAQ 사실 확인 테스트 |
 | `Exercises/` | 과제 스텁([Explicit]) |
 | `Solutions/` | 정답(스포일러 주의) |
-| `Specs/` | 명세(Part VI) |
+| `Specs/` | 명세(Part 6) |

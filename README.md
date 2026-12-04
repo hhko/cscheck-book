@@ -25,27 +25,41 @@ AI가 코드를 쓰는 비용은 내려갔고, 그 코드가 맞는지 판단하
 | [book/chapters/](book/chapters/) | 본문 C00~C34 |
 | [book/appendix/](book/appendix/) | 부록 A~H: 버전 역사, API 커버리지, 치트시트, 라이브러리 비교, 용어집, FAQ, 출처 색인, 모범 사례 체크리스트 |
 
+<!-- GENERATED:parts from ssot/curriculum.yaml — 직접 수정 금지 -->
 | Part | 주제 | 장 |
 |---|---|---|
 | 0 | 시작하기 | C00 |
-| I | 속성 기반 테스트 첫걸음 | C01~C04 |
-| II | 생성기 완전 정복 | C05~C11 |
-| III | 엔진 원리와 운영 | C12~C13 |
-| IV | 상태가 있는 시스템 | C14~C17 |
-| V | 회귀·동등성·성능 | C18~C21 |
-| VI | 명세(Spec) 테스트 | C22~C26 |
-| VII | 실전 모범 사례와 생태계 | C27~C29 |
-| VIII | 최종 실무 예제: 주문 처리 서비스 OrderFlow | C30~C34 |
+| 1 | 속성 기반 테스트 첫걸음 | C01~C04 |
+| 2 | 생성기 완전 정복 | C05~C11 |
+| 3 | 엔진 원리와 운영 | C12~C13 |
+| 4 | 상태가 있는 시스템 | C14~C17 |
+| 5 | 회귀·동등성·성능 | C18~C21 |
+| 6 | 명세(Spec) 테스트 | C22~C26 |
+| 7 | 실전 모범 사례와 생태계 | C27~C29 |
+| 8 | 최종 실무 예제: 주문 처리 서비스 OrderFlow | C30~C34 |
+<!-- /GENERATED -->
 
 ## 빠른 시작
 
 ### 준비물
 
-- **.NET SDK**: [global.json](global.json)에 적힌 버전(같은 기능 대역의 최신 패치까지 허용, 프리릴리스 불가)
 - **Windows PowerShell 5.1 또는 PowerShell 7**: 실행 스크립트는 두 버전에서 모두 도는 문법만 씁니다.
 - **upstream 원본**: `reference/CsCheck-master/`에 CsCheck 소스를 받아 둡니다. 도구가 출처 해시 검사에 쓰므로 고치지 않고, git에도 올리지 않습니다.
 
-패키지 버전은 [Directory.Packages.props](Directory.Packages.props) 한 곳에서 정합니다.
+<!-- GENERATED:versions from global.json + Directory.Packages.props — 직접 수정 금지 -->
+- **.NET SDK `11.0.100`**: [global.json](global.json)이 정합니다. 같은 메이저, 마이너 안에서 더 높은 기능 대역과 패치도 받아들입니다. 프리릴리스는 쓰지 않습니다.
+- **NuGet 패키지**: [Directory.Packages.props](Directory.Packages.props)에서 버전을 한꺼번에 관리합니다.
+
+| 패키지 | 버전 | 참조하는 곳 |
+|---|---|---|
+| CsCheck | 5.0.2 | capstone, labs |
+| TUnit | 1.90.3 | capstone, labs, tools |
+| PublicApiGenerator | 11.5.4 | tools |
+| Microsoft.CodeAnalysis.CSharp | 5.12.0 | tools |
+| YamlDotNet | 18.1.0 | tools |
+| Microsoft.EntityFrameworkCore.Sqlite | 11.0.0 | capstone |
+| Microsoft.AspNetCore.Mvc.Testing | 11.0.0 | capstone |
+<!-- /GENERATED -->
 
 ### 처음 실행
 
@@ -108,4 +122,4 @@ cscheck-book/
 | `Facts/` | Q&A·FAQ의 사실 주장을 확인하는 테스트 |
 | `Exercises/` | 과제 스텁(`[Explicit]`) |
 | `Solutions/` | 정답(스포일러 주의) |
-| `Specs/` | 명세(Part VI) |
+| `Specs/` | 명세(Part 6) |

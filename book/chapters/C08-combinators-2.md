@@ -1,7 +1,7 @@
 <!-- GENERATED:head from ssot — 직접 수정 금지 -->
 # C08. 조합 II: SelectMany·쿼리 구문·섞기
 
-> Part II. 생성기 완전 정복 · 상태 `verified` · 실습 [`labs/C08-combinators-2`](../../labs/C08-combinators-2/README.md) · 선수 장 [C07](C07-combinators-1.md)
+> Part 2. 생성기 완전 정복 · 상태 `verified` · 실습 [`labs/C08-combinators-2`](../../labs/C08-combinators-2/README.md) · 선수 장 [C07](C07-combinators-1.md)
 
 ## 목적
 

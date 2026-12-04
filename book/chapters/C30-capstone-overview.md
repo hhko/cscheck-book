@@ -1,7 +1,7 @@
 <!-- GENERATED:head from ssot — 직접 수정 금지 -->
 # C30. 실무 예제 개요와 테스트 전략
 
-> Part VIII. 최종 실무 예제: 주문 처리 서비스 OrderFlow · 상태 `planned` · 실습 [`capstone/OrderFlow`](../../capstone/OrderFlow/docs/business-rules.md) · 선수 장 [C29](C29-ai-and-test-gaps.md)
+> Part 8. 최종 실무 예제: 주문 처리 서비스 OrderFlow · 상태 `planned` · 실습 [`capstone/OrderFlow`](../../capstone/OrderFlow/docs/business-rules.md) · 선수 장 [C29](C29-ai-and-test-gaps.md)
 
 ## 목적
 

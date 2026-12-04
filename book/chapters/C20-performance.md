@@ -1,7 +1,7 @@
 <!-- GENERATED:head from ssot — 직접 수정 금지 -->
 # C20. 성능 테스트
 
-> Part V. 회귀·동등성·성능 · 상태 `verified` · 실습 [`labs/C20-performance`](../../labs/C20-performance/README.md) · 선수 장 [C19](C19-equality.md)
+> Part 5. 회귀·동등성·성능 · 상태 `verified` · 실습 [`labs/C20-performance`](../../labs/C20-performance/README.md) · 선수 장 [C19](C19-equality.md)
 
 ## 목적
 

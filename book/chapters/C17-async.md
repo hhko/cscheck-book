@@ -1,7 +1,7 @@
 <!-- GENERATED:head from ssot — 직접 수정 금지 -->
 # C17. 비동기 코드 테스트
 
-> Part IV. 상태가 있는 시스템 · 상태 `verified` · 실습 [`labs/C17-async`](../../labs/C17-async/README.md) · 선수 장 [C16](C16-parallel.md)
+> Part 4. 상태가 있는 시스템 · 상태 `verified` · 실습 [`labs/C17-async`](../../labs/C17-async/README.md) · 선수 장 [C16](C16-parallel.md)
 
 ## 목적
 

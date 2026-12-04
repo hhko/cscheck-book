@@ -1,7 +1,7 @@
 <!-- GENERATED:head from ssot — 직접 수정 금지 -->
 # C21. 복잡도·인과 프로파일링
 
-> Part V. 회귀·동등성·성능 · 상태 `verified` · 실습 [`labs/C21-bigo-and-causal`](../../labs/C21-bigo-and-causal/README.md) · 선수 장 [C20](C20-performance.md)
+> Part 5. 회귀·동등성·성능 · 상태 `verified` · 실습 [`labs/C21-bigo-and-causal`](../../labs/C21-bigo-and-causal/README.md) · 선수 장 [C20](C20-performance.md)
 
 ## 목적
 

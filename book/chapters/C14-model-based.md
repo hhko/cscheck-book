@@ -1,7 +1,7 @@
 <!-- GENERATED:head from ssot — 직접 수정 금지 -->
 # C14. 모델 기반 테스트
 
-> Part IV. 상태가 있는 시스템 · 상태 `verified` · 실습 [`labs/C14-model-based`](../../labs/C14-model-based/README.md) · 선수 장 [C13](C13-settings-ci-logging.md)
+> Part 4. 상태가 있는 시스템 · 상태 `verified` · 실습 [`labs/C14-model-based`](../../labs/C14-model-based/README.md) · 선수 장 [C13](C13-settings-ci-logging.md)
 
 ## 목적
 

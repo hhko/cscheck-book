@@ -88,6 +88,21 @@ internal static partial class RenderCommand
         outputs["book/README.md"] = Blocks.Replace(File.Exists(Repo.P("book/README.md")) ? File.ReadAllText(Repo.P("book/README.md")) : BookReadmeSkeleton,
             name => name == "toc" ? ReadmeToc(s) : null, out var ru);
         foreach (var u in ru) d.Error("book/README.md", "알 수 없는 생성 블록: " + u);
+        if (File.Exists(Repo.P("README.md")))
+        {
+            var readme = File.ReadAllText(Repo.P("README.md"));
+            var present = Blocks.Names(readme).ToHashSet(StringComparer.Ordinal);
+            foreach (var required in RootReadmeBlocks.Where(b => !present.Contains(b)))
+                d.Error("README.md", $"생성 블록 {required}이(가) 없습니다");
+            outputs["README.md"] = Blocks.Replace(readme, name => name switch
+            {
+                "parts" => PartsTable([.. s.Curriculum.Parts.Select(p => (p.Id, p.Title, (IReadOnlyList<string>)[.. s.Chapters.Where(c => c.Part == p.Id).Select(c => c.Id)]))], d),
+                "versions" => RootVersions(Repo.Root, d),
+                _ => null,
+            }, out var rootUnknown);
+            foreach (var u in rootUnknown) d.Error("README.md", "알 수 없는 생성 블록: " + u);
+        }
+        else d.Error("README.md", "파일이 없습니다");
         outputs["book/appendix/A-releases.md"] = AppendixA(s, releaseNotes);
         outputs["book/appendix/B-api-coverage.md"] = AppendixB(s);
         outputs["book/appendix/E-glossary.md"] = AppendixE(s);
@@ -280,6 +295,142 @@ internal static partial class RenderCommand
         return sb.ToString();
     }
 
+    /// <summary>루트 README가 반드시 가져야 하는 생성 블록. 블록을 지우면 검증에서 빠지므로 없으면 오류로 봅니다.</summary>
+    internal static readonly string[] RootReadmeBlocks = ["parts", "versions"];
+
+    /// <summary>루트 README의 Part 표: 번호는 Part ID의 숫자, 주제는 제목에서 "Part n. "을 뺀 부분입니다.</summary>
+    internal static string PartsTable(IReadOnlyList<(string Id, string Title, IReadOnlyList<string> Chapters)> parts, Diagnostics d)
+    {
+        var sb = new StringBuilder("| Part | 주제 | 장 |\n|---|---|---|\n");
+        foreach (var (id, title, chapters) in parts)
+        {
+            var m = PartPrefix().Match(title);
+            if (!m.Success || m.Groups["n"].Value != id[1..])
+                d.Error("ssot/curriculum.yaml", $"{id} 제목은 \"Part {id[1..]}. \"으로 시작해야 합니다: {title}");
+            var topic = m.Success ? title[m.Length..] : title;
+            var range = chapters.Count switch
+            {
+                0 => "-",
+                1 => chapters[0],
+                _ => $"{chapters[0]}~{chapters[^1]}",
+            };
+            sb.Append($"| {id[1..]} | {Esc(topic)} | {range} |\n");
+        }
+        return sb.ToString();
+    }
+
+    [GeneratedRegex(@"^Part (?<n>\d+)\.\s*")]
+    private static partial Regex PartPrefix();
+
+    /// <summary>패키지 참조를 찾는 폴더. git이 추적하는 프로젝트가 있는 곳만 봅니다(작업 트리의 다른 파일이 표를 바꾸지 않게).</summary>
+    internal static readonly string[] ProjectRoots = ["labs", "capstone", "tools"];
+
+    /// <summary>root 아래의 프로젝트·빌드 파일을 (상대 경로, 전체 경로)로 돌려줍니다. bin·obj·TestResults는 상대 경로 기준으로 뺍니다.</summary>
+    internal static IEnumerable<(string Rel, string Full)> ProjectFiles(string root)
+    {
+        static bool Build(string name) => name.EndsWith("proj", StringComparison.OrdinalIgnoreCase)
+            || name is "Directory.Build.props" or "Directory.Build.targets";
+        foreach (var name in new[] { "Directory.Build.props", "Directory.Build.targets" })
+            if (File.Exists(Path.Combine(root, name))) yield return (name, Path.Combine(root, name));
+        foreach (var top in ProjectRoots)
+        {
+            var dir = Path.Combine(root, top);
+            if (!Directory.Exists(dir)) continue;
+            foreach (var full in Directory.EnumerateFiles(dir, "*", SearchOption.AllDirectories).Where(f => Build(Path.GetFileName(f))).Order(StringComparer.Ordinal))
+            {
+                var rel = Path.GetRelativePath(root, full).Replace('\\', '/');
+                if (rel.Split('/').Any(seg => seg is "bin" or "obj" or "TestResults")) continue;
+                yield return (rel, full);
+            }
+        }
+    }
+
+    /// <summary>루트 README의 준비물 버전: global.json의 SDK와 Directory.Packages.props의 패키지 중 실제로 참조하는 것.</summary>
+    internal static string RootVersions(string root, Diagnostics d)
+    {
+        string? sdkLine = null;
+        try
+        {
+            using var json = JsonDocument.Parse(File.ReadAllText(Path.Combine(root, "global.json")));
+            if (!json.RootElement.TryGetProperty("sdk", out var sdk) || !sdk.TryGetProperty("version", out var ver) || ver.ValueKind != JsonValueKind.String)
+                d.Error("global.json", "sdk.version이 없습니다");
+            else
+            {
+                var rollForward = sdk.TryGetProperty("rollForward", out var rf) && rf.ValueKind == JsonValueKind.String ? rf.GetString() : null;
+                var roll = rollForward switch
+                {
+                    null => "rollForward를 정하지 않아 SDK 기본 규칙을 따릅니다",
+                    "latestFeature" => "같은 메이저, 마이너 안에서 더 높은 기능 대역과 패치도 받아들입니다",
+                    "latestPatch" or "patch" => "같은 기능 대역의 더 높은 패치까지 받아들입니다",
+                    _ => $"rollForward는 `{rollForward}`입니다",
+                };
+                var pre = sdk.TryGetProperty("allowPrerelease", out var ap) ? ap.ValueKind switch
+                {
+                    JsonValueKind.True => " 프리릴리스도 씁니다.",
+                    JsonValueKind.False => " 프리릴리스는 쓰지 않습니다.",
+                    _ => " allowPrerelease 값은 SDK가 해석합니다.",
+                } : " 프리릴리스 허용 여부는 SDK 기본값을 따릅니다.";
+                sdkLine = $"- **.NET SDK `{ver.GetString()}`**: [global.json](global.json)이 정합니다. {roll}.{pre}\n";
+            }
+        }
+        catch (Exception e) when (e is JsonException or IOException)
+        {
+            d.Error("global.json", "읽지 못했습니다: " + e.Message);
+        }
+
+        System.Xml.Linq.XDocument props;
+        try
+        {
+            props = System.Xml.Linq.XDocument.Load(Path.Combine(root, "Directory.Packages.props"));
+        }
+        catch (Exception e) when (e is System.Xml.XmlException or IOException)
+        {
+            d.Error("Directory.Packages.props", "읽지 못했습니다: " + e.Message);
+            return "";
+        }
+        var properties = props.Descendants().Where(e => e.Parent?.Name.LocalName == "PropertyGroup")
+            .GroupBy(e => e.Name.LocalName, StringComparer.Ordinal).ToDictionary(g => g.Key, g => g.Last().Value, StringComparer.Ordinal);
+
+        // 패키지 이름 → 참조하는 최상위 폴더(labs, capstone, tools; 루트 파일은 "공통").
+        Dictionary<string, SortedSet<string>> usedIn = [with(StringComparer.Ordinal)];
+        foreach (var (rel, full) in ProjectFiles(root))
+        {
+            System.Xml.Linq.XDocument doc;
+            try
+            {
+                doc = System.Xml.Linq.XDocument.Load(full);
+            }
+            catch (Exception e) when (e is System.Xml.XmlException or IOException)
+            {
+                d.Error(rel, "프로젝트 파일을 읽지 못했습니다: " + e.Message);
+                continue;
+            }
+            var area = rel.Contains('/') ? rel[..rel.IndexOf('/')] : "공통";
+            foreach (var r in doc.Descendants().Where(e => e.Name.LocalName is "PackageReference" or "GlobalPackageReference"))
+            {
+                if ((string?)r.Attribute("Include") is not { } name) continue;
+                if (!usedIn.TryGetValue(name, out var set)) usedIn[name] = set = [with(StringComparer.Ordinal)];
+                set.Add(area);
+            }
+        }
+
+        var sb = new StringBuilder(sdkLine ?? "");
+        sb.Append("- **NuGet 패키지**: [Directory.Packages.props](Directory.Packages.props)에서 버전을 한꺼번에 관리합니다.\n\n");
+        sb.Append("| 패키지 | 버전 | 참조하는 곳 |\n|---|---|---|\n");
+        var versions = props.Descendants().Where(e => e.Name.LocalName == "PackageVersion")
+            .Select(e => ((string?)e.Attribute("Include") ?? "", PropertyRef().Replace((string?)e.Attribute("Version") ?? "", m => properties.GetValueOrDefault(m.Groups[1].Value, m.Value))))
+            .GroupBy(x => x.Item1, StringComparer.Ordinal);
+        foreach (var g in versions)
+        {
+            if (!usedIn.TryGetValue(g.Key, out var areas)) continue;
+            sb.Append($"| {g.Key} | {string.Join(", ", g.Select(x => x.Item2).Distinct(StringComparer.Ordinal))} | {string.Join(", ", areas)} |\n");
+        }
+        return sb.ToString();
+    }
+
+    [GeneratedRegex(@"\$\((\w+)\)")]
+    private static partial Regex PropertyRef();
+
     static string LabReadme(Ssot s, ChapterDef c)
     {
         var sb = new StringBuilder("<!-- GENERATED from ssot/curriculum.yaml — 직접 수정 금지 -->\n");
@@ -289,7 +440,7 @@ internal static partial class RenderCommand
         sb.Append($".\\scripts\\build.ps1 -Chapter {c.Id}\n.\\scripts\\test.ps1 -Chapter {c.Id}\n.\\scripts\\test.ps1 -Chapter {c.Id} -Kind Examples\n");
         foreach (var e in s.Exercises.Exercises.Where(e => e.Chapter == c.Id)) sb.Append($".\\scripts\\exercise.ps1 {e.Id}\n");
         sb.Append("```\n\n## 폴더\n\n| 폴더 | 내용 |\n|---|---|\n");
-        foreach (var (folder, what) in new[] { ("Sut", "테스트 대상(정상·버그·뮤턴트). CsCheck·TUnit을 참조하지 않는다"), ("Common", "공통 헬퍼(생성물, 수정 금지)"), ("Examples", "예제(항상 통과)"), ("Facts", "Q&A·FAQ 사실 확인 테스트"), ("Exercises", "과제 스텁([Explicit])"), ("Solutions", "정답(스포일러 주의)"), ("Specs", "명세(Part VI)") })
+        foreach (var (folder, what) in new[] { ("Sut", "테스트 대상(정상·버그·뮤턴트). CsCheck·TUnit을 참조하지 않는다"), ("Common", "공통 헬퍼(생성물, 수정 금지)"), ("Examples", "예제(항상 통과)"), ("Facts", "Q&A·FAQ 사실 확인 테스트"), ("Exercises", "과제 스텁([Explicit])"), ("Solutions", "정답(스포일러 주의)"), ("Specs", "명세(Part 6)") })
             sb.Append($"| `{folder}/` | {what} |\n");
         return sb.ToString();
     }

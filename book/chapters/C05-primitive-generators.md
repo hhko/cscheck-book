@@ -1,7 +1,7 @@
 <!-- GENERATED:head from ssot — 직접 수정 금지 -->
 # C05. 기본 생성기와 값 분포
 
-> Part II. 생성기 완전 정복 · 상태 `verified` · 실습 [`labs/C05-primitive-generators`](../../labs/C05-primitive-generators/README.md) · 선수 장 [C04](C04-property-patterns.md)
+> Part 2. 생성기 완전 정복 · 상태 `verified` · 실습 [`labs/C05-primitive-generators`](../../labs/C05-primitive-generators/README.md) · 선수 장 [C04](C04-property-patterns.md)
 
 ## 목적
 

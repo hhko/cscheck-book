@@ -1,7 +1,7 @@
 <!-- GENERATED:head from ssot — 직접 수정 금지 -->
 # C19. 동등성 계약 테스트
 
-> Part V. 회귀·동등성·성능 · 상태 `verified` · 실습 [`labs/C19-equality`](../../labs/C19-equality/README.md) · 선수 장 [C18](C18-regression.md)
+> Part 5. 회귀·동등성·성능 · 상태 `verified` · 실습 [`labs/C19-equality`](../../labs/C19-equality/README.md) · 선수 장 [C18](C18-regression.md)
 
 ## 목적
 

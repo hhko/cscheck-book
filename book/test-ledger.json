@@ -1,5 +1,5 @@
 {
-  "gate": "G-0072",
+  "gate": "G-0074",
   "tests": [
     {
       "fqn": "CsCheckBook.C00.Examples.FirstSampleExamples.Adding_zero_does_not_change_an_integer",
@@ -6708,6 +6708,241 @@
       "bodySha256": "f00d42ed3a2e3796f34c582dfa94b2af4e2ba122632a9a77db2f0736e4dde2d7",
       "namespace": "CsCheckBook.C21.Solutions",
       "kind": "Solutions"
+    },
+    {
+      "fqn": "CsCheckBook.C22.Exercises.C22Exercises.Order_state_spec",
+      "file": "labs/C22-spec-intro/Exercises/C22Exercises.cs",
+      "line": 21,
+      "project": "labs/C22-spec-intro/C22-spec-intro.csproj",
+      "chapter": "C22",
+      "properties": {
+        "Exercise": [
+          "C22-E2"
+        ]
+      },
+      "categories": [],
+      "explicit": true,
+      "skip": false,
+      "bodySha256": "19dface6dd0eb4b32b91591ec803b5ff817bada095c76d5a8c05380ab0026226",
+      "namespace": "CsCheckBook.C22.Exercises",
+      "kind": "Exercises"
+    },
+    {
+      "fqn": "CsCheckBook.C22.Exercises.C22Exercises.Traffic_light_spec",
+      "file": "labs/C22-spec-intro/Exercises/C22Exercises.cs",
+      "line": 14,
+      "project": "labs/C22-spec-intro/C22-spec-intro.csproj",
+      "chapter": "C22",
+      "properties": {
+        "Exercise": [
+          "C22-E1"
+        ]
+      },
+      "categories": [],
+      "explicit": true,
+      "skip": false,
+      "bodySha256": "e4290b180357247d8be18084518b95d4688df1365177936ae66b5dc20f5196cb",
+      "namespace": "CsCheckBook.C22.Exercises",
+      "kind": "Exercises"
+    },
+    {
+      "fqn": "CsCheckBook.C22.Solutions.C22Solutions.Order_state_spec",
+      "file": "labs/C22-spec-intro/Solutions/C22Solutions.cs",
+      "line": 34,
+      "project": "labs/C22-spec-intro/C22-spec-intro.csproj",
+      "chapter": "C22",
+      "properties": {
+        "Exercise": [
+          "C22-E2"
+        ],
+        "Objective": [
+          "C22-O1",
+          "C22-O3",
+          "C22-O4"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "cbd159a128f5db80065702a6e4cc1bb658d845125e59af5a7d89faf84f0a821b",
+      "namespace": "CsCheckBook.C22.Solutions",
+      "kind": "Solutions"
+    },
+    {
+      "fqn": "CsCheckBook.C22.Solutions.C22Solutions.Traffic_light_spec",
+      "file": "labs/C22-spec-intro/Solutions/C22Solutions.cs",
+      "line": 13,
+      "project": "labs/C22-spec-intro/C22-spec-intro.csproj",
+      "chapter": "C22",
+      "properties": {
+        "Exercise": [
+          "C22-E1"
+        ],
+        "Objective": [
+          "C22-O1",
+          "C22-O2",
+          "C22-O3"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "fb8ca1025750399f975585a3dcf2bc1fd0dd8b59020d2efd7bbe248397070ea4",
+      "namespace": "CsCheckBook.C22.Solutions",
+      "kind": "Solutions"
+    },
+    {
+      "fqn": "CsCheckBook.C22.Specs.OrderSpecTests.A_wrong_guard_violates_a_requirement",
+      "file": "labs/C22-spec-intro/Specs/OrderSpecTests.cs",
+      "line": 37,
+      "project": "labs/C22-spec-intro/C22-spec-intro.csproj",
+      "chapter": "C22",
+      "properties": {
+        "Chapter": [
+          "C22"
+        ],
+        "Objective": [
+          "C22-O2"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "98fa6e9bb1e3a0fcf25ace9fe1ff73154006c0360b374a03ea5103cdc030d73b",
+      "namespace": "CsCheckBook.C22.Specs",
+      "kind": "Specs"
+    },
+    {
+      "fqn": "CsCheckBook.C22.Specs.OrderSpecTests.Exhaustive_search_proves_the_requirements",
+      "file": "labs/C22-spec-intro/Specs/OrderSpecTests.cs",
+      "line": 12,
+      "project": "labs/C22-spec-intro/C22-spec-intro.csproj",
+      "chapter": "C22",
+      "properties": {
+        "Chapter": [
+          "C22"
+        ],
+        "Objective": [
+          "C22-O1"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "86ce5601d0047407c3e9e4bd6e158349c6bf08b87387ca44e3e1429fb674a1ee",
+      "namespace": "CsCheckBook.C22.Specs",
+      "kind": "Specs"
+    },
+    {
+      "fqn": "CsCheckBook.C22.Specs.OrderSpecTests.Invariant_and_rule_catch_wrong_results",
+      "file": "labs/C22-spec-intro/Specs/OrderSpecTests.cs",
+      "line": 53,
+      "project": "labs/C22-spec-intro/C22-spec-intro.csproj",
+      "chapter": "C22",
+      "properties": {
+        "Chapter": [
+          "C22"
+        ],
+        "Objective": [
+          "C22-O2"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "4ee14bf27b3cedf43990338eb3b3ffbffcd6eb409993bb47d7dabf55d07758bc",
+      "namespace": "CsCheckBook.C22.Specs",
+      "kind": "Specs"
+    },
+    {
+      "fqn": "CsCheckBook.C22.Specs.OrderSpecTests.Missing_transition_is_a_dead_end",
+      "file": "labs/C22-spec-intro/Specs/OrderSpecTests.cs",
+      "line": 23,
+      "project": "labs/C22-spec-intro/C22-spec-intro.csproj",
+      "chapter": "C22",
+      "properties": {
+        "Chapter": [
+          "C22"
+        ],
+        "Objective": [
+          "C22-O1"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "691389975603a980b1f149e0ed85135f8d375481df087fea0ae94dba60884046",
+      "namespace": "CsCheckBook.C22.Specs",
+      "kind": "Specs"
+    },
+    {
+      "fqn": "CsCheckBook.C22.Specs.OrderSpecTests.Pin_the_size_of_the_space",
+      "file": "labs/C22-spec-intro/Specs/OrderSpecTests.cs",
+      "line": 74,
+      "project": "labs/C22-spec-intro/C22-spec-intro.csproj",
+      "chapter": "C22",
+      "properties": {
+        "Chapter": [
+          "C22"
+        ],
+        "Objective": [
+          "C22-O3"
+        ],
+        "Practice": [
+          "BP-012"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "1b4c499a3e9946674646aa785f0526349a689bdac97f74c1bdcf5be7972cc97e",
+      "namespace": "CsCheckBook.C22.Specs",
+      "kind": "Specs"
+    },
+    {
+      "fqn": "CsCheckBook.C22.Specs.OrderSpecTests.Report_says_when_nothing_is_proved",
+      "file": "labs/C22-spec-intro/Specs/OrderSpecTests.cs",
+      "line": 95,
+      "project": "labs/C22-spec-intro/C22-spec-intro.csproj",
+      "chapter": "C22",
+      "properties": {
+        "Chapter": [
+          "C22"
+        ],
+        "Objective": [
+          "C22-O3"
+        ],
+        "Practice": [
+          "BP-012"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "8301593e07c322a5b71dfe8e6adff85ed6c0b3a69a4c4a7b56a7f4f1115dadd1",
+      "namespace": "CsCheckBook.C22.Specs",
+      "kind": "Specs"
+    },
+    {
+      "fqn": "CsCheckBook.C22.Specs.OrderSpecTests.State_graph_as_mermaid",
+      "file": "labs/C22-spec-intro/Specs/OrderSpecTests.cs",
+      "line": 119,
+      "project": "labs/C22-spec-intro/C22-spec-intro.csproj",
+      "chapter": "C22",
+      "properties": {
+        "Chapter": [
+          "C22"
+        ],
+        "Objective": [
+          "C22-O4"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "cca7b1465cc1c2afcb58f6971975f9accebb7bcbfe66fa0bae1d9b98a9231296",
+      "namespace": "CsCheckBook.C22.Specs",
+      "kind": "Specs"
     },
     {
       "fqn": "CsCheckBook.Common.LabSmokeTest.Lab_is_wired",

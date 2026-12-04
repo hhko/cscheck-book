@@ -31,4 +31,4 @@ BigO로 복잡도를 추정하고 Causal.Profile로 개선 효과가 큰 영역�
 | `Facts/` | Q&A·FAQ 사실 확인 테스트 |
 | `Exercises/` | 과제 스텁([Explicit]) |
 | `Solutions/` | 정답(스포일러 주의) |
-| `Specs/` | 명세(Part VI) |
+| `Specs/` | 명세(Part 6) |

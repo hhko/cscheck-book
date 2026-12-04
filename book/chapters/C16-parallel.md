@@ -1,7 +1,7 @@
 <!-- GENERATED:head from ssot — 직접 수정 금지 -->
 # C16. 병렬·동시성 테스트
 
-> Part IV. 상태가 있는 시스템 · 상태 `verified` · 실습 [`labs/C16-parallel`](../../labs/C16-parallel/README.md) · 선수 장 [C15](C15-metamorphic.md)
+> Part 4. 상태가 있는 시스템 · 상태 `verified` · 실습 [`labs/C16-parallel`](../../labs/C16-parallel/README.md) · 선수 장 [C15](C15-metamorphic.md)
 
 ## 목적
 

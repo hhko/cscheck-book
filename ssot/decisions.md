@@ -133,3 +133,10 @@
 - 맥락: C08-E3은 D 유형(속성 강도) 과제라 정답이 `MutantAssert`로 검증해야 하는데(장 계약), `curriculum.yaml`의 C08 `helpers`가 비어 있어 lab에 헬퍼가 생성되지 않았습니다.
 - 결정: C08의 `helpers`에 `MutantAssert`를 넣고 `tool scaffold`로 `Common/MutantAssert.cs`를 생성합니다. 헬퍼 원본(`ssot/templates/lab/Common/`)과 계약 규칙은 바꾸지 않습니다.
 - 결과: D 유형 과제가 있는 장은 `helpers`에 `MutantAssert`가 있어야 합니다. 이후 장도 시작할 때 확인합니다.
+
+## D-021 Part 번호를 숫자로, README 버전을 생성 블록으로
+
+- 날짜: 2026-12-05
+- 맥락: Part 번호에 로마 숫자(Part II 등)를 써 읽기 불편했습니다. 루트 README는 SDK와 패키지 버전을 "global.json에 적힌 버전", "Directory.Packages.props 한 곳에서 정합니다"처럼 간접적으로만 말했습니다(사용자 요청).
+- 결정: `ssot/curriculum.yaml`의 Part 제목을 `Part 1.`~`Part 8.`로 바꾸고 생성물을 다시 만듭니다. 손으로 쓴 문서(PLAN, PROGRESS, GOAL-PROMPTS, README)의 Part 표기도 숫자로 바꿉니다. 루트 README에 생성 블록 `parts`(curriculum에서 Part 표)와 `versions`(global.json의 SDK 버전과 rollForward, Directory.Packages.props에서 실제로 참조하는 패키지와 버전)를 두고 `tool render`가 채웁니다.
+- 결과: README의 버전은 원본 파일이 바뀌면 render로 따라가고, `render --verify`(턴 게이트)가 어긋남을 잡습니다. 버전 사실의 주인은 여전히 global.json과 Directory.Packages.props입니다.

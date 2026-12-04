@@ -1,7 +1,7 @@
 <!-- GENERATED:head from ssot — 직접 수정 금지 -->
 # C03. 실패·축소·시드 재현
 
-> Part I. 속성 기반 테스트 첫걸음 · 상태 `verified` · 실습 [`labs/C03-failure-shrinking-seed`](../../labs/C03-failure-shrinking-seed/README.md) · 선수 장 [C02](C02-from-examples-to-rules.md)
+> Part 1. 속성 기반 테스트 첫걸음 · 상태 `verified` · 실습 [`labs/C03-failure-shrinking-seed`](../../labs/C03-failure-shrinking-seed/README.md) · 선수 장 [C02](C02-from-examples-to-rules.md)
 
 ## 목적
 

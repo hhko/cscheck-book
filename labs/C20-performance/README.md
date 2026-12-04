@@ -32,4 +32,4 @@ Faster로 두 구현의 속도를 통계적으로 비교하는 법을 익힙니�
 | `Facts/` | Q&A·FAQ 사실 확인 테스트 |
 | `Exercises/` | 과제 스텁([Explicit]) |
 | `Solutions/` | 정답(스포일러 주의) |
-| `Specs/` | 명세(Part VI) |
+| `Specs/` | 명세(Part 6) |

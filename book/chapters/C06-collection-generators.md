@@ -1,7 +1,7 @@
 <!-- GENERATED:head from ssot — 직접 수정 금지 -->
 # C06. 컬렉션 생성기
 
-> Part II. 생성기 완전 정복 · 상태 `verified` · 실습 [`labs/C06-collection-generators`](../../labs/C06-collection-generators/README.md) · 선수 장 [C05](C05-primitive-generators.md)
+> Part 2. 생성기 완전 정복 · 상태 `verified` · 실습 [`labs/C06-collection-generators`](../../labs/C06-collection-generators/README.md) · 선수 장 [C05](C05-primitive-generators.md)
 
 ## 목적
 

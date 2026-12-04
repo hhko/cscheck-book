@@ -1,7 +1,7 @@
 <!-- GENERATED:head from ssot — 직접 수정 금지 -->
 # C25. 구현 적합성
 
-> Part VI. 명세(Spec) 테스트 · 상태 `planned` · 실습 [`labs/C25-spec-conformance`](../../labs/C25-spec-conformance/README.md) · 선수 장 [C24](C24-spec-faults.md)
+> Part 6. 명세(Spec) 테스트 · 상태 `planned` · 실습 [`labs/C25-spec-conformance`](../../labs/C25-spec-conformance/README.md) · 선수 장 [C24](C24-spec-faults.md)
 
 ## 목적
 
