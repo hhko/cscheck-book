@@ -1694,7 +1694,7 @@
       "part": "P4",
       "title": "비동기 코드 테스트",
       "slug": "async",
-      "status": "planned",
+      "status": "verified",
       "kind": "lab",
       "dir": "labs/C17-async",
       "project": "labs/C17-async/C17-async.csproj",

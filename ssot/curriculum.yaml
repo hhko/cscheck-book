@@ -504,7 +504,7 @@ chapters:
     terms: [t:single-flight, t:cache-stampede]
     sources: [src:cachetests-stampede, src:checktests-modelbasedasync]
     releases: ["rel:5.0.0#42"]
-    status: planned
+    status: verified
   - id: C18
     part: P5
     slug: regression

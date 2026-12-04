@@ -4,9 +4,9 @@
   "inScope": 273,
   "excluded": 185,
   "planned": 273,
-  "used": 150,
+  "used": 153,
   "plannedPercent": 100,
-  "usedPercent": 54.94505494505494,
+  "usedPercent": 56.043956043956044,
   "byCategory": {
     "causal": {
       "inScope": 16,
@@ -16,7 +16,7 @@
     "check": {
       "inScope": 37,
       "planned": 37,
-      "used": 21
+      "used": 23
     },
     "engine": {
       "inScope": 17,
@@ -31,7 +31,7 @@
     "generators": {
       "inScope": 107,
       "planned": 107,
-      "used": 106
+      "used": 107
     },
     "logging": {
       "inScope": 2,
@@ -157,20 +157,16 @@
       "missingClaims": []
     },
     "C16": {
-      "status": "coded",
+      "status": "verified",
       "claimed": 3,
       "used": 23,
       "missingClaims": []
     },
     "C17": {
-      "status": "planned",
+      "status": "coded",
       "claimed": 3,
-      "used": 0,
-      "missingClaims": [
-        "api:Check.SampleAsync",
-        "api:Check.SampleModelBasedAsync",
-        "api:GenOperationAsync.Create"
-      ]
+      "used": 31,
+      "missingClaims": []
     },
     "C18": {
       "status": "planned",
@@ -471,9 +467,7 @@
     "api:Check.FasterAsync",
     "api:Check.Faults",
     "api:Check.Mermaid",
-    "api:Check.SampleAsync",
     "api:Check.SampleFaults",
-    "api:Check.SampleModelBasedAsync",
     "api:Check.Sigma",
     "api:Check.SingleLimit",
     "api:Check.Timeout",
@@ -486,7 +480,6 @@
     "api:FaultOutcome.Inconclusive",
     "api:FaultOutcome.NotDetected",
     "api:FaultOutcome.NotFound",
-    "api:GenOperationAsync.Create",
     "api:Hash.Add",
     "api:HashStream..ctor",
     "api:HashStream.GetHashCode",
@@ -731,6 +724,11 @@
     "api:GenMetamorphic<T>",
     "api:Check.Replay",
     "api:GenOperation<T>",
+    "api:Check.SampleAsync",
+    "api:Check.SampleModelBasedAsync",
+    "api:GenOperationAsync",
+    "api:GenOperationAsync.Create",
+    "api:GenOperationAsync<Actual, Model>",
     "api:GenInt",
     "api:GenChar",
     "api:GenString",

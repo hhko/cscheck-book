@@ -130,6 +130,7 @@ items:
     question: "Gen.Operation에 async 람다를 쓸 수 있나요?"
     answer: "CsCheck 5.0부터 컴파일 오류입니다. 비동기 연산은 GenOperationAsync.Create와 SampleModelBasedAsync를 씁니다."
     claim: true
+    backed_by: CsCheckBook.C17.Facts.C17Facts.Async_lambda_in_Gen_Operation_is_a_compile_error
   - id: C18-F1
     chapter: C18
     kind: faq

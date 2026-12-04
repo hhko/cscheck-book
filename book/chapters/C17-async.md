@@ -1,7 +1,7 @@
 <!-- GENERATED:head from ssot — 직접 수정 금지 -->
 # C17. 비동기 코드 테스트
 
-> Part IV. 상태가 있는 시스템 · 상태 `planned` · 실습 [`labs/C17-async`](../../labs/C17-async/README.md) · 선수 장 [C16](C16-parallel.md)
+> Part IV. 상태가 있는 시스템 · 상태 `verified` · 실습 [`labs/C17-async`](../../labs/C17-async/README.md) · 선수 장 [C16](C16-parallel.md)
 
 ## 목적
 
@@ -43,6 +43,8 @@ async 코드는 대기 중 다른 작업이 끼어듭니다. SampleAsync와 Samp
 **C17-F1. Gen.Operation에 async 람다를 쓸 수 있나요?**
 
 CsCheck 5.0부터 컴파일 오류입니다. 비동기 연산은 GenOperationAsync.Create와 SampleModelBasedAsync를 씁니다.
+
+<sub>확인 테스트: `CsCheckBook.C17.Facts.C17Facts.Async_lambda_in_Gen_Operation_is_a_compile_error`</sub>
 <!-- /GENERATED -->
 
 <!-- GENERATED:exercises from ssot — 직접 수정 금지 -->
@@ -58,12 +60,14 @@ CsCheck 5.0부터 컴파일 오류입니다. 비동기 연산은 GenOperationAsy
 SampleAsync로 비동기 저장소를 검사합니다.
 
 - 목표: C17-O1, C17-O2
+- 스텁: `CsCheckBook.C17.Exercises.C17Exercises.Async_store_properties`
 
 ### C17-E2. 중복 호출 병합
 
 중복 호출 병합 캐시의 버그를 찾습니다.
 
 - 목표: C17-O3
+- 스텁: `CsCheckBook.C17.Exercises.C17Exercises.Single_flight_bug`
 <!-- /GENERATED -->
 
 ## 정답 해설

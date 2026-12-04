@@ -1,5 +1,5 @@
 {
-  "gate": "G-0057",
+  "gate": "G-0059",
   "tests": [
     {
       "fqn": "CsCheckBook.C00.Examples.FirstSampleExamples.Adding_zero_does_not_change_an_integer",
@@ -5256,6 +5256,253 @@
       "skip": false,
       "bodySha256": "86b16e32854c42c310e23f32afc113534455ad65fe709d9fb9d9db474dbbfd87",
       "namespace": "CsCheckBook.C16.Solutions",
+      "kind": "Solutions"
+    },
+    {
+      "fqn": "CsCheckBook.C17.Examples.ModelBasedAsyncExamples.Async_store_behaves_like_a_dictionary",
+      "file": "labs/C17-async/Examples/ModelBasedAsyncExamples.cs",
+      "line": 12,
+      "project": "labs/C17-async/C17-async.csproj",
+      "chapter": "C17",
+      "properties": {
+        "Chapter": [
+          "C17"
+        ],
+        "Objective": [
+          "C17-O2"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "ac98a12c0e8d11eb59c889b544238b0b6678a6289159b2e810ec3cba77ceddb8",
+      "namespace": "CsCheckBook.C17.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C17.Examples.SampleAsyncExamples.Sample_async_with_a_predicate",
+      "file": "labs/C17-async/Examples/SampleAsyncExamples.cs",
+      "line": 13,
+      "project": "labs/C17-async/C17-async.csproj",
+      "chapter": "C17",
+      "properties": {
+        "Chapter": [
+          "C17"
+        ],
+        "Objective": [
+          "C17-O1"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "c796909b2756bc99d257b32b1e396cf33803b6dd315d222434d58ae8ff56760f",
+      "namespace": "CsCheckBook.C17.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C17.Examples.SampleAsyncExamples.Sample_async_with_an_assertion",
+      "file": "labs/C17-async/Examples/SampleAsyncExamples.cs",
+      "line": 25,
+      "project": "labs/C17-async/C17-async.csproj",
+      "chapter": "C17",
+      "properties": {
+        "Chapter": [
+          "C17"
+        ],
+        "Objective": [
+          "C17-O1"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "25180cd6c2768583ff62f4a9c64713be4caa0a8db483eda27e9233ef3f5c4470",
+      "namespace": "CsCheckBook.C17.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C17.Examples.SampleAsyncExamples.Sample_async_with_classify",
+      "file": "labs/C17-async/Examples/SampleAsyncExamples.cs",
+      "line": 39,
+      "project": "labs/C17-async/C17-async.csproj",
+      "chapter": "C17",
+      "properties": {
+        "Chapter": [
+          "C17"
+        ],
+        "Objective": [
+          "C17-O1"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "a4dd7f19a20109e5d1e923e2ee393d9726e21eb61c1fe9b2fdabf6853e123d1f",
+      "namespace": "CsCheckBook.C17.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C17.Examples.SingleFlightExamples.Concurrent_requests_share_one_load",
+      "file": "labs/C17-async/Examples/SingleFlightExamples.cs",
+      "line": 25,
+      "project": "labs/C17-async/C17-async.csproj",
+      "chapter": "C17",
+      "properties": {
+        "Chapter": [
+          "C17"
+        ],
+        "Objective": [
+          "C17-O3"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "cb9ca49abbe3d161126e0580ee65f4d771ba725d282e7b91e1cee1ef1cb39f80",
+      "namespace": "CsCheckBook.C17.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C17.Examples.SingleFlightExamples.Stampede_check_finds_the_repeated_loads",
+      "file": "labs/C17-async/Examples/SingleFlightExamples.cs",
+      "line": 37,
+      "project": "labs/C17-async/C17-async.csproj",
+      "chapter": "C17",
+      "properties": {
+        "Chapter": [
+          "C17"
+        ],
+        "Objective": [
+          "C17-O3"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "b2d3851864f5ca5e5cdcb999f2205a85aeaa01c7a8b0ca2089b08d47d588eade",
+      "namespace": "CsCheckBook.C17.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C17.Examples.SingleFlightExamples.Wait_for_the_task_inside_a_synchronous_operation",
+      "file": "labs/C17-async/Examples/SingleFlightExamples.cs",
+      "line": 67,
+      "project": "labs/C17-async/C17-async.csproj",
+      "chapter": "C17",
+      "properties": {
+        "Chapter": [
+          "C17"
+        ],
+        "Objective": [
+          "C17-O3"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "ed9088e290ce3f77a38db284a9212e72431b7947c87a293ce3d6a17eef5c8b36",
+      "namespace": "CsCheckBook.C17.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C17.Exercises.C17Exercises.Async_store_properties",
+      "file": "labs/C17-async/Exercises/C17Exercises.cs",
+      "line": 13,
+      "project": "labs/C17-async/C17-async.csproj",
+      "chapter": "C17",
+      "properties": {
+        "Exercise": [
+          "C17-E1"
+        ]
+      },
+      "categories": [],
+      "explicit": true,
+      "skip": false,
+      "bodySha256": "08dfc4db7f99fcfe974e4d835c50b340e68db0228d40c34c08d7fd7a57da14b8",
+      "namespace": "CsCheckBook.C17.Exercises",
+      "kind": "Exercises"
+    },
+    {
+      "fqn": "CsCheckBook.C17.Exercises.C17Exercises.Single_flight_bug",
+      "file": "labs/C17-async/Exercises/C17Exercises.cs",
+      "line": 21,
+      "project": "labs/C17-async/C17-async.csproj",
+      "chapter": "C17",
+      "properties": {
+        "Exercise": [
+          "C17-E2"
+        ]
+      },
+      "categories": [],
+      "explicit": true,
+      "skip": false,
+      "bodySha256": "90a269dae911d9725d8fd9abf62f2c78ae36fc425a4c586a952c90893e9b5c99",
+      "namespace": "CsCheckBook.C17.Exercises",
+      "kind": "Exercises"
+    },
+    {
+      "fqn": "CsCheckBook.C17.Facts.C17Facts.Async_lambda_in_Gen_Operation_is_a_compile_error",
+      "file": "labs/C17-async/Facts/C17Facts.cs",
+      "line": 13,
+      "project": "labs/C17-async/C17-async.csproj",
+      "chapter": "C17",
+      "properties": {
+        "Chapter": [
+          "C17"
+        ],
+        "Qa": [
+          "C17-F1"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "8bf95a175d1d0b5c828b25ff38670611f9f7727de81edfb57870cfff55736acf",
+      "namespace": "CsCheckBook.C17.Facts",
+      "kind": "Facts"
+    },
+    {
+      "fqn": "CsCheckBook.C17.Solutions.C17Solutions.Async_store_properties",
+      "file": "labs/C17-async/Solutions/C17Solutions.cs",
+      "line": 9,
+      "project": "labs/C17-async/C17-async.csproj",
+      "chapter": "C17",
+      "properties": {
+        "Exercise": [
+          "C17-E1"
+        ],
+        "Objective": [
+          "C17-O1",
+          "C17-O2"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "f04bbc60fbf8db1e290a2886911131cd7381046aa7273e703b0cb9245f9c8190",
+      "namespace": "CsCheckBook.C17.Solutions",
+      "kind": "Solutions"
+    },
+    {
+      "fqn": "CsCheckBook.C17.Solutions.C17Solutions.Single_flight_bug",
+      "file": "labs/C17-async/Solutions/C17Solutions.cs",
+      "line": 31,
+      "project": "labs/C17-async/C17-async.csproj",
+      "chapter": "C17",
+      "properties": {
+        "Exercise": [
+          "C17-E2"
+        ],
+        "Objective": [
+          "C17-O3"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "7f5efa54c3db0d0d47ba1dc3682f1e61007e7b81d41621943d941a051e680699",
+      "namespace": "CsCheckBook.C17.Solutions",
       "kind": "Solutions"
     },
     {

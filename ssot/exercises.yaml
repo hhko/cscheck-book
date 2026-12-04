@@ -510,6 +510,8 @@ exercises:
     title: "비동기 저장소"
     summary: "SampleAsync로 비동기 저장소를 검사합니다."
     objectives: [C17-O1, C17-O2]
+    stub: CsCheckBook.C17.Exercises.C17Exercises.Async_store_properties
+    solution: CsCheckBook.C17.Solutions.C17Solutions.Async_store_properties
   - id: C17-E2
     chapter: C17
     type: B
@@ -518,6 +520,9 @@ exercises:
     summary: "중복 호출 병합 캐시의 버그를 찾습니다."
     objectives: [C17-O3]
     sut: "sut:single-flight-cache"
+    stub: CsCheckBook.C17.Exercises.C17Exercises.Single_flight_bug
+    solution: CsCheckBook.C17.Solutions.C17Solutions.Single_flight_bug
+    expected_counterexample: "아무 키(축소하면 0)나 같은 키를 동시에 요청하면 원본이 2번 이상 호출"
   - id: C18-E1
     chapter: C18
     type: A

@@ -199,7 +199,7 @@ suts:
     purpose: "같은 키 요청을 합치는 비동기 캐시."
     variants:
       - { name: SingleFlightCache, kind: correct }
-      - { name: SingleFlightCacheBug1, kind: bug, description: "동시 요청이 원본을 여러 번 호출" }
+      - { name: SingleFlightCacheBug1, kind: bug, description: "동시 요청이 원본을 여러 번 호출", caught_by: CsCheckBook.C17.Examples.SingleFlightExamples.Stampede_check_finds_the_repeated_loads }
   - id: "sut:pricing-engine"
     chapter: C18
     type: PricingEngine

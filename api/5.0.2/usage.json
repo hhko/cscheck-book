@@ -527,17 +527,17 @@
       ],
       "families": {
         "api:Check": 10,
-        "api:Check.Equal": 4,
-        "api:Check.Print": 5,
-        "api:Check.Replay": 1,
-        "api:Check.SampleParallel": 12,
         "api:Check.equal": 12,
+        "api:Check.Equal": 4,
         "api:Check.iter": 9,
         "api:Check.maxSequentialOperations": 2,
         "api:Check.print": 7,
+        "api:Check.Print": 5,
         "api:Check.printActual": 2,
         "api:Check.printModel": 2,
         "api:Check.replay": 2,
+        "api:Check.Replay": 1,
+        "api:Check.SampleParallel": 12,
         "api:Check.seed": 2,
         "api:CsCheckException": 8,
         "api:Gen": 17,
@@ -548,6 +548,39 @@
         "api:Gen<T>.Operation": 4,
         "api:GenInt.this[]": 4,
         "api:GenOperation<T>": 4
+      }
+    },
+    "C17": {
+      "projects": [
+        "labs/C17-async"
+      ],
+      "families": {
+        "api:Check": 2,
+        "api:Check.Equal": 2,
+        "api:Check.SampleAsync": 8,
+        "api:Check.SampleModelBasedAsync": 2,
+        "api:Check.SampleParallel": 2,
+        "api:Check.equal": 4,
+        "api:Check.iter": 2,
+        "api:Check.maxSequentialOperations": 2,
+        "api:CsCheckException": 2,
+        "api:Gen": 28,
+        "api:Gen.Char": 2,
+        "api:Gen.Const": 4,
+        "api:Gen.Int": 12,
+        "api:Gen.Select": 4,
+        "api:Gen.String": 4,
+        "api:Gen<T>": 3,
+        "api:Gen<T>.Operation": 4,
+        "api:GenArray<T>.this[]": 1,
+        "api:GenChar.AlphaNumeric": 2,
+        "api:GenExtensions.Array": 1,
+        "api:GenInt.this[]": 12,
+        "api:GenOperation<T>": 1,
+        "api:GenOperationAsync": 1,
+        "api:GenOperationAsync.Create": 1,
+        "api:GenOperationAsync<Actual, Model>": 2,
+        "api:GenString.this[]": 4
       }
     }
   }
