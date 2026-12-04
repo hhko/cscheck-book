@@ -214,7 +214,7 @@ suts:
     purpose: "통화가 있는 금액 값 객체."
     variants:
       - { name: Money, kind: correct }
-      - { name: OrderLineBug1, kind: bug, description: "Equals에서 필드 하나를 빠뜨림" }
+      - { name: OrderLineBug1, kind: bug, description: "Equals에서 필드 하나를 빠뜨림", caught_by: CsCheckBook.C19.Examples.FieldExamples.Missing_field_in_Equals_is_found }
   - id: "sut:sum-variants"
     chapter: C20
     type: SumVariants

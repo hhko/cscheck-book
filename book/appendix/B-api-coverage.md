@@ -3,7 +3,7 @@
 
 CsCheck 5.0.2 (net10.0, net11.0) · 타입 73개 · 패밀리 458개 · 멤버 761개
 
-범위 안 패밀리 273개 · 계획 매핑 273개 · 코드 사용 158개 (57.9%)
+범위 안 패밀리 273개 · 계획 매핑 273개 · 코드 사용 166개 (60.8%)
 
 ## causal
 
@@ -106,12 +106,12 @@ CsCheck 5.0.2 (net10.0, net11.0) · 타입 73개 · 패밀리 458개 · 멤버 7
 
 | 패밀리 | 종류 | 오버로드 | 다루는 장 | 코드 사용 | 요약 |
 |---|---|---|---|---|---|
-| `EqualityFields<T>` | type | 1 | 제외: mechanical: 타입 패밀리는 멤버 사용으로 다룹니다(타입 자체는 멤버가 쓰이면 사용된 것으로 봅니다). | — | A builder for the compared and ignored fields tested by CsCheck.Check.Equality``1(CsCheck.Gen{``0},System.Func{CsCheck.EqualityFields{``0},CsCheck.EqualityFields{``0}},System.String,System.Int64,System.Int32,System.Int32,System.Func{System.ValueTuple{``0,``0},System.String}). Each field takes a setter (a functional setter or an in-place System.Action`2) and a value generator. To test a compared field the generator must be able to produce two meaningfully-different values for it; for a field with normalized equality (rounding, tolerance, case) either generate values that stay distinct once set or pass a matching comparer. |
+| `EqualityFields<T>` | type | 1 | 제외: mechanical: 타입 패밀리는 멤버 사용으로 다룹니다(타입 자체는 멤버가 쓰이면 사용된 것으로 봅니다). | ✓ | A builder for the compared and ignored fields tested by CsCheck.Check.Equality``1(CsCheck.Gen{``0},System.Func{CsCheck.EqualityFields{``0},CsCheck.EqualityFields{``0}},System.String,System.Int64,System.Int32,System.Int32,System.Func{System.ValueTuple{``0,``0},System.String}). Each field takes a setter (a functional setter or an in-place System.Action`2) and a value generator. To test a compared field the generator must be able to produce two meaningfully-different values for it; for a field with normalized equality (rounding, tolerance, case) either generate values that stay distinct once set or pass a matching comparer. |
 | `EqualityFields<T>..ctor` | constructor | 1 | 제외: compiler-generated: Check.Equality가 만들어 넘겨주는 빌더입니다. | — |  |
-| `EqualityFields<T>.Case` | method | 2 | C19 | ✗ | Add a case (arm) of a sum type whose arm payload type is a subtype of (e.g. an abstract record hierarchy, class hierarchy, or subtype-based One-of). The case predicate and the down/up projections are derived automatically, so only the arm's fields need to be declared. Use the four-argument overload for sum types whose arms are not subtypes of . For a C# type, whose arms are not subtypes, declare the arms with the union Case that takes the arm-to-union conversion (reached through the union Equality or Union overload). |
-| `EqualityFields<T>.Compared` | method | 2 | C19 | ✗ | Add a field that is expected to be included in equality. Changing it must make two equal instances unequal. |
-| `EqualityFields<T>.Ignored` | method | 2 | C19 | ✗ | Add a field that is expected to be excluded from equality. Changing it must keep two equal instances equal. |
-| `EqualityFields<T>.Union` | method | 3 | C19 | ✗ | Descend into a sum-typed field of and return a builder whose CsCheck.UnionFields`2.Case``1(System.Func{CsCheck.EqualityFields{``0},CsCheck.EqualityFields{``0}}) declares each arm. The arm type is constrained to be a subtype of the field type , giving compile-time safety that only real arms are declared. For a field that is a C# (arms not subtypes) use the union Union overload, whose arm builder derives the projections from the union. |
+| `EqualityFields<T>.Case` | method | 2 | C19 | ✓ | Add a case (arm) of a sum type whose arm payload type is a subtype of (e.g. an abstract record hierarchy, class hierarchy, or subtype-based One-of). The case predicate and the down/up projections are derived automatically, so only the arm's fields need to be declared. Use the four-argument overload for sum types whose arms are not subtypes of . For a C# type, whose arms are not subtypes, declare the arms with the union Case that takes the arm-to-union conversion (reached through the union Equality or Union overload). |
+| `EqualityFields<T>.Compared` | method | 2 | C19 | ✓ | Add a field that is expected to be included in equality. Changing it must make two equal instances unequal. |
+| `EqualityFields<T>.Ignored` | method | 2 | C19 | ✓ | Add a field that is expected to be excluded from equality. Changing it must keep two equal instances equal. |
+| `EqualityFields<T>.Union` | method | 3 | C19 | ✓ | Descend into a sum-typed field of and return a builder whose CsCheck.UnionFields`2.Case``1(System.Func{CsCheck.EqualityFields{``0},CsCheck.EqualityFields{``0}}) declares each arm. The arm type is constrained to be a subtype of the field type , giving compile-time safety that only real arms are declared. For a field that is a C# (arms not subtypes) use the union Union overload, whose arm builder derives the projections from the union. |
 
 ## generators
 
@@ -373,12 +373,12 @@ CsCheck 5.0.2 (net10.0, net11.0) · 타입 73개 · 패밀리 458개 · 멤버 7
 | `CsCheckException..ctor` | constructor | 2 | 제외: internal-detail: 라이브러리가 던지는 예외이며 사용자가 만들지 않습니다. | — |  |
 | `IGen<T>` | type | 1 | 제외: mechanical: 타입 패밀리는 멤버 사용으로 다룹니다(타입 자체는 멤버가 쓰이면 사용된 것으로 봅니다). | ✓ |  |
 | `IGen<T>.Generate` | method | 1 | C08, C11 | ✓ |  |
-| `UnionFields<T, TField>` | type | 1 | 제외: mechanical: 타입 패밀리는 멤버 사용으로 다룹니다(타입 자체는 멤버가 쓰이면 사용된 것으로 봅니다). | — | A builder returned by CsCheck.EqualityFields`1.Union``1(System.Func{`0,``0},System.Func{`0,``0,`0}) that declares the arms of a sum-typed field. Implicitly converts back to the parent CsCheck.EqualityFields`1. |
-| `UnionFields<T, TField>.Case` | method | 1 | C19 | ✗ | Declare an arm of the sum-typed field. must be a subtype of the field type. |
-| `UnionFields<T, TField>.op_Implicit` | operator | 1 | C19 | ✗ | Return the parent builder to continue declaring fields. |
-| `UnionFields<T>` | type | 1 | 제외: mechanical: 타입 패밀리는 멤버 사용으로 다룹니다(타입 자체는 멤버가 쓰이면 사용된 것으로 봅니다). | — | A builder that scopes case declarations for a C# type , handed to the fields callback of the union Equality and Union overloads. Because the union type is fixed on the builder, CsCheck.UnionFields`1.Case``1(System.Func{``0,`0},System.Func{CsCheck.EqualityFields{``0},CsCheck.EqualityFields{``0}}) needs only the arm type and its arm-to-union conversion; the arm predicate and down-projection are derived from the union's stored value. Implicitly converts back to the parent CsCheck.EqualityFields`1. |
-| `UnionFields<T>.Case` | method | 1 | C19 | ✗ | Declare an arm of the union. The arm's compared/ignored fields are declared against the arm payload type and are only exercised on instances of this arm. |
-| `UnionFields<T>.op_Implicit` | operator | 1 | C19 | ✗ | Return the parent builder to continue declaring arms. |
+| `UnionFields<T, TField>` | type | 1 | 제외: mechanical: 타입 패밀리는 멤버 사용으로 다룹니다(타입 자체는 멤버가 쓰이면 사용된 것으로 봅니다). | ✓ | A builder returned by CsCheck.EqualityFields`1.Union``1(System.Func{`0,``0},System.Func{`0,``0,`0}) that declares the arms of a sum-typed field. Implicitly converts back to the parent CsCheck.EqualityFields`1. |
+| `UnionFields<T, TField>.Case` | method | 1 | C19 | ✓ | Declare an arm of the sum-typed field. must be a subtype of the field type. |
+| `UnionFields<T, TField>.op_Implicit` | operator | 1 | C19 | ✓ | Return the parent builder to continue declaring fields. |
+| `UnionFields<T>` | type | 1 | 제외: mechanical: 타입 패밀리는 멤버 사용으로 다룹니다(타입 자체는 멤버가 쓰이면 사용된 것으로 봅니다). | ✓ | A builder that scopes case declarations for a C# type , handed to the fields callback of the union Equality and Union overloads. Because the union type is fixed on the builder, CsCheck.UnionFields`1.Case``1(System.Func{``0,`0},System.Func{CsCheck.EqualityFields{``0},CsCheck.EqualityFields{``0}}) needs only the arm type and its arm-to-union conversion; the arm predicate and down-projection are derived from the union's stored value. Implicitly converts back to the parent CsCheck.EqualityFields`1. |
+| `UnionFields<T>.Case` | method | 1 | C19 | ✓ | Declare an arm of the union. The arm's compared/ignored fields are declared against the arm payload type and are only exercised on instances of this arm. |
+| `UnionFields<T>.op_Implicit` | operator | 1 | C19 | ✓ | Return the parent builder to continue declaring arms. |
 
 ## performance
 

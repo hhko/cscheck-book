@@ -1,5 +1,5 @@
 {
-  "gate": "G-0064",
+  "gate": "G-0066",
   "tests": [
     {
       "fqn": "CsCheckBook.C00.Examples.FirstSampleExamples.Adding_zero_does_not_change_an_integer",
@@ -5799,6 +5799,419 @@
       "skip": false,
       "bodySha256": "58a4d99c6132098192d51406a3e8c49cc146fe03d6917d2d5a070732263e7e30",
       "namespace": "CsCheckBook.C18.Solutions",
+      "kind": "Solutions"
+    },
+    {
+      "fqn": "CsCheckBook.C19.Examples.CompareToExamples.CompareTo_contract_with_Sample",
+      "file": "labs/C19-equality/Examples/CompareToExamples.cs",
+      "line": 14,
+      "project": "labs/C19-equality/C19-equality.csproj",
+      "chapter": "C19",
+      "properties": {
+        "Chapter": [
+          "C19"
+        ],
+        "Objective": [
+          "C19-O4"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "b34bdf0bb4b7e2aa21bdab00896043a0c608d299d746357d90b784b7bd88bf47",
+      "namespace": "CsCheckBook.C19.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C19.Examples.CompareToExamples.Comparer_inconsistent_with_Equals_is_found",
+      "file": "labs/C19-equality/Examples/CompareToExamples.cs",
+      "line": 25,
+      "project": "labs/C19-equality/C19-equality.csproj",
+      "chapter": "C19",
+      "properties": {
+        "Chapter": [
+          "C19"
+        ],
+        "Objective": [
+          "C19-O4"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "879af3d73ed606da27376d3e1abae4dc6994c1bfc9a446ffcff521f911370abd",
+      "namespace": "CsCheckBook.C19.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C19.Examples.ContractExamples.Contract_alone_does_not_see_a_missing_field",
+      "file": "labs/C19-equality/Examples/ContractExamples.cs",
+      "line": 35,
+      "project": "labs/C19-equality/C19-equality.csproj",
+      "chapter": "C19",
+      "properties": {
+        "Chapter": [
+          "C19"
+        ],
+        "Objective": [
+          "C19-O1"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "4d33054893fcf46c18fd9d702eb9d275218844c1a6245c0b94b11b78b5f13fe2",
+      "namespace": "CsCheckBook.C19.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C19.Examples.ContractExamples.Equality_checks_the_contract",
+      "file": "labs/C19-equality/Examples/ContractExamples.cs",
+      "line": 11,
+      "project": "labs/C19-equality/C19-equality.csproj",
+      "chapter": "C19",
+      "properties": {
+        "Chapter": [
+          "C19"
+        ],
+        "Objective": [
+          "C19-O1"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "e8d7c9343f0872f3b45667d4c0ad11f2e7793f9db8dfb75ce53074d7b18d0fd4",
+      "namespace": "CsCheckBook.C19.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C19.Examples.ContractExamples.Reference_equality_breaks_reflexivity_over_values",
+      "file": "labs/C19-equality/Examples/ContractExamples.cs",
+      "line": 28,
+      "project": "labs/C19-equality/C19-equality.csproj",
+      "chapter": "C19",
+      "properties": {
+        "Chapter": [
+          "C19"
+        ],
+        "Objective": [
+          "C19-O1"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "abb00b682da7e17819735191f513b6c1395c165696e4def68c2db3faf38af78a",
+      "namespace": "CsCheckBook.C19.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C19.Examples.FieldExamples.Assignment_setter_trap",
+      "file": "labs/C19-equality/Examples/FieldExamples.cs",
+      "line": 60,
+      "project": "labs/C19-equality/C19-equality.csproj",
+      "chapter": "C19",
+      "properties": {
+        "Chapter": [
+          "C19"
+        ],
+        "Objective": [
+          "C19-O2"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "0a6a6caf61bc46316e910eb770e4d3e1deaa118b770192c5611876ba139a9750",
+      "namespace": "CsCheckBook.C19.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C19.Examples.FieldExamples.Declared_fields_cover_equality",
+      "file": "labs/C19-equality/Examples/FieldExamples.cs",
+      "line": 17,
+      "project": "labs/C19-equality/C19-equality.csproj",
+      "chapter": "C19",
+      "properties": {
+        "Chapter": [
+          "C19"
+        ],
+        "Objective": [
+          "C19-O2"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "5d242d9fa0edde9ccafc8404319731a4363c011b05db4c4a3230760d2c3794b8",
+      "namespace": "CsCheckBook.C19.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C19.Examples.FieldExamples.Ignored_field_declared_as_compared_is_detected",
+      "file": "labs/C19-equality/Examples/FieldExamples.cs",
+      "line": 36,
+      "project": "labs/C19-equality/C19-equality.csproj",
+      "chapter": "C19",
+      "properties": {
+        "Chapter": [
+          "C19"
+        ],
+        "Objective": [
+          "C19-O2"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "5f66f5d961d34649f33f15b0475108857c7a363c7fddd9be397bae6122e99420",
+      "namespace": "CsCheckBook.C19.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C19.Examples.FieldExamples.Missing_field_in_Equals_is_found",
+      "file": "labs/C19-equality/Examples/FieldExamples.cs",
+      "line": 47,
+      "project": "labs/C19-equality/C19-equality.csproj",
+      "chapter": "C19",
+      "properties": {
+        "Chapter": [
+          "C19"
+        ],
+        "Objective": [
+          "C19-O2"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "71dcf49ebce58ba1807b374dd9b86cbe45089bb2974807705d9f169aa1a96d32",
+      "namespace": "CsCheckBook.C19.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C19.Examples.FieldExamples.Undeclared_field_is_detected",
+      "file": "labs/C19-equality/Examples/FieldExamples.cs",
+      "line": 26,
+      "project": "labs/C19-equality/C19-equality.csproj",
+      "chapter": "C19",
+      "properties": {
+        "Chapter": [
+          "C19"
+        ],
+        "Objective": [
+          "C19-O2"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "2e7af0fa1b41ee2c465a69a9e830b51b3b76114b4d57c344dd0a9bc4f5c3f13b",
+      "namespace": "CsCheckBook.C19.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C19.Examples.UnionExamples.Closed_hierarchy_cases",
+      "file": "labs/C19-equality/Examples/UnionExamples.cs",
+      "line": 19,
+      "project": "labs/C19-equality/C19-equality.csproj",
+      "chapter": "C19",
+      "properties": {
+        "Chapter": [
+          "C19"
+        ],
+        "Objective": [
+          "C19-O3"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "de5ef77ce57329a871a775b138703911c8b6de046ab790f98c228aeefb37dbb9",
+      "namespace": "CsCheckBook.C19.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C19.Examples.UnionExamples.Comparer_that_conflates_cases_is_found",
+      "file": "labs/C19-equality/Examples/UnionExamples.cs",
+      "line": 73,
+      "project": "labs/C19-equality/C19-equality.csproj",
+      "chapter": "C19",
+      "properties": {
+        "Chapter": [
+          "C19"
+        ],
+        "Objective": [
+          "C19-O3"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "12130cb7ca644dbf36c73731baee72d353a9c42e09a5556890aec8878f557898",
+      "namespace": "CsCheckBook.C19.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C19.Examples.UnionExamples.Csharp_union_cases",
+      "file": "labs/C19-equality/Examples/UnionExamples.cs",
+      "line": 47,
+      "project": "labs/C19-equality/C19-equality.csproj",
+      "chapter": "C19",
+      "properties": {
+        "Chapter": [
+          "C19"
+        ],
+        "Objective": [
+          "C19-O3"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "d106df55958e78eb951bd90e43ab8fcf6a8f480e44d991ee263fbfc6f6da4e3e",
+      "namespace": "CsCheckBook.C19.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C19.Examples.UnionExamples.Record_with_a_sum_typed_field",
+      "file": "labs/C19-equality/Examples/UnionExamples.cs",
+      "line": 29,
+      "project": "labs/C19-equality/C19-equality.csproj",
+      "chapter": "C19",
+      "properties": {
+        "Chapter": [
+          "C19"
+        ],
+        "Objective": [
+          "C19-O3"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "bb5b90eeca3582a1101d118301da36a260b618b7627ec5f652951375ba1ffea0",
+      "namespace": "CsCheckBook.C19.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C19.Exercises.C19Exercises.Missing_field",
+      "file": "labs/C19-equality/Exercises/C19Exercises.cs",
+      "line": 10,
+      "project": "labs/C19-equality/C19-equality.csproj",
+      "chapter": "C19",
+      "properties": {
+        "Exercise": [
+          "C19-E1"
+        ]
+      },
+      "categories": [],
+      "explicit": true,
+      "skip": false,
+      "bodySha256": "5346802828bcba9ea92f188d698d2fcfb6b1ce6f6078a3d56df1ff04021f2e4c",
+      "namespace": "CsCheckBook.C19.Exercises",
+      "kind": "Exercises"
+    },
+    {
+      "fqn": "CsCheckBook.C19.Exercises.C19Exercises.Setter_overload_trap",
+      "file": "labs/C19-equality/Exercises/C19Exercises.cs",
+      "line": 18,
+      "project": "labs/C19-equality/C19-equality.csproj",
+      "chapter": "C19",
+      "properties": {
+        "Exercise": [
+          "C19-E2"
+        ]
+      },
+      "categories": [],
+      "explicit": true,
+      "skip": false,
+      "bodySha256": "2641757be0719bb0acd0744520daa334b2e13295278b45d97dd02b203db3440f",
+      "namespace": "CsCheckBook.C19.Exercises",
+      "kind": "Exercises"
+    },
+    {
+      "fqn": "CsCheckBook.C19.Exercises.C19Exercises.Union_equality",
+      "file": "labs/C19-equality/Exercises/C19Exercises.cs",
+      "line": 26,
+      "project": "labs/C19-equality/C19-equality.csproj",
+      "chapter": "C19",
+      "properties": {
+        "Exercise": [
+          "C19-E3"
+        ]
+      },
+      "categories": [],
+      "explicit": true,
+      "skip": false,
+      "bodySha256": "d9980ba85594cf27cccbb7bf2c8871d190ba750b9a1b22d4184f2370f07260cd",
+      "namespace": "CsCheckBook.C19.Exercises",
+      "kind": "Exercises"
+    },
+    {
+      "fqn": "CsCheckBook.C19.Solutions.C19Solutions.Missing_field",
+      "file": "labs/C19-equality/Solutions/C19Solutions.cs",
+      "line": 10,
+      "project": "labs/C19-equality/C19-equality.csproj",
+      "chapter": "C19",
+      "properties": {
+        "Exercise": [
+          "C19-E1"
+        ],
+        "Objective": [
+          "C19-O1",
+          "C19-O2"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "3d557d90b8f86e80722712e321544102d6aad44c2198122931f6feed7e2616af",
+      "namespace": "CsCheckBook.C19.Solutions",
+      "kind": "Solutions"
+    },
+    {
+      "fqn": "CsCheckBook.C19.Solutions.C19Solutions.Setter_overload_trap",
+      "file": "labs/C19-equality/Solutions/C19Solutions.cs",
+      "line": 23,
+      "project": "labs/C19-equality/C19-equality.csproj",
+      "chapter": "C19",
+      "properties": {
+        "Exercise": [
+          "C19-E2"
+        ],
+        "Objective": [
+          "C19-O2"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "b148204b82028e7ccf8e20d9988bad6f1ba44bb5b2084bc19280ed539a77e904",
+      "namespace": "CsCheckBook.C19.Solutions",
+      "kind": "Solutions"
+    },
+    {
+      "fqn": "CsCheckBook.C19.Solutions.C19Solutions.Union_equality",
+      "file": "labs/C19-equality/Solutions/C19Solutions.cs",
+      "line": 38,
+      "project": "labs/C19-equality/C19-equality.csproj",
+      "chapter": "C19",
+      "properties": {
+        "Exercise": [
+          "C19-E3"
+        ],
+        "Objective": [
+          "C19-O3",
+          "C19-O4"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "0058e148cd3f448180b73ffd7dc7cf23ac288fae453842ee2b4e1439e6482a39",
+      "namespace": "CsCheckBook.C19.Solutions",
       "kind": "Solutions"
     },
     {

@@ -552,6 +552,9 @@ exercises:
     summary: "Check.Equality로 Equals에서 빠진 필드를 찾습니다."
     objectives: [C19-O1, C19-O2]
     sut: "sut:money"
+    stub: CsCheckBook.C19.Exercises.C19Exercises.Missing_field
+    solution: CsCheckBook.C19.Solutions.C19Solutions.Missing_field
+    expected_counterexample: "Quantity만 다른 두 주문 줄이 같다고 나옴(Compared field 'Quantity' does not affect equality)"
   - id: C19-E2
     chapter: C19
     type: B
@@ -560,6 +563,9 @@ exercises:
     summary: "잘못 선언한 Compared를 찾아 고칩니다."
     objectives: [C19-O2]
     sut: "sut:money"
+    stub: CsCheckBook.C19.Exercises.C19Exercises.Setter_overload_trap
+    solution: CsCheckBook.C19.Solutions.C19Solutions.Setter_overload_trap
+    expected_counterexample: "(e, v) => e.Previous = v가 함수형 세터 오버로드에 묶여 인스턴스 대신 받은 값을 돌려줌(setter returned the value it was given)"
   - id: C19-E3
     chapter: C19
     type: A
@@ -567,6 +573,8 @@ exercises:
     title: "공용체 동등성"
     summary: "Case로 공용체 타입의 동등성을 검사합니다."
     objectives: [C19-O3, C19-O4]
+    stub: CsCheckBook.C19.Exercises.C19Exercises.Union_equality
+    solution: CsCheckBook.C19.Solutions.C19Solutions.Union_equality
   - id: C20-E1
     chapter: C20
     type: A

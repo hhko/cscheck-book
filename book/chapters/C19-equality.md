@@ -1,7 +1,7 @@
 <!-- GENERATED:head from ssot — 직접 수정 금지 -->
 # C19. 동등성 계약 테스트
 
-> Part V. 회귀·동등성·성능 · 상태 `planned` · 실습 [`labs/C19-equality`](../../labs/C19-equality/README.md) · 선수 장 [C18](C18-regression.md)
+> Part V. 회귀·동등성·성능 · 상태 `verified` · 실습 [`labs/C19-equality`](../../labs/C19-equality/README.md) · 선수 장 [C18](C18-regression.md)
 
 ## 목적
 
@@ -57,18 +57,21 @@ Equals·GetHashCode·== 계약과 필드 완전성을 Check.Equality로 검증�
 Check.Equality로 Equals에서 빠진 필드를 찾습니다.
 
 - 목표: C19-O1, C19-O2
+- 스텁: `CsCheckBook.C19.Exercises.C19Exercises.Missing_field`
 
 ### C19-E2. 세터 오버로드 함정
 
 잘못 선언한 Compared를 찾아 고칩니다.
 
 - 목표: C19-O2
+- 스텁: `CsCheckBook.C19.Exercises.C19Exercises.Setter_overload_trap`
 
 ### C19-E3. 공용체 동등성
 
 Case로 공용체 타입의 동등성을 검사합니다.
 
 - 목표: C19-O3, C19-O4
+- 스텁: `CsCheckBook.C19.Exercises.C19Exercises.Union_equality`
 <!-- /GENERATED -->
 
 ## 정답 해설

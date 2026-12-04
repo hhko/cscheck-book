@@ -3,9 +3,9 @@
 
 | 상태 | 장 수 |
 |---|---|
-| planned | 16 |
+| planned | 15 |
 | coded | 0 |
-| verified | 19 |
+| verified | 20 |
 | written | 0 |
 
 ## Part 0. 시작하기
@@ -68,7 +68,7 @@
 | 장 | 제목 | 목표 | 과제 | 상태 | 실습 |
 |---|---|---|---|---|---|
 | C18 | [회귀 테스트](chapters/C18-regression.md) | 3 | 2 | verified | `labs/C18-regression` |
-| C19 | [동등성 계약 테스트](chapters/C19-equality.md) | 4 | 3 | planned | `labs/C19-equality` |
+| C19 | [동등성 계약 테스트](chapters/C19-equality.md) | 4 | 3 | verified | `labs/C19-equality` |
 | C20 | [성능 테스트](chapters/C20-performance.md) | 4 | 2 | planned | `labs/C20-performance` |
 | C21 | [복잡도·인과 프로파일링](chapters/C21-bigo-and-causal.md) | 3 | 2 | planned | `labs/C21-bigo-and-causal` |
 

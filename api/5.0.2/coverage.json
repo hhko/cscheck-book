@@ -4,9 +4,9 @@
   "inScope": 273,
   "excluded": 185,
   "planned": 273,
-  "used": 158,
+  "used": 166,
   "plannedPercent": 100,
-  "usedPercent": 57.875457875457876,
+  "usedPercent": 60.8058608058608,
   "byCategory": {
     "causal": {
       "inScope": 16,
@@ -26,7 +26,7 @@
     "equality": {
       "inScope": 4,
       "planned": 4,
-      "used": 0
+      "used": 4
     },
     "generators": {
       "inScope": 107,
@@ -41,7 +41,7 @@
     "misc": {
       "inScope": 14,
       "planned": 14,
-      "used": 2
+      "used": 6
     },
     "performance": {
       "inScope": 7,
@@ -169,27 +169,16 @@
       "missingClaims": []
     },
     "C18": {
-      "status": "coded",
+      "status": "verified",
       "claimed": 7,
       "used": 31,
       "missingClaims": []
     },
     "C19": {
-      "status": "planned",
+      "status": "coded",
       "claimed": 10,
-      "used": 0,
-      "missingClaims": [
-        "api:Check.Equality",
-        "api:EqualityFields<T>.Compared",
-        "api:EqualityFields<T>.Ignored",
-        "api:EqualityFields<T>.Case",
-        "api:EqualityFields<T>.Union",
-        "api:UnionFields<T, TField>.Case",
-        "api:UnionFields<T, TField>.op_Implicit",
-        "api:UnionFields<T>.Case",
-        "api:UnionFields<T>.op_Implicit",
-        "api:Check.Sample"
-      ]
+      "used": 29,
+      "missingClaims": []
     },
     "C20": {
       "status": "planned",
@@ -463,10 +452,6 @@
     "api:Check.Sigma",
     "api:Check.Timeout",
     "api:Check.WarmUp",
-    "api:EqualityFields<T>.Case",
-    "api:EqualityFields<T>.Compared",
-    "api:EqualityFields<T>.Ignored",
-    "api:EqualityFields<T>.Union",
     "api:FaultOutcome.Caught",
     "api:FaultOutcome.Inconclusive",
     "api:FaultOutcome.NotDetected",
@@ -537,11 +522,7 @@
     "api:Transition<S>.Arg",
     "api:Transition<S>.ArgIndex",
     "api:Transition<S>.Before",
-    "api:Transition<S>.Index",
-    "api:UnionFields<T, TField>.Case",
-    "api:UnionFields<T, TField>.op_Implicit",
-    "api:UnionFields<T>.Case",
-    "api:UnionFields<T>.op_Implicit"
+    "api:Transition<S>.Index"
   ],
   "usedFamilies": [
     "api:Check.Sample",
@@ -723,6 +704,15 @@
     "api:HashStream..ctor",
     "api:HashStream.GetHashCode",
     "api:HashStream.Write",
+    "api:EqualityFields<T>",
+    "api:EqualityFields<T>.Case",
+    "api:EqualityFields<T>.Compared",
+    "api:EqualityFields<T>.Ignored",
+    "api:EqualityFields<T>.Union",
+    "api:UnionFields<T, TField>.Case",
+    "api:UnionFields<T, TField>.op_Implicit",
+    "api:UnionFields<T>.Case",
+    "api:UnionFields<T>.op_Implicit",
     "api:GenInt",
     "api:GenChar",
     "api:GenString",
@@ -751,6 +741,8 @@
     "api:GenDictionary<K, V>",
     "api:GenHashSet<T>",
     "api:GenList<T>",
-    "api:GenSortedDictionary<K, V>"
+    "api:GenSortedDictionary<K, V>",
+    "api:UnionFields<T, TField>",
+    "api:UnionFields<T>"
   ]
 }

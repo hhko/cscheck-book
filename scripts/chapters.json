@@ -1854,7 +1854,7 @@
       "part": "P5",
       "title": "동등성 계약 테스트",
       "slug": "equality",
-      "status": "planned",
+      "status": "verified",
       "kind": "lab",
       "dir": "labs/C19-equality",
       "project": "labs/C19-equality/C19-equality.csproj",

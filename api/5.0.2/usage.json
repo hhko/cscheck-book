@@ -589,12 +589,12 @@
       ],
       "families": {
         "api:Check": 14,
+        "api:Check.decimalPlaces": 2,
         "api:Check.Hash": 11,
+        "api:Check.memberName": 5,
         "api:Check.Sample": 1,
         "api:Check.Single": 5,
         "api:Check.SingleLimit": 3,
-        "api:Check.decimalPlaces": 2,
-        "api:Check.memberName": 5,
         "api:CsCheckException": 13,
         "api:Gen": 8,
         "api:Gen.Byte": 1,
@@ -615,6 +615,37 @@
         "api:HashStream.Write": 3,
         "api:PCG": 4,
         "api:PCG.Parse": 2
+      }
+    },
+    "C19": {
+      "projects": [
+        "labs/C19-equality"
+      ],
+      "families": {
+        "api:Check": 2,
+        "api:Check.Equality": 21,
+        "api:Check.Sample": 3,
+        "api:CsCheckException": 9,
+        "api:EqualityFields<T>": 4,
+        "api:EqualityFields<T>.Case": 6,
+        "api:EqualityFields<T>.Compared": 43,
+        "api:EqualityFields<T>.Ignored": 9,
+        "api:EqualityFields<T>.Union": 1,
+        "api:EqualityFields<T>.name": 40,
+        "api:Gen": 31,
+        "api:Gen.Char": 2,
+        "api:Gen.Int": 9,
+        "api:Gen.OneOf": 5,
+        "api:Gen.Select": 25,
+        "api:Gen.String": 3,
+        "api:Gen<T>": 19,
+        "api:GenChar.AlphaNumeric": 2,
+        "api:GenInt.this[]": 8,
+        "api:GenString.this[]": 2,
+        "api:UnionFields<T, TField>.Case": 2,
+        "api:UnionFields<T, TField>.op_Implicit": 1,
+        "api:UnionFields<T>.Case": 4,
+        "api:UnionFields<T>.op_Implicit": 2
       }
     }
   }
