@@ -409,7 +409,7 @@ chapters:
     terms: [t:environment-variable, t:vacuous-truth, t:sample-logger]
     sources: [src:utilstests-settings-reject, src:utilstests-env-invariant, src:loggingtests-tyche]
     releases: ["rel:5.0.0#18", "rel:5.0.0#29", "rel:5.0.0#31", "rel:5.0.0#43", "rel:5.0.0#44", "rel:5.0.0#50"]
-    status: planned
+    status: verified
   - id: C14
     part: P4
     slug: model-based

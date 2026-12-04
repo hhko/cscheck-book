@@ -3,7 +3,7 @@
 
 CsCheck 5.0.2 (net10.0, net11.0) · 타입 73개 · 패밀리 458개 · 멤버 761개
 
-범위 안 패밀리 273개 · 계획 매핑 273개 · 코드 사용 137개 (50.2%)
+범위 안 패밀리 273개 · 계획 매핑 273개 · 코드 사용 142개 (52.0%)
 
 ## causal
 
@@ -55,7 +55,7 @@ CsCheck 5.0.2 (net10.0, net11.0) · 타입 73개 · 패밀리 458개 · 멤버 7
 | `Check.FasterAsync` | method | 18 | C20 | ✗ | Assert the first function is faster than the second to a given sigma. |
 | `Check.Faults` | method | 1 | C24, C33 | ✗ | Mutation testing for the specification itself. Each declared CsCheck.Spec`1.Fault(System.String,System.Func{`0,`0,System.Boolean},System.Func{`0,`0,`0}) is injected in turn and the state space re-explored. A fault that no requirement catches means a requirement is missing; a requirement that catches no fault is a candidate for being too weak. |
 | `Check.Hash` | method | 1 | C18, C31 | ✓ | Check a hash of a series of values. Cache values on a correct run and fail with stack trace at first difference. |
-| `Check.Iter` | property | 1 | C13 | ✗ | The number of iterations to run in the sample (default 100). |
+| `Check.Iter` | property | 1 | C13 | ✓ | The number of iterations to run in the sample (default 100). |
 | `Check.Mermaid` | method | 1 | C22, C33 | ✗ | The reachable state graph in Mermaid flowchart syntax, for a model small enough to look at. Terminal states, dead ends and truncated states are styled differently, so they are visible without reading a table. |
 | `Check.Print` | method | 4 | C03, C14 | ✓ | Small decimal string representation. |
 | `Check.Replay` | property | 1 | C16 | ✗ | The number of times to retry the seed to reproduce a SampleParallel fail (default 100). |
@@ -70,8 +70,8 @@ CsCheck 5.0.2 (net10.0, net11.0) · 타입 73개 · 패밀리 458개 · 멤버 7
 | `Check.Sigma` | property | 1 | C20 | ✗ | The sigma to use for Faster (default 6). |
 | `Check.Single` | method | 3 | C18, C31 | ✓ | Generate a single random example. |
 | `Check.SingleLimit` | property | 1 | C18 | ✗ | The number of Single Gen iterations before throwing an exception. |
-| `Check.Threads` | property | 1 | C13 | ✗ | The number of threads to run the sample on (default number logical CPUs). |
-| `Check.Time` | property | 1 | C13 | ✗ | The number of seconds to run the sample, or -1 to run Iter iterations (default -1). |
+| `Check.Threads` | property | 1 | C13 | ✓ | The number of threads to run the sample on (default number logical CPUs). |
+| `Check.Time` | property | 1 | C13 | ✓ | The number of seconds to run the sample, or -1 to run Iter iterations (default -1). |
 | `Check.Timeout` | property | 1 | C20 | ✗ | The timeout in seconds to use for Faster (default 60 seconds). |
 | `Check.Ulps` | property | 1 | C04 | ✓ | The number of ulps to approximate to when printing doubles and floats. |
 | `Check.UlpsBetween` | method | 1 | C04 | ✓ | Absolute difference between two doubles in ulps. |
@@ -351,10 +351,10 @@ CsCheck 5.0.2 (net10.0, net11.0) · 타입 73개 · 패밀리 458개 · 멤버 7
 
 | 패밀리 | 종류 | 오버로드 | 다루는 장 | 코드 사용 | 요약 |
 |---|---|---|---|---|---|
-| `ISampleLogger` | type | 1 | 제외: mechanical: 타입 패밀리는 멤버 사용으로 다룹니다(타입 자체는 멤버가 쓰이면 사용된 것으로 봅니다). | — |  |
-| `ISampleLogger.WrapAssert` | method | 4 | C13 | ✗ |  |
-| `Logging` | type | 1 | 제외: mechanical: 타입 패밀리는 멤버 사용으로 다룹니다(타입 자체는 멤버가 쓰이면 사용된 것으로 봅니다). | — |  |
-| `Logging.CreateTycheLogger` | method | 1 | C13 | ✗ |  |
+| `ISampleLogger` | type | 1 | 제외: mechanical: 타입 패밀리는 멤버 사용으로 다룹니다(타입 자체는 멤버가 쓰이면 사용된 것으로 봅니다). | ✓ |  |
+| `ISampleLogger.WrapAssert` | method | 4 | C13 | ✓ |  |
+| `Logging` | type | 1 | 제외: mechanical: 타입 패밀리는 멤버 사용으로 다룹니다(타입 자체는 멤버가 쓰이면 사용된 것으로 봅니다). | ✓ |  |
+| `Logging.CreateTycheLogger` | method | 1 | C13 | ✓ |  |
 
 ## misc
 

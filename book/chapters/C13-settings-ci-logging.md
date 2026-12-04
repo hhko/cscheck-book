@@ -1,7 +1,7 @@
 <!-- GENERATED:head from ssot — 직접 수정 금지 -->
 # C13. 실행 설정·CI·로깅
 
-> Part III. 엔진 원리와 운영 · 상태 `planned` · 실습 [`labs/C13-settings-ci-logging`](../../labs/C13-settings-ci-logging/README.md) · 선수 장 [C12](C12-shrinking.md)
+> Part III. 엔진 원리와 운영 · 상태 `verified` · 실습 [`labs/C13-settings-ci-logging`](../../labs/C13-settings-ci-logging/README.md) · 선수 장 [C12](C12-shrinking.md)
 
 ## 목적
 
@@ -46,9 +46,13 @@
 
 아무 반복도 실행하지 않고 통과합니다. 공허한 참이므로 주의해야 합니다.
 
+<sub>확인 테스트: `CsCheckBook.C13.Facts.C13Facts.Iter_zero_runs_nothing_and_passes`</sub>
+
 **C13-F2. 잘못된 CsCheck_ 환경변수는 무시되나요?**
 
 CsCheck 5.0부터 잘못된 설정은 예외를 던집니다.
+
+<sub>확인 테스트: `CsCheckBook.C13.Facts.C13Facts.Invalid_environment_variable_fails_loudly`</sub>
 <!-- /GENERATED -->
 
 <!-- GENERATED:exercises from ssot — 직접 수정 금지 -->
@@ -64,12 +68,14 @@ CsCheck 5.0부터 잘못된 설정은 예외를 던집니다.
 인자·정적 프로퍼티·환경변수 우선순위를 확인합니다.
 
 - 목표: C13-O1, C13-O2
+- 스텁: `CsCheckBook.C13.Exercises.C13Exercises.Settings_priority`
 
 ### C13-E2. 문화권 의존 버그
 
 문화권을 생성해 파서 버그를 찾습니다.
 
 - 목표: C13-O3
+- 스텁: `CsCheckBook.C13.Exercises.C13Exercises.Culture_bug_counterexample`
 <!-- /GENERATED -->
 
 ## 정답 해설

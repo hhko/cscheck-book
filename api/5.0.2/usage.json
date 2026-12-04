@@ -410,12 +410,12 @@
       ],
       "families": {
         "api:Check": 4,
-        "api:Check.Print": 3,
-        "api:Check.Sample": 11,
-        "api:Check.Seed": 1,
         "api:Check.iter": 11,
         "api:Check.print": 3,
+        "api:Check.Print": 3,
+        "api:Check.Sample": 11,
         "api:Check.seed": 2,
+        "api:Check.Seed": 1,
         "api:Check.threads": 1,
         "api:CsCheckException": 12,
         "api:Gen": 12,
@@ -425,6 +425,40 @@
         "api:GenArray<T>.this[]": 4,
         "api:GenExtensions.Array": 4,
         "api:GenInt.this[]": 12
+      }
+    },
+    "C13": {
+      "projects": [
+        "labs/C13-settings-ci-logging"
+      ],
+      "families": {
+        "api:Check": 18,
+        "api:Check.Iter": 10,
+        "api:Check.Sample": 13,
+        "api:Check.Seed": 1,
+        "api:Check.Threads": 4,
+        "api:Check.Time": 2,
+        "api:Check.classify": 1,
+        "api:Check.iter": 8,
+        "api:Check.logger": 2,
+        "api:Check.print": 1,
+        "api:Check.threads": 3,
+        "api:Check.time": 1,
+        "api:Check.writeLine": 1,
+        "api:CsCheckException": 7,
+        "api:Gen": 21,
+        "api:Gen.Bool": 2,
+        "api:Gen.Const": 7,
+        "api:Gen.Int": 9,
+        "api:Gen.OneOf": 2,
+        "api:Gen.Select": 2,
+        "api:Gen<T>": 1,
+        "api:GenInt.this[]": 3,
+        "api:ISampleLogger": 3,
+        "api:ISampleLogger.WrapAssert": 1,
+        "api:Logging": 1,
+        "api:Logging.CreateTycheLogger": 1,
+        "api:Logging.writer": 1
       }
     }
   }

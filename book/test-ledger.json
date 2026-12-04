@@ -1,5 +1,5 @@
 {
-  "gate": "G-0045",
+  "gate": "G-0048",
   "tests": [
     {
       "fqn": "CsCheckBook.C00.Examples.FirstSampleExamples.Adding_zero_does_not_change_an_integer",
@@ -4055,6 +4055,295 @@
       "skip": false,
       "bodySha256": "45a2d3204bff701b4855264855ce09d68b8f1d897686233fb2d179aab69c2605",
       "namespace": "CsCheckBook.C12.Solutions",
+      "kind": "Solutions"
+    },
+    {
+      "fqn": "CsCheckBook.C13.Examples.LoggingExamples.Custom_logger_wraps_the_assert",
+      "file": "labs/C13-settings-ci-logging/Examples/LoggingExamples.cs",
+      "line": 29,
+      "project": "labs/C13-settings-ci-logging/C13-settings-ci-logging.csproj",
+      "chapter": "C13",
+      "properties": {
+        "Chapter": [
+          "C13"
+        ],
+        "Objective": [
+          "C13-O4"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "686214280063e7791257513f0db59fd8e3736c86ecc3a946622bcf89140c39ff",
+      "namespace": "CsCheckBook.C13.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C13.Examples.LoggingExamples.Tyche_logger_writes_one_json_line_per_test_case",
+      "file": "labs/C13-settings-ci-logging/Examples/LoggingExamples.cs",
+      "line": 11,
+      "project": "labs/C13-settings-ci-logging/C13-settings-ci-logging.csproj",
+      "chapter": "C13",
+      "properties": {
+        "Chapter": [
+          "C13"
+        ],
+        "Objective": [
+          "C13-O4"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "25beaa122d45f04f8d532511675774448358ad0a70e9ad51608e7acda233017c",
+      "namespace": "CsCheckBook.C13.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C13.Examples.SettingsExamples.Arguments_override_the_static_settings",
+      "file": "labs/C13-settings-ci-logging/Examples/SettingsExamples.cs",
+      "line": 9,
+      "project": "labs/C13-settings-ci-logging/C13-settings-ci-logging.csproj",
+      "chapter": "C13",
+      "properties": {
+        "Chapter": [
+          "C13"
+        ],
+        "Objective": [
+          "C13-O1"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "076195a437821845a03de4a8eac6db58723f223bad3db1e6b05529474fbd3b42",
+      "namespace": "CsCheckBook.C13.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C13.Examples.SettingsExamples.Invalid_settings_throw_and_keep_the_old_value",
+      "file": "labs/C13-settings-ci-logging/Examples/SettingsExamples.cs",
+      "line": 41,
+      "project": "labs/C13-settings-ci-logging/C13-settings-ci-logging.csproj",
+      "chapter": "C13",
+      "properties": {
+        "Chapter": [
+          "C13"
+        ],
+        "Objective": [
+          "C13-O2"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "6b8601495d0615896bc8eca3f2a33d2175f947b55dfebcfff21fe8d2faab9b38",
+      "namespace": "CsCheckBook.C13.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C13.Examples.SettingsExamples.Time_and_threads_have_defaults_too",
+      "file": "labs/C13-settings-ci-logging/Examples/SettingsExamples.cs",
+      "line": 25,
+      "project": "labs/C13-settings-ci-logging/C13-settings-ci-logging.csproj",
+      "chapter": "C13",
+      "properties": {
+        "Chapter": [
+          "C13"
+        ],
+        "Objective": [
+          "C13-O1"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "fcf59b6224c37c547d6541a4138051f5c426aedaf8986dab4676562b0f3d1758",
+      "namespace": "CsCheckBook.C13.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C13.Examples.VacuousTruthExamples.Iter_zero_passes_without_running",
+      "file": "labs/C13-settings-ci-logging/Examples/VacuousTruthExamples.cs",
+      "line": 11,
+      "project": "labs/C13-settings-ci-logging/C13-settings-ci-logging.csproj",
+      "chapter": "C13",
+      "properties": {
+        "Chapter": [
+          "C13"
+        ],
+        "Objective": [
+          "C13-O3"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "7c71644fe31d3c497fd8bbc135ad42a3f9a7f54cccf650dfba714b08a7c15963",
+      "namespace": "CsCheckBook.C13.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C13.Examples.VacuousTruthExamples.Rare_preconditions_make_implications_vacuous",
+      "file": "labs/C13-settings-ci-logging/Examples/VacuousTruthExamples.cs",
+      "line": 20,
+      "project": "labs/C13-settings-ci-logging/C13-settings-ci-logging.csproj",
+      "chapter": "C13",
+      "properties": {
+        "Chapter": [
+          "C13"
+        ],
+        "Objective": [
+          "C13-O3"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "28c81c8da5acbb46bbab4c264759ab20f4a8b96512e1defa4534425b89c0b62f",
+      "namespace": "CsCheckBook.C13.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C13.Examples.VacuousTruthExamples.Threads_one_for_tests_that_touch_shared_state",
+      "file": "labs/C13-settings-ci-logging/Examples/VacuousTruthExamples.cs",
+      "line": 35,
+      "project": "labs/C13-settings-ci-logging/C13-settings-ci-logging.csproj",
+      "chapter": "C13",
+      "properties": {
+        "Chapter": [
+          "C13"
+        ],
+        "Objective": [
+          "C13-O3"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "2318ac7bcea1dd852feff100eb8f90913f4d0418925abe5681593f0e47f29cfc",
+      "namespace": "CsCheckBook.C13.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C13.Exercises.C13Exercises.Culture_bug_counterexample",
+      "file": "labs/C13-settings-ci-logging/Exercises/C13Exercises.cs",
+      "line": 24,
+      "project": "labs/C13-settings-ci-logging/C13-settings-ci-logging.csproj",
+      "chapter": "C13",
+      "properties": {
+        "Exercise": [
+          "C13-E2"
+        ]
+      },
+      "categories": [],
+      "explicit": true,
+      "skip": false,
+      "bodySha256": "208bc1d26b67ef21547b992498b71b6f6c26d012f609696bcb02dbe2fcd2f576",
+      "namespace": "CsCheckBook.C13.Exercises",
+      "kind": "Exercises"
+    },
+    {
+      "fqn": "CsCheckBook.C13.Exercises.C13Exercises.Settings_priority",
+      "file": "labs/C13-settings-ci-logging/Exercises/C13Exercises.cs",
+      "line": 13,
+      "project": "labs/C13-settings-ci-logging/C13-settings-ci-logging.csproj",
+      "chapter": "C13",
+      "properties": {
+        "Exercise": [
+          "C13-E1"
+        ]
+      },
+      "categories": [],
+      "explicit": true,
+      "skip": false,
+      "bodySha256": "3fe26a0de11fade2dbcded247fb6a0fca62ab0524aec3f140aecddf10479fe94",
+      "namespace": "CsCheckBook.C13.Exercises",
+      "kind": "Exercises"
+    },
+    {
+      "fqn": "CsCheckBook.C13.Facts.C13Facts.Invalid_environment_variable_fails_loudly",
+      "file": "labs/C13-settings-ci-logging/Facts/C13Facts.cs",
+      "line": 23,
+      "project": "labs/C13-settings-ci-logging/C13-settings-ci-logging.csproj",
+      "chapter": "C13",
+      "properties": {
+        "Chapter": [
+          "C13"
+        ],
+        "Qa": [
+          "C13-F2"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "6a9fca5815803bdcf66342434f46e9b605f24bf3f018ba2b632200c3a9a68535",
+      "namespace": "CsCheckBook.C13.Facts",
+      "kind": "Facts"
+    },
+    {
+      "fqn": "CsCheckBook.C13.Facts.C13Facts.Iter_zero_runs_nothing_and_passes",
+      "file": "labs/C13-settings-ci-logging/Facts/C13Facts.cs",
+      "line": 11,
+      "project": "labs/C13-settings-ci-logging/C13-settings-ci-logging.csproj",
+      "chapter": "C13",
+      "properties": {
+        "Chapter": [
+          "C13"
+        ],
+        "Qa": [
+          "C13-F1"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "6c2eaaed63abc70300a5a94cd331b941489ba6bc6f54fa678938f0de36e60513",
+      "namespace": "CsCheckBook.C13.Facts",
+      "kind": "Facts"
+    },
+    {
+      "fqn": "CsCheckBook.C13.Solutions.C13Solutions.Culture_bug_counterexample",
+      "file": "labs/C13-settings-ci-logging/Solutions/C13Solutions.cs",
+      "line": 45,
+      "project": "labs/C13-settings-ci-logging/C13-settings-ci-logging.csproj",
+      "chapter": "C13",
+      "properties": {
+        "Exercise": [
+          "C13-E2"
+        ],
+        "Objective": [
+          "C13-O3"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "f7df12a7ae752ec3010d9d8a39ef6af2778a60839f075c01e4631cba60261801",
+      "namespace": "CsCheckBook.C13.Solutions",
+      "kind": "Solutions"
+    },
+    {
+      "fqn": "CsCheckBook.C13.Solutions.C13Solutions.Settings_priority",
+      "file": "labs/C13-settings-ci-logging/Solutions/C13Solutions.cs",
+      "line": 10,
+      "project": "labs/C13-settings-ci-logging/C13-settings-ci-logging.csproj",
+      "chapter": "C13",
+      "properties": {
+        "Exercise": [
+          "C13-E1"
+        ],
+        "Objective": [
+          "C13-O1",
+          "C13-O2"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "05d5d6d0fc20cab806b6de22957dd1cea9813a9f19c24f79c828a7f0dcc1f3ff",
+      "namespace": "CsCheckBook.C13.Solutions",
       "kind": "Solutions"
     },
     {

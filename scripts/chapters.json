@@ -1314,7 +1314,7 @@
       "part": "P3",
       "title": "실행 설정·CI·로깅",
       "slug": "settings-ci-logging",
-      "status": "planned",
+      "status": "verified",
       "kind": "lab",
       "dir": "labs/C13-settings-ci-logging",
       "project": "labs/C13-settings-ci-logging/C13-settings-ci-logging.csproj",

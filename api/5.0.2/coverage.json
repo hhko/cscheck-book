@@ -4,9 +4,9 @@
   "inScope": 273,
   "excluded": 185,
   "planned": 273,
-  "used": 137,
+  "used": 142,
   "plannedPercent": 100,
-  "usedPercent": 50.18315018315018,
+  "usedPercent": 52.014652014652015,
   "byCategory": {
     "causal": {
       "inScope": 16,
@@ -16,7 +16,7 @@
     "check": {
       "inScope": 37,
       "planned": 37,
-      "used": 15
+      "used": 18
     },
     "engine": {
       "inScope": 17,
@@ -36,7 +36,7 @@
     "logging": {
       "inScope": 2,
       "planned": 2,
-      "used": 0
+      "used": 2
     },
     "misc": {
       "inScope": 14,
@@ -133,22 +133,16 @@
       "missingClaims": []
     },
     "C12": {
-      "status": "coded",
+      "status": "verified",
       "claimed": 2,
       "used": 19,
       "missingClaims": []
     },
     "C13": {
-      "status": "planned",
+      "status": "coded",
       "claimed": 5,
-      "used": 0,
-      "missingClaims": [
-        "api:Check.Iter",
-        "api:Check.Time",
-        "api:Check.Threads",
-        "api:Logging.CreateTycheLogger",
-        "api:ISampleLogger.WrapAssert"
-      ]
+      "used": 28,
+      "missingClaims": []
     },
     "C14": {
       "status": "planned",
@@ -495,7 +489,6 @@
     "api:Check.Exhaustive",
     "api:Check.FasterAsync",
     "api:Check.Faults",
-    "api:Check.Iter",
     "api:Check.Mermaid",
     "api:Check.Replay",
     "api:Check.SampleAsync",
@@ -503,8 +496,6 @@
     "api:Check.SampleModelBasedAsync",
     "api:Check.Sigma",
     "api:Check.SingleLimit",
-    "api:Check.Threads",
-    "api:Check.Time",
     "api:Check.Timeout",
     "api:Check.WarmUp",
     "api:EqualityFields<T>.Case",
@@ -527,8 +518,6 @@
     "api:HashStream.Write",
     "api:IInvoke.Invoke",
     "api:IInvoke<T, R>.Invoke",
-    "api:ISampleLogger.WrapAssert",
-    "api:Logging.CreateTycheLogger",
     "api:MedianEstimate.Error",
     "api:MedianEstimate.Median",
     "api:MedianEstimate.op_Division",
@@ -747,6 +736,13 @@
     "api:Size.I",
     "api:Size.IsLessThan",
     "api:Size.Next",
+    "api:Check.Iter",
+    "api:Check.Threads",
+    "api:Check.Time",
+    "api:ISampleLogger",
+    "api:ISampleLogger.WrapAssert",
+    "api:Logging",
+    "api:Logging.CreateTycheLogger",
     "api:GenInt",
     "api:GenChar",
     "api:GenString",

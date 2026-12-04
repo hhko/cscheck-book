@@ -156,7 +156,7 @@ suts:
     purpose: "문화권별 숫자 파싱."
     variants:
       - { name: CultureParser, kind: correct }
-      - { name: CultureParserBug1, kind: bug, description: "현재 문화권에 의존" }
+      - { name: CultureParserBug1, kind: bug, description: "현재 문화권에 의존", caught_by: CsCheckBook.C13.Solutions.C13Solutions.Culture_bug_counterexample }
   - id: "sut:ring-buffer"
     chapter: C14
     type: RingBuffer
