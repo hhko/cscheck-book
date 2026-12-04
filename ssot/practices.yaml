@@ -27,6 +27,7 @@ practices:
     why: "필터는 느리고 분포를 왜곡합니다."
     sources: []
     terms: [t:filtering]
+    demos: [CsCheckBook.C07.Examples.WhereExamples.Build_values_with_Select_instead_of_filtering_with_Where]
   - id: BP-004
     area: "생성기 설계"
     chapter: C10

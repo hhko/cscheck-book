@@ -5,17 +5,18 @@
 
 <!-- GENERATED:status from ssot/curriculum.yaml + book/gate-log.jsonl — 직접 수정 금지 -->
 - 현재 단계: **2단계**
-- 장 상태: planned 28 · coded 0 · verified 7 · written 0 (전체 35)
-- 마지막 게이트: G-0030 turn  **PASS** (2026-12-04 23:01:11)
+- 장 상태: planned 27 · coded 0 · verified 8 · written 0 (전체 35)
+- 마지막 게이트: G-0032 turn  **PASS** (2026-12-04 23:04:53)
 <!-- /GENERATED -->
 
 ## 현재 초점
 
-- 2단계 진행 중. Part 0(C00) 완료(G-0011 장, G-0012 Part). Part I(C01~C04) 완료(G-0016·G-0020·G-0022·G-0024 장, G-0025 Part). Part II: C05 verified(G-0027), C06 verified(G-0029), 다음은 C07.
+- 2단계 진행 중. Part 0(C00) 완료(G-0011 장, G-0012 Part). Part I(C01~C04) 완료(G-0016·G-0020·G-0022·G-0024 장, G-0025 Part). Part II: C05 verified(G-0027), C06 verified(G-0029), C07 verified(G-0031), 다음은 C08.
 - 장을 시작할 때 curriculum 상태를 planned → coded로 손으로 바꿉니다(D-009). 게이트는 planned에서 verified로 건너뛰지 못합니다(G-0015).
 - verified 장에만 걸리는 validate 규칙(D 유형 mutants 목록 등)은 장 게이트가 승격 전에 검사하지 못합니다. 장 게이트 전에 exercises·qa 항목을 모두 채웁니다(G-0017).
 - Bash heredoc은 C# 문자열의 백슬래시 시퀀스를 바꿀 수 있습니다. 백슬래시가 있는 C# 파일은 Write 도구로 씁니다.
 - 반례 단언은 정확한 축소 결과(값)보다 반례가 가진 성질(패치가 9, 거리 > int.MaxValue)을 검사합니다. 축소 결과는 반복 수와 시드에 따라 달라질 수 있습니다.
+- 드문 입력(경계값, 극값)에 기대는 ShouldFail 시연은 놓칠 확률을 계산해 iter를 정합니다(목표: 1e-6 미만).
 - C01 교훈: Gen.Int의 극값은 약 64번에 1번이라 극값에서만 드러나는 버그는 기본 100회로 놓칠 수 있습니다. iter를 늘려 결정적으로 만듭니다.
 - 도구 인자 해석 수정(D-019): contract --trx, status --min 값이 버려지던 문제. 장·2단계 게이트가 이제 실제로 돕니다.
 
@@ -64,12 +65,14 @@
 
 ## 다음 할 일
 
-1. S2-P2 C07 조합기 1: SUT·예제·Fact·과제·정답
-2. C08~C11, Part II 게이트
+1. S2-P2 C08 조합기 2: SUT·예제·Fact·과제·정답
+2. C09~C11, Part II 게이트
 
 <!-- GENERATED:gates from book/gate-log.jsonl — 직접 수정 금지 -->
 | 게이트 | 수준 | 대상 | 결과 | 시각 | 커밋 | 상태 변경 |
 |---|---|---|---|---|---|---|
+| G-0032 | turn |  | PASS | 2026-12-04 23:04:53 | edc203b3dd+ |  |
+| G-0031 | chapter | C07 | PASS | 2026-12-04 23:04:34 | edc203b3dd+ | C07 coded→verified |
 | G-0030 | turn |  | PASS | 2026-12-04 23:01:11 | 7418e8c247+ |  |
 | G-0029 | chapter | C06 | PASS | 2026-12-04 23:00:52 | 7418e8c247+ | C06 coded→verified |
 | G-0028 | turn |  | PASS | 2026-12-04 22:57:05 | 9455297a59+ |  |
@@ -78,17 +81,15 @@
 | G-0025 | part | P1 | PASS | 2026-12-04 22:51:55 | c33442b862+ |  |
 | G-0024 | chapter | C04 | PASS | 2026-12-04 22:50:37 | c33442b862+ | C04 coded→verified |
 | G-0023 | turn |  | PASS | 2026-12-04 22:44:40 | 04250e85ce+ |  |
-| G-0022 | chapter | C03 | PASS | 2026-12-04 22:44:10 | 04250e85ce+ | C03 coded→verified |
-| G-0021 | turn |  | PASS | 2026-12-04 22:35:59 | ea3c265e78+ |  |
 <!-- /GENERATED -->
 
 <!-- GENERATED:last-check from tool gate record — 직접 수정 금지 -->
-G-0030 turn  **PASS** (2026-12-04 23:01:11)
+G-0032 turn  **PASS** (2026-12-04 23:04:53)
 
 | 단계 | 결과 | 시간(초) |
 |---|---|---|
 | validate | PASS | 0.6 |
-| render | PASS | 1.2 |
+| render | PASS | 1.3 |
 | scaffold | PASS | 1.2 |
 | csharp | PASS | 1.2 |
 | encoding | PASS | 0.3 |
@@ -97,5 +98,5 @@ G-0030 turn  **PASS** (2026-12-04 23:01:11)
 | ledger | PASS | 1.0 |
 | reference | PASS | 0.2 |
 | gates | PASS | 0.4 |
-| progress | PASS | 0.2 |
+| progress | PASS | 0.1 |
 <!-- /GENERATED -->

@@ -4,9 +4,9 @@
   "inScope": 273,
   "excluded": 185,
   "planned": 273,
-  "used": 106,
+  "used": 112,
   "plannedPercent": 100,
-  "usedPercent": 38.827838827838825,
+  "usedPercent": 41.02564102564103,
   "byCategory": {
     "causal": {
       "inScope": 16,
@@ -16,7 +16,7 @@
     "check": {
       "inScope": 37,
       "planned": 37,
-      "used": 13
+      "used": 14
     },
     "engine": {
       "inScope": 17,
@@ -31,7 +31,7 @@
     "generators": {
       "inScope": 107,
       "planned": 107,
-      "used": 90
+      "used": 95
     },
     "logging": {
       "inScope": 2,
@@ -97,25 +97,16 @@
       "missingClaims": []
     },
     "C06": {
-      "status": "coded",
+      "status": "verified",
       "claimed": 21,
       "used": 45,
       "missingClaims": []
     },
     "C07": {
-      "status": "planned",
+      "status": "coded",
       "claimed": 8,
-      "used": 0,
-      "missingClaims": [
-        "api:Gen.Select",
-        "api:Gen.Where",
-        "api:Check.WhereLimit",
-        "api:Gen.OneOf",
-        "api:Gen.Frequency",
-        "api:Gen.Const",
-        "api:Gen.Null",
-        "api:Gen.Nullable"
-      ]
+      "used": 26,
+      "missingClaims": []
     },
     "C08": {
       "status": "planned",
@@ -556,7 +547,6 @@
     "api:Check.Time",
     "api:Check.Timeout",
     "api:Check.WarmUp",
-    "api:Check.WhereLimit",
     "api:EqualityFields<T>.Case",
     "api:EqualityFields<T>.Compared",
     "api:EqualityFields<T>.Ignored",
@@ -566,11 +556,6 @@
     "api:FaultOutcome.NotDetected",
     "api:FaultOutcome.NotFound",
     "api:Gen.Clone",
-    "api:Gen.Const",
-    "api:Gen.Frequency",
-    "api:Gen.Null",
-    "api:Gen.Nullable",
-    "api:Gen.OneOf",
     "api:Gen.Operation",
     "api:Gen.Recursive",
     "api:Gen.Seed",
@@ -791,6 +776,12 @@
     "api:GenList<T>.this[]",
     "api:GenSortedDictionary<K, V>.Nonempty",
     "api:GenSortedDictionary<K, V>.this[]",
+    "api:Check.WhereLimit",
+    "api:Gen.Const",
+    "api:Gen.Frequency",
+    "api:Gen.Null",
+    "api:Gen.Nullable",
+    "api:Gen.OneOf",
     "api:GenInt",
     "api:GenChar",
     "api:GenString",

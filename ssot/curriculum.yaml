@@ -265,7 +265,7 @@ chapters:
     terms: [t:combinator, t:filtering, t:weighted-choice]
     sources: [src:gentests-frequency, src:gentests-oneof-const, src:gentests-select-9-16]
     releases: ["rel:5.0.0#6", "rel:5.0.0#25", "rel:5.0.0#39"]
-    status: planned
+    status: verified
   - id: C08
     part: P2
     slug: combinators-2

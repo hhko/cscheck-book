@@ -207,6 +207,8 @@ exercises:
     summary: "배송비의 단조성 속성을 작성합니다."
     objectives: [C07-O1]
     sut: "sut:shipping-fee"
+    stub: CsCheckBook.C07.Exercises.C07Exercises.Shipping_fee_is_monotone
+    solution: CsCheckBook.C07.Solutions.C07Solutions.Shipping_fee_is_monotone
   - id: C07-E2
     chapter: C07
     type: B
@@ -215,6 +217,9 @@ exercises:
     summary: "OneOf로 경계값을 섞어 버그를 찾습니다."
     objectives: [C07-O3]
     sut: "sut:shipping-fee"
+    stub: CsCheckBook.C07.Exercises.C07Exercises.Boundary_values_break_the_fee_bug
+    solution: CsCheckBook.C07.Solutions.C07Solutions.Boundary_values_break_the_fee_bug
+    expected_counterexample: "정확히 2,000g(예: (2000, 0)): 경계를 위 구간에 넣어 5,000원"
   - id: C07-E3
     chapter: C07
     type: C
@@ -222,6 +227,8 @@ exercises:
     title: "Where 없이 만들기"
     summary: "Where로 거르던 생성기를 Select로 다시 만듭니다."
     objectives: [C07-O2]
+    stub: CsCheckBook.C07.Exercises.C07Exercises.Multiples_of_seven_without_Where
+    solution: CsCheckBook.C07.Solutions.C07Solutions.Multiples_of_seven_without_Where
   - id: C08-E1
     chapter: C08
     type: A

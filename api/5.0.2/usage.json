@@ -207,9 +207,9 @@
         "labs/C06-collection-generators"
       ],
       "families": {
+        "api:Check.iter": 1,
         "api:Check.Sample": 29,
         "api:Check.Single": 2,
-        "api:Check.iter": 1,
         "api:CsCheckException": 6,
         "api:Gen": 38,
         "api:Gen.Bool": 3,
@@ -220,10 +220,10 @@
         "api:Gen.Select": 6,
         "api:Gen.SortedDictionary": 2,
         "api:Gen<T>": 3,
-        "api:GenArray2D<T>.Nonempty": 1,
-        "api:GenArray2D<T>.this[]": 1,
         "api:GenArray<T>.Nonempty": 2,
         "api:GenArray<T>.this[]": 7,
+        "api:GenArray2D<T>.Nonempty": 1,
+        "api:GenArray2D<T>.this[]": 1,
         "api:GenArrayUnique<T>.Nonempty": 1,
         "api:GenArrayUnique<T>.this[]": 4,
         "api:GenDictionary<K, V>.Nonempty": 1,
@@ -242,6 +242,35 @@
         "api:GenList<T>.this[]": 1,
         "api:GenSortedDictionary<K, V>.Nonempty": 1,
         "api:GenSortedDictionary<K, V>.this[]": 1
+      }
+    },
+    "C07": {
+      "projects": [
+        "labs/C07-combinators-1"
+      ],
+      "families": {
+        "api:Check": 1,
+        "api:Check.Sample": 16,
+        "api:Check.Single": 5,
+        "api:Check.WhereLimit": 1,
+        "api:Check.iter": 3,
+        "api:CsCheckException": 3,
+        "api:Gen": 31,
+        "api:Gen.Const": 2,
+        "api:Gen.Frequency": 2,
+        "api:Gen.Int": 18,
+        "api:Gen.Null": 1,
+        "api:Gen.Nullable": 1,
+        "api:Gen.OneOf": 5,
+        "api:Gen.Select": 11,
+        "api:Gen.String": 1,
+        "api:Gen.Where": 3,
+        "api:Gen.nullFraction": 1,
+        "api:Gen<T>": 13,
+        "api:GenArray<T>.this[]": 5,
+        "api:GenExtensions.Array": 5,
+        "api:GenInt.this[]": 16,
+        "api:GenString.AlphaNumeric": 1
       }
     }
   }

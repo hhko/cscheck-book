@@ -1,7 +1,7 @@
 <!-- GENERATED:head from ssot — 직접 수정 금지 -->
 # C07. 조합 I: Select·Where·OneOf·Frequency
 
-> Part II. 생성기 완전 정복 · 상태 `planned` · 실습 [`labs/C07-combinators-1`](../../labs/C07-combinators-1/README.md) · 선수 장 [C06](C06-collection-generators.md)
+> Part II. 생성기 완전 정복 · 상태 `verified` · 실습 [`labs/C07-combinators-1`](../../labs/C07-combinators-1/README.md) · 선수 장 [C06](C06-collection-generators.md)
 
 ## 목적
 
@@ -61,18 +61,21 @@
 배송비의 단조성 속성을 작성합니다.
 
 - 목표: C07-O1
+- 스텁: `CsCheckBook.C07.Exercises.C07Exercises.Shipping_fee_is_monotone`
 
 ### C07-E2. 배송비 경계 버그
 
 OneOf로 경계값을 섞어 버그를 찾습니다.
 
 - 목표: C07-O3
+- 스텁: `CsCheckBook.C07.Exercises.C07Exercises.Boundary_values_break_the_fee_bug`
 
 ### C07-E3. Where 없이 만들기
 
 Where로 거르던 생성기를 Select로 다시 만듭니다.
 
 - 목표: C07-O2
+- 스텁: `CsCheckBook.C07.Exercises.C07Exercises.Multiples_of_seven_without_Where`
 <!-- /GENERATED -->
 
 ## 정답 해설

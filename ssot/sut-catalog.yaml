@@ -114,7 +114,7 @@ suts:
     purpose: "무게·금액 구간별 배송비."
     variants:
       - { name: ShippingFee, kind: correct }
-      - { name: ShippingFeeBug1, kind: bug, description: "구간 경계 포함 여부 오류" }
+      - { name: ShippingFeeBug1, kind: bug, description: "구간 경계 포함 여부 오류", caught_by: CsCheckBook.C07.Examples.ChoiceExamples.Boundary_values_find_the_shipping_fee_bug }
   - id: "sut:interval-merge"
     chapter: C08
     type: IntervalMerge

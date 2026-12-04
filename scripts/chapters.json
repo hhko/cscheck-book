@@ -744,7 +744,7 @@
       "part": "P2",
       "title": "조합 I: Select·Where·OneOf·Frequency",
       "slug": "combinators-1",
-      "status": "planned",
+      "status": "verified",
       "kind": "lab",
       "dir": "labs/C07-combinators-1",
       "project": "labs/C07-combinators-1/C07-combinators-1.csproj",

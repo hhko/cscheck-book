@@ -1,5 +1,5 @@
 {
-  "gate": "G-0030",
+  "gate": "G-0032",
   "tests": [
     {
       "fqn": "CsCheckBook.C00.Examples.FirstSampleExamples.Adding_zero_does_not_change_an_integer",
@@ -2391,6 +2391,252 @@
       "skip": false,
       "bodySha256": "f002a247740abc42fa77f282dabea8fbdab008169b5fdfa4b3dfe1b7a51acb8d",
       "namespace": "CsCheckBook.C06.Solutions",
+      "kind": "Solutions"
+    },
+    {
+      "fqn": "CsCheckBook.C07.Examples.ChoiceExamples.Boundary_values_find_the_shipping_fee_bug",
+      "file": "labs/C07-combinators-1/Examples/ChoiceExamples.cs",
+      "line": 29,
+      "project": "labs/C07-combinators-1/C07-combinators-1.csproj",
+      "chapter": "C07",
+      "properties": {
+        "Chapter": [
+          "C07"
+        ],
+        "Objective": [
+          "C07-O3"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "264a650770e61ff4550ac686b787fc98cbf44e460219db074449ae1294f98d2a",
+      "namespace": "CsCheckBook.C07.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C07.Examples.ChoiceExamples.OneOf_and_Frequency_mix_generators_and_constants",
+      "file": "labs/C07-combinators-1/Examples/ChoiceExamples.cs",
+      "line": 16,
+      "project": "labs/C07-combinators-1/C07-combinators-1.csproj",
+      "chapter": "C07",
+      "properties": {
+        "Chapter": [
+          "C07"
+        ],
+        "Objective": [
+          "C07-O3"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "d8136a16fe404eadde247183bf3bff6169f14dddeb767aa3bddd40a22cfea919",
+      "namespace": "CsCheckBook.C07.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C07.Examples.ConstNullExamples.Const_Null_and_Nullable",
+      "file": "labs/C07-combinators-1/Examples/ConstNullExamples.cs",
+      "line": 9,
+      "project": "labs/C07-combinators-1/C07-combinators-1.csproj",
+      "chapter": "C07",
+      "properties": {
+        "Chapter": [
+          "C07"
+        ],
+        "Objective": [
+          "C07-O4"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "f62fa7c3236ba6adb12ac7271309bd0996fc12d307dea4782adf74c039b6904e",
+      "namespace": "CsCheckBook.C07.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C07.Examples.SelectExamples.Select_combines_up_to_sixteen_generators",
+      "file": "labs/C07-combinators-1/Examples/SelectExamples.cs",
+      "line": 24,
+      "project": "labs/C07-combinators-1/C07-combinators-1.csproj",
+      "chapter": "C07",
+      "properties": {
+        "Chapter": [
+          "C07"
+        ],
+        "Objective": [
+          "C07-O1"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "ae70749be6f700df18150b331a4b3f0545111e8b1cba6675f523c28c0bd67c3d",
+      "namespace": "CsCheckBook.C07.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C07.Examples.SelectExamples.Select_transforms_and_combines_generators",
+      "file": "labs/C07-combinators-1/Examples/SelectExamples.cs",
+      "line": 10,
+      "project": "labs/C07-combinators-1/C07-combinators-1.csproj",
+      "chapter": "C07",
+      "properties": {
+        "Chapter": [
+          "C07"
+        ],
+        "Objective": [
+          "C07-O1"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "63ac70cab8543ab2a510249eac34cb73ae972e4c0d6020f0b193a1611e521366",
+      "namespace": "CsCheckBook.C07.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C07.Examples.WhereExamples.Build_values_with_Select_instead_of_filtering_with_Where",
+      "file": "labs/C07-combinators-1/Examples/WhereExamples.cs",
+      "line": 9,
+      "project": "labs/C07-combinators-1/C07-combinators-1.csproj",
+      "chapter": "C07",
+      "properties": {
+        "Chapter": [
+          "C07"
+        ],
+        "Objective": [
+          "C07-O2"
+        ],
+        "Practice": [
+          "BP-003"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "9b7c82ba76b28afbba3dfa18ebcacf7238e4638ce7b6bc914a95e77492b9207a",
+      "namespace": "CsCheckBook.C07.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C07.Exercises.C07Exercises.Boundary_values_break_the_fee_bug",
+      "file": "labs/C07-combinators-1/Exercises/C07Exercises.cs",
+      "line": 21,
+      "project": "labs/C07-combinators-1/C07-combinators-1.csproj",
+      "chapter": "C07",
+      "properties": {
+        "Exercise": [
+          "C07-E2"
+        ]
+      },
+      "categories": [],
+      "explicit": true,
+      "skip": false,
+      "bodySha256": "2898ab77e686200e25a5ed33d846229bc878e44d7f044de57f250358aee5a5eb",
+      "namespace": "CsCheckBook.C07.Exercises",
+      "kind": "Exercises"
+    },
+    {
+      "fqn": "CsCheckBook.C07.Exercises.C07Exercises.Multiples_of_seven_without_Where",
+      "file": "labs/C07-combinators-1/Exercises/C07Exercises.cs",
+      "line": 32,
+      "project": "labs/C07-combinators-1/C07-combinators-1.csproj",
+      "chapter": "C07",
+      "properties": {
+        "Exercise": [
+          "C07-E3"
+        ]
+      },
+      "categories": [],
+      "explicit": true,
+      "skip": false,
+      "bodySha256": "d095b8a5e4764ab7020708459d7ef33ad6d7a2048096d0f5d932d4f30a98ff6f",
+      "namespace": "CsCheckBook.C07.Exercises",
+      "kind": "Exercises"
+    },
+    {
+      "fqn": "CsCheckBook.C07.Exercises.C07Exercises.Shipping_fee_is_monotone",
+      "file": "labs/C07-combinators-1/Exercises/C07Exercises.cs",
+      "line": 13,
+      "project": "labs/C07-combinators-1/C07-combinators-1.csproj",
+      "chapter": "C07",
+      "properties": {
+        "Exercise": [
+          "C07-E1"
+        ]
+      },
+      "categories": [],
+      "explicit": true,
+      "skip": false,
+      "bodySha256": "6158b306503277e4920254a57abff8833a95141d1921d0080b7a34e551cb64ad",
+      "namespace": "CsCheckBook.C07.Exercises",
+      "kind": "Exercises"
+    },
+    {
+      "fqn": "CsCheckBook.C07.Solutions.C07Solutions.Boundary_values_break_the_fee_bug",
+      "file": "labs/C07-combinators-1/Solutions/C07Solutions.cs",
+      "line": 20,
+      "project": "labs/C07-combinators-1/C07-combinators-1.csproj",
+      "chapter": "C07",
+      "properties": {
+        "Exercise": [
+          "C07-E2"
+        ],
+        "Objective": [
+          "C07-O3"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "8501e9e8da0ceeea30a95b1ddc46a2195eeb14e32db57d843780659d0c710545",
+      "namespace": "CsCheckBook.C07.Solutions",
+      "kind": "Solutions"
+    },
+    {
+      "fqn": "CsCheckBook.C07.Solutions.C07Solutions.Multiples_of_seven_without_Where",
+      "file": "labs/C07-combinators-1/Solutions/C07Solutions.cs",
+      "line": 31,
+      "project": "labs/C07-combinators-1/C07-combinators-1.csproj",
+      "chapter": "C07",
+      "properties": {
+        "Exercise": [
+          "C07-E3"
+        ],
+        "Objective": [
+          "C07-O2"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "d79bf5ca43c387d62f5a6ad9eeadb5d690bc5c0819e8d4cb12bf1e4788965126",
+      "namespace": "CsCheckBook.C07.Solutions",
+      "kind": "Solutions"
+    },
+    {
+      "fqn": "CsCheckBook.C07.Solutions.C07Solutions.Shipping_fee_is_monotone",
+      "file": "labs/C07-combinators-1/Solutions/C07Solutions.cs",
+      "line": 9,
+      "project": "labs/C07-combinators-1/C07-combinators-1.csproj",
+      "chapter": "C07",
+      "properties": {
+        "Exercise": [
+          "C07-E1"
+        ],
+        "Objective": [
+          "C07-O1"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "3b731b9613b4cbe045f82e69fd9bc05535d47176c8fd6e68851d60e472985d50",
+      "namespace": "CsCheckBook.C07.Solutions",
       "kind": "Solutions"
     },
     {
