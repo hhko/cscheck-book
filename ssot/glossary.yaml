@@ -1,0 +1,886 @@
+# yaml-language-server: $schema=schemas/glossary.schema.json
+# 용어집 SSOT: 한글 선호 표기·영문·코드 표기·정의·허용/금지 이형. 본문은 [[t:id]]로 참조합니다.
+terms:
+  - id: t:lab
+    ko: "실습 프로젝트"
+    en: "lab"
+    first_use: "실습 프로젝트(lab)"
+    code: ["labs/Cnn-*"]
+    definition: "장마다 하나씩 두는 자기완결 TUnit 테스트 프로젝트. 다른 장과 파일을 공유하지 않습니다."
+    category: book
+    introduced_in: C00
+  - id: t:ssot
+    ko: "단일 진실 원천"
+    en: "single source of truth"
+    first_use: "단일 진실 원천(SSOT)"
+    definition: "하나의 사실을 한 파일만 소유하고 나머지는 그 파일에서 생성하는 원칙."
+    allowed: [SSOT]
+    category: book
+    introduced_in: C00
+  - id: t:test-filter
+    ko: "테스트 필터"
+    en: "tree node filter"
+    first_use: "테스트 필터(tree node filter)"
+    code: [--treenode-filter]
+    definition: "Microsoft.Testing.Platform이 실행할 테스트를 경로와 속성으로 고르는 식."
+    category: dotnet
+    introduced_in: C00
+  - id: t:explicit-test
+    ko: "명시 실행 테스트"
+    en: "explicit test"
+    first_use: "명시 실행 테스트(explicit test)"
+    code: ["[Explicit]"]
+    definition: "필터로 직접 고를 때만 실행되는 테스트. 이 교재에서는 과제 스텁과 Slow 테스트에만 씁니다."
+    category: testing
+    introduced_in: C00
+  - id: t:attribute-csharp
+    ko: "특성"
+    en: "attribute"
+    first_use: "특성(attribute)"
+    definition: "C# 코드 요소에 메타데이터를 다는 문법. 예: [Test], [Property]."
+    forbidden: ["어트리뷰트", "애트리뷰트"]
+    category: dotnet
+    introduced_in: C00
+  - id: t:test-output
+    ko: "테스트 출력"
+    en: "test output"
+    first_use: "테스트 출력(test output)"
+    code: [writeLine]
+    definition: "테스트 실행 결과에 함께 남는 텍스트. CsCheck의 writeLine을 여기에 연결합니다."
+    category: testing
+    introduced_in: C00
+  - id: t:example-based-testing
+    ko: "예제 기반 테스트"
+    en: "example-based testing"
+    first_use: "예제 기반 테스트(example-based testing)"
+    definition: "작성자가 고른 입력과 기대 출력을 하나씩 적어 검사하는 테스트."
+    forbidden: ["예시 기반 테스트"]
+    category: testing
+    introduced_in: C01
+  - id: t:property-based-testing
+    ko: "속성 기반 테스트"
+    en: "property-based testing"
+    first_use: "속성 기반 테스트(property-based testing, PBT)"
+    definition: "입력 전체에 대해 성립해야 하는 규칙을 적고, 입력은 생성기가 무작위로 만들어 검사하는 테스트."
+    allowed: [PBT]
+    forbidden: ["성질 기반 테스트", "프로퍼티 기반 테스트", "특성 기반 테스트"]
+    category: pbt-core
+    introduced_in: C01
+  - id: t:sut
+    ko: "테스트 대상"
+    en: "system under test"
+    first_use: "테스트 대상(SUT)"
+    definition: "테스트가 검증하는 코드."
+    allowed: [SUT]
+    category: testing
+    introduced_in: C01
+  - id: t:selection-bias
+    ko: "선택 편향"
+    en: "selection bias"
+    first_use: "선택 편향(selection bias)"
+    definition: "작성자가 떠올린 입력만 검사해서 생기는 사각지대."
+    category: testing
+    introduced_in: C01
+  - id: t:boundary-value
+    ko: "경계값"
+    en: "boundary value"
+    first_use: "경계값(boundary value)"
+    definition: "범위의 양 끝과 그 바로 안팎의 값. 버그가 몰리는 곳입니다."
+    forbidden: ["경계치"]
+    category: testing
+    introduced_in: C01
+  - id: t:combinatorial-explosion
+    ko: "조합 폭발"
+    en: "combinatorial explosion"
+    first_use: "조합 폭발(combinatorial explosion)"
+    definition: "입력 차원이 늘수록 검사할 조합 수가 기하급수적으로 늘어나는 현상."
+    category: testing
+    introduced_in: C01
+  - id: t:line-coverage
+    ko: "라인 커버리지"
+    en: "line coverage"
+    first_use: "라인 커버리지(line coverage)"
+    definition: "테스트가 실행한 코드 줄의 비율. 실행했다는 사실만 알려 주고 검증 강도는 알려 주지 않습니다."
+    allowed: ["코드 커버리지"]
+    category: testing
+    introduced_in: C01
+  - id: t:mutant
+    ko: "뮤턴트"
+    en: "mutant"
+    first_use: "뮤턴트(mutant)"
+    definition: "테스트 강도를 재려고 원래 코드에 작은 결함을 일부러 넣은 변형."
+    forbidden: ["돌연변이체"]
+    category: testing
+    introduced_in: C01
+  - id: t:mutation-testing
+    ko: "뮤테이션 테스트"
+    en: "mutation testing"
+    first_use: "뮤테이션 테스트(mutation testing)"
+    definition: "뮤턴트를 만들어 테스트가 몇 개를 잡는지로 테스트 스위트의 강도를 재는 방법."
+    forbidden: ["돌연변이 테스트"]
+    category: testing
+    introduced_in: C01
+  - id: t:test-oracle
+    ko: "테스트 오라클"
+    en: "test oracle"
+    first_use: "테스트 오라클(test oracle)"
+    definition: "올바른 결과를 알려 주는 기준. 단순한 참조 구현이나 이전 버전이 흔한 예입니다."
+    allowed: ["오라클"]
+    category: testing
+    introduced_in: C01
+  - id: t:random-testing
+    ko: "무작위 테스트"
+    en: "random testing"
+    first_use: "무작위 테스트(random testing)"
+    definition: "무작위로 생성한 입력으로 코드를 실행해 검사하는 테스트. 속성 기반 테스트의 바탕입니다."
+    forbidden: ["랜덤 테스트"]
+    category: pbt-core
+    introduced_in: C01
+  - id: t:property-pbt
+    ko: "속성"
+    en: "property"
+    first_use: "속성(property)"
+    definition: "생성된 모든 입력에 대해 참이어야 하는 규칙. C#의 프로퍼티와 다른 말입니다."
+    forbidden: ["성질(property)"]
+    category: pbt-core
+    introduced_in: C02
+  - id: t:property-csharp
+    ko: "프로퍼티"
+    en: "property (C#)"
+    first_use: "프로퍼티(C# property)"
+    definition: "C# 클래스의 get/set 멤버. 속성 기반 테스트의 속성과 구분하려고 음차합니다."
+    category: dotnet
+    introduced_in: C02
+  - id: t:generator
+    ko: "생성기"
+    en: "generator"
+    first_use: "생성기(generator)"
+    code: ["Gen<T>", Gen]
+    definition: "무작위 값을 만들고 그 값의 크기를 함께 알려 주는 객체. CsCheck에서는 Gen<T>입니다."
+    forbidden: ["제너레이터", "발생기"]
+    category: pbt-core
+    introduced_in: C02
+  - id: t:sample
+    ko: "표본"
+    en: "sample"
+    first_use: "표본(sample)"
+    code: [Sample]
+    definition: "생성기에서 뽑은 값. CsCheck의 Sample 메서드는 표본을 반복해서 뽑아 속성을 검사합니다."
+    category: cscheck
+    introduced_in: C02
+  - id: t:iteration
+    ko: "반복"
+    en: "iteration"
+    first_use: "반복(iteration)"
+    code: [iter]
+    definition: "표본 하나를 뽑아 속성을 한 번 검사하는 단위. 기본 100회입니다."
+    category: cscheck
+    introduced_in: C02
+  - id: t:round-trip
+    ko: "왕복"
+    en: "round-trip"
+    first_use: "왕복(round-trip)"
+    definition: "변환한 뒤 되돌리면 원래 값이 나와야 한다는 속성 패턴. 직렬화와 인코딩 검사에 씁니다."
+    forbidden: ["라운드트립", "라운드 트립"]
+    category: pbt-core
+    introduced_in: C02
+  - id: t:counterexample
+    ko: "반례"
+    en: "counterexample"
+    first_use: "반례(counterexample)"
+    definition: "속성을 거짓으로 만드는 입력."
+    forbidden: ["카운터예제", "반대 사례"]
+    category: pbt-core
+    introduced_in: C02
+  - id: t:shrinking
+    ko: "축소"
+    en: "shrinking"
+    first_use: "축소(shrinking)"
+    code: [shrinks]
+    definition: "실패한 입력을, 실패를 유지한 채 더 단순한 입력으로 줄이는 과정."
+    forbidden: ["슈링킹", "쉬링킹", "수축"]
+    category: pbt-core
+    introduced_in: C03
+  - id: t:seed
+    ko: "시드"
+    en: "seed"
+    first_use: "시드(seed)"
+    code: ["seed:", CsCheck_Seed]
+    definition: "난수 생성기의 시작 상태. 실패 메시지의 시드로 같은 입력을 다시 만들 수 있습니다."
+    forbidden: ["씨드", "씨앗값"]
+    category: cscheck
+    introduced_in: C03
+  - id: t:skipped
+    ko: "건너뜀"
+    en: "skipped"
+    first_use: "건너뜀(skipped)"
+    code: [skipped]
+    definition: "축소 중 이미 찾은 반례보다 크다고 판단해 검사하지 않은 후보의 수. 오류가 아닙니다."
+    category: cscheck
+    introduced_in: C03
+  - id: t:reproduction
+    ko: "재현"
+    en: "reproduction"
+    first_use: "재현(reproduction)"
+    definition: "실패를 같은 입력으로 다시 일으키는 일. 시드가 있으면 결정적으로 재현됩니다."
+    category: testing
+    introduced_in: C03
+  - id: t:minimal-counterexample
+    ko: "최소 반례"
+    en: "minimal counterexample"
+    first_use: "최소 반례(minimal counterexample)"
+    definition: "축소가 찾은 가장 단순한 반례. 실패 메시지의 마지막 줄에 나옵니다."
+    category: pbt-core
+    introduced_in: C03
+  - id: t:invariant
+    ko: "불변식"
+    en: "invariant"
+    first_use: "불변식(invariant)"
+    definition: "연산 전후로 항상 성립해야 하는 조건."
+    allowed: ["불변 조건"]
+    category: pbt-core
+    introduced_in: C04
+  - id: t:idempotence
+    ko: "멱등성"
+    en: "idempotence"
+    first_use: "멱등성(idempotence)"
+    definition: "한 번 적용한 결과에 다시 적용해도 결과가 같은 성질."
+    forbidden: ["아이덤포턴스"]
+    category: pbt-core
+    introduced_in: C04
+  - id: t:tautological-property
+    ko: "동어반복 속성"
+    en: "tautological property"
+    first_use: "동어반복 속성(tautological property)"
+    definition: "구현을 그대로 다시 계산해 비교하는 속성. 구현과 같은 버그를 공유해 아무것도 검증하지 못합니다."
+    category: pbt-core
+    introduced_in: C04
+  - id: t:algebraic-law
+    ko: "대수 법칙"
+    en: "algebraic law"
+    first_use: "대수 법칙(algebraic law)"
+    definition: "교환 법칙, 결합 법칙, 항등원처럼 연산이 지켜야 하는 수학적 관계."
+    category: pbt-core
+    introduced_in: C04
+  - id: t:commutativity
+    ko: "교환 법칙"
+    en: "commutativity"
+    first_use: "교환 법칙(commutativity)"
+    definition: "피연산자의 순서를 바꿔도 결과가 같다는 법칙."
+    category: pbt-core
+    introduced_in: C04
+  - id: t:associativity
+    ko: "결합 법칙"
+    en: "associativity"
+    first_use: "결합 법칙(associativity)"
+    definition: "연산을 묶는 순서를 바꿔도 결과가 같다는 법칙. 부동소수점 덧셈은 지키지 않습니다."
+    category: pbt-core
+    introduced_in: C04
+  - id: t:induction-property
+    ko: "귀납 속성"
+    en: "inductive property"
+    first_use: "귀납 속성(inductive property)"
+    definition: "작은 입력의 결과와 한 단계 큰 입력의 결과 사이 관계로 정의하는 속성."
+    category: pbt-core
+    introduced_in: C04
+  - id: t:ulp
+    ko: "ULP"
+    en: "unit in the last place"
+    first_use: "ULP(unit in the last place)"
+    code: [Check.Ulps]
+    definition: "부동소수점 수에서 인접한 두 표현 가능한 값의 간격. 근사 비교의 단위로 씁니다."
+    category: dotnet
+    introduced_in: C04
+  - id: t:range-indexer
+    ko: "범위 인덱서"
+    en: "range indexer"
+    first_use: "범위 인덱서(range indexer)"
+    code: ["Gen.Int[min, max]"]
+    definition: "Gen.Int[0, 9]처럼 생성 범위를 인덱서로 지정하는 CsCheck 문법."
+    category: cscheck
+    introduced_in: C05
+  - id: t:distribution
+    ko: "분포"
+    en: "distribution"
+    first_use: "분포(distribution)"
+    definition: "생성기가 만드는 값들이 어떤 범위에 얼마나 자주 나오는지의 모양."
+    category: stats
+    introduced_in: C05
+  - id: t:uniform-distribution
+    ko: "균등 분포"
+    en: "uniform distribution"
+    first_use: "균등 분포(uniform distribution)"
+    code: [Uniform]
+    definition: "범위 안의 모든 값이 같은 확률로 나오는 분포."
+    category: stats
+    introduced_in: C05
+  - id: t:extreme-value
+    ko: "극값"
+    en: "extreme value"
+    first_use: "극값(extreme value)"
+    definition: "타입의 최솟값과 최댓값. CsCheck 5.0의 정수 생성기는 약 64번에 1번 극값을 냅니다."
+    category: generators
+    introduced_in: C05
+  - id: t:special-value
+    ko: "특수값"
+    en: "special value"
+    first_use: "특수값(special value)"
+    code: [Special]
+    definition: "NaN, 무한대, -0.0, 최소 정규수처럼 부동소수점 버그를 잘 일으키는 값."
+    category: generators
+    introduced_in: C05
+  - id: t:extension-property
+    ko: "확장 프로퍼티"
+    en: "extension property"
+    first_use: "확장 프로퍼티(extension property)"
+    definition: "C# 14 extension 블록으로 기존 타입에 붙인 프로퍼티. CsCheck 5.0의 Array·List 등이 해당합니다."
+    category: dotnet
+    introduced_in: C06
+  - id: t:nonempty
+    ko: "비어 있지 않은 컬렉션"
+    en: "nonempty"
+    first_use: "비어 있지 않은 컬렉션(nonempty)"
+    code: [Nonempty]
+    definition: "길이가 1 이상인 컬렉션을 만드는 생성기."
+    category: generators
+    introduced_in: C06
+  - id: t:combinator
+    ko: "조합자"
+    en: "combinator"
+    first_use: "조합자(combinator)"
+    definition: "생성기를 받아 새 생성기를 만드는 함수. Select, Where, SelectMany 등이 있습니다."
+    forbidden: ["컴비네이터", "콤비네이터"]
+    category: generators
+    introduced_in: C07
+  - id: t:filtering
+    ko: "필터링"
+    en: "filtering"
+    first_use: "필터링(filtering)"
+    code: [Where]
+    definition: "조건에 맞지 않는 생성값을 버리는 일. 너무 많이 버리면 느려지고 분포가 왜곡됩니다."
+    category: generators
+    introduced_in: C07
+  - id: t:weighted-choice
+    ko: "가중 선택"
+    en: "weighted choice"
+    first_use: "가중 선택(weighted choice)"
+    code: [Frequency]
+    definition: "가중치에 비례하는 확률로 여러 생성기 중 하나를 고르는 일."
+    category: generators
+    introduced_in: C07
+  - id: t:dependent-generation
+    ko: "의존 생성"
+    en: "dependent generation"
+    first_use: "의존 생성(dependent generation)"
+    code: [SelectMany]
+    definition: "앞서 생성한 값에 따라 다음 생성기를 고르는 생성 방식."
+    category: generators
+    introduced_in: C08
+  - id: t:query-syntax
+    ko: "쿼리 구문"
+    en: "query syntax"
+    first_use: "쿼리 구문(query syntax)"
+    definition: "from … select 형태의 LINQ 문법. 생성기 조합을 읽기 쉽게 씁니다."
+    allowed: ["LINQ 쿼리 구문"]
+    category: dotnet
+    introduced_in: C08
+  - id: t:shuffle
+    ko: "섞기"
+    en: "shuffle"
+    first_use: "섞기(shuffle)"
+    code: [Shuffle]
+    definition: "컬렉션의 순서를 무작위로 바꾸는 생성기."
+    category: generators
+    introduced_in: C08
+  - id: t:domain-generator
+    ko: "도메인 생성기"
+    en: "domain generator"
+    first_use: "도메인 생성기(domain generator)"
+    definition: "도메인 모델 객체를 만드는 생성기. 기본 생성기를 조합해 만듭니다."
+    category: generators
+    introduced_in: C09
+  - id: t:recursive-generator
+    ko: "재귀 생성기"
+    en: "recursive generator"
+    first_use: "재귀 생성기(recursive generator)"
+    code: [Gen.Recursive]
+    definition: "트리처럼 자기 자신을 포함하는 구조를 깊이를 제한해 만드는 생성기."
+    category: generators
+    introduced_in: C09
+  - id: t:classify
+    ko: "분류 표"
+    en: "classify"
+    first_use: "분류 표(classify)"
+    code: ["classify:"]
+    definition: "표본을 라벨로 분류해 각 경우가 얼마나 나왔는지 보여 주는 표."
+    category: stats
+    introduced_in: C10
+  - id: t:chi-squared-test
+    ko: "카이제곱 검정"
+    en: "chi-squared test"
+    first_use: "카이제곱 검정(chi-squared test)"
+    code: [Check.ChiSquared]
+    definition: "관측 빈도가 기대 빈도와 맞는지 판단하는 통계 검정."
+    forbidden: ["카이스퀘어 검정", "카이 제곱 검정"]
+    category: stats
+    introduced_in: C10
+  - id: t:pcg
+    ko: "PCG"
+    en: "permuted congruential generator"
+    first_use: "PCG(permuted congruential generator)"
+    code: [PCG]
+    definition: "CsCheck가 쓰는 의사 난수 생성기. 시드와 스트림으로 상태를 표현합니다."
+    category: cscheck
+    introduced_in: C11
+  - id: t:size
+    ko: "크기"
+    en: "size"
+    first_use: "크기(Size)"
+    code: [Size]
+    definition: "생성값의 복잡도를 나타내는 CsCheck 값. 축소는 크기가 더 작은 실패 입력을 고릅니다."
+    category: cscheck
+    introduced_in: C11
+  - id: t:determinism
+    ko: "결정론"
+    en: "determinism"
+    first_use: "결정론(determinism)"
+    definition: "같은 시드에서 항상 같은 값이 나오는 성질. 재현의 전제입니다."
+    category: pbt-core
+    introduced_in: C11
+  - id: t:integrated-shrinking
+    ko: "통합 축소"
+    en: "integrated shrinking"
+    first_use: "통합 축소(integrated shrinking)"
+    definition: "생성과 축소를 한 메커니즘으로 처리해 축소기를 따로 쓰지 않는 방식."
+    category: pbt-core
+    introduced_in: C12
+  - id: t:monte-carlo-search
+    ko: "몬테카를로 탐색"
+    en: "Monte Carlo search"
+    first_use: "몬테카를로 탐색(Monte Carlo search)"
+    definition: "무작위 표본을 많이 뽑아 해를 찾는 방법. CsCheck의 축소는 이 방식입니다."
+    category: stats
+    introduced_in: C12
+  - id: t:arbitrary
+    ko: "Arb 방식"
+    en: "Arbitrary"
+    first_use: "Arb 방식(Arbitrary)"
+    definition: "QuickCheck·FsCheck처럼 타입마다 생성기와 축소기를 짝지어 등록하는 방식."
+    category: pbt-core
+    introduced_in: C12
+  - id: t:environment-variable
+    ko: "환경변수"
+    en: "environment variable"
+    first_use: "환경변수(environment variable)"
+    code: [CsCheck_Iter, CsCheck_Time]
+    definition: "프로세스에 전달되는 이름-값 설정. CsCheck_Seed처럼 테스트 설정을 코드 밖에서 바꿀 때 씁니다."
+    category: dotnet
+    introduced_in: C13
+  - id: t:vacuous-truth
+    ko: "공허한 참"
+    en: "vacuous truth"
+    first_use: "공허한 참(vacuous truth)"
+    definition: "검사한 표본이 하나도 없어서 통과한 상태. iter: 0이 이런 결과를 냅니다."
+    category: pbt-core
+    introduced_in: C13
+  - id: t:sample-logger
+    ko: "표본 로거"
+    en: "sample logger"
+    first_use: "표본 로거(sample logger)"
+    code: [ISampleLogger]
+    definition: "표본과 결과를 기록하는 CsCheck 확장 지점."
+    category: cscheck
+    introduced_in: C13
+  - id: t:model-based-testing
+    ko: "모델 기반 테스트"
+    en: "model-based testing"
+    first_use: "모델 기반 테스트(model-based testing)"
+    definition: "같은 연산을 실제 구현과 단순한 모델에 적용하고 결과 상태를 비교하는 테스트."
+    forbidden: ["모델베이스 테스트"]
+    category: stateful
+    introduced_in: C14
+  - id: t:model
+    ko: "모델"
+    en: "model"
+    first_use: "모델(model)"
+    definition: "실제 구현과 같은 동작을 하는, 단순하고 믿을 수 있는 대체 구현."
+    category: stateful
+    introduced_in: C14
+  - id: t:operation
+    ko: "연산"
+    en: "operation"
+    first_use: "연산(operation)"
+    code: [Gen.Operation]
+    definition: "모델 기반 테스트에서 실제 구현과 모델에 함께 적용하는 동작 하나."
+    category: stateful
+    introduced_in: C14
+  - id: t:metamorphic-testing
+    ko: "메타모픽 테스트"
+    en: "metamorphic testing"
+    first_use: "메타모픽 테스트(metamorphic testing)"
+    definition: "정답을 모를 때, 입력을 바꾼 두 실행 결과 사이의 관계로 검사하는 테스트."
+    forbidden: ["변성 테스트"]
+    category: pbt-core
+    introduced_in: C15
+  - id: t:metamorphic-relation
+    ko: "메타모픽 관계"
+    en: "metamorphic relation"
+    first_use: "메타모픽 관계(metamorphic relation)"
+    definition: "두 실행 결과 사이에 성립해야 하는 관계. 예: 정렬된 입력에 원소를 추가해도 정렬 결과의 순서가 유지됩니다."
+    category: pbt-core
+    introduced_in: C15
+  - id: t:linearizability
+    ko: "선형화 가능성"
+    en: "linearizability"
+    first_use: "선형화 가능성(linearizability)"
+    definition: "동시 실행 결과가 연산들을 어떤 순서로 하나씩 실행한 결과와 같다는 성질."
+    category: concurrency
+    introduced_in: C16
+  - id: t:race-condition
+    ko: "경쟁 조건"
+    en: "race condition"
+    first_use: "경쟁 조건(race condition)"
+    definition: "실행 순서에 따라 결과가 달라지는 동시성 결함."
+    forbidden: ["레이스 컨디션"]
+    category: concurrency
+    introduced_in: C16
+  - id: t:replay
+    ko: "재생"
+    en: "replay"
+    first_use: "재생(replay)"
+    code: [replay]
+    definition: "실패한 병렬 실행을 시드와 스레드 순서로 다시 실행하는 일."
+    category: concurrency
+    introduced_in: C16
+  - id: t:single-flight
+    ko: "중복 호출 병합"
+    en: "single-flight"
+    first_use: "중복 호출 병합(single-flight)"
+    definition: "같은 키에 대한 동시 요청을 한 번의 실제 호출로 합치는 기법."
+    category: concurrency
+    introduced_in: C17
+  - id: t:cache-stampede
+    ko: "캐시 쇄도"
+    en: "cache stampede"
+    first_use: "캐시 쇄도(cache stampede)"
+    definition: "캐시가 비는 순간 많은 요청이 동시에 원본을 호출하는 현상."
+    category: concurrency
+    introduced_in: C17
+  - id: t:regression-test
+    ko: "회귀 테스트"
+    en: "regression test"
+    first_use: "회귀 테스트(regression test)"
+    definition: "이전에 맞았던 결과가 바뀌지 않았는지 확인하는 테스트."
+    category: regression
+    introduced_in: C18
+  - id: t:hash-check
+    ko: "해시 회귀 검사"
+    en: "hash check"
+    first_use: "해시 회귀 검사(hash check)"
+    code: [Check.Hash]
+    definition: "많은 출력을 해시 하나로 요약해 이전 실행과 비교하는 CsCheck의 회귀 검사."
+    category: regression
+    introduced_in: C18
+  - id: t:equality-contract
+    ko: "동등성 계약"
+    en: "equality contract"
+    first_use: "동등성 계약(equality contract)"
+    definition: "Equals, GetHashCode, ==가 서로 일관되게 동작해야 한다는 규약."
+    category: dotnet
+    introduced_in: C19
+  - id: t:discriminated-union
+    ko: "판별 공용체"
+    en: "discriminated union"
+    first_use: "판별 공용체(discriminated union)"
+    code: [union]
+    definition: "여러 경우 중 정확히 하나의 값을 가지는 타입. C# 15부터 union 키워드로 선언합니다."
+    allowed: [union]
+    forbidden: ["디스크리미네이티드 유니언"]
+    category: dotnet
+    introduced_in: C19
+  - id: t:closed-hierarchy
+    ko: "closed 계층"
+    en: "closed hierarchy"
+    first_use: "closed 계층(closed hierarchy)"
+    code: [closed]
+    definition: "C# 15 closed 한정자로 직접 파생 타입을 선언 어셈블리 안으로 제한한 클래스 계층. switch의 완전성을 컴파일러가 확인합니다."
+    category: dotnet
+    introduced_in: C19
+  - id: t:sign-test
+    ko: "부호 검정"
+    en: "sign test"
+    first_use: "부호 검정(sign test)"
+    definition: "두 측정값 중 어느 쪽이 큰 횟수로 차이를 판단하는 통계 검정. Faster가 씁니다."
+    category: stats
+    introduced_in: C20
+  - id: t:sigma
+    ko: "시그마"
+    en: "sigma"
+    first_use: "시그마(sigma)"
+    code: [sigma]
+    definition: "결론을 내리는 데 필요한 통계적 확신의 정도."
+    category: stats
+    introduced_in: C20
+  - id: t:tiered-compilation
+    ko: "계층형 컴파일"
+    en: "tiered compilation"
+    first_use: "계층형 컴파일(tiered compilation)"
+    definition: ".NET이 처음에는 빠르게 덜 최적화된 코드를 만들고 자주 쓰는 코드를 다시 최적화하는 방식."
+    forbidden: ["티어드 컴파일"]
+    category: performance
+    introduced_in: C20
+  - id: t:warm-up
+    ko: "예열"
+    en: "warm-up"
+    first_use: "예열(warm-up)"
+    code: [warmUp]
+    definition: "측정 전에 코드를 미리 실행해 JIT 최적화를 끝내는 일."
+    allowed: ["워밍업"]
+    category: performance
+    introduced_in: C20
+  - id: t:big-o
+    ko: "점근 복잡도"
+    en: "Big O"
+    first_use: "점근 복잡도(Big O)"
+    code: [BigO]
+    definition: "입력 크기가 커질 때 실행 시간이 늘어나는 정도."
+    category: performance
+    introduced_in: C21
+  - id: t:causal-profiling
+    ko: "인과 프로파일링"
+    en: "causal profiling"
+    first_use: "인과 프로파일링(causal profiling)"
+    code: [Causal.Profile]
+    definition: "코드 영역을 가상으로 빠르게 했을 때 전체 시간이 얼마나 줄어드는지 측정하는 방법."
+    category: performance
+    introduced_in: C21
+  - id: t:median-estimate
+    ko: "중앙값 추정"
+    en: "median estimate"
+    first_use: "중앙값 추정(median estimate)"
+    code: [MedianEstimate]
+    definition: "측정값의 중앙값과 그 오차 범위."
+    category: stats
+    introduced_in: C21
+  - id: t:specification
+    ko: "명세"
+    en: "specification"
+    first_use: "명세(specification)"
+    code: ["Spec<S>"]
+    definition: "시스템이 지켜야 할 동작을 상태와 요구사항으로 적은 것. CsCheck에서는 Spec<S>입니다."
+    forbidden: ["스펙 테스트"]
+    category: spec
+    introduced_in: C22
+  - id: t:state-machine
+    ko: "상태 기계"
+    en: "state machine"
+    first_use: "상태 기계(state machine)"
+    definition: "상태와 상태 사이의 전이로 동작을 표현한 모델."
+    forbidden: ["상태 머신"]
+    category: spec
+    introduced_in: C22
+  - id: t:requirement
+    ko: "요구사항"
+    en: "requirement"
+    first_use: "요구사항(requirement)"
+    definition: "명세가 검사하는 조건 하나. ID와 문서 인용문을 함께 적습니다."
+    category: spec
+    introduced_in: C22
+  - id: t:model-checking
+    ko: "모델 검사"
+    en: "model checking"
+    first_use: "모델 검사(model checking)"
+    definition: "상태 기계의 도달 가능한 상태를 모두 탐색해 요구사항을 증명하는 방법."
+    category: spec
+    introduced_in: C22
+  - id: t:exhaustive-search
+    ko: "전수 탐색"
+    en: "exhaustive search"
+    first_use: "전수 탐색(exhaustive search)"
+    code: [Check.Exhaustive]
+    definition: "도달 가능한 모든 상태와 전이를 빠짐없이 방문하는 탐색."
+    allowed: ["완전 탐색"]
+    category: spec
+    introduced_in: C22
+  - id: t:state-space
+    ko: "상태 공간"
+    en: "state space"
+    first_use: "상태 공간(state space)"
+    definition: "명세에서 도달할 수 있는 모든 상태의 집합."
+    category: spec
+    introduced_in: C22
+  - id: t:deadlock
+    ko: "교착 상태"
+    en: "deadlock"
+    first_use: "교착 상태(deadlock)"
+    definition: "종료 상태가 아닌데 할 수 있는 동작이 하나도 없는 상태."
+    forbidden: ["데드락"]
+    category: spec
+    introduced_in: C22
+  - id: t:terminal-state
+    ko: "종료 상태"
+    en: "terminal state"
+    first_use: "종료 상태(terminal state)"
+    code: [Terminal]
+    definition: "동작이 끝나는 것이 의도된 상태."
+    category: spec
+    introduced_in: C22
+  - id: t:safety-property
+    ko: "안전성 요구"
+    en: "safety property"
+    first_use: "안전성 요구(safety property)"
+    definition: "나쁜 일이 절대 일어나지 않는다는 요구."
+    category: spec
+    introduced_in: C23
+  - id: t:liveness-property
+    ko: "진행 요구"
+    en: "liveness property"
+    first_use: "진행 요구(liveness property)"
+    code: [Response]
+    definition: "좋은 일이 정해진 단계 안에 반드시 일어난다는 요구."
+    category: spec
+    introduced_in: C23
+  - id: t:search-boundary
+    ko: "탐색 경계"
+    en: "boundary"
+    first_use: "탐색 경계(boundary)"
+    code: [Boundary]
+    definition: "전수 탐색이 확장하지 않을 상태를 정하는 조건."
+    category: spec
+    introduced_in: C23
+  - id: t:fault-injection
+    ko: "결함 주입"
+    en: "fault injection"
+    first_use: "결함 주입(fault injection)"
+    definition: "명세에 일부러 결함을 넣어 요구사항이 그것을 잡는지 확인하는 방법."
+    forbidden: ["폴트 인젝션"]
+    category: spec
+    introduced_in: C24
+  - id: t:fault
+    ko: "결함"
+    en: "fault"
+    first_use: "결함(fault)"
+    code: [Fault]
+    definition: "명세나 구현이 의도와 다르게 동작하게 만드는 오류."
+    category: spec
+    introduced_in: C24
+  - id: t:anti-degeneracy
+    ko: "퇴화 방지 쌍"
+    en: "anti-degeneracy pair"
+    first_use: "퇴화 방지 쌍(anti-degeneracy pair)"
+    definition: "요구사항이 항상 참이 되는 퇴화를 막으려고 함께 두는 도달 가능성 요구."
+    category: spec
+    introduced_in: C24
+  - id: t:conformance
+    ko: "적합성"
+    en: "conformance"
+    first_use: "적합성(conformance)"
+    code: [Check.Conform]
+    definition: "구현이 명세의 전이를 그대로 따르는 성질."
+    forbidden: ["준수성"]
+    category: spec
+    introduced_in: C25
+  - id: t:trace
+    ko: "트레이스"
+    en: "trace"
+    first_use: "트레이스(trace)"
+    code: ["Trace<S>"]
+    definition: "초기 상태에서 시작한 전이의 나열."
+    allowed: ["실행 경로"]
+    category: spec
+    introduced_in: C25
+  - id: t:nondeterminism
+    ko: "비결정성"
+    en: "nondeterminism"
+    first_use: "비결정성(nondeterminism)"
+    definition: "같은 상태와 동작에서 여러 결과가 가능한 성질."
+    category: spec
+    introduced_in: C25
+  - id: t:safety-net
+    ko: "리팩터링 안전망"
+    en: "refactoring safety net"
+    first_use: "리팩터링 안전망(refactoring safety net)"
+    definition: "구조를 바꾸는 동안 동작이 바뀌지 않았음을 확인해 주는 테스트 묶음."
+    category: testing
+    introduced_in: C27
+  - id: t:best-practice
+    ko: "모범 사례"
+    en: "best practice"
+    first_use: "모범 사례(best practice)"
+    definition: "검증된 좋은 방법."
+    forbidden: ["베스트 프랙티스"]
+    category: book
+    introduced_in: C28
+  - id: t:anti-pattern
+    ko: "안티패턴"
+    en: "anti-pattern"
+    first_use: "안티패턴(anti-pattern)"
+    definition: "흔히 쓰이지만 문제를 일으키는 방법."
+    forbidden: ["안티 패턴"]
+    category: book
+    introduced_in: C28
+  - id: t:flaky-test
+    ko: "불안정한 테스트"
+    en: "flaky test"
+    first_use: "불안정한 테스트(flaky test)"
+    definition: "코드가 같아도 실행마다 결과가 달라지는 테스트."
+    forbidden: ["플래키 테스트"]
+    category: testing
+    introduced_in: C28
+  - id: t:test-gap
+    ko: "테스트 갭"
+    en: "test gap"
+    first_use: "테스트 갭(test gap)"
+    definition: "테스트가 검증하지 못하는 코드나 동작."
+    category: testing
+    introduced_in: C29
+  - id: t:ai-agent
+    ko: "AI 에이전트"
+    en: "AI agent"
+    first_use: "AI 에이전트(AI agent)"
+    definition: "도구를 써서 작업을 스스로 수행하는 언어 모델 기반 프로그램."
+    category: book
+    introduced_in: C29
+  - id: t:business-rule
+    ko: "비즈니스 규칙"
+    en: "business rule"
+    first_use: "비즈니스 규칙(business rule)"
+    definition: "도메인이 지켜야 할 규칙. OrderFlow에서는 BR-###으로 관리합니다."
+    category: book
+    introduced_in: C30
+  - id: t:test-strategy
+    ko: "테스트 전략"
+    en: "test strategy"
+    first_use: "테스트 전략(test strategy)"
+    definition: "무엇을 어떤 기법으로 얼마나 검증할지 정한 계획."
+    category: testing
+    introduced_in: C30
+  - id: t:value-object
+    ko: "값 객체"
+    en: "value object"
+    first_use: "값 객체(value object)"
+    definition: "식별자 없이 값으로만 같음을 판단하는 도메인 객체."
+    category: dotnet
+    introduced_in: C31
+  - id: t:repository
+    ko: "저장소"
+    en: "repository"
+    first_use: "저장소(repository)"
+    definition: "도메인 객체의 저장과 조회를 맡는 계층."
+    forbidden: ["리포지토리", "레포지토리"]
+    category: dotnet
+    introduced_in: C32
+  - id: t:contract-test
+    ko: "계약 테스트"
+    en: "contract test"
+    first_use: "계약 테스트(contract test)"
+    definition: "API가 약속한 요청·응답 형식과 의미를 지키는지 확인하는 테스트."
+    category: testing
+    introduced_in: C34
+  - id: t:idempotency-key
+    ko: "멱등 키"
+    en: "idempotency key"
+    first_use: "멱등 키(idempotency key)"
+    definition: "같은 요청을 여러 번 보내도 한 번만 처리되게 하는 요청 식별자."
+    category: dotnet
+    introduced_in: C34

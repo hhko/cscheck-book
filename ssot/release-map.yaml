@@ -1,0 +1,60 @@
+# yaml-language-server: $schema=schemas/release-map.schema.json
+# 릴리스 노트 항목 ↔ 장·API 매핑 SSOT. 원문은 api/<버전>/release-notes.json(수집형). 5.0.x 최종 릴리스 항목은 모두 매핑합니다.
+items:
+  - { rel: "rel:5.0.0#1", kind: added, chapters: [C00], api: [], note: "Native AOT 지원. 교재는 JIT 실행만 다룹니다." }
+  - { rel: "rel:5.0.0#2", kind: added, chapters: [C25], api: ["api:Check.ConformExhaustive"] }
+  - { rel: "rel:5.0.0#3", kind: added, chapters: [C22], api: ["api:SpecReport<S>.Deadlock"] }
+  - { rel: "rel:5.0.0#4", kind: added, chapters: [C20], api: ["api:Check.WarmUp"] }
+  - { rel: "rel:5.0.0#5", kind: added, chapters: [C19], api: ["api:EqualityFields<T>.Union"], note: "C# 15 union 타입은 C19에서 UnionFields로 다룹니다." }
+  - { rel: "rel:5.0.0#6", kind: added, chapters: [C07], api: ["api:Gen.Select"] }
+  - { rel: "rel:5.0.0#7", kind: added, chapters: [C05, C11], api: ["api:Gen.Int128", "api:Gen.UInt128", "api:PCG.Next128"] }
+  - { rel: "rel:5.0.0#8", kind: added, chapters: [C05], api: ["api:GenDateTimeUtc.this[]", "api:GenDateTimeLocal.this[]"] }
+  - { rel: "rel:5.0.0#9", kind: added, chapters: [C18], api: ["api:Check.SingleLimit"] }
+  - { rel: "rel:5.0.0#10", kind: improved, chapters: [C23, C25], api: ["api:Check.Conform"] }
+  - { rel: "rel:5.0.0#11", kind: improved, chapters: [C14], api: ["api:Check.SampleModelBased"] }
+  - { rel: "rel:5.0.0#12", kind: improved, chapters: [C14], api: ["api:Check.Equal", "api:Check.EqualUnordered"] }
+  - { rel: "rel:5.0.0#13", kind: improved, chapters: [C16], api: ["api:Check.SampleParallel"] }
+  - { rel: "rel:5.0.0#14", kind: improved, chapters: [C03], api: ["api:CsCheckException"] }
+  - { rel: "rel:5.0.0#15", kind: improved, chapters: [C08], api: ["api:Gen.SelectMany"] }
+  - { rel: "rel:5.0.0#16", kind: improved, chapters: [C20], api: ["api:Check.Faster"] }
+  - { rel: "rel:5.0.0#17", kind: improved, chapters: [C10], api: ["api:Check.ChiSquared"] }
+  - { rel: "rel:5.0.0#18", kind: improved, chapters: [C13], api: [] }
+  - { rel: "rel:5.0.0#19", kind: fixed, chapters: [C05], api: ["api:Gen.Decimal", "api:Gen.Double", "api:Gen.Float"] }
+  - { rel: "rel:5.0.0#20", kind: fixed, chapters: [C14], api: ["api:Check.Equal"] }
+  - { rel: "rel:5.0.0#21", kind: fixed, chapters: [C03], api: ["api:Check.Sample"] }
+  - { rel: "rel:5.0.0#22", kind: fixed, chapters: [C16], api: ["api:Check.SampleParallel"] }
+  - { rel: "rel:5.0.0#23", kind: fixed, chapters: [C14], api: ["api:Check.SampleModelBased"] }
+  - { rel: "rel:5.0.0#24", kind: fixed, chapters: [C10, C14], api: [] }
+  - { rel: "rel:5.0.0#25", kind: fixed, chapters: [C07], api: ["api:Gen.Frequency"] }
+  - { rel: "rel:5.0.0#26", kind: fixed, chapters: [C18], api: ["api:Check.Hash", "api:HashStream.GetHashCode"] }
+  - { rel: "rel:5.0.0#27", kind: fixed, chapters: [C19], api: ["api:EqualityFields<T>.Compared"] }
+  - { rel: "rel:5.0.0#28", kind: fixed, chapters: [C24], api: ["api:Spec<S>.Fault"] }
+  - { rel: "rel:5.0.0#29", kind: fixed, chapters: [C13], api: ["api:Check.Sample"] }
+  - { rel: "rel:5.0.0#30", kind: fixed, chapters: [C21], api: ["api:Causal.Profile"] }
+  - { rel: "rel:5.0.0#31", kind: fixed, chapters: [C13], api: ["api:Check.Threads"] }
+  - { rel: "rel:5.0.0#32", kind: fixed, chapters: [C20], api: ["api:Check.Faster"] }
+  - { rel: "rel:5.0.0#33", kind: fixed, chapters: [C20], api: ["api:Check.FasterAsync"] }
+  - { rel: "rel:5.0.0#34", kind: fixed, chapters: [C20], api: ["api:Check.Faster"] }
+  - { rel: "rel:5.0.0#35", kind: fixed, chapters: [C20], api: ["api:Check.Faster"] }
+  - { rel: "rel:5.0.0#36", kind: docs, chapters: [], api: [], note: "브레이킹 변경 목록의 제목 줄입니다." }
+  - { rel: "rel:5.0.0#37", kind: breaking, chapters: [C00], api: [] }
+  - { rel: "rel:5.0.0#38", kind: removed, chapters: [C05], api: ["api:Gen.UInt", "api:Gen.UInt128"] }
+  - { rel: "rel:5.0.0#39", kind: breaking, chapters: [C07], api: ["api:Gen.OneOf", "api:Gen.Frequency"] }
+  - { rel: "rel:5.0.0#40", kind: removed, chapters: [C14], api: ["api:Check.Equal"] }
+  - { rel: "rel:5.0.0#41", kind: removed, chapters: [C18], api: ["api:Hash.Add"] }
+  - { rel: "rel:5.0.0#42", kind: removed, chapters: [C17], api: ["api:GenOperationAsync.Create"] }
+  - { rel: "rel:5.0.0#43", kind: removed, chapters: [C13], api: ["api:Logging.CreateTycheLogger"] }
+  - { rel: "rel:5.0.0#44", kind: breaking, chapters: [C13], api: ["api:ISampleLogger.WrapAssert"] }
+  - { rel: "rel:5.0.0#45", kind: breaking, chapters: [C22, C23], api: ["api:Check.Exhaustive", "api:Spec<S>.AtMost"] }
+  - { rel: "rel:5.0.0#46", kind: breaking, chapters: [C24], api: ["api:Check.SampleFaults", "api:FaultOutcome.NotFound"] }
+  - { rel: "rel:5.0.0#47", kind: breaking, chapters: [C05], api: ["api:GenInt.Uniform"] }
+  - { rel: "rel:5.0.0#48", kind: breaking, chapters: [C05], api: ["api:Gen.Int", "api:GenInt.Positive", "api:GenInt.NonNegative"] }
+  - { rel: "rel:5.0.0#49", kind: breaking, chapters: [C06], api: ["api:GenExtensions.Array", "api:GenExtensions.List", "api:GenExtensions.HashSet", "api:GenExtensions.Array2D", "api:GenExtensions.ArrayUnique"] }
+  - { rel: "rel:5.0.0#50", kind: breaking, chapters: [C13], api: [] }
+  - { rel: "rel:5.0.0#51", kind: breaking, chapters: [C21], api: [], note: "공개 API 목록은 api/<버전>/manifest.json 기준입니다." }
+  - { rel: "rel:5.0.0#52", kind: breaking, chapters: [C03], api: ["api:CsCheckException"] }
+  - { rel: "rel:5.0.0#53", kind: breaking, chapters: [C03, C18], api: ["api:Check.Hash"] }
+  - { rel: "rel:5.0.1#1", kind: internal, chapters: [], api: [], note: "WebAssembly 형식 초기화 수정. 교재 범위 밖입니다." }
+  - { rel: "rel:5.0.1#2", kind: improved, chapters: [C25], api: ["api:Check.ConformExhaustive"] }
+  - { rel: "rel:5.0.2#1", kind: fixed, chapters: [C14], api: ["api:Check.Equal"] }
+  - { rel: "rel:5.0.2#2", kind: fixed, chapters: [C19], api: ["api:Check.Equality"] }

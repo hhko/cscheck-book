@@ -1,0 +1,121 @@
+# 결정 로그 (ADR-lite)
+
+형식: `## D-### 제목` 다음에 맥락·결정·결과를 적습니다. 기계가 읽는 줄은 `- removes: …`, `- skips: …`, `- gates-sha256: …`입니다.
+
+## D-001 테스트 프레임워크는 TUnit(Microsoft.Testing.Platform)
+
+- 날짜: 2026-12-04
+- 맥락: upstream CsCheck 테스트가 TUnit을 씁니다.
+- 결정: TUnit과 MTP를 씁니다. 목표·과제·문답 태그는 `[Property(key, value)]`로 답니다.
+- 결과: C00 스파이크에서 `[Property]` 필터, `[Explicit]` 선택 규칙, 종료 코드 8, TRX의 Properties 기록을 확인했습니다.
+
+## D-002 대상 프레임워크는 .NET 11(net11.0), 언어는 C# 15
+
+- 날짜: 2026-12-04
+- 맥락: CsCheck 5.0.2는 net10.0과 net11.0을 대상으로 합니다. .NET 11은 2026-11-10에 정식 출시되었고(SDK 11.0.100, STS), 사용자가 .NET 11·C# 15 기준을 요청했습니다(2026-12-04).
+- 결정: 모든 lab, capstone, tools는 net11.0과 `LangVersion=15`입니다(Directory.Build.props, 다른 값이면 빌드 오류). global.json은 SDK 11.0.100(latestFeature)입니다. C# union 기반 Equality도 C19 lab에서 바로 다루며, 별도 net11 선택 프로젝트는 두지 않습니다. 계획 초안의 net10.0 기준과 `C19-equality.Net11`은 폐기합니다.
+- 결과: api.txt 기준선과 usage는 net11.0 자산을 씁니다. EF Core Sqlite와 Mvc.Testing은 11.0.x입니다. .NET 11은 STS(지원 18개월)이므로 .NET 12 LTS 출시 후 재검토합니다.
+
+## D-003 작성형 SSOT는 YAML, 스키마의 원천은 도구의 C# 모델
+
+- 날짜: 2026-12-04
+- 맥락: 사람과 에이전트가 함께 편집하고 편집기에서 즉시 검증되어야 합니다.
+- 결정: YamlDotNet(엄격 역직렬화, snake_case)으로 읽고 `ssot schema`가 JsonSchemaExporter로 `ssot/schemas/*.schema.json`을 만듭니다.
+- 결과: 모델 필드를 바꾸면 schema를 다시 만들고 커밋합니다.
+
+## D-004 API 인벤토리는 PublicApiGenerator + Roslyn, 사용 분석은 컴파일 입력 파일
+
+- 날짜: 2026-12-04
+- 맥락: MSBuildWorkspace는 SDK·MSBuildLocator 버전에 민감합니다.
+- 결정: `snapshot`은 PublicApiGenerator의 api.txt와 Roslyn manifest.json을 만듭니다. `usage`는 `Directory.Build.targets`가 빌드 때 쓰는 `obj/**/cscheckbook.compile.txt`(소스·참조·정의)로 CSharpCompilation을 직접 구성합니다.
+- 결과: 빌드한 뒤에만 usage를 돌릴 수 있습니다. scripts/api.ps1이 순서를 지킵니다.
+
+## D-005 용어 정책: property의 세 갈래와 참조 문법
+
+- 날짜: 2026-12-04
+- 맥락: "속성"이 PBT의 property와 C#의 property·attribute에 섞여 쓰이면 혼동됩니다.
+- 결정: PBT의 property는 `t:property-pbt` 속성, C#의 property는 `t:property-csharp` 프로퍼티, attribute는 `t:attribute-csharp` 특성입니다. 본문은 용어를 `[[t:id]]`, 출처를 `[[src:id]]`로 참조합니다. 계획 5.4절의 굵은 글씨 미등록 검출은 쓰지 않습니다(오탐이 많음).
+- 결과: `terms`가 금지 이형, 알 수 없는 `[[t:id]]`·`[[src:id]]`를 오류로 냅니다.
+
+## D-006 장마다 자기완결 lab, 공통 헬퍼는 템플릿 복사본
+
+- 날짜: 2026-12-04
+- 맥락: 장 하나만 열어도 빌드·실행되어야 합니다.
+- 결정: lab 사이 ProjectReference와 폴더 밖 Compile 항목을 금지합니다. 헬퍼 원본은 `ssot/templates/lab/Common/`이고 scaffold가 생성 표식을 달아 복사합니다. 앞 장의 코드가 필요하면 복사하고 머리 주석에 원본 장을 적습니다(예: C24의 명세 복사본).
+- 결과: `scaffold --verify`가 강제합니다.
+
+## D-007 실행 CLI는 PowerShell 스크립트
+
+- 날짜: 2026-12-04
+- 맥락: 사용자 PC는 Windows PowerShell 5.1과 PowerShell 7을 함께 씁니다.
+- 결정: `scripts/*.ps1`은 두 버전 공통 문법, UTF-8 BOM, 주석 기반 도움말, `-DryRun`, 명령 출력을 지킵니다. 장 정보는 생성물 `scripts/chapters.json`에서만 읽습니다.
+
+## D-008 최종 실무 예제는 레이어드 솔루션 OrderFlow
+
+- 날짜: 2026-12-04
+- 맥락: 실무 저장소의 프로젝트 분리와 테스트 유틸리티 프로젝트를 보여 주는 것이 학습 목표입니다.
+- 결정: C30~C34는 `capstone/OrderFlow` 하나를 함께 쓰고, 테스트 클래스의 `[Property("Chapter", …)]`로 장을 나눕니다. 요구사항의 원천은 `capstone/OrderFlow/docs/business-rules.md`입니다.
+
+## D-009 장 상태 변경 권한
+
+- 날짜: 2026-12-04
+- 맥락: 에이전트가 상태를 손으로 올리면 검증이 무의미해집니다.
+- 결정: planned·coded는 손으로 둘 수 있습니다. verified·written은 장 게이트 기록(gate-log)으로만 오르며, `ssot validate`가 상태와 게이트 기록을 대조합니다.
+
+## D-010 테스트 원장 규칙
+
+- 날짜: 2026-12-04
+- 맥락: 테스트 삭제와 Skip은 실패를 숨기는 가장 쉬운 방법입니다.
+- 결정: Skip은 상태와 상관없이 D-###의 `skips:`가 있어야 합니다. 삭제와 `[Explicit]` 추가 규칙은 verified 이상인 장에만 적용하고, 삭제는 `removes:`가 있어야 합니다.
+- 결과: 아직 코드가 바뀌는 planned·coded 장은 자유롭게 정리할 수 있습니다.
+
+## D-011 PROGRESS 완료 표시의 증거
+
+- 날짜: 2026-12-04
+- 맥락: 완료 표시만 하고 검증하지 않는 실수를 막아야 합니다.
+- 결정: `[x]` 줄에는 PASS인 `G-####`가 있어야 합니다. 커밋 해시(`commit abc1234`)는 선택이며, 적으면 존재해야 합니다.
+
+## D-012 용어 첫 등장 규칙은 작성된 장에만
+
+- 날짜: 2026-12-04
+- 맥락: 본문이 없는 장에 첫 등장 규칙을 적용하면 모든 장이 실패합니다.
+- 결정: `terms --strict`(first_use 형식, `[[t:id]]` 링크, 순서)는 장 게이트의 written 승격과 3단계 이후에만 돌립니다.
+
+## D-013 release-map 매핑 범위
+
+- 날짜: 2026-12-04
+- 맥락: 89개 버전, 419개 항목을 모두 큐레이션하는 것은 교재 목적에 비해 과합니다.
+- 결정: 5.0.0·5.0.1·5.0.2 최종 릴리스 항목은 모두 매핑합니다(rc 항목 제외). 그 이전 항목은 부록 A의 연표에서 원문으로만 보여 줍니다. breaking·removed는 장이 있어야 합니다.
+
+## D-014 API 커버리지 범위
+
+- 날짜: 2026-12-04
+- 맥락: 458개 패밀리 중 일부는 학습 대상이 아닙니다.
+- 결정: `ssot/api-scope.yaml`로 제외합니다. 타입 패밀리(kinds: [type])는 멤버 사용으로 다루므로 제외하고(CsCheckException 예외), Gen* 생성기 타입의 생성자·Generate, 대리자·record·object 멤버, Stream 재정의, 내부 보조를 사유와 함께 뺍니다. net11 기준이므로 UnionFields<T>는 범위 안(C19)입니다.
+- 결과: 1단계 계획 커버리지: 범위 내 패밀리 모두 장 목표에 매핑.
+
+## D-015 출처 해시
+
+- 날짜: 2026-12-04
+- 맥락: upstream 파일이 버전업으로 바뀌면 인용이 어긋납니다.
+- 결정: `sources.yaml`의 sha256은 정규화(CRLF→LF, 줄 끝 공백 제거)한 줄 범위 텍스트의 sha256 앞 16자입니다. lines가 없으면 파일 전체입니다. 메서드 출처는 symbol을 적어 `sources drift`가 새 줄 번호를 제안합니다.
+
+## D-016 CsCheck 동작 확인 테스트 기준
+
+- 날짜: 2026-12-04
+- 맥락: README 예제 일부가 테스트와 어긋납니다.
+- 결정: upstream 인용은 Tests/의 테스트 파일을 우선합니다. 문서 수치가 어긋나면 각주로 바로잡습니다.
+
+## D-017 C# 15 문법 강제
+
+- 날짜: 2026-12-04
+- 맥락: 사용자가 모든 코드를 C# 15 최신 문법으로 쓰고, 옛 문법이 섞이지 않도록 명시적으로 강제할 것을 요청했습니다. C# 15 정식 기능(Learn "What's new in C# 15", 2026-11-19): 컬렉션 식 인자 `with(...)`, union 타입, closed 계층, 확장 인덱서, 레이블 break/continue, 구 런타임의 비가상 정적 인터페이스 멤버. 메모리 안전성만 preview입니다.
+- 결정: 세 겹으로 강제합니다. (1) `LangVersion=15` 고정, preview 금지. (2) `.editorconfig`의 최신 문법 IDE 규칙을 `EnforceCodeStyleInBuild`와 TreatWarningsAsErrors로 빌드 오류로 만듭니다. (3) 분석기가 없는 C# 14·15 규칙은 `tool csharp`(CB###)가 검사하고 턴 게이트에 포함합니다: CB000 C# 15 파싱 실패, CB001 goto, CB002 this 확장 메서드, CB003 컬렉션 생성자, CB004 타입 switch의 `_ => throw`, CB005 null 검사 뒤 대입, CB006 단일 프로퍼티 백킹 필드, CB100~104 프로젝트·pragma로 규칙 끄기.
+- 결과: IDE0250·IDE0251(readonly struct)은 union 선언에 오탐을 내므로 suggestion으로 둡니다. 규칙 목록은 `ssot/STYLE-GUIDE.md`에 둡니다.
+
+## D-018 인코딩과 줄 끝 정책
+
+- 날짜: 2026-12-04
+- 맥락: Windows PowerShell 5.1은 BOM 없는 UTF-8 스크립트를 ANSI(CP949)로 읽어 한글이 깨집니다. Git(.gitattributes)은 줄 끝만 바꾸고 BOM은 바이트 그대로 저장하므로, BOM이 지워지거나 다른 파일에 붙는 실수를 Git 설정만으로는 막을 수 없습니다.
+- 결정: `*.ps1`은 UTF-8 BOM + CRLF, 그 밖의 텍스트는 UTF-8(BOM 없음) + LF입니다. 세 겹으로 강제합니다. (1) `.gitattributes`: `* text=auto eol=lf`, `*.ps1 text eol=crlf`로 줄 끝을 저장소에서 고정합니다. (2) `.editorconfig`: `charset = utf-8-bom`(ps1)·`utf-8`과 `end_of_line`으로 편집기 저장 형식을 맞춥니다. (3) `tool encoding`: BOM 유무를 검사하고 턴 게이트와 `check`에 포함합니다.
+- 결과: selftest에 "ps1 BOM 제거" 시나리오를 둡니다.

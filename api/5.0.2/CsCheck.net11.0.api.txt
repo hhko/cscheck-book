@@ -1,0 +1,1118 @@
+[assembly: System.Reflection.AssemblyMetadata("IsAotCompatible", "True")]
+[assembly: System.Reflection.AssemblyMetadata("IsTrimmable", "True")]
+[assembly: System.Reflection.AssemblyMetadata("RepositoryUrl", "https://github.com/AnthonyLloyd/CsCheck.git")]
+[assembly: System.Runtime.CompilerServices.InternalsVisibleTo(@"Tests, PublicKey=002400000480000094000000060200000024000052534131000400000100010089f5f142bc30ab84c70e4ccd0b09a684c3d822a99d269cac850f155421fced34048c0e3869a38db5cca81cd8ffcb7469a79422c3a2438a234c7534885471c1cc856ae40461a1ec4a4c5b1d897ba50f70ff486801a482505e0ec506c22da4a6ac5a1d8417e47985aa95caffd180dab750815989d43fcf0a7ee06ce8f1825106d0")]
+[assembly: System.Runtime.Versioning.TargetFramework(".NETCoreApp,Version=v11.0", FrameworkDisplayName=".NET 11.0")]
+namespace CsCheck
+{
+    public enum BigO
+    {
+        Constant = 0,
+        Linear = 1,
+        Quadratic = 2,
+        Cubic = 3,
+        Quartic = 4,
+        Logarithmic = 5,
+        Linearithmic = 6,
+        Exponential = 7,
+    }
+    public static class Causal
+    {
+        public static CsCheck.Causal.Result Profile(System.Action action, long iter = -1, int time = -1) { }
+        public static CsCheck.Causal.Result Profile<T>(this CsCheck.Gen<T> gen, System.Action<T> action, long iter = -1, int time = -1) { }
+        public static void RegionEnd(CsCheck.Causal.Region region) { }
+        public static CsCheck.Causal.Region RegionStart(string name) { }
+        public struct Region
+        {
+            public string Name;
+            public long OnSince;
+            public long Start;
+            public long TotalDelay;
+        }
+        public sealed class Result
+        {
+            public CsCheck.Causal.Result.Row[] Rows;
+            public Result(CsCheck.Causal.Result.Row[] rows) { }
+            public void Output(System.Action<string> output) { }
+            public override string ToString() { }
+            public sealed class Row
+            {
+                public int Count;
+                public CsCheck.MedianEstimate N10;
+                public CsCheck.MedianEstimate N15;
+                public CsCheck.MedianEstimate N20;
+                public CsCheck.MedianEstimate N5;
+                public CsCheck.MedianEstimate P10;
+                public CsCheck.MedianEstimate P5;
+                public string Region;
+                public double Time;
+                public Row(string region) { }
+            }
+        }
+    }
+    [System.Diagnostics.StackTraceHidden]
+    public static class Check
+    {
+        public static bool AllocAll { get; set; }
+        public static long Iter { get; set; }
+        public static int Replay { get; set; }
+        public static string? Seed { get; set; }
+        public static double Sigma { get; set; }
+        public static int SingleLimit { get; set; }
+        public static int Threads { get; set; }
+        public static int Time { get; set; }
+        public static int Timeout { get; set; }
+        public static int Ulps { get; set; }
+        public static bool WarmUp { get; set; }
+        public static int WhereLimit { get; set; }
+        public static bool AreClose(int ulps, double a, double b) { }
+        public static bool AreClose(int ulps, float a, float b) { }
+        public static bool AreClose(double atol, double rtol, double a, double b) { }
+        public static CsCheck.BigO BigO(double[] n, double[] time, double constantFactor = 0.1) { }
+        public static CsCheck.BigO BigO<T>(int[] n, System.Func<int, CsCheck.Gen<T>> genN, System.Action<T> action, long iter = -1, int repeat = 1, double constantFactor = 0.1) { }
+        public static void ChiSquared(int[] expected, int[] actual, double sigma = 6) { }
+        public static CsCheck.SpecReport<S> Conform<S, TSut>(this CsCheck.Spec<S> spec, System.Func<TSut> create, System.Func<TSut, CsCheck.Transition<S>, bool> apply, System.Action<string>? writeLine = null, int minSteps = 1, int maxSteps = 24, string? seed = null, long iter = -1, int time = -1, int threads = -1) { }
+        public static CsCheck.SpecReport<S> Conform<S, TSut>(this CsCheck.Spec<S> spec, System.Func<TSut> create, System.Func<TSut, CsCheck.Transition<S>, string?> apply, System.Action<string>? writeLine = null, int minSteps = 1, int maxSteps = 24, string? seed = null, long iter = -1, int time = -1, int threads = -1) { }
+        public static CsCheck.SpecReport<S> ConformExhaustive<S, TSut>(this CsCheck.Spec<S> spec, System.Func<TSut> create, System.Func<TSut, CsCheck.Transition<S>, bool> apply, System.Action<string>? writeLine = null, int maxStates = 10000000, int maxDepth = 2147483647, int threads = -1, System.Func<TSut, TSut>? clone = null) { }
+        public static CsCheck.SpecReport<S> ConformExhaustive<S, TSut>(this CsCheck.Spec<S> spec, System.Func<TSut> create, System.Func<TSut, CsCheck.Transition<S>, string?> apply, System.Action<string>? writeLine = null, int maxStates = 10000000, int maxDepth = 2147483647, int threads = -1, System.Func<TSut, TSut>? clone = null) { }
+        public static bool Equal<T>(T a, T b) { }
+        public static bool EqualSkip<T>(T _, T __) { }
+        public static bool EqualUnordered(System.Collections.IEnumerable a, System.Collections.IEnumerable b) { }
+        public static void Equality<T>(this CsCheck.Gen<T> gen, System.Func<CsCheck.UnionFields<T>, CsCheck.EqualityFields<T>> fields, string? seed = null, long iter = -1, int time = -1, int threads = -1, System.Func<System.ValueTuple<T, T>, string>? print = null)
+            where T : System.Runtime.CompilerServices.IUnion { }
+        public static void Equality<T>(this CsCheck.Gen<T> gen, System.Func<CsCheck.EqualityFields<T>, CsCheck.EqualityFields<T>>? fields = null, string? seed = null, long iter = -1, int time = -1, int threads = -1, System.Func<System.ValueTuple<T, T>, string>? print = null) { }
+        public static void Equality<T>(this CsCheck.Gen<T> gen, System.Collections.Generic.IEqualityComparer<T> comparer, System.Func<CsCheck.EqualityFields<T>, CsCheck.EqualityFields<T>>? fields = null, string? seed = null, long iter = -1, int time = -1, int threads = -1, System.Func<System.ValueTuple<T, T>, string>? print = null) { }
+        public static CsCheck.SpecReport<S> Exhaustive<S>(this CsCheck.Spec<S> spec, out CsCheck.SpecViolation<S>? violation, System.Action<string>? writeLine = null, int maxStates = 10000000, int maxDepth = 2147483647, int threads = 1) { }
+        public static CsCheck.SpecReport<S> Exhaustive<S>(this CsCheck.Spec<S> spec, System.Action<string>? writeLine = null, int maxStates = 10000000, int maxDepth = 2147483647, int threads = 1, bool throwOnViolation = true) { }
+        public static void Faster(System.Action faster, System.Action slower, double sigma = -1, int threads = -1, int repeat = 1, int timeout = -1, bool raiseexception = true, System.Action<string>? writeLine = null, bool? allocAll = default, bool? warmUp = default) { }
+        public static void Faster<T>(System.Func<T> faster, System.Func<T> slower, System.Func<T, T, bool>? equal = null, double sigma = -1, int threads = -1, int repeat = 1, int timeout = -1, bool raiseexception = true, System.Action<string>? writeLine = null, bool? allocAll = default, bool? warmUp = default) { }
+        public static void Faster<T>(this CsCheck.Gen<T> gen, System.Action<T> faster, System.Action<T> slower, double sigma = -1, int threads = -1, int repeat = 1, int timeout = -1, string? seed = null, bool raiseexception = true, System.Action<string>? writeLine = null, bool? allocAll = default, bool? warmUp = default) { }
+        public static void Faster<I1, I2>(I1 faster, I2 slower, double sigma = -1, int threads = -1, int repeat = 1, int timeout = -1, bool raiseexception = true, System.Action<string>? writeLine = null, bool? allocAll = default, bool? warmUp = default)
+            where I1 : CsCheck.IInvoke
+            where I2 : CsCheck.IInvoke { }
+        public static void Faster<T1, T2>(this CsCheck.Gen<System.ValueTuple<T1, T2>> gen, System.Action<T1, T2> faster, System.Action<T1, T2> slower, double sigma = -1, int threads = -1, int repeat = 1, int timeout = -1, string? seed = null, bool raiseexception = true, System.Action<string>? writeLine = null, bool? allocAll = default, bool? warmUp = default) { }
+        public static void Faster<T, R>(this CsCheck.Gen<T> gen, System.Func<T, R> faster, System.Func<T, R> slower, System.Func<R, R, bool>? equal = null, double sigma = -1, int threads = -1, int repeat = 1, int timeout = -1, string? seed = null, bool raiseexception = true, System.Action<string>? writeLine = null, bool? allocAll = default, bool? warmUp = default) { }
+        public static void Faster<T1, T2, T3>(this CsCheck.Gen<System.ValueTuple<T1, T2, T3>> gen, System.Action<T1, T2, T3> faster, System.Action<T1, T2, T3> slower, double sigma = -1, int threads = -1, int repeat = 1, int timeout = -1, string? seed = null, bool raiseexception = true, System.Action<string>? writeLine = null, bool? allocAll = default, bool? warmUp = default) { }
+        public static void Faster<T1, T2, R>(this CsCheck.Gen<System.ValueTuple<T1, T2>> gen, System.Func<T1, T2, R> faster, System.Func<T1, T2, R> slower, System.Func<R, R, bool>? equal = null, double sigma = -1, int threads = -1, int repeat = 1, int timeout = -1, string? seed = null, bool raiseexception = true, System.Action<string>? writeLine = null, bool? allocAll = default, bool? warmUp = default) { }
+        public static void Faster<T1, T2, T3, T4>(this CsCheck.Gen<System.ValueTuple<T1, T2, T3, T4>> gen, System.Action<T1, T2, T3, T4> faster, System.Action<T1, T2, T3, T4> slower, double sigma = -1, int threads = -1, int repeat = 1, int timeout = -1, string? seed = null, bool raiseexception = true, System.Action<string>? writeLine = null, bool? allocAll = default, bool? warmUp = default) { }
+        public static void Faster<T1, T2, T3, R>(this CsCheck.Gen<System.ValueTuple<T1, T2, T3>> gen, System.Func<T1, T2, T3, R> faster, System.Func<T1, T2, T3, R> slower, System.Func<R, R, bool>? equal = null, double sigma = -1, int threads = -1, int repeat = 1, int timeout = -1, string? seed = null, bool raiseexception = true, System.Action<string>? writeLine = null, bool? allocAll = default, bool? warmUp = default) { }
+        public static void Faster<I1, I2, T, R>(this CsCheck.Gen<T> gen, I1 faster, I2 slower, System.Func<R, R, bool>? equal = null, double sigma = -1, int threads = -1, int repeat = 1, int timeout = -1, string? seed = null, bool raiseexception = true, System.Action<string>? writeLine = null, bool? allocAll = default, bool? warmUp = default)
+            where I1 : CsCheck.IInvoke<T, R>
+            where I2 : CsCheck.IInvoke<T, R> { }
+        public static void Faster<T1, T2, T3, T4, T5>(this CsCheck.Gen<System.ValueTuple<T1, T2, T3, T4, T5>> gen, System.Action<T1, T2, T3, T4, T5> faster, System.Action<T1, T2, T3, T4, T5> slower, double sigma = -1, int threads = -1, int repeat = 1, int timeout = -1, string? seed = null, bool raiseexception = true, System.Action<string>? writeLine = null, bool? allocAll = default, bool? warmUp = default) { }
+        public static void Faster<T1, T2, T3, T4, R>(this CsCheck.Gen<System.ValueTuple<T1, T2, T3, T4>> gen, System.Func<T1, T2, T3, T4, R> faster, System.Func<T1, T2, T3, T4, R> slower, System.Func<R, R, bool>? equal = null, double sigma = -1, int threads = -1, int repeat = 1, int timeout = -1, string? seed = null, bool raiseexception = true, System.Action<string>? writeLine = null, bool? allocAll = default, bool? warmUp = default) { }
+        public static void Faster<T1, T2, T3, T4, T5, T6>(this CsCheck.Gen<System.ValueTuple<T1, T2, T3, T4, T5, T6>> gen, System.Action<T1, T2, T3, T4, T5, T6> faster, System.Action<T1, T2, T3, T4, T5, T6> slower, double sigma = -1, int threads = -1, int repeat = 1, int timeout = -1, string? seed = null, bool raiseexception = true, System.Action<string>? writeLine = null, bool? allocAll = default, bool? warmUp = default) { }
+        public static void Faster<T1, T2, T3, T4, T5, R>(this CsCheck.Gen<System.ValueTuple<T1, T2, T3, T4, T5>> gen, System.Func<T1, T2, T3, T4, T5, R> faster, System.Func<T1, T2, T3, T4, T5, R> slower, System.Func<R, R, bool>? equal = null, double sigma = -1, int threads = -1, int repeat = 1, int timeout = -1, string? seed = null, bool raiseexception = true, System.Action<string>? writeLine = null, bool? allocAll = default, bool? warmUp = default) { }
+        public static void Faster<T1, T2, T3, T4, T5, T6, T7>(this CsCheck.Gen<System.ValueTuple<T1, T2, T3, T4, T5, T6, T7>> gen, System.Action<T1, T2, T3, T4, T5, T6, T7> faster, System.Action<T1, T2, T3, T4, T5, T6, T7> slower, double sigma = -1, int threads = -1, int repeat = 1, int timeout = -1, string? seed = null, bool raiseexception = true, System.Action<string>? writeLine = null, bool? allocAll = default, bool? warmUp = default) { }
+        public static void Faster<T1, T2, T3, T4, T5, T6, R>(this CsCheck.Gen<System.ValueTuple<T1, T2, T3, T4, T5, T6>> gen, System.Func<T1, T2, T3, T4, T5, T6, R> faster, System.Func<T1, T2, T3, T4, T5, T6, R> slower, System.Func<R, R, bool>? equal = null, double sigma = -1, int threads = -1, int repeat = 1, int timeout = -1, string? seed = null, bool raiseexception = true, System.Action<string>? writeLine = null, bool? allocAll = default, bool? warmUp = default) { }
+        public static void Faster<T1, T2, T3, T4, T5, T6, T7, T8>(this CsCheck.Gen<System.ValueTuple<T1, T2, T3, T4, T5, T6, T7, System.ValueTuple<T8>>> gen, System.Action<T1, T2, T3, T4, T5, T6, T7, T8> faster, System.Action<T1, T2, T3, T4, T5, T6, T7, T8> slower, double sigma = -1, int threads = -1, int repeat = 1, int timeout = -1, string? seed = null, bool raiseexception = true, System.Action<string>? writeLine = null, bool? allocAll = default, bool? warmUp = default) { }
+        public static void Faster<T1, T2, T3, T4, T5, T6, T7, R>(this CsCheck.Gen<System.ValueTuple<T1, T2, T3, T4, T5, T6, T7>> gen, System.Func<T1, T2, T3, T4, T5, T6, T7, R> faster, System.Func<T1, T2, T3, T4, T5, T6, T7, R> slower, System.Func<R, R, bool>? equal = null, double sigma = -1, int threads = -1, int repeat = 1, int timeout = -1, string? seed = null, bool raiseexception = true, System.Action<string>? writeLine = null, bool? allocAll = default, bool? warmUp = default) { }
+        public static void Faster<T1, T2, T3, T4, T5, T6, T7, T8, R>(this CsCheck.Gen<System.ValueTuple<T1, T2, T3, T4, T5, T6, T7, System.ValueTuple<T8>>> gen, System.Func<T1, T2, T3, T4, T5, T6, T7, T8, R> faster, System.Func<T1, T2, T3, T4, T5, T6, T7, T8, R> slower, System.Func<R, R, bool>? equal = null, double sigma = -1, int threads = -1, int repeat = 1, int timeout = -1, string? seed = null, bool raiseexception = true, System.Action<string>? writeLine = null, bool? allocAll = default, bool? warmUp = default) { }
+        public static System.Threading.Tasks.Task FasterAsync(System.Func<System.Threading.Tasks.Task> faster, System.Func<System.Threading.Tasks.Task> slower, double sigma = -1, int threads = -1, int repeat = 1, int timeout = -1, bool raiseexception = true, System.Action<string>? writeLine = null, bool? warmUp = default) { }
+        public static System.Threading.Tasks.Task FasterAsync<T>(System.Func<System.Threading.Tasks.Task<T>> faster, System.Func<System.Threading.Tasks.Task<T>> slower, System.Func<T, T, bool>? equal = null, double sigma = -1, int threads = -1, int repeat = 1, int timeout = -1, bool raiseexception = true, System.Action<string>? writeLine = null, bool? warmUp = default) { }
+        public static System.Threading.Tasks.Task FasterAsync<T>(this CsCheck.Gen<T> gen, System.Func<T, System.Threading.Tasks.Task> faster, System.Func<T, System.Threading.Tasks.Task> slower, double sigma = -1, int threads = -1, int repeat = 1, int timeout = -1, string? seed = null, bool raiseexception = true, System.Action<string>? writeLine = null, bool? warmUp = default) { }
+        public static System.Threading.Tasks.Task FasterAsync<T1, T2>(this CsCheck.Gen<System.ValueTuple<T1, T2>> gen, System.Func<T1, T2, System.Threading.Tasks.Task> faster, System.Func<T1, T2, System.Threading.Tasks.Task> slower, double sigma = -1, int threads = -1, int repeat = 1, int timeout = -1, string? seed = null, bool raiseexception = true, System.Action<string>? writeLine = null, bool? warmUp = default) { }
+        public static System.Threading.Tasks.Task FasterAsync<T, R>(this CsCheck.Gen<T> gen, System.Func<T, System.Threading.Tasks.Task<R>> faster, System.Func<T, System.Threading.Tasks.Task<R>> slower, System.Func<R, R, bool>? equal = null, double sigma = -1, int threads = -1, int repeat = 1, int timeout = -1, string? seed = null, bool raiseexception = true, System.Action<string>? writeLine = null, bool? warmUp = default) { }
+        public static System.Threading.Tasks.Task FasterAsync<T1, T2, T3>(this CsCheck.Gen<System.ValueTuple<T1, T2, T3>> gen, System.Func<T1, T2, T3, System.Threading.Tasks.Task> faster, System.Func<T1, T2, T3, System.Threading.Tasks.Task> slower, double sigma = -1, int threads = -1, int repeat = 1, int timeout = -1, string? seed = null, bool raiseexception = true, System.Action<string>? writeLine = null, bool? warmUp = default) { }
+        public static System.Threading.Tasks.Task FasterAsync<T1, T2, R>(this CsCheck.Gen<System.ValueTuple<T1, T2>> gen, System.Func<T1, T2, System.Threading.Tasks.Task<R>> faster, System.Func<T1, T2, System.Threading.Tasks.Task<R>> slower, System.Func<R, R, bool>? equal = null, double sigma = -1, int threads = -1, int repeat = 1, int timeout = -1, string? seed = null, bool raiseexception = true, System.Action<string>? writeLine = null, bool? warmUp = default) { }
+        public static System.Threading.Tasks.Task FasterAsync<T1, T2, T3, T4>(this CsCheck.Gen<System.ValueTuple<T1, T2, T3, T4>> gen, System.Func<T1, T2, T3, T4, System.Threading.Tasks.Task> faster, System.Func<T1, T2, T3, T4, System.Threading.Tasks.Task> slower, double sigma = -1, int threads = -1, int repeat = 1, int timeout = -1, string? seed = null, bool raiseexception = true, System.Action<string>? writeLine = null, bool? warmUp = default) { }
+        public static System.Threading.Tasks.Task FasterAsync<T1, T2, T3, R>(this CsCheck.Gen<System.ValueTuple<T1, T2, T3>> gen, System.Func<T1, T2, T3, System.Threading.Tasks.Task<R>> faster, System.Func<T1, T2, T3, System.Threading.Tasks.Task<R>> slower, System.Func<R, R, bool>? equal = null, double sigma = -1, int threads = -1, int repeat = 1, int timeout = -1, string? seed = null, bool raiseexception = true, System.Action<string>? writeLine = null, bool? warmUp = default) { }
+        public static System.Threading.Tasks.Task FasterAsync<T1, T2, T3, T4, T5>(this CsCheck.Gen<System.ValueTuple<T1, T2, T3, T4, T5>> gen, System.Func<T1, T2, T3, T4, T5, System.Threading.Tasks.Task> faster, System.Func<T1, T2, T3, T4, T5, System.Threading.Tasks.Task> slower, double sigma = -1, int threads = -1, int repeat = 1, int timeout = -1, string? seed = null, bool raiseexception = true, System.Action<string>? writeLine = null, bool? warmUp = default) { }
+        public static System.Threading.Tasks.Task FasterAsync<T1, T2, T3, T4, R>(this CsCheck.Gen<System.ValueTuple<T1, T2, T3, T4>> gen, System.Func<T1, T2, T3, T4, System.Threading.Tasks.Task<R>> faster, System.Func<T1, T2, T3, T4, System.Threading.Tasks.Task<R>> slower, System.Func<R, R, bool>? equal = null, double sigma = -1, int threads = -1, int repeat = 1, int timeout = -1, string? seed = null, bool raiseexception = true, System.Action<string>? writeLine = null, bool? warmUp = default) { }
+        public static System.Threading.Tasks.Task FasterAsync<T1, T2, T3, T4, T5, T6>(this CsCheck.Gen<System.ValueTuple<T1, T2, T3, T4, T5, T6>> gen, System.Func<T1, T2, T3, T4, T5, T6, System.Threading.Tasks.Task> faster, System.Func<T1, T2, T3, T4, T5, T6, System.Threading.Tasks.Task> slower, double sigma = -1, int threads = -1, int repeat = 1, int timeout = -1, string? seed = null, bool raiseexception = true, System.Action<string>? writeLine = null, bool? warmUp = default) { }
+        public static System.Threading.Tasks.Task FasterAsync<T1, T2, T3, T4, T5, R>(this CsCheck.Gen<System.ValueTuple<T1, T2, T3, T4, T5>> gen, System.Func<T1, T2, T3, T4, T5, System.Threading.Tasks.Task<R>> faster, System.Func<T1, T2, T3, T4, T5, System.Threading.Tasks.Task<R>> slower, System.Func<R, R, bool>? equal = null, double sigma = -1, int threads = -1, int repeat = 1, int timeout = -1, string? seed = null, bool raiseexception = true, System.Action<string>? writeLine = null, bool? warmUp = default) { }
+        public static System.Threading.Tasks.Task FasterAsync<T1, T2, T3, T4, T5, T6, T7>(this CsCheck.Gen<System.ValueTuple<T1, T2, T3, T4, T5, T6, T7>> gen, System.Func<T1, T2, T3, T4, T5, T6, T7, System.Threading.Tasks.Task> faster, System.Func<T1, T2, T3, T4, T5, T6, T7, System.Threading.Tasks.Task> slower, double sigma = -1, int threads = -1, int repeat = 1, int timeout = -1, string? seed = null, bool raiseexception = true, System.Action<string>? writeLine = null, bool? warmUp = default) { }
+        public static System.Threading.Tasks.Task FasterAsync<T1, T2, T3, T4, T5, T6, R>(this CsCheck.Gen<System.ValueTuple<T1, T2, T3, T4, T5, T6>> gen, System.Func<T1, T2, T3, T4, T5, T6, System.Threading.Tasks.Task<R>> faster, System.Func<T1, T2, T3, T4, T5, T6, System.Threading.Tasks.Task<R>> slower, System.Func<R, R, bool>? equal = null, double sigma = -1, int threads = -1, int repeat = 1, int timeout = -1, string? seed = null, bool raiseexception = true, System.Action<string>? writeLine = null, bool? warmUp = default) { }
+        public static System.Threading.Tasks.Task FasterAsync<T1, T2, T3, T4, T5, T6, T7, T8>(this CsCheck.Gen<System.ValueTuple<T1, T2, T3, T4, T5, T6, T7, System.ValueTuple<T8>>> gen, System.Func<T1, T2, T3, T4, T5, T6, T7, T8, System.Threading.Tasks.Task> faster, System.Func<T1, T2, T3, T4, T5, T6, T7, T8, System.Threading.Tasks.Task> slower, double sigma = -1, int threads = -1, int repeat = 1, int timeout = -1, string? seed = null, bool raiseexception = true, System.Action<string>? writeLine = null, bool? warmUp = default) { }
+        public static System.Threading.Tasks.Task FasterAsync<T1, T2, T3, T4, T5, T6, T7, R>(this CsCheck.Gen<System.ValueTuple<T1, T2, T3, T4, T5, T6, T7>> gen, System.Func<T1, T2, T3, T4, T5, T6, T7, System.Threading.Tasks.Task<R>> faster, System.Func<T1, T2, T3, T4, T5, T6, T7, System.Threading.Tasks.Task<R>> slower, System.Func<R, R, bool>? equal = null, double sigma = -1, int threads = -1, int repeat = 1, int timeout = -1, string? seed = null, bool raiseexception = true, System.Action<string>? writeLine = null, bool? warmUp = default) { }
+        public static System.Threading.Tasks.Task FasterAsync<T1, T2, T3, T4, T5, T6, T7, T8, R>(this CsCheck.Gen<System.ValueTuple<T1, T2, T3, T4, T5, T6, T7, System.ValueTuple<T8>>> gen, System.Func<T1, T2, T3, T4, T5, T6, T7, T8, System.Threading.Tasks.Task<R>> faster, System.Func<T1, T2, T3, T4, T5, T6, T7, T8, System.Threading.Tasks.Task<R>> slower, System.Func<R, R, bool>? equal = null, double sigma = -1, int threads = -1, int repeat = 1, int timeout = -1, string? seed = null, bool raiseexception = true, System.Action<string>? writeLine = null, bool? warmUp = default) { }
+        public static CsCheck.SpecFaultsReport Faults<S>(this CsCheck.Spec<S> spec, System.Action<string>? writeLine = null, int maxStates = 10000000, int maxDepth = 2147483647, int threads = 1, bool throwOnUncaught = true) { }
+        public static void Hash(System.Action<CsCheck.Hash> action, long expected = 0, int? decimalPlaces = default, int? significantFigures = default, [System.Runtime.CompilerServices.CallerMemberName] string memberName = "", [System.Runtime.CompilerServices.CallerFilePath] string filePath = "") { }
+        public static string Mermaid<S>(this CsCheck.Spec<S> spec, int maxStates = 200) { }
+        public static string Print(decimal d) { }
+        public static string Print(double d) { }
+        public static string Print(float f) { }
+        public static string Print<T>(T t) { }
+        public static CsCheck.SpecReport<S> Sample<S>(this CsCheck.Spec<S> spec, System.Action<string>? writeLine = null, int minSteps = 1, int maxSteps = 24, string? seed = null, long iter = -1, int time = -1, int threads = -1) { }
+        public static void Sample<T>(this CsCheck.Gen<T> gen, System.Action<T> assert, System.Action<string>? writeLine = null, string? seed = null, long iter = -1, int time = -1, int threads = -1, System.Func<T, string>? print = null, CsCheck.ISampleLogger? logger = null) { }
+        public static void Sample<T>(this CsCheck.Gen<T> gen, System.Func<T, bool> predicate, System.Action<string>? writeLine = null, string? seed = null, long iter = -1, int time = -1, int threads = -1, System.Func<T, string>? print = null, CsCheck.ISampleLogger? logger = null) { }
+        public static void Sample<T>(this CsCheck.Gen<T> gen, System.Func<T, string> classify, System.Action<string> writeLine, string? seed = null, long iter = -1, int time = -1, int threads = -1, System.Func<T, string>? print = null, CsCheck.ISampleLogger? logger = null) { }
+        public static void Sample<T1, T2>(this CsCheck.Gen<System.ValueTuple<T1, T2>> gen, System.Action<T1, T2> assert, System.Action<string>? writeLine = null, string? seed = null, long iter = -1, int time = -1, int threads = -1, System.Func<System.ValueTuple<T1, T2>, string>? print = null, CsCheck.ISampleLogger? logger = null) { }
+        public static void Sample<T1, T2>(this CsCheck.Gen<System.ValueTuple<T1, T2>> gen, System.Func<T1, T2, bool> predicate, System.Action<string>? writeLine = null, string? seed = null, long iter = -1, int time = -1, int threads = -1, System.Func<System.ValueTuple<T1, T2>, string>? print = null, CsCheck.ISampleLogger? logger = null) { }
+        public static void Sample<T1, T2>(this CsCheck.Gen<System.ValueTuple<T1, T2>> gen, System.Func<T1, T2, string> classify, System.Action<string> writeLine, string? seed = null, long iter = -1, int time = -1, int threads = -1, System.Func<System.ValueTuple<T1, T2>, string>? print = null, CsCheck.ISampleLogger? logger = null) { }
+        public static void Sample<T1, T2, T3>(this CsCheck.Gen<System.ValueTuple<T1, T2, T3>> gen, System.Action<T1, T2, T3> assert, System.Action<string>? writeLine = null, string? seed = null, long iter = -1, int time = -1, int threads = -1, System.Func<System.ValueTuple<T1, T2, T3>, string>? print = null, CsCheck.ISampleLogger? logger = null) { }
+        public static void Sample<T1, T2, T3>(this CsCheck.Gen<System.ValueTuple<T1, T2, T3>> gen, System.Func<T1, T2, T3, bool> predicate, System.Action<string>? writeLine = null, string? seed = null, long iter = -1, int time = -1, int threads = -1, System.Func<System.ValueTuple<T1, T2, T3>, string>? print = null, CsCheck.ISampleLogger? logger = null) { }
+        public static void Sample<T1, T2, T3>(this CsCheck.Gen<System.ValueTuple<T1, T2, T3>> gen, System.Func<T1, T2, T3, string> classify, System.Action<string> writeLine, string? seed = null, long iter = -1, int time = -1, int threads = -1, System.Func<System.ValueTuple<T1, T2, T3>, string>? print = null, CsCheck.ISampleLogger? logger = null) { }
+        public static void Sample<T1, T2, T3, T4>(this CsCheck.Gen<System.ValueTuple<T1, T2, T3, T4>> gen, System.Action<T1, T2, T3, T4> assert, System.Action<string>? writeLine = null, string? seed = null, long iter = -1, int time = -1, int threads = -1, System.Func<System.ValueTuple<T1, T2, T3, T4>, string>? print = null, CsCheck.ISampleLogger? logger = null) { }
+        public static void Sample<T1, T2, T3, T4>(this CsCheck.Gen<System.ValueTuple<T1, T2, T3, T4>> gen, System.Func<T1, T2, T3, T4, bool> predicate, System.Action<string>? writeLine = null, string? seed = null, long iter = -1, int time = -1, int threads = -1, System.Func<System.ValueTuple<T1, T2, T3, T4>, string>? print = null, CsCheck.ISampleLogger? logger = null) { }
+        public static void Sample<T1, T2, T3, T4>(this CsCheck.Gen<System.ValueTuple<T1, T2, T3, T4>> gen, System.Func<T1, T2, T3, T4, string> classify, System.Action<string> writeLine, string? seed = null, long iter = -1, int time = -1, int threads = -1, System.Func<System.ValueTuple<T1, T2, T3, T4>, string>? print = null, CsCheck.ISampleLogger? logger = null) { }
+        public static void Sample<T1, T2, T3, T4, T5>(this CsCheck.Gen<System.ValueTuple<T1, T2, T3, T4, T5>> gen, System.Action<T1, T2, T3, T4, T5> assert, System.Action<string>? writeLine = null, string? seed = null, long iter = -1, int time = -1, int threads = -1, System.Func<System.ValueTuple<T1, T2, T3, T4, T5>, string>? print = null, CsCheck.ISampleLogger? logger = null) { }
+        public static void Sample<T1, T2, T3, T4, T5>(this CsCheck.Gen<System.ValueTuple<T1, T2, T3, T4, T5>> gen, System.Func<T1, T2, T3, T4, T5, bool> predicate, System.Action<string>? writeLine = null, string? seed = null, long iter = -1, int time = -1, int threads = -1, System.Func<System.ValueTuple<T1, T2, T3, T4, T5>, string>? print = null, CsCheck.ISampleLogger? logger = null) { }
+        public static void Sample<T1, T2, T3, T4, T5>(this CsCheck.Gen<System.ValueTuple<T1, T2, T3, T4, T5>> gen, System.Func<T1, T2, T3, T4, T5, string> classify, System.Action<string> writeLine, string? seed = null, long iter = -1, int time = -1, int threads = -1, System.Func<System.ValueTuple<T1, T2, T3, T4, T5>, string>? print = null, CsCheck.ISampleLogger? logger = null) { }
+        public static void Sample<T1, T2, T3, T4, T5, T6>(this CsCheck.Gen<System.ValueTuple<T1, T2, T3, T4, T5, T6>> gen, System.Action<T1, T2, T3, T4, T5, T6> assert, System.Action<string>? writeLine = null, string? seed = null, long iter = -1, int time = -1, int threads = -1, System.Func<System.ValueTuple<T1, T2, T3, T4, T5, T6>, string>? print = null, CsCheck.ISampleLogger? logger = null) { }
+        public static void Sample<T1, T2, T3, T4, T5, T6>(this CsCheck.Gen<System.ValueTuple<T1, T2, T3, T4, T5, T6>> gen, System.Func<T1, T2, T3, T4, T5, T6, bool> predicate, System.Action<string>? writeLine = null, string? seed = null, long iter = -1, int time = -1, int threads = -1, System.Func<System.ValueTuple<T1, T2, T3, T4, T5, T6>, string>? print = null, CsCheck.ISampleLogger? logger = null) { }
+        public static void Sample<T1, T2, T3, T4, T5, T6>(this CsCheck.Gen<System.ValueTuple<T1, T2, T3, T4, T5, T6>> gen, System.Func<T1, T2, T3, T4, T5, T6, string> classify, System.Action<string> writeLine, string? seed = null, long iter = -1, int time = -1, int threads = -1, System.Func<System.ValueTuple<T1, T2, T3, T4, T5, T6>, string>? print = null, CsCheck.ISampleLogger? logger = null) { }
+        public static void Sample<T1, T2, T3, T4, T5, T6, T7>(this CsCheck.Gen<System.ValueTuple<T1, T2, T3, T4, T5, T6, T7>> gen, System.Action<T1, T2, T3, T4, T5, T6, T7> assert, System.Action<string>? writeLine = null, string? seed = null, long iter = -1, int time = -1, int threads = -1, System.Func<System.ValueTuple<T1, T2, T3, T4, T5, T6, T7>, string>? print = null, CsCheck.ISampleLogger? logger = null) { }
+        public static void Sample<T1, T2, T3, T4, T5, T6, T7>(this CsCheck.Gen<System.ValueTuple<T1, T2, T3, T4, T5, T6, T7>> gen, System.Func<T1, T2, T3, T4, T5, T6, T7, bool> predicate, System.Action<string>? writeLine = null, string? seed = null, long iter = -1, int time = -1, int threads = -1, System.Func<System.ValueTuple<T1, T2, T3, T4, T5, T6, T7>, string>? print = null, CsCheck.ISampleLogger? logger = null) { }
+        public static void Sample<T1, T2, T3, T4, T5, T6, T7>(this CsCheck.Gen<System.ValueTuple<T1, T2, T3, T4, T5, T6, T7>> gen, System.Func<T1, T2, T3, T4, T5, T6, T7, string> classify, System.Action<string> writeLine, string? seed = null, long iter = -1, int time = -1, int threads = -1, System.Func<System.ValueTuple<T1, T2, T3, T4, T5, T6, T7>, string>? print = null, CsCheck.ISampleLogger? logger = null) { }
+        public static void Sample<T1, T2, T3, T4, T5, T6, T7, T8>(this CsCheck.Gen<System.ValueTuple<T1, T2, T3, T4, T5, T6, T7, System.ValueTuple<T8>>> gen, System.Action<T1, T2, T3, T4, T5, T6, T7, T8> assert, System.Action<string>? writeLine = null, string? seed = null, long iter = -1, int time = -1, int threads = -1, System.Func<System.ValueTuple<T1, T2, T3, T4, T5, T6, T7, System.ValueTuple<T8>>, string>? print = null, CsCheck.ISampleLogger? logger = null) { }
+        public static void Sample<T1, T2, T3, T4, T5, T6, T7, T8>(this CsCheck.Gen<System.ValueTuple<T1, T2, T3, T4, T5, T6, T7, System.ValueTuple<T8>>> gen, System.Func<T1, T2, T3, T4, T5, T6, T7, T8, bool> predicate, System.Action<string>? writeLine = null, string? seed = null, long iter = -1, int time = -1, int threads = -1, System.Func<System.ValueTuple<T1, T2, T3, T4, T5, T6, T7, System.ValueTuple<T8>>, string>? print = null, CsCheck.ISampleLogger? logger = null) { }
+        public static void Sample<T1, T2, T3, T4, T5, T6, T7, T8>(this CsCheck.Gen<System.ValueTuple<T1, T2, T3, T4, T5, T6, T7, System.ValueTuple<T8>>> gen, System.Func<T1, T2, T3, T4, T5, T6, T7, T8, string> classify, System.Action<string> writeLine, string? seed = null, long iter = -1, int time = -1, int threads = -1, System.Func<System.ValueTuple<T1, T2, T3, T4, T5, T6, T7, System.ValueTuple<T8>>, string>? print = null, CsCheck.ISampleLogger? logger = null) { }
+        public static System.Threading.Tasks.Task SampleAsync<T>(this CsCheck.Gen<T> gen, System.Func<T, System.Threading.Tasks.Task> assert, System.Action<string>? writeLine = null, string? seed = null, long iter = -1, int time = -1, int threads = -1, System.Func<T, string>? print = null, CsCheck.ISampleLogger? logger = null) { }
+        public static System.Threading.Tasks.Task SampleAsync<T>(this CsCheck.Gen<T> gen, System.Func<T, System.Threading.Tasks.Task<bool>> predicate, System.Action<string>? writeLine = null, string? seed = null, long iter = -1, int time = -1, int threads = -1, System.Func<T, string>? print = null, CsCheck.ISampleLogger? logger = null) { }
+        public static System.Threading.Tasks.Task SampleAsync<T>(this CsCheck.Gen<T> gen, System.Func<T, System.Threading.Tasks.Task<string>> classify, System.Action<string> writeLine, string? seed = null, long iter = -1, int time = -1, int threads = -1, System.Func<T, string>? print = null, CsCheck.ISampleLogger? logger = null) { }
+        public static System.Threading.Tasks.Task SampleAsync<T1, T2>(this CsCheck.Gen<System.ValueTuple<T1, T2>> gen, System.Func<T1, T2, System.Threading.Tasks.Task> assert, System.Action<string>? writeLine = null, string? seed = null, long iter = -1, int time = -1, int threads = -1, System.Func<System.ValueTuple<T1, T2>, string>? print = null, CsCheck.ISampleLogger? logger = null) { }
+        public static System.Threading.Tasks.Task SampleAsync<T1, T2>(this CsCheck.Gen<System.ValueTuple<T1, T2>> gen, System.Func<T1, T2, System.Threading.Tasks.Task<bool>> predicate, System.Action<string>? writeLine = null, string? seed = null, long iter = -1, int time = -1, int threads = -1, System.Func<System.ValueTuple<T1, T2>, string>? print = null, CsCheck.ISampleLogger? logger = null) { }
+        public static System.Threading.Tasks.Task SampleAsync<T1, T2>(this CsCheck.Gen<System.ValueTuple<T1, T2>> gen, System.Func<T1, T2, System.Threading.Tasks.Task<string>> classify, System.Action<string> writeLine, string? seed = null, long iter = -1, int time = -1, int threads = -1, System.Func<System.ValueTuple<T1, T2>, string>? print = null, CsCheck.ISampleLogger? logger = null) { }
+        public static System.Threading.Tasks.Task SampleAsync<T1, T2, T3>(this CsCheck.Gen<System.ValueTuple<T1, T2, T3>> gen, System.Func<T1, T2, T3, System.Threading.Tasks.Task> assert, System.Action<string>? writeLine = null, string? seed = null, long iter = -1, int time = -1, int threads = -1, System.Func<System.ValueTuple<T1, T2, T3>, string>? print = null, CsCheck.ISampleLogger? logger = null) { }
+        public static System.Threading.Tasks.Task SampleAsync<T1, T2, T3>(this CsCheck.Gen<System.ValueTuple<T1, T2, T3>> gen, System.Func<T1, T2, T3, System.Threading.Tasks.Task<bool>> predicate, System.Action<string>? writeLine = null, string? seed = null, long iter = -1, int time = -1, int threads = -1, System.Func<System.ValueTuple<T1, T2, T3>, string>? print = null, CsCheck.ISampleLogger? logger = null) { }
+        public static System.Threading.Tasks.Task SampleAsync<T1, T2, T3>(this CsCheck.Gen<System.ValueTuple<T1, T2, T3>> gen, System.Func<T1, T2, T3, System.Threading.Tasks.Task<string>> classify, System.Action<string> writeLine, string? seed = null, long iter = -1, int time = -1, int threads = -1, System.Func<System.ValueTuple<T1, T2, T3>, string>? print = null, CsCheck.ISampleLogger? logger = null) { }
+        public static System.Threading.Tasks.Task SampleAsync<T1, T2, T3, T4>(this CsCheck.Gen<System.ValueTuple<T1, T2, T3, T4>> gen, System.Func<T1, T2, T3, T4, System.Threading.Tasks.Task> assert, System.Action<string>? writeLine = null, string? seed = null, long iter = -1, int time = -1, int threads = -1, System.Func<System.ValueTuple<T1, T2, T3, T4>, string>? print = null, CsCheck.ISampleLogger? logger = null) { }
+        public static System.Threading.Tasks.Task SampleAsync<T1, T2, T3, T4>(this CsCheck.Gen<System.ValueTuple<T1, T2, T3, T4>> gen, System.Func<T1, T2, T3, T4, System.Threading.Tasks.Task<bool>> predicate, System.Action<string>? writeLine = null, string? seed = null, long iter = -1, int time = -1, int threads = -1, System.Func<System.ValueTuple<T1, T2, T3, T4>, string>? print = null, CsCheck.ISampleLogger? logger = null) { }
+        public static System.Threading.Tasks.Task SampleAsync<T1, T2, T3, T4>(this CsCheck.Gen<System.ValueTuple<T1, T2, T3, T4>> gen, System.Func<T1, T2, T3, T4, System.Threading.Tasks.Task<string>> classify, System.Action<string> writeLine, string? seed = null, long iter = -1, int time = -1, int threads = -1, System.Func<System.ValueTuple<T1, T2, T3, T4>, string>? print = null, CsCheck.ISampleLogger? logger = null) { }
+        public static System.Threading.Tasks.Task SampleAsync<T1, T2, T3, T4, T5>(this CsCheck.Gen<System.ValueTuple<T1, T2, T3, T4, T5>> gen, System.Func<T1, T2, T3, T4, T5, System.Threading.Tasks.Task> assert, System.Action<string>? writeLine = null, string? seed = null, long iter = -1, int time = -1, int threads = -1, System.Func<System.ValueTuple<T1, T2, T3, T4, T5>, string>? print = null, CsCheck.ISampleLogger? logger = null) { }
+        public static System.Threading.Tasks.Task SampleAsync<T1, T2, T3, T4, T5>(this CsCheck.Gen<System.ValueTuple<T1, T2, T3, T4, T5>> gen, System.Func<T1, T2, T3, T4, T5, System.Threading.Tasks.Task<bool>> predicate, System.Action<string>? writeLine = null, string? seed = null, long iter = -1, int time = -1, int threads = -1, System.Func<System.ValueTuple<T1, T2, T3, T4, T5>, string>? print = null, CsCheck.ISampleLogger? logger = null) { }
+        public static System.Threading.Tasks.Task SampleAsync<T1, T2, T3, T4, T5>(this CsCheck.Gen<System.ValueTuple<T1, T2, T3, T4, T5>> gen, System.Func<T1, T2, T3, T4, T5, System.Threading.Tasks.Task<string>> classify, System.Action<string> writeLine, string? seed = null, long iter = -1, int time = -1, int threads = -1, System.Func<System.ValueTuple<T1, T2, T3, T4, T5>, string>? print = null, CsCheck.ISampleLogger? logger = null) { }
+        public static System.Threading.Tasks.Task SampleAsync<T1, T2, T3, T4, T5, T6>(this CsCheck.Gen<System.ValueTuple<T1, T2, T3, T4, T5, T6>> gen, System.Func<T1, T2, T3, T4, T5, T6, System.Threading.Tasks.Task> assert, System.Action<string>? writeLine = null, string? seed = null, long iter = -1, int time = -1, int threads = -1, System.Func<System.ValueTuple<T1, T2, T3, T4, T5, T6>, string>? print = null, CsCheck.ISampleLogger? logger = null) { }
+        public static System.Threading.Tasks.Task SampleAsync<T1, T2, T3, T4, T5, T6>(this CsCheck.Gen<System.ValueTuple<T1, T2, T3, T4, T5, T6>> gen, System.Func<T1, T2, T3, T4, T5, T6, System.Threading.Tasks.Task<bool>> predicate, System.Action<string>? writeLine = null, string? seed = null, long iter = -1, int time = -1, int threads = -1, System.Func<System.ValueTuple<T1, T2, T3, T4, T5, T6>, string>? print = null, CsCheck.ISampleLogger? logger = null) { }
+        public static System.Threading.Tasks.Task SampleAsync<T1, T2, T3, T4, T5, T6>(this CsCheck.Gen<System.ValueTuple<T1, T2, T3, T4, T5, T6>> gen, System.Func<T1, T2, T3, T4, T5, T6, System.Threading.Tasks.Task<string>> classify, System.Action<string> writeLine, string? seed = null, long iter = -1, int time = -1, int threads = -1, System.Func<System.ValueTuple<T1, T2, T3, T4, T5, T6>, string>? print = null, CsCheck.ISampleLogger? logger = null) { }
+        public static System.Threading.Tasks.Task SampleAsync<T1, T2, T3, T4, T5, T6, T7>(this CsCheck.Gen<System.ValueTuple<T1, T2, T3, T4, T5, T6, T7>> gen, System.Func<T1, T2, T3, T4, T5, T6, T7, System.Threading.Tasks.Task> assert, System.Action<string>? writeLine = null, string? seed = null, long iter = -1, int time = -1, int threads = -1, System.Func<System.ValueTuple<T1, T2, T3, T4, T5, T6, T7>, string>? print = null, CsCheck.ISampleLogger? logger = null) { }
+        public static System.Threading.Tasks.Task SampleAsync<T1, T2, T3, T4, T5, T6, T7>(this CsCheck.Gen<System.ValueTuple<T1, T2, T3, T4, T5, T6, T7>> gen, System.Func<T1, T2, T3, T4, T5, T6, T7, System.Threading.Tasks.Task<bool>> predicate, System.Action<string>? writeLine = null, string? seed = null, long iter = -1, int time = -1, int threads = -1, System.Func<System.ValueTuple<T1, T2, T3, T4, T5, T6, T7>, string>? print = null, CsCheck.ISampleLogger? logger = null) { }
+        public static System.Threading.Tasks.Task SampleAsync<T1, T2, T3, T4, T5, T6, T7>(this CsCheck.Gen<System.ValueTuple<T1, T2, T3, T4, T5, T6, T7>> gen, System.Func<T1, T2, T3, T4, T5, T6, T7, System.Threading.Tasks.Task<string>> classify, System.Action<string> writeLine, string? seed = null, long iter = -1, int time = -1, int threads = -1, System.Func<System.ValueTuple<T1, T2, T3, T4, T5, T6, T7>, string>? print = null, CsCheck.ISampleLogger? logger = null) { }
+        public static System.Threading.Tasks.Task SampleAsync<T1, T2, T3, T4, T5, T6, T7, T8>(this CsCheck.Gen<System.ValueTuple<T1, T2, T3, T4, T5, T6, T7, System.ValueTuple<T8>>> gen, System.Func<T1, T2, T3, T4, T5, T6, T7, T8, System.Threading.Tasks.Task> assert, System.Action<string>? writeLine = null, string? seed = null, long iter = -1, int time = -1, int threads = -1, System.Func<System.ValueTuple<T1, T2, T3, T4, T5, T6, T7, System.ValueTuple<T8>>, string>? print = null, CsCheck.ISampleLogger? logger = null) { }
+        public static System.Threading.Tasks.Task SampleAsync<T1, T2, T3, T4, T5, T6, T7, T8>(this CsCheck.Gen<System.ValueTuple<T1, T2, T3, T4, T5, T6, T7, System.ValueTuple<T8>>> gen, System.Func<T1, T2, T3, T4, T5, T6, T7, T8, System.Threading.Tasks.Task<bool>> predicate, System.Action<string>? writeLine = null, string? seed = null, long iter = -1, int time = -1, int threads = -1, System.Func<System.ValueTuple<T1, T2, T3, T4, T5, T6, T7, System.ValueTuple<T8>>, string>? print = null, CsCheck.ISampleLogger? logger = null) { }
+        public static System.Threading.Tasks.Task SampleAsync<T1, T2, T3, T4, T5, T6, T7, T8>(this CsCheck.Gen<System.ValueTuple<T1, T2, T3, T4, T5, T6, T7, System.ValueTuple<T8>>> gen, System.Func<T1, T2, T3, T4, T5, T6, T7, T8, System.Threading.Tasks.Task<string>> classify, System.Action<string> writeLine, string? seed = null, long iter = -1, int time = -1, int threads = -1, System.Func<System.ValueTuple<T1, T2, T3, T4, T5, T6, T7, System.ValueTuple<T8>>, string>? print = null, CsCheck.ISampleLogger? logger = null) { }
+        public static CsCheck.SpecFaultsReport SampleFaults<S>(this CsCheck.Spec<S> spec, System.Action<string>? writeLine = null, int minSteps = 1, int maxSteps = 24, string? seed = null, long iter = -1, int time = -1, int threads = -1, bool throwOnUncaught = true) { }
+        public static void SampleMetamorphic<T>(this CsCheck.Gen<T> initial, CsCheck.GenMetamorphic<T> operations, System.Func<T, T, bool>? equal = null, string? seed = null, long iter = -1, int time = -1, int threads = -1, System.Func<T, string>? print = null, System.Action<string>? writeLine = null, CsCheck.ISampleLogger? logger = null) { }
+        public static void SampleModelBased<Actual, Model>(this CsCheck.Gen<System.ValueTuple<Actual, Model>> initial, CsCheck.GenOperation<Actual, Model> operation, System.Func<Actual, Model, bool>? equal = null, string? seed = null, long iter = -1, int time = -1, int threads = -1, System.Func<Actual, string>? printActual = null, System.Func<Model, string>? printModel = null, System.Func<Model, string>? classify = null, System.Action<string>? writeLine = null, CsCheck.ISampleLogger? logger = null) { }
+        public static void SampleModelBased<Actual, Model>(this CsCheck.Gen<System.ValueTuple<Actual, Model>> initial, CsCheck.GenOperation<Actual, Model>[] operations, System.Func<Actual, Model, bool>? equal = null, string? seed = null, long iter = -1, int time = -1, int threads = -1, System.Func<Actual, string>? printActual = null, System.Func<Model, string>? printModel = null, System.Func<Model, string>? classify = null, System.Action<string>? writeLine = null, CsCheck.ISampleLogger? logger = null) { }
+        public static void SampleModelBased<Actual, Model>(this CsCheck.Gen<System.ValueTuple<Actual, Model>> initial, CsCheck.GenOperation<Actual, Model> operation1, CsCheck.GenOperation<Actual, Model> operation2, System.Func<Actual, Model, bool>? equal = null, string? seed = null, long iter = -1, int time = -1, int threads = -1, System.Func<Actual, string>? printActual = null, System.Func<Model, string>? printModel = null, System.Func<Model, string>? classify = null, System.Action<string>? writeLine = null, CsCheck.ISampleLogger? logger = null) { }
+        public static void SampleModelBased<Actual, Model>(this CsCheck.Gen<System.ValueTuple<Actual, Model>> initial, CsCheck.GenOperation<Actual, Model> operation1, CsCheck.GenOperation<Actual, Model> operation2, CsCheck.GenOperation<Actual, Model> operation3, System.Func<Actual, Model, bool>? equal = null, string? seed = null, long iter = -1, int time = -1, int threads = -1, System.Func<Actual, string>? printActual = null, System.Func<Model, string>? printModel = null, System.Func<Model, string>? classify = null, System.Action<string>? writeLine = null, CsCheck.ISampleLogger? logger = null) { }
+        public static void SampleModelBased<Actual, Model>(this CsCheck.Gen<System.ValueTuple<Actual, Model>> initial, CsCheck.GenOperation<Actual, Model> operation1, CsCheck.GenOperation<Actual, Model> operation2, CsCheck.GenOperation<Actual, Model> operation3, CsCheck.GenOperation<Actual, Model> operation4, System.Func<Actual, Model, bool>? equal = null, string? seed = null, long iter = -1, int time = -1, int threads = -1, System.Func<Actual, string>? printActual = null, System.Func<Model, string>? printModel = null, System.Func<Model, string>? classify = null, System.Action<string>? writeLine = null, CsCheck.ISampleLogger? logger = null) { }
+        public static void SampleModelBased<Actual, Model>(
+                    this CsCheck.Gen<System.ValueTuple<Actual, Model>> initial,
+                    CsCheck.GenOperation<Actual, Model> operation1,
+                    CsCheck.GenOperation<Actual, Model> operation2,
+                    CsCheck.GenOperation<Actual, Model> operation3,
+                    CsCheck.GenOperation<Actual, Model> operation4,
+                    CsCheck.GenOperation<Actual, Model> operation5,
+                    System.Func<Actual, Model, bool>? equal = null,
+                    string? seed = null,
+                    long iter = -1,
+                    int time = -1,
+                    int threads = -1,
+                    System.Func<Actual, string>? printActual = null,
+                    System.Func<Model, string>? printModel = null,
+                    System.Func<Model, string>? classify = null,
+                    System.Action<string>? writeLine = null,
+                    CsCheck.ISampleLogger? logger = null) { }
+        public static void SampleModelBased<Actual, Model>(
+                    this CsCheck.Gen<System.ValueTuple<Actual, Model>> initial,
+                    CsCheck.GenOperation<Actual, Model> operation1,
+                    CsCheck.GenOperation<Actual, Model> operation2,
+                    CsCheck.GenOperation<Actual, Model> operation3,
+                    CsCheck.GenOperation<Actual, Model> operation4,
+                    CsCheck.GenOperation<Actual, Model> operation5,
+                    CsCheck.GenOperation<Actual, Model> operation6,
+                    System.Func<Actual, Model, bool>? equal = null,
+                    string? seed = null,
+                    long iter = -1,
+                    int time = -1,
+                    int threads = -1,
+                    System.Func<Actual, string>? printActual = null,
+                    System.Func<Model, string>? printModel = null,
+                    System.Func<Model, string>? classify = null,
+                    System.Action<string>? writeLine = null,
+                    CsCheck.ISampleLogger? logger = null) { }
+        public static System.Threading.Tasks.Task SampleModelBasedAsync<Actual, Model>(this CsCheck.Gen<System.Threading.Tasks.Task<System.ValueTuple<Actual, Model>>> initial, CsCheck.GenOperationAsync<Actual, Model> operation, System.Func<Actual, Model, bool>? equal = null, string? seed = null, long iter = -1, int time = -1, int threads = -1, System.Func<Actual, string>? printActual = null, System.Func<Model, string>? printModel = null, System.Func<Model, string>? classify = null, System.Action<string>? writeLine = null, CsCheck.ISampleLogger? logger = null) { }
+        public static System.Threading.Tasks.Task SampleModelBasedAsync<Actual, Model>(this CsCheck.Gen<System.Threading.Tasks.Task<System.ValueTuple<Actual, Model>>> initial, CsCheck.GenOperationAsync<Actual, Model>[] operations, System.Func<Actual, Model, bool>? equal = null, string? seed = null, long iter = -1, int time = -1, int threads = -1, System.Func<Actual, string>? printActual = null, System.Func<Model, string>? printModel = null, System.Func<Model, string>? classify = null, System.Action<string>? writeLine = null, CsCheck.ISampleLogger? logger = null) { }
+        public static System.Threading.Tasks.Task SampleModelBasedAsync<Actual, Model>(this CsCheck.Gen<System.Threading.Tasks.Task<System.ValueTuple<Actual, Model>>> initial, CsCheck.GenOperationAsync<Actual, Model> operation1, CsCheck.GenOperationAsync<Actual, Model> operation2, System.Func<Actual, Model, bool>? equal = null, string? seed = null, long iter = -1, int time = -1, int threads = -1, System.Func<Actual, string>? printActual = null, System.Func<Model, string>? printModel = null, System.Func<Model, string>? classify = null, System.Action<string>? writeLine = null, CsCheck.ISampleLogger? logger = null) { }
+        public static System.Threading.Tasks.Task SampleModelBasedAsync<Actual, Model>(this CsCheck.Gen<System.Threading.Tasks.Task<System.ValueTuple<Actual, Model>>> initial, CsCheck.GenOperationAsync<Actual, Model> operation1, CsCheck.GenOperationAsync<Actual, Model> operation2, CsCheck.GenOperationAsync<Actual, Model> operation3, System.Func<Actual, Model, bool>? equal = null, string? seed = null, long iter = -1, int time = -1, int threads = -1, System.Func<Actual, string>? printActual = null, System.Func<Model, string>? printModel = null, System.Func<Model, string>? classify = null, System.Action<string>? writeLine = null, CsCheck.ISampleLogger? logger = null) { }
+        public static System.Threading.Tasks.Task SampleModelBasedAsync<Actual, Model>(this CsCheck.Gen<System.Threading.Tasks.Task<System.ValueTuple<Actual, Model>>> initial, CsCheck.GenOperationAsync<Actual, Model> operation1, CsCheck.GenOperationAsync<Actual, Model> operation2, CsCheck.GenOperationAsync<Actual, Model> operation3, CsCheck.GenOperationAsync<Actual, Model> operation4, System.Func<Actual, Model, bool>? equal = null, string? seed = null, long iter = -1, int time = -1, int threads = -1, System.Func<Actual, string>? printActual = null, System.Func<Model, string>? printModel = null, System.Func<Model, string>? classify = null, System.Action<string>? writeLine = null, CsCheck.ISampleLogger? logger = null) { }
+        public static System.Threading.Tasks.Task SampleModelBasedAsync<Actual, Model>(
+                    this CsCheck.Gen<System.Threading.Tasks.Task<System.ValueTuple<Actual, Model>>> initial,
+                    CsCheck.GenOperationAsync<Actual, Model> operation1,
+                    CsCheck.GenOperationAsync<Actual, Model> operation2,
+                    CsCheck.GenOperationAsync<Actual, Model> operation3,
+                    CsCheck.GenOperationAsync<Actual, Model> operation4,
+                    CsCheck.GenOperationAsync<Actual, Model> operation5,
+                    System.Func<Actual, Model, bool>? equal = null,
+                    string? seed = null,
+                    long iter = -1,
+                    int time = -1,
+                    int threads = -1,
+                    System.Func<Actual, string>? printActual = null,
+                    System.Func<Model, string>? printModel = null,
+                    System.Func<Model, string>? classify = null,
+                    System.Action<string>? writeLine = null,
+                    CsCheck.ISampleLogger? logger = null) { }
+        public static System.Threading.Tasks.Task SampleModelBasedAsync<Actual, Model>(
+                    this CsCheck.Gen<System.Threading.Tasks.Task<System.ValueTuple<Actual, Model>>> initial,
+                    CsCheck.GenOperationAsync<Actual, Model> operation1,
+                    CsCheck.GenOperationAsync<Actual, Model> operation2,
+                    CsCheck.GenOperationAsync<Actual, Model> operation3,
+                    CsCheck.GenOperationAsync<Actual, Model> operation4,
+                    CsCheck.GenOperationAsync<Actual, Model> operation5,
+                    CsCheck.GenOperationAsync<Actual, Model> operation6,
+                    System.Func<Actual, Model, bool>? equal = null,
+                    string? seed = null,
+                    long iter = -1,
+                    int time = -1,
+                    int threads = -1,
+                    System.Func<Actual, string>? printActual = null,
+                    System.Func<Model, string>? printModel = null,
+                    System.Func<Model, string>? classify = null,
+                    System.Action<string>? writeLine = null,
+                    CsCheck.ISampleLogger? logger = null) { }
+        public static void SampleParallel<T>(this CsCheck.Gen<T> initial, CsCheck.GenOperation<T> operation, System.Func<T, T, bool>? equal = null, string? seed = null, int maxSequentialOperations = 10, int maxParallelOperations = 5, long iter = -1, int time = -1, int threads = -1, System.Func<T, string>? print = null, int replay = -1, System.Action<string>? writeLine = null) { }
+        public static void SampleParallel<T>(this CsCheck.Gen<T> initial, CsCheck.GenOperation<T>[] operations, System.Func<T, T, bool>? equal = null, string? seed = null, int maxSequentialOperations = 10, int maxParallelOperations = 5, long iter = -1, int time = -1, int threads = -1, System.Func<T, string>? print = null, int replay = -1, System.Action<string>? writeLine = null) { }
+        public static void SampleParallel<T>(this CsCheck.Gen<T> initial, CsCheck.GenOperation<T> operation1, CsCheck.GenOperation<T> operation2, System.Func<T, T, bool>? equal = null, string? seed = null, int maxSequentialOperations = 10, int maxParallelOperations = 5, long iter = -1, int time = -1, int threads = -1, System.Func<T, string>? print = null, int replay = -1, System.Action<string>? writeLine = null) { }
+        public static void SampleParallel<T>(this CsCheck.Gen<T> initial, CsCheck.GenOperation<T> operation1, CsCheck.GenOperation<T> operation2, CsCheck.GenOperation<T> operation3, System.Func<T, T, bool>? equal = null, string? seed = null, int maxSequentialOperations = 10, int maxParallelOperations = 5, long iter = -1, int time = -1, int threads = -1, System.Func<T, string>? print = null, int replay = -1, System.Action<string>? writeLine = null) { }
+        public static void SampleParallel<T>(this CsCheck.Gen<T> initial, CsCheck.GenOperation<T> operation1, CsCheck.GenOperation<T> operation2, CsCheck.GenOperation<T> operation3, CsCheck.GenOperation<T> operation4, System.Func<T, T, bool>? equal = null, string? seed = null, int maxSequentialOperations = 10, int maxParallelOperations = 5, long iter = -1, int time = -1, int threads = -1, System.Func<T, string>? print = null, int replay = -1, System.Action<string>? writeLine = null) { }
+        public static void SampleParallel<T>(
+                    this CsCheck.Gen<T> initial,
+                    CsCheck.GenOperation<T> operation1,
+                    CsCheck.GenOperation<T> operation2,
+                    CsCheck.GenOperation<T> operation3,
+                    CsCheck.GenOperation<T> operation4,
+                    CsCheck.GenOperation<T> operation5,
+                    System.Func<T, T, bool>? equal = null,
+                    string? seed = null,
+                    int maxSequentialOperations = 10,
+                    int maxParallelOperations = 5,
+                    long iter = -1,
+                    int time = -1,
+                    int threads = -1,
+                    System.Func<T, string>? print = null,
+                    int replay = -1,
+                    System.Action<string>? writeLine = null) { }
+        public static void SampleParallel<T>(
+                    this CsCheck.Gen<T> initial,
+                    CsCheck.GenOperation<T> operation1,
+                    CsCheck.GenOperation<T> operation2,
+                    CsCheck.GenOperation<T> operation3,
+                    CsCheck.GenOperation<T> operation4,
+                    CsCheck.GenOperation<T> operation5,
+                    CsCheck.GenOperation<T> operation6,
+                    System.Func<T, T, bool>? equal = null,
+                    string? seed = null,
+                    int maxSequentialOperations = 10,
+                    int maxParallelOperations = 5,
+                    long iter = -1,
+                    int time = -1,
+                    int threads = -1,
+                    System.Func<T, string>? print = null,
+                    int replay = -1,
+                    System.Action<string>? writeLine = null) { }
+        public static void SampleParallel<Actual, Model>(this CsCheck.Gen<System.ValueTuple<Actual, Model>> initial, CsCheck.GenOperation<Actual, Model> operation, System.Func<Actual, Model, bool>? equal = null, string? seed = null, int maxSequentialOperations = 10, int maxParallelOperations = 5, long iter = -1, int time = -1, int threads = -1, System.Func<Actual, string>? printActual = null, System.Func<Model, string>? printModel = null, int replay = -1, System.Action<string>? writeLine = null) { }
+        public static void SampleParallel<Actual, Model>(this CsCheck.Gen<System.ValueTuple<Actual, Model>> initial, CsCheck.GenOperation<Actual, Model>[] operations, System.Func<Actual, Model, bool>? equal = null, string? seed = null, int maxSequentialOperations = 10, int maxParallelOperations = 5, long iter = -1, int time = -1, int threads = -1, System.Func<Actual, string>? printActual = null, System.Func<Model, string>? printModel = null, int replay = -1, System.Action<string>? writeLine = null) { }
+        public static void SampleParallel<Actual, Model>(this CsCheck.Gen<System.ValueTuple<Actual, Model>> initial, CsCheck.GenOperation<Actual, Model> operation1, CsCheck.GenOperation<Actual, Model> operation2, System.Func<Actual, Model, bool>? equal = null, string? seed = null, int maxSequentialOperations = 10, int maxParallelOperations = 5, long iter = -1, int time = -1, int threads = -1, System.Func<Actual, string>? printActual = null, System.Func<Model, string>? printModel = null, int replay = -1, System.Action<string>? writeLine = null) { }
+        public static void SampleParallel<Actual, Model>(this CsCheck.Gen<System.ValueTuple<Actual, Model>> initial, CsCheck.GenOperation<Actual, Model> operation1, CsCheck.GenOperation<Actual, Model> operation2, CsCheck.GenOperation<Actual, Model> operation3, System.Func<Actual, Model, bool>? equal = null, string? seed = null, int maxSequentialOperations = 10, int maxParallelOperations = 5, long iter = -1, int time = -1, int threads = -1, System.Func<Actual, string>? printActual = null, System.Func<Model, string>? printModel = null, int replay = -1, System.Action<string>? writeLine = null) { }
+        public static void SampleParallel<Actual, Model>(
+                    this CsCheck.Gen<System.ValueTuple<Actual, Model>> initial,
+                    CsCheck.GenOperation<Actual, Model> operation1,
+                    CsCheck.GenOperation<Actual, Model> operation2,
+                    CsCheck.GenOperation<Actual, Model> operation3,
+                    CsCheck.GenOperation<Actual, Model> operation4,
+                    System.Func<Actual, Model, bool>? equal = null,
+                    string? seed = null,
+                    int maxSequentialOperations = 10,
+                    int maxParallelOperations = 5,
+                    long iter = -1,
+                    int time = -1,
+                    int threads = -1,
+                    System.Func<Actual, string>? printActual = null,
+                    System.Func<Model, string>? printModel = null,
+                    int replay = -1,
+                    System.Action<string>? writeLine = null) { }
+        public static void SampleParallel<Actual, Model>(
+                    this CsCheck.Gen<System.ValueTuple<Actual, Model>> initial,
+                    CsCheck.GenOperation<Actual, Model> operation1,
+                    CsCheck.GenOperation<Actual, Model> operation2,
+                    CsCheck.GenOperation<Actual, Model> operation3,
+                    CsCheck.GenOperation<Actual, Model> operation4,
+                    CsCheck.GenOperation<Actual, Model> operation5,
+                    System.Func<Actual, Model, bool>? equal = null,
+                    string? seed = null,
+                    int maxSequentialOperations = 10,
+                    int maxParallelOperations = 5,
+                    long iter = -1,
+                    int time = -1,
+                    int threads = -1,
+                    System.Func<Actual, string>? printActual = null,
+                    System.Func<Model, string>? printModel = null,
+                    int replay = -1,
+                    System.Action<string>? writeLine = null) { }
+        public static void SampleParallel<Actual, Model>(
+                    this CsCheck.Gen<System.ValueTuple<Actual, Model>> initial,
+                    CsCheck.GenOperation<Actual, Model> operation1,
+                    CsCheck.GenOperation<Actual, Model> operation2,
+                    CsCheck.GenOperation<Actual, Model> operation3,
+                    CsCheck.GenOperation<Actual, Model> operation4,
+                    CsCheck.GenOperation<Actual, Model> operation5,
+                    CsCheck.GenOperation<Actual, Model> operation6,
+                    System.Func<Actual, Model, bool>? equal = null,
+                    string? seed = null,
+                    int maxSequentialOperations = 10,
+                    int maxParallelOperations = 5,
+                    long iter = -1,
+                    int time = -1,
+                    int threads = -1,
+                    System.Func<Actual, string>? printActual = null,
+                    System.Func<Model, string>? printModel = null,
+                    int replay = -1,
+                    System.Action<string>? writeLine = null) { }
+        public static T Single<T>(this CsCheck.Gen<T> gen) { }
+        public static T Single<T>(this CsCheck.Gen<T> gen, System.Func<T, bool> predicate) { }
+        public static T Single<T>(this CsCheck.Gen<T> gen, System.Func<T, bool> predicate, string seed) { }
+        public static long UlpsBetween(double a, double b) { }
+    }
+    public sealed class CsCheckException : System.Exception
+    {
+        public CsCheckException(string message) { }
+        public CsCheckException(string message, System.Exception? exception) { }
+    }
+    public sealed class EqualityFields<T>
+    {
+        public EqualityFields() { }
+        public CsCheck.EqualityFields<T> Case<TArm>(System.Func<CsCheck.EqualityFields<TArm>, CsCheck.EqualityFields<TArm>> armFields)
+            where TArm : T { }
+        public CsCheck.EqualityFields<T> Case<TArm>(System.Func<T, bool> isCase, System.Func<T, TArm> down, System.Func<T, TArm, T> up, System.Func<CsCheck.EqualityFields<TArm>, CsCheck.EqualityFields<TArm>> armFields) { }
+        public CsCheck.EqualityFields<T> Compared<V>(System.Action<T, V> set, CsCheck.Gen<V> gen, System.Collections.Generic.IEqualityComparer<V>? comparer = null, [System.Runtime.CompilerServices.CallerArgumentExpression("set")] string name = "") { }
+        public CsCheck.EqualityFields<T> Compared<V>(System.Func<T, V, T> set, CsCheck.Gen<V> gen, System.Collections.Generic.IEqualityComparer<V>? comparer = null, [System.Runtime.CompilerServices.CallerArgumentExpression("set")] string name = "") { }
+        public CsCheck.EqualityFields<T> Ignored<V>(System.Action<T, V> set, CsCheck.Gen<V> gen, System.Collections.Generic.IEqualityComparer<V>? comparer = null, [System.Runtime.CompilerServices.CallerArgumentExpression("set")] string name = "") { }
+        public CsCheck.EqualityFields<T> Ignored<V>(System.Func<T, V, T> set, CsCheck.Gen<V> gen, System.Collections.Generic.IEqualityComparer<V>? comparer = null, [System.Runtime.CompilerServices.CallerArgumentExpression("set")] string name = "") { }
+        public CsCheck.UnionFields<T, TField> Union<TField>(System.Func<T, TField> down, System.Func<T, TField, T> up) { }
+        public CsCheck.EqualityFields<T> Union<TField>(System.Func<T, TField> down, System.Func<T, TField, T> up, System.Func<CsCheck.EqualityFields<TField>, CsCheck.EqualityFields<TField>> fieldFields) { }
+        public CsCheck.EqualityFields<T> Union<TField>(System.Func<T, TField> down, System.Func<T, TField, T> up, System.Func<CsCheck.UnionFields<TField>, CsCheck.EqualityFields<TField>> fieldFields)
+            where TField : System.Runtime.CompilerServices.IUnion { }
+    }
+    public enum FaultOutcome
+    {
+        Caught = 0,
+        NotDetected = 1,
+        Inconclusive = 2,
+        NotFound = 3,
+    }
+    public static class Gen
+    {
+        public static readonly CsCheck.GenBool Bool;
+        public static readonly CsCheck.GenByte Byte;
+        public static readonly CsCheck.GenChar Char;
+        public static readonly CsCheck.GenDate Date;
+        public static readonly CsCheck.GenDateOnly DateOnly;
+        public static readonly CsCheck.GenDateTime DateTime;
+        public static readonly CsCheck.GenDateTimeOffset DateTimeOffset;
+        public static readonly CsCheck.GenDecimal Decimal;
+        public static readonly CsCheck.GenDouble Double;
+        public static readonly CsCheck.GenFloat Float;
+        public static readonly CsCheck.GenGuid Guid;
+        public static readonly CsCheck.GenInt Int;
+        public static readonly CsCheck.GenInt128 Int128;
+        public static readonly CsCheck.GenLong Long;
+        public static readonly CsCheck.GenSByte SByte;
+        public static readonly CsCheck.GenSeed Seed;
+        public static readonly CsCheck.GenShort Short;
+        public static readonly CsCheck.GenFloat Single;
+        public static readonly CsCheck.GenString String;
+        public static readonly CsCheck.GenTimeOnly TimeOnly;
+        public static readonly CsCheck.GenTimeSpan TimeSpan;
+        public static readonly CsCheck.GenUInt UInt;
+        public static readonly CsCheck.GenUInt128 UInt128;
+        public static readonly CsCheck.GenULong ULong;
+        public static readonly CsCheck.GenUShort UShort;
+        public static CsCheck.Gen<System.ValueTuple<T, T>> Clone<T>(this CsCheck.Gen<T> gen) { }
+        public static CsCheck.Gen<T> Const<T>(System.Func<T> value) { }
+        public static CsCheck.Gen<T> Const<T>(T value) { }
+        public static CsCheck.GenDictionary<K, V> Dictionary<K, V>(this CsCheck.Gen<K> genK, CsCheck.Gen<V> genV)
+            where K :  notnull { }
+        public static CsCheck.Gen<T> Enum<T>()
+            where T :  struct, System.Enum { }
+        [System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+        public static CsCheck.Gen<T> Frequency<T>([System.Runtime.CompilerServices.TupleElementNames(new string[] {
+                "Frequency",
+                "Generator"})] params System.ValueTuple<int, CsCheck.IGen<T>>[] gens) { }
+        public static CsCheck.Gen<T> Frequency<T>([System.Runtime.CompilerServices.TupleElementNames(new string[] {
+                "Frequency",
+                "Constant"})] params System.ValueTuple<int, T>[] constants) { }
+        public static CsCheck.Gen<T?> Null<T>(this CsCheck.Gen<T> gen, double nullFraction = 0.2)
+            where T :  class { }
+        public static CsCheck.Gen<T?> Nullable<T>(this CsCheck.Gen<T> gen, double nullFraction = 0.2)
+            where T :  struct { }
+        [System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+        public static CsCheck.Gen<T> OneOf<T>(params CsCheck.IGen<T>[] gens) { }
+        public static CsCheck.Gen<T> OneOf<T>(params T[] constants) { }
+        public static CsCheck.GenOperation<T> Operation<T>(System.Action<T> action) { }
+        [System.Obsolete("Async operations are not supported: SampleParallel runs operations synchronously." +
+            " Wait for the task inside a synchronous operation instead.", true)]
+        public static CsCheck.GenOperation<T> Operation<T>(System.Func<T, System.Threading.Tasks.Task> async) { }
+        public static CsCheck.GenOperation<T> Operation<T>(string name, System.Action<T> action) { }
+        [System.Obsolete("Async operations are not supported: SampleParallel runs operations synchronously." +
+            " Wait for the task inside a synchronous operation instead.", true)]
+        public static CsCheck.GenOperation<T> Operation<T>(string name, System.Func<T, System.Threading.Tasks.Task> async) { }
+        public static CsCheck.GenOperation<Actual, Model> Operation<Actual, Model>(System.Action<Actual> actual, System.Action<Model> model) { }
+        public static CsCheck.GenOperationAsync<Actual, Model> Operation<Actual, Model>(System.Func<Actual, System.Threading.Tasks.Task> actual, System.Func<Model, System.Threading.Tasks.Task> model) { }
+        public static CsCheck.GenOperation<Actual, Model> Operation<Actual, Model>(string name, System.Action<Actual> actual, System.Action<Model> model) { }
+        public static CsCheck.GenOperationAsync<Actual, Model> Operation<Actual, Model>(string name, System.Func<Actual, System.Threading.Tasks.Task> actual, System.Func<Model, System.Threading.Tasks.Task> model) { }
+        public static CsCheck.Gen<T> Recursive<T>(System.Func<CsCheck.Gen<T>, CsCheck.Gen<T>> f) { }
+        public static CsCheck.Gen<T> Recursive<T>(System.Func<int, CsCheck.Gen<T>, CsCheck.Gen<T>> f) { }
+        public static CsCheck.Gen<T> Recursive<T>(System.Func<CsCheck.Gen<T>, CsCheck.Gen<T>> f, CsCheck.GenMap<T> map) { }
+        public static CsCheck.Gen<T> Recursive<T>(System.Func<int, CsCheck.Gen<T>, CsCheck.Gen<T>> f, CsCheck.GenMap<T> map) { }
+        public static CsCheck.Gen<R> Select<T, R>(this CsCheck.Gen<T> gen, System.Func<T, R> selector) { }
+        public static CsCheck.Gen<System.ValueTuple<T1, T2>> Select<T1, T2>(this CsCheck.Gen<T1> gen1, CsCheck.Gen<T2> gen2) { }
+        public static CsCheck.Gen<R> Select<T1, T2, R>(this CsCheck.Gen<System.ValueTuple<T1, T2>> gen, System.Func<T1, T2, R> selector) { }
+        public static CsCheck.Gen<System.ValueTuple<T1, T2, T3>> Select<T1, T2, T3>(this CsCheck.Gen<T1> gen1, CsCheck.Gen<T2> gen2, CsCheck.Gen<T3> gen3) { }
+        public static CsCheck.Gen<R> Select<T1, T2, R>(this CsCheck.Gen<T1> gen1, CsCheck.Gen<T2> gen2, System.Func<T1, T2, R> selector) { }
+        public static CsCheck.Gen<R> Select<T1, T2, T3, R>(this CsCheck.Gen<System.ValueTuple<T1, T2, T3>> gen, System.Func<T1, T2, T3, R> selector) { }
+        public static CsCheck.Gen<System.ValueTuple<T1, T2, T3, T4>> Select<T1, T2, T3, T4>(this CsCheck.Gen<T1> gen1, CsCheck.Gen<T2> gen2, CsCheck.Gen<T3> gen3, CsCheck.Gen<T4> gen4) { }
+        public static CsCheck.Gen<R> Select<T1, T2, T3, R>(this CsCheck.Gen<T1> gen1, CsCheck.Gen<T2> gen2, CsCheck.Gen<T3> gen3, System.Func<T1, T2, T3, R> selector) { }
+        public static CsCheck.Gen<R> Select<T1, T2, T3, T4, R>(this CsCheck.Gen<System.ValueTuple<T1, T2, T3, T4>> gen, System.Func<T1, T2, T3, T4, R> selector) { }
+        public static CsCheck.Gen<System.ValueTuple<T1, T2, T3, T4, T5>> Select<T1, T2, T3, T4, T5>(this CsCheck.Gen<T1> gen1, CsCheck.Gen<T2> gen2, CsCheck.Gen<T3> gen3, CsCheck.Gen<T4> gen4, CsCheck.Gen<T5> gen5) { }
+        public static CsCheck.Gen<R> Select<T1, T2, T3, T4, R>(this CsCheck.Gen<T1> gen1, CsCheck.Gen<T2> gen2, CsCheck.Gen<T3> gen3, CsCheck.Gen<T4> gen4, System.Func<T1, T2, T3, T4, R> selector) { }
+        public static CsCheck.Gen<R> Select<T1, T2, T3, T4, T5, R>(this CsCheck.Gen<System.ValueTuple<T1, T2, T3, T4, T5>> gen, System.Func<T1, T2, T3, T4, T5, R> selector) { }
+        public static CsCheck.Gen<System.ValueTuple<T1, T2, T3, T4, T5, T6>> Select<T1, T2, T3, T4, T5, T6>(this CsCheck.Gen<T1> gen1, CsCheck.Gen<T2> gen2, CsCheck.Gen<T3> gen3, CsCheck.Gen<T4> gen4, CsCheck.Gen<T5> gen5, CsCheck.Gen<T6> gen6) { }
+        public static CsCheck.Gen<R> Select<T1, T2, T3, T4, T5, R>(this CsCheck.Gen<T1> gen1, CsCheck.Gen<T2> gen2, CsCheck.Gen<T3> gen3, CsCheck.Gen<T4> gen4, CsCheck.Gen<T5> gen5, System.Func<T1, T2, T3, T4, T5, R> selector) { }
+        public static CsCheck.Gen<R> Select<T1, T2, T3, T4, T5, T6, R>(this CsCheck.Gen<System.ValueTuple<T1, T2, T3, T4, T5, T6>> gen, System.Func<T1, T2, T3, T4, T5, T6, R> selector) { }
+        public static CsCheck.Gen<System.ValueTuple<T1, T2, T3, T4, T5, T6, T7>> Select<T1, T2, T3, T4, T5, T6, T7>(this CsCheck.Gen<T1> gen1, CsCheck.Gen<T2> gen2, CsCheck.Gen<T3> gen3, CsCheck.Gen<T4> gen4, CsCheck.Gen<T5> gen5, CsCheck.Gen<T6> gen6, CsCheck.Gen<T7> gen7) { }
+        public static CsCheck.Gen<R> Select<T1, T2, T3, T4, T5, T6, R>(this CsCheck.Gen<T1> gen1, CsCheck.Gen<T2> gen2, CsCheck.Gen<T3> gen3, CsCheck.Gen<T4> gen4, CsCheck.Gen<T5> gen5, CsCheck.Gen<T6> gen6, System.Func<T1, T2, T3, T4, T5, T6, R> selector) { }
+        public static CsCheck.Gen<R> Select<T1, T2, T3, T4, T5, T6, T7, R>(this CsCheck.Gen<System.ValueTuple<T1, T2, T3, T4, T5, T6, T7>> gen, System.Func<T1, T2, T3, T4, T5, T6, T7, R> selector) { }
+        public static CsCheck.Gen<System.ValueTuple<T1, T2, T3, T4, T5, T6, T7, System.ValueTuple<T8>>> Select<T1, T2, T3, T4, T5, T6, T7, T8>(this CsCheck.Gen<T1> gen1, CsCheck.Gen<T2> gen2, CsCheck.Gen<T3> gen3, CsCheck.Gen<T4> gen4, CsCheck.Gen<T5> gen5, CsCheck.Gen<T6> gen6, CsCheck.Gen<T7> gen7, CsCheck.Gen<T8> gen8) { }
+        public static CsCheck.Gen<R> Select<T1, T2, T3, T4, T5, T6, T7, R>(this CsCheck.Gen<T1> gen1, CsCheck.Gen<T2> gen2, CsCheck.Gen<T3> gen3, CsCheck.Gen<T4> gen4, CsCheck.Gen<T5> gen5, CsCheck.Gen<T6> gen6, CsCheck.Gen<T7> gen7, System.Func<T1, T2, T3, T4, T5, T6, T7, R> selector) { }
+        public static CsCheck.Gen<R> Select<T1, T2, T3, T4, T5, T6, T7, T8, R>(this CsCheck.Gen<System.ValueTuple<T1, T2, T3, T4, T5, T6, T7, System.ValueTuple<T8>>> gen, System.Func<T1, T2, T3, T4, T5, T6, T7, T8, R> selector) { }
+        public static CsCheck.Gen<R> Select<T1, T2, T3, T4, T5, T6, T7, T8, R>(this CsCheck.Gen<T1> gen1, CsCheck.Gen<T2> gen2, CsCheck.Gen<T3> gen3, CsCheck.Gen<T4> gen4, CsCheck.Gen<T5> gen5, CsCheck.Gen<T6> gen6, CsCheck.Gen<T7> gen7, CsCheck.Gen<T8> gen8, System.Func<T1, T2, T3, T4, T5, T6, T7, T8, R> selector) { }
+        public static CsCheck.Gen<R> Select<T1, T2, T3, T4, T5, T6, T7, T8, T9, R>(this CsCheck.Gen<T1> gen1, CsCheck.Gen<T2> gen2, CsCheck.Gen<T3> gen3, CsCheck.Gen<T4> gen4, CsCheck.Gen<T5> gen5, CsCheck.Gen<T6> gen6, CsCheck.Gen<T7> gen7, CsCheck.Gen<T8> gen8, CsCheck.Gen<T9> gen9, System.Func<T1, T2, T3, T4, T5, T6, T7, T8, T9, R> selector) { }
+        public static CsCheck.Gen<R> Select<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, R>(this CsCheck.Gen<T1> gen1, CsCheck.Gen<T2> gen2, CsCheck.Gen<T3> gen3, CsCheck.Gen<T4> gen4, CsCheck.Gen<T5> gen5, CsCheck.Gen<T6> gen6, CsCheck.Gen<T7> gen7, CsCheck.Gen<T8> gen8, CsCheck.Gen<T9> gen9, CsCheck.Gen<T10> gen10, System.Func<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, R> selector) { }
+        public static CsCheck.Gen<R> Select<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, R>(this CsCheck.Gen<T1> gen1, CsCheck.Gen<T2> gen2, CsCheck.Gen<T3> gen3, CsCheck.Gen<T4> gen4, CsCheck.Gen<T5> gen5, CsCheck.Gen<T6> gen6, CsCheck.Gen<T7> gen7, CsCheck.Gen<T8> gen8, CsCheck.Gen<T9> gen9, CsCheck.Gen<T10> gen10, CsCheck.Gen<T11> gen11, System.Func<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, R> selector) { }
+        public static CsCheck.Gen<R> Select<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, R>(this CsCheck.Gen<T1> gen1, CsCheck.Gen<T2> gen2, CsCheck.Gen<T3> gen3, CsCheck.Gen<T4> gen4, CsCheck.Gen<T5> gen5, CsCheck.Gen<T6> gen6, CsCheck.Gen<T7> gen7, CsCheck.Gen<T8> gen8, CsCheck.Gen<T9> gen9, CsCheck.Gen<T10> gen10, CsCheck.Gen<T11> gen11, CsCheck.Gen<T12> gen12, System.Func<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, R> selector) { }
+        public static CsCheck.Gen<R> Select<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, R>(this CsCheck.Gen<T1> gen1, CsCheck.Gen<T2> gen2, CsCheck.Gen<T3> gen3, CsCheck.Gen<T4> gen4, CsCheck.Gen<T5> gen5, CsCheck.Gen<T6> gen6, CsCheck.Gen<T7> gen7, CsCheck.Gen<T8> gen8, CsCheck.Gen<T9> gen9, CsCheck.Gen<T10> gen10, CsCheck.Gen<T11> gen11, CsCheck.Gen<T12> gen12, CsCheck.Gen<T13> gen13, System.Func<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, R> selector) { }
+        public static CsCheck.Gen<R> Select<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, R>(this CsCheck.Gen<T1> gen1, CsCheck.Gen<T2> gen2, CsCheck.Gen<T3> gen3, CsCheck.Gen<T4> gen4, CsCheck.Gen<T5> gen5, CsCheck.Gen<T6> gen6, CsCheck.Gen<T7> gen7, CsCheck.Gen<T8> gen8, CsCheck.Gen<T9> gen9, CsCheck.Gen<T10> gen10, CsCheck.Gen<T11> gen11, CsCheck.Gen<T12> gen12, CsCheck.Gen<T13> gen13, CsCheck.Gen<T14> gen14, System.Func<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, R> selector) { }
+        public static CsCheck.Gen<R> Select<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, R>(
+                    this CsCheck.Gen<T1> gen1,
+                    CsCheck.Gen<T2> gen2,
+                    CsCheck.Gen<T3> gen3,
+                    CsCheck.Gen<T4> gen4,
+                    CsCheck.Gen<T5> gen5,
+                    CsCheck.Gen<T6> gen6,
+                    CsCheck.Gen<T7> gen7,
+                    CsCheck.Gen<T8> gen8,
+                    CsCheck.Gen<T9> gen9,
+                    CsCheck.Gen<T10> gen10,
+                    CsCheck.Gen<T11> gen11,
+                    CsCheck.Gen<T12> gen12,
+                    CsCheck.Gen<T13> gen13,
+                    CsCheck.Gen<T14> gen14,
+                    CsCheck.Gen<T15> gen15,
+                    System.Func<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, R> selector) { }
+        public static CsCheck.Gen<R> Select<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, R>(
+                    this CsCheck.Gen<T1> gen1,
+                    CsCheck.Gen<T2> gen2,
+                    CsCheck.Gen<T3> gen3,
+                    CsCheck.Gen<T4> gen4,
+                    CsCheck.Gen<T5> gen5,
+                    CsCheck.Gen<T6> gen6,
+                    CsCheck.Gen<T7> gen7,
+                    CsCheck.Gen<T8> gen8,
+                    CsCheck.Gen<T9> gen9,
+                    CsCheck.Gen<T10> gen10,
+                    CsCheck.Gen<T11> gen11,
+                    CsCheck.Gen<T12> gen12,
+                    CsCheck.Gen<T13> gen13,
+                    CsCheck.Gen<T14> gen14,
+                    CsCheck.Gen<T15> gen15,
+                    CsCheck.Gen<T16> gen16,
+                    System.Func<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, R> selector) { }
+        public static CsCheck.Gen<R> SelectMany<T, R>(this CsCheck.Gen<T> gen, System.Func<T, CsCheck.IGen<R>> selector) { }
+        public static CsCheck.Gen<R> SelectMany<T1, T2, R>(this CsCheck.Gen<System.ValueTuple<T1, T2>> gen, System.Func<T1, T2, CsCheck.IGen<R>> selector) { }
+        public static CsCheck.Gen<R> SelectMany<T1, T2, R>(this CsCheck.Gen<T1> gen, System.Func<T1, CsCheck.IGen<T2>> genSelector, System.Func<T1, T2, R> resultSelector) { }
+        public static CsCheck.Gen<R> SelectMany<T1, T2, R>(this CsCheck.Gen<T1> gen1, CsCheck.Gen<T2> gen2, System.Func<T1, T2, CsCheck.IGen<R>> selector) { }
+        public static CsCheck.Gen<R> SelectMany<T1, T2, T3, R>(this CsCheck.Gen<System.ValueTuple<T1, T2, T3>> gen, System.Func<T1, T2, T3, CsCheck.IGen<R>> selector) { }
+        public static CsCheck.Gen<R> SelectMany<T1, T2, T3, R>(this CsCheck.Gen<T1> gen1, CsCheck.Gen<T2> gen2, CsCheck.Gen<T3> gen3, System.Func<T1, T2, T3, CsCheck.IGen<R>> selector) { }
+        public static CsCheck.Gen<R> SelectMany<T1, T2, T3, R>(this CsCheck.Gen<T1> gen1, CsCheck.Gen<T2> gen2, System.Func<T1, T2, CsCheck.IGen<T3>> genSelector, System.Func<T1, T2, T3, R> resultSelector) { }
+        public static CsCheck.Gen<R> SelectMany<T1, T2, T3, T4, R>(this CsCheck.Gen<System.ValueTuple<T1, T2, T3, T4>> gen, System.Func<T1, T2, T3, T4, CsCheck.IGen<R>> selector) { }
+        public static CsCheck.Gen<R> SelectMany<T1, T2, T3, T4, R>(this CsCheck.Gen<T1> gen1, CsCheck.Gen<T2> gen2, CsCheck.Gen<T3> gen3, CsCheck.Gen<T4> gen4, System.Func<T1, T2, T3, T4, CsCheck.IGen<R>> selector) { }
+        public static CsCheck.Gen<R> SelectMany<T1, T2, T3, T4, T5, R>(this CsCheck.Gen<System.ValueTuple<T1, T2, T3, T4, T5>> gen, System.Func<T1, T2, T3, T4, T5, CsCheck.IGen<R>> selector) { }
+        public static CsCheck.Gen<R> SelectMany<T1, T2, T3, T4, T5, R>(this CsCheck.Gen<T1> gen1, CsCheck.Gen<T2> gen2, CsCheck.Gen<T3> gen3, CsCheck.Gen<T4> gen4, CsCheck.Gen<T5> gen5, System.Func<T1, T2, T3, T4, T5, CsCheck.IGen<R>> selector) { }
+        public static CsCheck.Gen<R> SelectMany<T1, T2, T3, T4, T5, T6, R>(this CsCheck.Gen<System.ValueTuple<T1, T2, T3, T4, T5, T6>> gen, System.Func<T1, T2, T3, T4, T5, T6, CsCheck.IGen<R>> selector) { }
+        public static CsCheck.Gen<R> SelectMany<T1, T2, T3, T4, T5, T6, R>(this CsCheck.Gen<T1> gen1, CsCheck.Gen<T2> gen2, CsCheck.Gen<T3> gen3, CsCheck.Gen<T4> gen4, CsCheck.Gen<T5> gen5, CsCheck.Gen<T6> gen6, System.Func<T1, T2, T3, T4, T5, T6, CsCheck.IGen<R>> selector) { }
+        public static CsCheck.Gen<R> SelectMany<T1, T2, T3, T4, T5, T6, T7, R>(this CsCheck.Gen<System.ValueTuple<T1, T2, T3, T4, T5, T6, T7>> gen, System.Func<T1, T2, T3, T4, T5, T6, T7, CsCheck.IGen<R>> selector) { }
+        public static CsCheck.Gen<R> SelectMany<T1, T2, T3, T4, T5, T6, T7, R>(this CsCheck.Gen<T1> gen1, CsCheck.Gen<T2> gen2, CsCheck.Gen<T3> gen3, CsCheck.Gen<T4> gen4, CsCheck.Gen<T5> gen5, CsCheck.Gen<T6> gen6, CsCheck.Gen<T7> gen7, System.Func<T1, T2, T3, T4, T5, T6, T7, CsCheck.IGen<R>> selector) { }
+        public static CsCheck.Gen<R> SelectMany<T1, T2, T3, T4, T5, T6, T7, T8, R>(this CsCheck.Gen<System.ValueTuple<T1, T2, T3, T4, T5, T6, T7, System.ValueTuple<T8>>> gen, System.Func<T1, T2, T3, T4, T5, T6, T7, T8, CsCheck.IGen<R>> selector) { }
+        public static CsCheck.Gen<R> SelectMany<T1, T2, T3, T4, T5, T6, T7, T8, R>(this CsCheck.Gen<T1> gen1, CsCheck.Gen<T2> gen2, CsCheck.Gen<T3> gen3, CsCheck.Gen<T4> gen4, CsCheck.Gen<T5> gen5, CsCheck.Gen<T6> gen6, CsCheck.Gen<T7> gen7, CsCheck.Gen<T8> gen8, System.Func<T1, T2, T3, T4, T5, T6, T7, T8, CsCheck.IGen<R>> selector) { }
+        public static CsCheck.Gen<System.Collections.Generic.List<T>> Shuffle<T>(System.Collections.Generic.List<T> list) { }
+        public static CsCheck.Gen<T[]> Shuffle<T>(T[] constants) { }
+        public static CsCheck.Gen<System.Collections.Generic.List<T>> Shuffle<T>(this CsCheck.Gen<System.Collections.Generic.List<T>> gen, int length) { }
+        public static CsCheck.Gen<T[]> Shuffle<T>(this CsCheck.Gen<T[]> gen, int length) { }
+        public static CsCheck.Gen<System.Collections.Generic.List<T>> Shuffle<T>(System.Collections.Generic.List<T> list, int length) { }
+        public static CsCheck.Gen<T[]> Shuffle<T>(T[] constants, int length) { }
+        public static CsCheck.Gen<System.Collections.Generic.List<T>> Shuffle<T>(this CsCheck.Gen<System.Collections.Generic.List<T>> gen, int start, int finish) { }
+        public static CsCheck.Gen<T[]> Shuffle<T>(this CsCheck.Gen<T[]> gen, int start, int finish) { }
+        public static CsCheck.Gen<System.Collections.Generic.List<T>> Shuffle<T>(System.Collections.Generic.List<T> a, int start, int finish) { }
+        public static CsCheck.Gen<T[]> Shuffle<T>(T[] a, int start, int finish) { }
+        public static CsCheck.Gen<T[]> ShuffleSelect<T>(this CsCheck.Gen<T>[] gens) { }
+        public static CsCheck.Gen<System.Collections.Generic.List<T>> ShuffleSelect<T>(this System.Collections.Generic.List<CsCheck.Gen<T>> gens) { }
+        public static CsCheck.Gen<T[]> ShuffleSelect<T>(this CsCheck.Gen<T>[] gens, int length) { }
+        public static CsCheck.Gen<System.Collections.Generic.List<T>> ShuffleSelect<T>(this System.Collections.Generic.List<CsCheck.Gen<T>> gens, int length) { }
+        public static CsCheck.Gen<T[]> ShuffleSelect<T>(this CsCheck.Gen<T>[] gens, int start, int finish) { }
+        public static CsCheck.Gen<System.Collections.Generic.List<T>> ShuffleSelect<T>(this System.Collections.Generic.List<CsCheck.Gen<T>> gens, int start, int finish) { }
+        public static CsCheck.GenSortedDictionary<K, V> SortedDictionary<K, V>(this CsCheck.Gen<K> genK, CsCheck.Gen<V> genV)
+            where K :  notnull { }
+        public static CsCheck.Gen<T> Where<T>(this CsCheck.Gen<T> gen, System.Func<T, bool> predicate) { }
+        public static CsCheck.Gen<System.ValueTuple<T1, T2>> Where<T1, T2>(this CsCheck.Gen<System.ValueTuple<T1, T2>> gen, System.Func<T1, T2, bool> predicate) { }
+        public static CsCheck.Gen<System.ValueTuple<T1, T2, T3>> Where<T1, T2, T3>(this CsCheck.Gen<System.ValueTuple<T1, T2, T3>> gen, System.Func<T1, T2, T3, bool> predicate) { }
+        public static CsCheck.Gen<System.ValueTuple<T1, T2, T3, T4>> Where<T1, T2, T3, T4>(this CsCheck.Gen<System.ValueTuple<T1, T2, T3, T4>> gen, System.Func<T1, T2, T3, T4, bool> predicate) { }
+        public static CsCheck.Gen<System.ValueTuple<T1, T2, T3, T4, T5>> Where<T1, T2, T3, T4, T5>(this CsCheck.Gen<System.ValueTuple<T1, T2, T3, T4, T5>> gen, System.Func<T1, T2, T3, T4, T5, bool> predicate) { }
+        public static CsCheck.Gen<System.ValueTuple<T1, T2, T3, T4, T5, T6>> Where<T1, T2, T3, T4, T5, T6>(this CsCheck.Gen<System.ValueTuple<T1, T2, T3, T4, T5, T6>> gen, System.Func<T1, T2, T3, T4, T5, T6, bool> predicate) { }
+        public static CsCheck.Gen<System.ValueTuple<T1, T2, T3, T4, T5, T6, T7>> Where<T1, T2, T3, T4, T5, T6, T7>(this CsCheck.Gen<System.ValueTuple<T1, T2, T3, T4, T5, T6, T7>> gen, System.Func<T1, T2, T3, T4, T5, T6, T7, bool> predicate) { }
+        public static CsCheck.Gen<System.ValueTuple<T1, T2, T3, T4, T5, T6, T7, System.ValueTuple<T8>>> Where<T1, T2, T3, T4, T5, T6, T7, T8>(this CsCheck.Gen<System.ValueTuple<T1, T2, T3, T4, T5, T6, T7, System.ValueTuple<T8>>> gen, System.Func<T1, T2, T3, T4, T5, T6, T7, T8, bool> predicate) { }
+    }
+    public sealed class GenArray2D<T> : CsCheck.Gen<T[]>
+    {
+        public GenArray2D(CsCheck.Gen<T> gen) { }
+        public CsCheck.Gen<T[]> this[int length0, int length1] { get; }
+        public CsCheck.Gen<T[]> this[CsCheck.Gen<int> length0, CsCheck.Gen<int> length1] { get; }
+        public CsCheck.Gen<T[]> Nonempty { get; }
+        public override T[] Generate(CsCheck.PCG pcg, CsCheck.Size? min, out CsCheck.Size size) { }
+    }
+    public sealed class GenArrayUnique<T> : CsCheck.Gen<T[]>
+    {
+        public GenArrayUnique(CsCheck.Gen<T> gen) { }
+        public CsCheck.Gen<T[]> this[CsCheck.Gen<int> length] { get; }
+        public CsCheck.Gen<T[]> this[int start, int finish] { get; }
+        public CsCheck.Gen<T[]> this[int length] { get; }
+        public CsCheck.Gen<T[]> Nonempty { get; }
+        public override T[] Generate(CsCheck.PCG pcg, CsCheck.Size? min, out CsCheck.Size size) { }
+    }
+    public sealed class GenArray<T> : CsCheck.Gen<T[]>
+    {
+        public GenArray(CsCheck.Gen<T> gen) { }
+        public CsCheck.Gen<T[]> this[CsCheck.Gen<int> length] { get; }
+        public CsCheck.Gen<T[]> this[int start, int finish] { get; }
+        public CsCheck.Gen<T[]> this[int length] { get; }
+        public CsCheck.Gen<T[]> Nonempty { get; }
+        public override T[] Generate(CsCheck.PCG pcg, CsCheck.Size? min, out CsCheck.Size size) { }
+    }
+    public sealed class GenBool : CsCheck.Gen<bool>
+    {
+        public GenBool() { }
+        public override bool Generate(CsCheck.PCG pcg, CsCheck.Size? min, out CsCheck.Size size) { }
+    }
+    public sealed class GenByte : CsCheck.Gen<byte>
+    {
+        public GenByte() { }
+        public CsCheck.Gen<byte> this[byte start, byte finish] { get; }
+        public override byte Generate(CsCheck.PCG pcg, CsCheck.Size? min, out CsCheck.Size size) { }
+    }
+    public sealed class GenChar : CsCheck.Gen<char>
+    {
+        public readonly CsCheck.Gen<char> AlphaNumeric;
+        public GenChar() { }
+        public CsCheck.Gen<char> this[char start, char finish] { get; }
+        public CsCheck.Gen<char> this[string chars] { get; }
+        public override char Generate(CsCheck.PCG pcg, CsCheck.Size? min, out CsCheck.Size size) { }
+    }
+    public sealed class GenDate : CsCheck.Gen<System.DateTime>
+    {
+        public GenDate() { }
+        public CsCheck.Gen<System.DateTime> this[System.DateTime start, System.DateTime finish] { get; }
+        public override System.DateTime Generate(CsCheck.PCG pcg, CsCheck.Size? min, out CsCheck.Size size) { }
+    }
+    public sealed class GenDateOnly : CsCheck.Gen<System.DateOnly>
+    {
+        public GenDateOnly() { }
+        public CsCheck.Gen<System.DateOnly> this[System.DateOnly start, System.DateOnly finish] { get; }
+        public override System.DateOnly Generate(CsCheck.PCG pcg, CsCheck.Size? min, out CsCheck.Size size) { }
+    }
+    public sealed class GenDateTime : CsCheck.Gen<System.DateTime>
+    {
+        public readonly CsCheck.GenDateTimeLocal Local;
+        public readonly CsCheck.GenDateTimeUtc Utc;
+        public GenDateTime() { }
+        public CsCheck.Gen<System.DateTime> this[System.DateTime start, System.DateTime finish] { get; }
+        public override System.DateTime Generate(CsCheck.PCG pcg, CsCheck.Size? min, out CsCheck.Size size) { }
+    }
+    public sealed class GenDateTimeLocal : CsCheck.Gen<System.DateTime>
+    {
+        public GenDateTimeLocal() { }
+        public CsCheck.Gen<System.DateTime> this[System.DateTime start, System.DateTime finish] { get; }
+        public override System.DateTime Generate(CsCheck.PCG pcg, CsCheck.Size? min, out CsCheck.Size size) { }
+    }
+    public sealed class GenDateTimeOffset : CsCheck.Gen<System.DateTimeOffset>
+    {
+        public GenDateTimeOffset() { }
+        public override System.DateTimeOffset Generate(CsCheck.PCG pcg, CsCheck.Size? min, out CsCheck.Size size) { }
+    }
+    public sealed class GenDateTimeUtc : CsCheck.Gen<System.DateTime>
+    {
+        public GenDateTimeUtc() { }
+        public CsCheck.Gen<System.DateTime> this[System.DateTime start, System.DateTime finish] { get; }
+        public override System.DateTime Generate(CsCheck.PCG pcg, CsCheck.Size? min, out CsCheck.Size size) { }
+    }
+    public sealed class GenDecimal : CsCheck.Gen<decimal>
+    {
+        public readonly CsCheck.Gen<decimal> Unit;
+        public GenDecimal() { }
+        public CsCheck.Gen<decimal> this[decimal start, decimal finish] { get; }
+        public override decimal Generate(CsCheck.PCG pcg, CsCheck.Size? min, out CsCheck.Size size) { }
+    }
+    public sealed class GenDictionary<K, V> : CsCheck.Gen<System.Collections.Generic.Dictionary<K, V>>
+        where K :  notnull
+    {
+        public GenDictionary(CsCheck.Gen<K> genK, CsCheck.Gen<V> genV) { }
+        public CsCheck.Gen<System.Collections.Generic.Dictionary<K, V>> this[CsCheck.Gen<int> length] { get; }
+        public CsCheck.Gen<System.Collections.Generic.Dictionary<K, V>> this[int start, int finish] { get; }
+        public CsCheck.Gen<System.Collections.Generic.Dictionary<K, V>> this[int length] { get; }
+        public CsCheck.Gen<System.Collections.Generic.Dictionary<K, V>> Nonempty { get; }
+        public override System.Collections.Generic.Dictionary<K, V> Generate(CsCheck.PCG pcg, CsCheck.Size? min, out CsCheck.Size size) { }
+    }
+    public sealed class GenDouble : CsCheck.Gen<double>
+    {
+        public readonly CsCheck.Gen<double> OneTwo;
+        public readonly CsCheck.Gen<double> Special;
+        public readonly CsCheck.Gen<double> Unit;
+        public GenDouble() { }
+        public CsCheck.Gen<double> this[double start, double finish] { get; }
+        public override double Generate(CsCheck.PCG pcg, CsCheck.Size? min, out CsCheck.Size size) { }
+    }
+    public static class GenExtensions
+    {
+        public static CsCheck.GenArray<T> get_Array<T>(CsCheck.Gen<T> gen) { }
+        public static CsCheck.GenArray2D<T> get_Array2D<T>(CsCheck.Gen<T> gen) { }
+        public static CsCheck.GenArrayUnique<T> get_ArrayUnique<T>(CsCheck.Gen<T> gen) { }
+        public static CsCheck.GenHashSet<T> get_HashSet<T>(CsCheck.Gen<T> gen) { }
+        public static CsCheck.GenList<T> get_List<T>(CsCheck.Gen<T> gen) { }
+        extension<T>(CsCheck.Gen<T?>? gen)
+        {
+            public CsCheck.GenArray<T> Array { get; }
+            public CsCheck.GenArray2D<T> Array2D { get; }
+            public CsCheck.GenList<T> List { get; }
+            public CsCheck.GenHashSet<T> HashSet { get; }
+            public CsCheck.GenArrayUnique<T> ArrayUnique { get; }
+        }
+    }
+    public sealed class GenFloat : CsCheck.Gen<float>
+    {
+        public readonly CsCheck.Gen<float> OneTwo;
+        public readonly CsCheck.Gen<float> Special;
+        public readonly CsCheck.Gen<float> Unit;
+        public GenFloat() { }
+        public CsCheck.Gen<float> this[float start, float finish] { get; }
+        public override float Generate(CsCheck.PCG pcg, CsCheck.Size? min, out CsCheck.Size size) { }
+    }
+    public sealed class GenGuid : CsCheck.Gen<System.Guid>
+    {
+        public GenGuid() { }
+        public override System.Guid Generate(CsCheck.PCG pcg, CsCheck.Size? min, out CsCheck.Size size) { }
+    }
+    public sealed class GenHashSet<T> : CsCheck.Gen<System.Collections.Generic.HashSet<T>>
+    {
+        public GenHashSet(CsCheck.Gen<T> gen) { }
+        public CsCheck.Gen<System.Collections.Generic.HashSet<T>> this[CsCheck.Gen<int> length] { get; }
+        public CsCheck.Gen<System.Collections.Generic.HashSet<T>> this[int start, int finish] { get; }
+        public CsCheck.Gen<System.Collections.Generic.HashSet<T>> this[int length] { get; }
+        public CsCheck.Gen<System.Collections.Generic.HashSet<T>> Nonempty { get; }
+        public override System.Collections.Generic.HashSet<T> Generate(CsCheck.PCG pcg, CsCheck.Size? min, out CsCheck.Size size) { }
+    }
+    public sealed class GenInt : CsCheck.Gen<int>
+    {
+        public readonly CsCheck.Gen<int> NonNegative;
+        public readonly CsCheck.Gen<int> Positive;
+        public readonly CsCheck.Gen<int> Uniform;
+        public GenInt() { }
+        public CsCheck.Gen<int> this[int start, int finish] { get; }
+        public override int Generate(CsCheck.PCG pcg, CsCheck.Size? min, out CsCheck.Size size) { }
+    }
+    public sealed class GenInt128 : CsCheck.Gen<System.Int128>
+    {
+        public readonly CsCheck.Gen<System.Int128> Uniform;
+        public GenInt128() { }
+        public CsCheck.Gen<System.Int128> this[System.Int128 start, System.Int128 finish] { get; }
+        public override System.Int128 Generate(CsCheck.PCG pcg, CsCheck.Size? min, out CsCheck.Size size) { }
+    }
+    public sealed class GenList<T> : CsCheck.Gen<System.Collections.Generic.List<T>>
+    {
+        public GenList(CsCheck.Gen<T> gen) { }
+        public CsCheck.Gen<System.Collections.Generic.List<T>> this[CsCheck.Gen<int> length] { get; }
+        public CsCheck.Gen<System.Collections.Generic.List<T>> this[int start, int finish] { get; }
+        public CsCheck.Gen<System.Collections.Generic.List<T>> this[int length] { get; }
+        public CsCheck.Gen<System.Collections.Generic.List<T>> Nonempty { get; }
+        public override System.Collections.Generic.List<T> Generate(CsCheck.PCG pcg, CsCheck.Size? min, out CsCheck.Size size) { }
+    }
+    public sealed class GenLong : CsCheck.Gen<long>
+    {
+        public readonly CsCheck.Gen<long> Uniform;
+        public GenLong() { }
+        public CsCheck.Gen<long> this[long start, long finish] { get; }
+        public override long Generate(CsCheck.PCG pcg, CsCheck.Size? min, out CsCheck.Size size) { }
+    }
+    public delegate T GenMap<T>(T v, ref CsCheck.Size size);
+    public static class GenMetamorphic
+    {
+        public static CsCheck.GenMetamorphic<S> Create<S, T>(CsCheck.Gen<T> gen, System.Func<T, string> name, System.Action<S, T> action1, System.Action<S, T> action2) { }
+    }
+    public sealed class GenMetamorphic<T> : CsCheck.Gen<System.ValueTuple<string, System.Action<T>, System.Action<T>>>
+    {
+        public override System.ValueTuple<string, System.Action<T>, System.Action<T>> Generate(CsCheck.PCG pcg, CsCheck.Size? min, out CsCheck.Size size) { }
+    }
+    public static class GenOperation
+    {
+        public static CsCheck.GenOperation<T> Create<T>(System.Action<T> action) { }
+        public static CsCheck.GenOperation<T> Create<T>(string name, System.Action<T> action) { }
+        public static CsCheck.GenOperation<S> Create<S, T>(CsCheck.Gen<T> gen, System.Action<S, T> action) { }
+        public static CsCheck.GenOperation<Actual, Model> Create<Actual, Model>(System.Action<Actual> actual, System.Action<Model> model) { }
+        public static CsCheck.GenOperation<S> Create<S, T>(CsCheck.Gen<T> gen, System.Func<T, string> name, System.Action<S, T> action) { }
+        public static CsCheck.GenOperation<Actual, Model> Create<Actual, Model>(string name, System.Action<Actual> actual, System.Action<Model> model) { }
+        public static CsCheck.GenOperation<Actual, Model> Create<Actual, Model, T>(CsCheck.Gen<T> gen, System.Action<Actual, T> actual, System.Action<Model, T> model) { }
+        public static CsCheck.GenOperation<Actual, Model> Create<Actual, Model, T>(CsCheck.Gen<T> gen, System.Func<T, string> name, System.Action<Actual, T> actual, System.Action<Model, T> model) { }
+    }
+    public static class GenOperationAsync
+    {
+        public static CsCheck.GenOperationAsync<Actual, Model> Create<Actual, Model>(System.Func<Actual, System.Threading.Tasks.Task> actual, System.Func<Model, System.Threading.Tasks.Task> model) { }
+        public static CsCheck.GenOperationAsync<Actual, Model> Create<Actual, Model>(string name, System.Func<Actual, System.Threading.Tasks.Task> actual, System.Func<Model, System.Threading.Tasks.Task> model) { }
+        public static CsCheck.GenOperationAsync<Actual, Model> Create<Actual, Model, T>(CsCheck.Gen<T> gen, System.Func<Actual, T, System.Threading.Tasks.Task> actual, System.Func<Model, T, System.Threading.Tasks.Task> model) { }
+        public static CsCheck.GenOperationAsync<Actual, Model> Create<Actual, Model, T>(CsCheck.Gen<T> gen, System.Func<T, string> name, System.Func<Actual, T, System.Threading.Tasks.Task> actual, System.Func<Model, T, System.Threading.Tasks.Task> model) { }
+    }
+    public sealed class GenOperationAsync<Actual, Model> : CsCheck.Gen<System.ValueTuple<string, System.Func<Actual, System.Threading.Tasks.Task>, System.Func<Model, System.Threading.Tasks.Task>>>
+    {
+        public bool AddOpNumber;
+        public override System.ValueTuple<string, System.Func<Actual, System.Threading.Tasks.Task>, System.Func<Model, System.Threading.Tasks.Task>> Generate(CsCheck.PCG pcg, CsCheck.Size? min, out CsCheck.Size size) { }
+    }
+    public sealed class GenOperation<T> : CsCheck.Gen<System.ValueTuple<string, System.Action<T>>>
+    {
+        public bool AddOpNumber;
+        public override System.ValueTuple<string, System.Action<T>> Generate(CsCheck.PCG pcg, CsCheck.Size? min, out CsCheck.Size size) { }
+    }
+    public sealed class GenOperation<Actual, Model> : CsCheck.Gen<System.ValueTuple<string, System.Action<Actual>, System.Action<Model>>>
+    {
+        public bool AddOpNumber;
+        public override System.ValueTuple<string, System.Action<Actual>, System.Action<Model>> Generate(CsCheck.PCG pcg, CsCheck.Size? min, out CsCheck.Size size) { }
+    }
+    public sealed class GenSByte : CsCheck.Gen<sbyte>
+    {
+        public GenSByte() { }
+        public CsCheck.Gen<sbyte> this[sbyte start, sbyte finish] { get; }
+        public override sbyte Generate(CsCheck.PCG pcg, CsCheck.Size? min, out CsCheck.Size size) { }
+    }
+    public sealed class GenSeed : CsCheck.Gen<string>
+    {
+        public GenSeed() { }
+        public override string Generate(CsCheck.PCG pcg, CsCheck.Size? min, out CsCheck.Size size) { }
+    }
+    public sealed class GenShort : CsCheck.Gen<short>
+    {
+        public GenShort() { }
+        public CsCheck.Gen<short> this[short start, short finish] { get; }
+        public override short Generate(CsCheck.PCG pcg, CsCheck.Size? min, out CsCheck.Size size) { }
+    }
+    public sealed class GenSortedDictionary<K, V> : CsCheck.Gen<System.Collections.Generic.SortedDictionary<K, V>>
+        where K :  notnull
+    {
+        public GenSortedDictionary(CsCheck.Gen<K> genK, CsCheck.Gen<V> genV) { }
+        public CsCheck.Gen<System.Collections.Generic.SortedDictionary<K, V>> this[CsCheck.Gen<int> length] { get; }
+        public CsCheck.Gen<System.Collections.Generic.SortedDictionary<K, V>> this[int start, int finish] { get; }
+        public CsCheck.Gen<System.Collections.Generic.SortedDictionary<K, V>> this[int length] { get; }
+        public CsCheck.Gen<System.Collections.Generic.SortedDictionary<K, V>> Nonempty { get; }
+        public override System.Collections.Generic.SortedDictionary<K, V> Generate(CsCheck.PCG pcg, CsCheck.Size? min, out CsCheck.Size size) { }
+    }
+    public sealed class GenString : CsCheck.Gen<string>
+    {
+        public readonly CsCheck.Gen<string> AlphaNumeric;
+        public GenString() { }
+        public CsCheck.Gen<string> this[int start, int finish] { get; }
+        public CsCheck.Gen<string> this[CsCheck.Gen<char> gen, int start, int finish] { get; }
+        public CsCheck.Gen<string> this[CsCheck.Gen<char> gen] { get; }
+        public CsCheck.Gen<string> this[string chars] { get; }
+        public override string Generate(CsCheck.PCG pcg, CsCheck.Size? min, out CsCheck.Size size) { }
+    }
+    public sealed class GenTimeOnly : CsCheck.Gen<System.TimeOnly>
+    {
+        public GenTimeOnly() { }
+        public CsCheck.Gen<System.TimeOnly> this[System.TimeOnly start, System.TimeOnly finish] { get; }
+        public override System.TimeOnly Generate(CsCheck.PCG pcg, CsCheck.Size? min, out CsCheck.Size size) { }
+    }
+    public sealed class GenTimeSpan : CsCheck.Gen<System.TimeSpan>
+    {
+        public GenTimeSpan() { }
+        public CsCheck.Gen<System.TimeSpan> this[System.TimeSpan start, System.TimeSpan finish] { get; }
+        public override System.TimeSpan Generate(CsCheck.PCG pcg, CsCheck.Size? min, out CsCheck.Size size) { }
+    }
+    public sealed class GenUInt : CsCheck.Gen<uint>
+    {
+        public readonly CsCheck.Gen<uint> Uniform;
+        public GenUInt() { }
+        public CsCheck.Gen<uint> this[uint start, uint finish] { get; }
+        public override uint Generate(CsCheck.PCG pcg, CsCheck.Size? min, out CsCheck.Size size) { }
+    }
+    public sealed class GenUInt128 : CsCheck.Gen<System.UInt128>
+    {
+        public readonly CsCheck.Gen<System.UInt128> Uniform;
+        public GenUInt128() { }
+        public CsCheck.Gen<System.UInt128> this[System.UInt128 start, System.UInt128 finish] { get; }
+        public override System.UInt128 Generate(CsCheck.PCG pcg, CsCheck.Size? min, out CsCheck.Size size) { }
+    }
+    public sealed class GenULong : CsCheck.Gen<ulong>
+    {
+        public readonly CsCheck.Gen<ulong> Uniform;
+        public GenULong() { }
+        public CsCheck.Gen<ulong> this[ulong start, ulong finish] { get; }
+        public override ulong Generate(CsCheck.PCG pcg, CsCheck.Size? min, out CsCheck.Size size) { }
+    }
+    public sealed class GenUShort : CsCheck.Gen<ushort>
+    {
+        public GenUShort() { }
+        public CsCheck.Gen<ushort> this[ushort start, ushort finish] { get; }
+        public override ushort Generate(CsCheck.PCG pcg, CsCheck.Size? min, out CsCheck.Size size) { }
+    }
+    public abstract class Gen<T> : CsCheck.IGen<T>
+    {
+        protected Gen() { }
+        public abstract T Generate(CsCheck.PCG pcg, CsCheck.Size? min, out CsCheck.Size size);
+        public CsCheck.GenMetamorphic<S> Metamorphic<S>(System.Action<S, T> action1, System.Action<S, T> action2) { }
+        public CsCheck.GenMetamorphic<S> Metamorphic<S>(System.Func<T, string> name, System.Action<S, T> action1, System.Action<S, T> action2) { }
+        public CsCheck.GenOperation<S> Operation<S>(System.Action<S, T> action) { }
+        [System.Obsolete("Async operations are not supported: SampleParallel runs operations synchronously." +
+            " Wait for the task inside a synchronous operation instead.", true)]
+        public CsCheck.GenOperation<S> Operation<S>(System.Func<S, T, System.Threading.Tasks.Task> async) { }
+        public CsCheck.GenOperation<S> Operation<S>(System.Func<T, string> name, System.Action<S, T> action) { }
+        [System.Obsolete("Async operations are not supported: SampleParallel runs operations synchronously." +
+            " Wait for the task inside a synchronous operation instead.", true)]
+        public CsCheck.GenOperation<S> Operation<S>(System.Func<T, string> name, System.Func<S, T, System.Threading.Tasks.Task> async) { }
+        public CsCheck.GenOperation<Actual, Model> Operation<Actual, Model>(System.Action<Actual, T> actual, System.Action<Model, T> model) { }
+        public CsCheck.GenOperationAsync<Actual, Model> Operation<Actual, Model>(System.Func<Actual, T, System.Threading.Tasks.Task> actual, System.Func<Model, T, System.Threading.Tasks.Task> model) { }
+        public CsCheck.GenOperation<Actual, Model> Operation<Actual, Model>(System.Func<T, string> name, System.Action<Actual, T> actual, System.Action<Model, T> model) { }
+        public CsCheck.GenOperationAsync<Actual, Model> Operation<Actual, Model>(System.Func<T, string> name, System.Func<Actual, T, System.Threading.Tasks.Task> actual, System.Func<Model, T, System.Threading.Tasks.Task> model) { }
+    }
+    public sealed class Hash
+    {
+        public const int OFFSET_SIZE = 500000000;
+        public void Add(System.Collections.Generic.IEnumerable<System.DateTime>? val) { }
+        public void Add(System.Collections.Generic.IEnumerable<System.DateTimeOffset>? val) { }
+        public void Add(System.Collections.Generic.IEnumerable<System.Guid>? val) { }
+        public void Add(System.Collections.Generic.IEnumerable<System.TimeSpan>? val) { }
+        public void Add(System.Collections.Generic.IEnumerable<bool>? val) { }
+        public void Add(System.Collections.Generic.IEnumerable<byte>? val) { }
+        public void Add(System.Collections.Generic.IEnumerable<char>? val) { }
+        public void Add(System.Collections.Generic.IEnumerable<decimal>? val) { }
+        public void Add(System.Collections.Generic.IEnumerable<double>? val) { }
+        public void Add(System.Collections.Generic.IEnumerable<float>? val) { }
+        public void Add(System.Collections.Generic.IEnumerable<int>? val) { }
+        public void Add(System.Collections.Generic.IEnumerable<long>? val) { }
+        public void Add(System.Collections.Generic.IEnumerable<sbyte>? val) { }
+        public void Add(System.Collections.Generic.IEnumerable<short>? val) { }
+        public void Add(System.Collections.Generic.IEnumerable<string>? val) { }
+        public void Add(System.Collections.Generic.IEnumerable<uint>? val) { }
+        public void Add(System.Collections.Generic.IEnumerable<ulong>? val) { }
+        public void Add(System.Collections.Generic.IEnumerable<ushort>? val) { }
+        public void Add(System.DateTime val) { }
+        public void Add(System.DateTimeOffset val) { }
+        public void Add(System.Guid val) { }
+        public void Add(System.TimeSpan val) { }
+        public void Add(bool val) { }
+        public void Add(byte val) { }
+        public void Add(char val) { }
+        public void Add(decimal val) { }
+        public void Add(double val) { }
+        public void Add(float val) { }
+        public void Add(int val) { }
+        public void Add(long val) { }
+        public void Add(sbyte val) { }
+        public void Add(short val) { }
+        public void Add(string? val) { }
+        public void Add(uint val) { }
+        public void Add(ulong val) { }
+        public void Add(ushort val) { }
+        public override int GetHashCode() { }
+    }
+    public sealed class HashStream : System.IO.Stream
+    {
+        public HashStream() { }
+        public override bool CanRead { get; }
+        public override bool CanSeek { get; }
+        public override bool CanWrite { get; }
+        public override long Length { get; }
+        public override long Position { get; set; }
+        public override void Flush() { }
+        public override int GetHashCode() { }
+        public override int Read(byte[] buffer, int offset, int count) { }
+        public override long Seek(long offset, System.IO.SeekOrigin origin) { }
+        public override void SetLength(long value) { }
+        public override void Write(byte[] buffer, int offset, int count) { }
+    }
+    public interface IGen<out T>
+    {
+        T Generate(CsCheck.PCG pcg, CsCheck.Size? min, out CsCheck.Size size);
+    }
+    public interface IInvoke
+    {
+        void Invoke();
+    }
+    public interface IInvoke<T, R>
+    {
+        R Invoke(T t);
+    }
+    public interface ISampleLogger : System.IDisposable
+    {
+        System.Action<T> WrapAssert<T>(System.Action<T> assert);
+        System.Func<T, System.Threading.Tasks.Task> WrapAssert<T>(System.Func<T, System.Threading.Tasks.Task> assert);
+        System.Func<T, System.Threading.Tasks.Task<bool>> WrapAssert<T>(System.Func<T, System.Threading.Tasks.Task<bool>> assert);
+        System.Func<T, bool> WrapAssert<T>(System.Func<T, bool> assert);
+    }
+    public static class Logging
+    {
+        public static CsCheck.ISampleLogger CreateTycheLogger([System.Runtime.CompilerServices.CallerMemberName] string? name = null, string? directory = null, System.IO.StreamWriter? writer = null, System.Func<object, string>? print = null) { }
+    }
+    public struct MedianEstimate
+    {
+        public double Error;
+        public double Median;
+        public override string ToString() { }
+        public static CsCheck.MedianEstimate operator *(CsCheck.MedianEstimate e, double a) { }
+        public static CsCheck.MedianEstimate operator -(double a, CsCheck.MedianEstimate e) { }
+        public static CsCheck.MedianEstimate operator /(CsCheck.MedianEstimate a, CsCheck.MedianEstimate b) { }
+    }
+    public sealed class PCG
+    {
+        public ulong State;
+        public PCG(uint stream) { }
+        public PCG(uint stream, ulong seed) { }
+        public ulong Seed { get; }
+        public uint Stream { get; }
+        public static CsCheck.PCG ThreadPCG { get; }
+        public uint Next() { }
+        public uint Next(uint maxExclusive) { }
+        public System.UInt128 Next128() { }
+        public System.UInt128 Next128(System.UInt128 maxExclusive) { }
+        public ulong Next64() { }
+        public ulong Next64(ulong maxExclusive) { }
+        public override string ToString() { }
+        public string ToString(ulong state) { }
+        public static CsCheck.PCG Parse(string seed) { }
+    }
+    public sealed class Size
+    {
+        public ulong I;
+        public CsCheck.Size? Next;
+        public Size(ulong i) { }
+        public Size(ulong i, CsCheck.Size next) { }
+        public void Add(CsCheck.Size a) { }
+        public void Append(CsCheck.Size s) { }
+        public CsCheck.Size? Below(CsCheck.Size? s) { }
+        public static bool IsLessThan(CsCheck.Size? s1, CsCheck.Size? s2) { }
+    }
+    public static class Spec
+    {
+        public static CsCheck.Spec<S> From<S>(S initial) { }
+    }
+    public readonly struct SpecFaultResult : System.IEquatable<CsCheck.SpecFaultResult>
+    {
+        public SpecFaultResult(string Fault, CsCheck.FaultOutcome Outcome, string? CaughtBy, int Steps) { }
+        public string? CaughtBy { get; init; }
+        public string Fault { get; init; }
+        public CsCheck.FaultOutcome Outcome { get; init; }
+        public int Steps { get; init; }
+    }
+    public sealed class SpecFaultsReport
+    {
+        public System.Collections.Generic.IReadOnlyList<string> Inconclusive { get; }
+        public System.Collections.Generic.IReadOnlyList<CsCheck.SpecFaultResult> Results { get; }
+        public System.Collections.Generic.IReadOnlyList<string> Uncaught { get; }
+        public System.Collections.Generic.IReadOnlyList<string> Unexercised { get; }
+        public string? CaughtBy(string fault) { }
+        public override string ToString() { }
+    }
+    public sealed class SpecReport<S>
+    {
+        public SpecReport() { }
+        public bool Closed { get; }
+        public int ConformedStates { get; }
+        public long ConformedTransitions { get; }
+        public CsCheck.Trace<S>? Deadlock { get; }
+        public int DeadlockStates { get; }
+        public string? DeadlockTrace { get; }
+        public long DeadlockTraces { get; }
+        public int Depth { get; }
+        public System.Collections.Generic.IEnumerable<string> NeverFired { get; }
+        public System.Collections.Generic.IEnumerable<string> NeverTriggered { get; }
+        public string? Note { get; }
+        public int Pruned { get; }
+        public long Revisits { get; }
+        public int States { get; }
+        public long StepsWalked { get; }
+        public int TerminalStates { get; }
+        public long TracesWalked { get; }
+        public long Transitions { get; }
+        public override string ToString() { }
+    }
+    public sealed class SpecViolation<S>
+    {
+        public readonly string Detail;
+        public readonly string Id;
+        public readonly string Quote;
+        public readonly int StepIndex;
+        public readonly CsCheck.Trace<S> Trace;
+        public override string ToString() { }
+        public string ToString(System.Func<S, string> print) { }
+    }
+    public sealed class Spec<S>
+    {
+        public Spec(S initial) { }
+        public CsCheck.Spec<S> Action(string name, System.Func<S, S> next, int weight = 1) { }
+        public CsCheck.Spec<S> Action(string name, System.Func<S, bool> guard, System.Func<S, S> next, int weight = 1) { }
+        public CsCheck.Spec<S> Action<T>(string name, T[] domain, System.Func<S, T, S> next, int weight = 1) { }
+        public CsCheck.Spec<S> Action<T>(string name, T[] domain, System.Func<S, T, bool> guard, System.Func<S, T, S> next, int weight = 1) { }
+        public CsCheck.Spec<S> AtMost(string id, string quote, int times, System.Func<S, S, bool> occurs) { }
+        public CsCheck.Spec<S> AtMost<T>(string id, string quote, T[] over, int times, System.Func<S, S, T, bool> occurs) { }
+        public CsCheck.Spec<S> Boundary(System.Func<S, bool> inBoundary) { }
+        public CsCheck.Spec<S> Fault(string name, System.Func<S, S, bool> when, System.Func<S, S, S> perturb) { }
+        public CsCheck.Spec<S> Fault(string name, string on, System.Func<S, S, S> perturb) { }
+        public CsCheck.Spec<S> Fault(string name, string on, System.Func<S, S, bool> when, System.Func<S, S, S> perturb) { }
+        public CsCheck.Gen<CsCheck.Trace<S>> GenTrace(int minSteps = 1, int maxSteps = 24) { }
+        public CsCheck.Spec<S> Invariant(string id, string quote, System.Func<S, bool> holds) { }
+        public CsCheck.Spec<S> Never(string id, string quote, System.Func<S, S, bool> forbidden) { }
+        public CsCheck.Spec<S> Never(string id, string quote, string on, System.Func<S, S, bool> forbidden) { }
+        public CsCheck.Spec<S> NeverAfter(string id, string quote, System.Func<S, S, bool> after, System.Func<S, S, bool> never, System.Func<S, S, bool>? until = null) { }
+        public CsCheck.Spec<S> NeverAfter<T>(string id, string quote, T[] over, System.Func<S, S, T, bool> after, System.Func<S, S, T, bool> never, System.Func<S, S, T, bool>? until = null) { }
+        public CsCheck.Spec<S> Precedes(string id, string quote, System.Func<S, S, bool> first, System.Func<S, S, bool> second) { }
+        public CsCheck.Spec<S> Precedes<T>(string id, string quote, T[] over, System.Func<S, S, T, bool> first, System.Func<S, S, T, bool> second) { }
+        public CsCheck.Spec<S> Print(System.Func<S, string> print) { }
+        public CsCheck.Spec<S> Reachable(string id, string quote, System.Func<S, bool> holds) { }
+        public CsCheck.Spec<S> Response(string id, string quote, System.Func<S, S, bool> trigger, System.Func<S, S, bool> response, int within, System.Func<S, S, bool>? cancel = null, string? per = null) { }
+        public CsCheck.Spec<S> Response<T>(string id, string quote, T[] over, System.Func<S, S, T, bool> trigger, System.Func<S, S, T, bool> response, int within, System.Func<S, S, T, bool>? cancel = null, string? per = null) { }
+        public CsCheck.Spec<S> Rule(string id, string quote, System.Func<S, S, bool> then) { }
+        public CsCheck.Spec<S> Rule(string id, string quote, System.Func<S, S, bool> when, System.Func<S, S, bool> then) { }
+        public CsCheck.Spec<S> Rule(string id, string quote, string on, System.Func<S, S, bool> then) { }
+        public CsCheck.Spec<S> Rule(string id, string quote, string on, System.Func<S, S, bool> when, System.Func<S, S, bool> then) { }
+        public CsCheck.Spec<S> Terminal(System.Func<S, bool> isTerminal) { }
+    }
+    public sealed class Trace<S>
+    {
+        public readonly S Initial;
+        public readonly bool NoActionEnabled;
+        public readonly CsCheck.Transition<S>[] Steps;
+        public override string ToString() { }
+        public string ToString(System.Func<S, string> print, int markStep = -1, System.Func<CsCheck.Transition<S>, string>? annotate = null) { }
+    }
+    public readonly struct Transition<S> : System.IEquatable<CsCheck.Transition<S>>
+    {
+        public Transition(int Index, int ActionIndex, int ArgIndex, string Action, string Arg, S Before, S After) { }
+        public string Action { get; init; }
+        public int ActionIndex { get; init; }
+        public S After { get; init; }
+        public string Arg { get; init; }
+        public int ArgIndex { get; init; }
+        public S Before { get; init; }
+        public int Index { get; init; }
+        public override string ToString() { }
+    }
+    public sealed class UnionFields<T>
+        where T : System.Runtime.CompilerServices.IUnion
+    {
+        public CsCheck.UnionFields<T> Case<TArm>(System.Func<TArm, T> up, System.Func<CsCheck.EqualityFields<TArm>, CsCheck.EqualityFields<TArm>> armFields) { }
+        public static CsCheck.EqualityFields<T> op_Implicit(CsCheck.UnionFields<T> u) { }
+    }
+    public sealed class UnionFields<T, TField>
+    {
+        public CsCheck.UnionFields<T, TField> Case<TArm>(System.Func<CsCheck.EqualityFields<TArm>, CsCheck.EqualityFields<TArm>> armFields)
+            where TArm : TField { }
+        public static CsCheck.EqualityFields<T> op_Implicit(CsCheck.UnionFields<T, TField> builder) { }
+    }
+}

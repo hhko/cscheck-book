@@ -1,0 +1,18 @@
+# 줄 끝과 텍스트 판정 (인코딩 정책은 .editorconfig, 검사는 tool encoding)
+# - Git은 BOM을 바꾸지 않고 바이트 그대로 저장한다. BOM 유무는 tool encoding(턴 게이트)이 검사한다.
+# - *.ps1: UTF-8 BOM + CRLF (Windows PowerShell 5.1이 BOM 없는 UTF-8을 ANSI로 읽어 한글이 깨지기 때문)
+# - 그 밖의 텍스트: UTF-8(BOM 없음) + LF
+* text=auto eol=lf
+*.ps1 text eol=crlf
+*.cmd text eol=crlf
+*.bat text eol=crlf
+
+*.png binary
+*.jpg binary
+*.gif binary
+*.ico binary
+*.pdf binary
+*.zip binary
+*.nupkg binary
+*.dll binary
+*.exe binary

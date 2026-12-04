@@ -1,0 +1,602 @@
+# yaml-language-server: $schema=schemas/exercises.schema.json
+# 코드 과제·정답 등록부 SSOT. 유형 A 속성 작성, B 버그 사냥, C 생성기 설계, D 속성 강도, E 명세 작성.
+exercises:
+  - id: C00-E1
+    chapter: C00
+    type: A
+    difficulty: 1
+    title: "첫 속성 실행하기"
+    summary: "0을 더해도 값이 바뀌지 않는다는 속성을 작성하고 스크립트로 실행합니다."
+    objectives: [C00-O1]
+    stub: CsCheckBook.C00.Exercises.C00E1_FirstPropertyExercise.Adding_zero_is_identity
+    solution: CsCheckBook.C00.Solutions.C00E1_FirstPropertySolution.Adding_zero_is_identity
+    hints: ["Gen.Int.Sample(i => …)에 bool을 돌려주는 람다를 넘깁니다."]
+  - id: C01-E1
+    chapter: C01
+    type: A
+    difficulty: 1
+    title: "중간값 속성 쓰기"
+    summary: "중간값이 두 값 사이에 있다는 속성으로 예제 테스트가 놓친 버그를 찾습니다."
+    objectives: [C01-O2]
+    sut: "sut:midpoint"
+  - id: C01-E2
+    chapter: C01
+    type: D
+    difficulty: 2
+    title: "예제 테스트보다 강한 속성"
+    summary: "문자열 자르기의 뮤턴트를 모두 잡는 속성을 작성합니다."
+    objectives: [C01-O3]
+    sut: "sut:text-truncate"
+  - id: C02-E1
+    chapter: C02
+    type: A
+    difficulty: 1
+    title: "예제를 규칙으로"
+    summary: "FizzBuzz 예제 테스트를 속성으로 바꿉니다."
+    objectives: [C02-O1]
+    sut: "sut:fizzbuzz"
+  - id: C02-E2
+    chapter: C02
+    type: A
+    difficulty: 1
+    title: "왕복 속성"
+    summary: "문자열 코덱의 왕복 속성을 작성합니다."
+    objectives: [C02-O3]
+    sut: "sut:string-codec"
+  - id: C02-E3
+    chapter: C02
+    type: B
+    difficulty: 2
+    title: "코덱 버그 찾기"
+    summary: "왕복 속성으로 코덱 버그의 반례를 찾습니다."
+    objectives: [C02-O3, C02-O4]
+    sut: "sut:string-codec"
+  - id: C03-E1
+    chapter: C03
+    type: B
+    difficulty: 1
+    title: "거리 계산 버그"
+    summary: "실패 메시지를 읽고 최소 반례를 확인합니다."
+    objectives: [C03-O1, C03-O2]
+    sut: "sut:abs-distance"
+  - id: C03-E2
+    chapter: C03
+    type: B
+    difficulty: 2
+    title: "버전 비교 버그"
+    summary: "반례를 예제 테스트로 승격합니다."
+    objectives: [C03-O1, C03-O4]
+    sut: "sut:version-triple"
+  - id: C03-E3
+    chapter: C03
+    type: A
+    difficulty: 2
+    title: "시드로 재현하기"
+    summary: "시드를 고정해 같은 실패를 재현하고 print로 출력합니다."
+    objectives: [C03-O2, C03-O3]
+    sut: "sut:abs-distance"
+  - id: C04-E1
+    chapter: C04
+    type: A
+    difficulty: 1
+    title: "왕복과 멱등"
+    summary: "Varint 왕복과 Slug 멱등 속성을 작성합니다."
+    objectives: [C04-O1]
+    sut: "sut:varint"
+  - id: C04-E2
+    chapter: C04
+    type: A
+    difficulty: 2
+    title: "오라클과 근사 비교"
+    summary: "이차 방정식 근을 오라클과 AreClose로 검사합니다."
+    objectives: [C04-O2]
+    sut: "sut:quadratic-solver"
+  - id: C04-E3
+    chapter: C04
+    type: B
+    difficulty: 2
+    title: "런 렝스 버그"
+    summary: "왕복 속성으로 런 렝스 인코딩 버그를 찾습니다."
+    objectives: [C04-O1]
+    sut: "sut:run-length"
+  - id: C04-E4
+    chapter: C04
+    type: D
+    difficulty: 3
+    title: "정렬 뮤턴트 잡기"
+    summary: "정렬의 모든 뮤턴트를 잡는 속성 조합을 작성합니다."
+    objectives: [C04-O1, C04-O4]
+    sut: "sut:sorting"
+  - id: C05-E1
+    chapter: C05
+    type: C
+    difficulty: 1
+    title: "경계값이 섞인 생성기"
+    summary: "백분율 입력 생성기에 특수값을 섞고 분포를 확인합니다."
+    objectives: [C05-O2]
+    sut: "sut:percent"
+  - id: C05-E2
+    chapter: C05
+    type: B
+    difficulty: 2
+    title: "특수값 버그"
+    summary: "Special 생성기로 백분율 버그를 찾습니다."
+    objectives: [C05-O2]
+    sut: "sut:percent"
+  - id: C05-E3
+    chapter: C05
+    type: B
+    difficulty: 2
+    title: "윤년 버그"
+    summary: "날짜 생성기로 윤년 버그를 찾습니다."
+    objectives: [C05-O4]
+    sut: "sut:date-range"
+  - id: C06-E1
+    chapter: C06
+    type: A
+    difficulty: 1
+    title: "중복 제거 속성"
+    summary: "순서를 유지하는 중복 제거의 속성을 작성합니다."
+    objectives: [C06-O1]
+    sut: "sut:dedupe"
+  - id: C06-E2
+    chapter: C06
+    type: B
+    difficulty: 2
+    title: "상위 k개 버그"
+    summary: "동점이 있는 컬렉션으로 버그를 찾습니다."
+    objectives: [C06-O1, C06-O2]
+    sut: "sut:top-k"
+  - id: C06-E3
+    chapter: C06
+    type: C
+    difficulty: 2
+    title: "유일 원소 생성기"
+    summary: "ArrayUnique의 한계를 확인하고 대안을 만듭니다."
+    objectives: [C06-O3]
+  - id: C07-E1
+    chapter: C07
+    type: A
+    difficulty: 1
+    title: "배송비 속성"
+    summary: "배송비의 단조성 속성을 작성합니다."
+    objectives: [C07-O1]
+    sut: "sut:shipping-fee"
+  - id: C07-E2
+    chapter: C07
+    type: B
+    difficulty: 2
+    title: "배송비 경계 버그"
+    summary: "OneOf로 경계값을 섞어 버그를 찾습니다."
+    objectives: [C07-O3]
+    sut: "sut:shipping-fee"
+  - id: C07-E3
+    chapter: C07
+    type: C
+    difficulty: 2
+    title: "Where 없이 만들기"
+    summary: "Where로 거르던 생성기를 Select로 다시 만듭니다."
+    objectives: [C07-O2]
+  - id: C08-E1
+    chapter: C08
+    type: A
+    difficulty: 2
+    title: "구간 생성기"
+    summary: "SelectMany로 유효한 구간 목록을 만듭니다."
+    objectives: [C08-O1, C08-O2]
+    sut: "sut:interval-merge"
+  - id: C08-E2
+    chapter: C08
+    type: B
+    difficulty: 2
+    title: "구간 병합 버그"
+    summary: "구간 병합의 버그를 찾습니다."
+    objectives: [C08-O1]
+    sut: "sut:interval-merge"
+  - id: C08-E3
+    chapter: C08
+    type: D
+    difficulty: 3
+    title: "구간 병합 뮤턴트"
+    summary: "구간 병합의 뮤턴트를 모두 잡습니다."
+    objectives: [C08-O2, C08-O3]
+    sut: "sut:interval-merge"
+  - id: C09-E1
+    chapter: C09
+    type: A
+    difficulty: 2
+    title: "도메인 생성기 라이브러리"
+    summary: "포트폴리오 도메인 생성기를 구성으로 만듭니다."
+    objectives: [C09-O1]
+  - id: C09-E2
+    chapter: C09
+    type: B
+    difficulty: 2
+    title: "수식 단순화 버그"
+    summary: "재귀 생성기로 수식 트리 버그를 찾습니다."
+    objectives: [C09-O2]
+    sut: "sut:expr-tree"
+  - id: C09-E3
+    chapter: C09
+    type: C
+    difficulty: 3
+    title: "같은 값 다른 표현"
+    summary: "1m과 1.00m 같은 표현 차이를 생성합니다."
+    objectives: [C09-O3]
+  - id: C10-E1
+    chapter: C10
+    type: C
+    difficulty: 1
+    title: "분류 표 읽기"
+    summary: "classify로 생성기 분포를 확인합니다."
+    objectives: [C10-O1]
+  - id: C10-E2
+    chapter: C10
+    type: C
+    difficulty: 2
+    title: "카이제곱 검정"
+    summary: "ChiSquared로 생성기 분포를 검정합니다."
+    objectives: [C10-O2]
+  - id: C10-E3
+    chapter: C10
+    type: B
+    difficulty: 3
+    title: "편향된 표본 추출"
+    summary: "분포 검정으로 저수지 표본 추출의 편향을 찾습니다."
+    objectives: [C10-O2]
+    sut: "sut:reservoir-sampler"
+  - id: C11-E1
+    chapter: C11
+    type: C
+    difficulty: 2
+    title: "단말 생성기"
+    summary: "Gen<T>를 상속해 SemVer 생성기를 구현합니다."
+    objectives: [C11-O1, C11-O3]
+    sut: "sut:semver"
+  - id: C11-E2
+    chapter: C11
+    type: A
+    difficulty: 2
+    title: "PCG 다루기"
+    summary: "PCG로 결정적인 값을 뽑고 시드를 왕복합니다."
+    objectives: [C11-O2, C11-O4]
+  - id: C11-E3
+    chapter: C11
+    type: D
+    difficulty: 3
+    title: "버전 비교 뮤턴트"
+    summary: "사용자 정의 생성기로 SemVer 뮤턴트를 잡습니다."
+    objectives: [C11-O1]
+    sut: "sut:semver"
+  - id: C12-E1
+    chapter: C12
+    type: A
+    difficulty: 2
+    title: "축소 품질 확인"
+    summary: "Shrinking Challenge 문제의 최소 반례를 단언합니다."
+    objectives: [C12-O3]
+    sut: "sut:shrink-targets"
+  - id: C12-E2
+    chapter: C12
+    type: A
+    difficulty: 2
+    title: "축소 이어가기"
+    summary: "시드로 축소를 이어 가 더 작은 반례를 얻습니다."
+    objectives: [C12-O1, C12-O3]
+    sut: "sut:shrink-targets"
+  - id: C12-E3
+    chapter: C12
+    type: A
+    difficulty: 3
+    title: "축소 방식 비교"
+    summary: "생성기 구성에 따라 축소 결과가 달라지는 것을 확인합니다."
+    objectives: [C12-O2]
+    sut: "sut:shrink-targets"
+  - id: C13-E1
+    chapter: C13
+    type: A
+    difficulty: 2
+    title: "설정 우선순위"
+    summary: "인자·정적 프로퍼티·환경변수 우선순위를 확인합니다."
+    objectives: [C13-O1, C13-O2]
+  - id: C13-E2
+    chapter: C13
+    type: B
+    difficulty: 2
+    title: "문화권 의존 버그"
+    summary: "문화권을 생성해 파서 버그를 찾습니다."
+    objectives: [C13-O3]
+    sut: "sut:culture-parser"
+  - id: C14-E1
+    chapter: C14
+    type: A
+    difficulty: 2
+    title: "원형 버퍼 모델"
+    summary: "원형 버퍼의 모델 기반 테스트를 작성합니다."
+    objectives: [C14-O1]
+    sut: "sut:ring-buffer"
+  - id: C14-E2
+    chapter: C14
+    type: B
+    difficulty: 2
+    title: "원형 버퍼 버그"
+    summary: "모델 기반 테스트로 버그의 최소 연산 순서를 찾습니다."
+    objectives: [C14-O1, C14-O3]
+    sut: "sut:ring-buffer"
+  - id: C14-E3
+    chapter: C14
+    type: B
+    difficulty: 3
+    title: "SIEVE 캐시 버그"
+    summary: "SIEVE 캐시의 축출 버그를 찾습니다."
+    objectives: [C14-O1, C14-O2]
+    sut: "sut:sieve-lru-cache"
+  - id: C14-E4
+    chapter: C14
+    type: D
+    difficulty: 3
+    title: "원형 버퍼 뮤턴트"
+    summary: "원형 버퍼의 뮤턴트를 모두 잡습니다."
+    objectives: [C14-O3]
+    sut: "sut:ring-buffer"
+  - id: C15-E1
+    chapter: C15
+    type: A
+    difficulty: 2
+    title: "메타모픽 관계 쓰기"
+    summary: "할인 배분의 순서 무관 관계를 작성합니다."
+    objectives: [C15-O1, C15-O2]
+    sut: "sut:discount-allocator"
+  - id: C15-E2
+    chapter: C15
+    type: A
+    difficulty: 2
+    title: "Sample 기반 메타모픽"
+    summary: "부호 대칭 관계를 Sample로 검사합니다."
+    objectives: [C15-O3]
+  - id: C15-E3
+    chapter: C15
+    type: B
+    difficulty: 3
+    title: "배분 순서 버그"
+    summary: "메타모픽 관계로 순서 의존 버그를 찾습니다."
+    objectives: [C15-O2]
+    sut: "sut:discount-allocator"
+  - id: C16-E1
+    chapter: C16
+    type: B
+    difficulty: 2
+    title: "경쟁 카운터"
+    summary: "SampleParallel로 경쟁 조건을 찾습니다."
+    objectives: [C16-O2, C16-O4]
+    sut: "sut:counter"
+  - id: C16-E2
+    chapter: C16
+    type: B
+    difficulty: 3
+    title: "락 없는 스택"
+    summary: "락 없는 스택의 선형화 위반을 찾고 재생합니다."
+    objectives: [C16-O3, C16-O4]
+    sut: "sut:lock-free-stack"
+  - id: C16-E3
+    chapter: C16
+    type: A
+    difficulty: 2
+    title: "모델 버전 병렬 테스트"
+    summary: "모델을 둔 SampleParallel을 작성합니다."
+    objectives: [C16-O1, C16-O2]
+  - id: C17-E1
+    chapter: C17
+    type: A
+    difficulty: 2
+    title: "비동기 저장소"
+    summary: "SampleAsync로 비동기 저장소를 검사합니다."
+    objectives: [C17-O1, C17-O2]
+  - id: C17-E2
+    chapter: C17
+    type: B
+    difficulty: 3
+    title: "중복 호출 병합"
+    summary: "중복 호출 병합 캐시의 버그를 찾습니다."
+    objectives: [C17-O3]
+    sut: "sut:single-flight-cache"
+  - id: C18-E1
+    chapter: C18
+    type: A
+    difficulty: 2
+    title: "가격 엔진 고정"
+    summary: "Check.Hash로 가격 엔진 결과를 고정합니다."
+    objectives: [C18-O1, C18-O2]
+    sut: "sut:pricing-engine"
+  - id: C18-E2
+    chapter: C18
+    type: B
+    difficulty: 2
+    title: "리팩터링 회귀"
+    summary: "해시 회귀 검사로 리팩터링 버그를 찾습니다."
+    objectives: [C18-O2, C18-O3]
+    sut: "sut:pricing-engine"
+  - id: C19-E1
+    chapter: C19
+    type: B
+    difficulty: 2
+    title: "빠진 필드"
+    summary: "Check.Equality로 Equals에서 빠진 필드를 찾습니다."
+    objectives: [C19-O1, C19-O2]
+    sut: "sut:money"
+  - id: C19-E2
+    chapter: C19
+    type: B
+    difficulty: 2
+    title: "세터 오버로드 함정"
+    summary: "잘못 선언한 Compared를 찾아 고칩니다."
+    objectives: [C19-O2]
+    sut: "sut:money"
+  - id: C19-E3
+    chapter: C19
+    type: A
+    difficulty: 2
+    title: "공용체 동등성"
+    summary: "Case로 공용체 타입의 동등성을 검사합니다."
+    objectives: [C19-O3, C19-O4]
+  - id: C20-E1
+    chapter: C20
+    type: A
+    difficulty: 2
+    title: "두 구현 비교"
+    summary: "Faster로 두 합계 구현을 비교합니다."
+    objectives: [C20-O1, C20-O2]
+    sut: "sut:sum-variants"
+  - id: C20-E2
+    chapter: C20
+    type: A
+    difficulty: 2
+    title: "측정 위생"
+    summary: "warmUp과 allocAll로 측정을 정확하게 합니다."
+    objectives: [C20-O3, C20-O4]
+    sut: "sut:sum-variants"
+  - id: C21-E1
+    chapter: C21
+    type: A
+    difficulty: 2
+    title: "복잡도 추정"
+    summary: "BigO로 두 중복 제거 구현의 복잡도를 추정합니다."
+    objectives: [C21-O1]
+    sut: "sut:dedupe-complexity"
+  - id: C21-E2
+    chapter: C21
+    type: A
+    difficulty: 3
+    title: "인과 프로파일링"
+    summary: "Causal.Profile로 개선 효과가 큰 영역을 찾습니다."
+    objectives: [C21-O2, C21-O3]
+  - id: C22-E1
+    chapter: C22
+    type: E
+    difficulty: 2
+    title: "신호등 명세"
+    summary: "신호등 상태 기계를 명세로 옮겨 증명합니다."
+    objectives: [C22-O1, C22-O2, C22-O3]
+  - id: C22-E2
+    chapter: C22
+    type: E
+    difficulty: 2
+    title: "주문 상태 명세"
+    summary: "주문 상태 기계의 상태·전이 수를 고정합니다."
+    objectives: [C22-O1, C22-O3, C22-O4]
+    sut: "sut:order-lifecycle-mini"
+  - id: C23-E1
+    chapter: C23
+    type: E
+    difficulty: 2
+    title: "자판기 요구사항"
+    summary: "Response와 Precedes로 자판기 요구사항을 씁니다."
+    objectives: [C23-O1]
+    sut: "sut:vending-machine"
+  - id: C23-E2
+    chapter: C23
+    type: E
+    difficulty: 3
+    title: "재시도 정책"
+    summary: "AtMost와 Boundary로 재시도 정책을 명세합니다."
+    objectives: [C23-O1, C23-O3]
+  - id: C23-E3
+    chapter: C23
+    type: B
+    difficulty: 2
+    title: "위반 분석"
+    summary: "Exhaustive(out violation)로 위반 트레이스를 분석합니다."
+    objectives: [C23-O2]
+  - id: C24-E1
+    chapter: C24
+    type: E
+    difficulty: 2
+    title: "결함 표 만들기"
+    summary: "명세에 결함을 넣고 CaughtBy 표를 고정합니다."
+    objectives: [C24-O1, C24-O2]
+  - id: C24-E2
+    chapter: C24
+    type: E
+    difficulty: 3
+    title: "빠진 요구사항"
+    summary: "잡히지 않는 결함으로 빠진 요구사항을 찾습니다."
+    objectives: [C24-O2, C24-O3]
+  - id: C25-E1
+    chapter: C25
+    type: E
+    difficulty: 2
+    title: "큐 적합성"
+    summary: "Conform으로 큐 구현이 명세를 따르는지 검사합니다."
+    objectives: [C25-O1, C25-O2]
+    sut: "sut:bounded-queue"
+  - id: C25-E2
+    chapter: C25
+    type: B
+    difficulty: 3
+    title: "큐 off-by-one"
+    summary: "ConformExhaustive로 구현 버그를 찾습니다."
+    objectives: [C25-O2]
+    sut: "sut:bounded-queue"
+  - id: C26-E1
+    chapter: C26
+    type: E
+    difficulty: 3
+    title: "식사하는 철학자"
+    summary: "교착 상태를 찾고 고친 명세를 증명합니다."
+    objectives: [C26-O2]
+    sut: "sut:dining-philosophers"
+  - id: C26-E2
+    chapter: C26
+    type: E
+    difficulty: 3
+    title: "2단계 커밋 축소판"
+    summary: "2단계 커밋 축소판을 명세로 옮깁니다."
+    objectives: [C26-O1, C26-O2]
+  - id: C27-E1
+    chapter: C27
+    type: A
+    difficulty: 2
+    title: "구버전 오라클"
+    summary: "구버전을 오라클로 삼아 신버전을 검사합니다."
+    objectives: [C27-O4]
+    sut: "sut:legacy-calculator"
+  - id: C27-E2
+    chapter: C27
+    type: D
+    difficulty: 3
+    title: "리팩터링 안전망"
+    summary: "리팩터링 뮤턴트를 모두 잡는 안전망을 만듭니다."
+    objectives: [C27-O3, C27-O4]
+    sut: "sut:legacy-calculator"
+  - id: C28-E1
+    chapter: C28
+    type: A
+    difficulty: 2
+    title: "안티패턴 고치기"
+    summary: "시계에 의존하는 테스트를 결정적으로 고칩니다."
+    objectives: [C28-O2]
+    sut: "sut:anti-pattern-targets"
+  - id: C28-E2
+    chapter: C28
+    type: D
+    difficulty: 2
+    title: "약한 테스트 진단"
+    summary: "리뷰 체크리스트로 약한 테스트를 진단하고 고칩니다."
+    objectives: [C28-O4]
+    sut: "sut:anti-pattern-targets"
+  - id: C28-E3
+    chapter: C28
+    type: D
+    difficulty: 3
+    title: "동어반복 속성 고치기"
+    summary: "동어반복 속성을 독립적인 속성으로 바꿉니다."
+    objectives: [C28-O1, C28-O2]
+    sut: "sut:anti-pattern-targets"
+  - id: C29-E1
+    chapter: C29
+    type: A
+    difficulty: 2
+    title: "테스트 갭 기록"
+    summary: "갭 측정 결과를 읽고 빠진 속성을 추가합니다."
+    objectives: [C29-O2]
+    sut: "sut:gap-target"

@@ -1,0 +1,17 @@
+<Project>
+  <!-- 패키지 버전 SSOT. 교재 본문의 버전 표기는 이 파일에서 생성한다. -->
+  <PropertyGroup>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+    <CsCheckVersion Condition="'$(CsCheckVersion)' == ''">5.0.2</CsCheckVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageVersion Include="CsCheck" Version="$(CsCheckVersion)" />
+    <PackageVersion Include="TUnit" Version="1.90.3" />
+    <PackageVersion Include="PublicApiGenerator" Version="11.5.4" />
+    <PackageVersion Include="Microsoft.CodeAnalysis.CSharp" Version="5.12.0" />
+    <PackageVersion Include="YamlDotNet" Version="18.1.0" />
+    <PackageVersion Include="System.CommandLine" Version="3.0.0" />
+    <PackageVersion Include="Microsoft.EntityFrameworkCore.Sqlite" Version="11.0.0" />
+    <PackageVersion Include="Microsoft.AspNetCore.Mvc.Testing" Version="11.0.0" />
+  </ItemGroup>
+</Project>

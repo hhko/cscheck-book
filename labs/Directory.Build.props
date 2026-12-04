@@ -1,0 +1,22 @@
+<Project>
+  <Import Project="$([MSBuild]::GetPathOfFileAbove('Directory.Build.props', '$(MSBuildThisFileDirectory)..'))" />
+  <!--
+    labs 공통 설정: 장마다 자기완결 TUnit 테스트 프로젝트 하나.
+    lab끼리 파일을 공유하지 않는다(프로젝트 참조, 폴더 밖 Compile 항목 금지).
+    각 csproj에는 <ChapterId>Cnn</ChapterId>만 둔다.
+  -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <IsTestProject>true</IsTestProject>
+    <TieredCompilation>false</TieredCompilation>
+    <CsCheckBookUsage>true</CsCheckBookUsage>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="TUnit" />
+    <PackageReference Include="CsCheck" />
+    <AssemblyMetadata Include="ChapterId" Value="$(ChapterId)" />
+  </ItemGroup>
+  <Target Name="CsCheckBookRequireChapterId" BeforeTargets="CoreCompile" Condition="'$(ChapterId)' == ''">
+    <Error Text="labs 프로젝트에는 &lt;ChapterId&gt;Cnn&lt;/ChapterId&gt; 속성이 필요합니다." />
+  </Target>
+</Project>

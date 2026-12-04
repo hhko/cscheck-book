@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- 도메인 생성기 라이브러리: 테스트 프로젝트들이 참조하는 테스트 유틸리티 -->
+  <PropertyGroup>
+    <RootNamespace>OrderFlow.Testing</RootNamespace>
+    <CsCheckBookUsage>true</CsCheckBookUsage>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="CsCheck" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\OrderFlow.Infrastructure\OrderFlow.Infrastructure.csproj" />
+  </ItemGroup>
+
+</Project>

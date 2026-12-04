@@ -1,0 +1,15 @@
+# 빌드 산출물
+bin/
+obj/
+TestResults/
+artifacts/
+*.user
+.vs/
+.idea/
+*.trx
+
+# upstream 원본(읽기 전용, 커밋하지 않음)
+reference/
+
+# 개인용 Claude Code 설정
+.claude/settings.local.json

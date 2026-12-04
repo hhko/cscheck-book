@@ -1,0 +1,3991 @@
+[
+  {
+    "id": "rel:0.1.0-preview#1",
+    "text": "Coming Soon...",
+    "families": []
+  },
+  {
+    "id": "rel:0.2.0-preview#1",
+    "text": "Starting to take shape with some tests",
+    "families": []
+  },
+  {
+    "id": "rel:0.2.1-preview#1",
+    "text": "Try icon",
+    "families": []
+  },
+  {
+    "id": "rel:0.2.2-preview#1",
+    "text": "Try icon",
+    "families": []
+  },
+  {
+    "id": "rel:0.2.3-preview#1",
+    "text": "Try icon",
+    "families": []
+  },
+  {
+    "id": "rel:0.3.0-preview#1",
+    "text": "Gen and Sample are close to complete.",
+    "families": [
+      "api:Check.Sample",
+      "api:Gen",
+      "api:Gen<T>",
+      "api:Gen<T>.Generate",
+      "api:Gen<T>.Metamorphic",
+      "api:Gen<T>.Operation"
+    ]
+  },
+  {
+    "id": "rel:0.3.0-preview#2",
+    "text": "Faster next.",
+    "families": [
+      "api:Check.Faster"
+    ]
+  },
+  {
+    "id": "rel:0.3.0-preview#3",
+    "text": "API up for discussion.",
+    "families": []
+  },
+  {
+    "id": "rel:0.4.0#1",
+    "text": "Gen, Sample and Faster are all about complete.",
+    "families": [
+      "api:Check.Faster",
+      "api:Check.Sample",
+      "api:Gen",
+      "api:Gen<T>",
+      "api:Gen<T>.Generate",
+      "api:Gen<T>.Metamorphic",
+      "api:Gen<T>.Operation"
+    ]
+  },
+  {
+    "id": "rel:0.4.0#2",
+    "text": "More tests and docs to come.",
+    "families": []
+  },
+  {
+    "id": "rel:0.4.0#3",
+    "text": "API up for discussion.",
+    "families": []
+  },
+  {
+    "id": "rel:0.5.0#1",
+    "text": "Faster assertEqual and output.",
+    "families": [
+      "api:Check.Faster"
+    ]
+  },
+  {
+    "id": "rel:0.5.0#2",
+    "text": "Array and List to classes [s, e] range.",
+    "families": [
+      "api:GenExtensions.Array",
+      "api:GenExtensions.List"
+    ]
+  },
+  {
+    "id": "rel:0.5.0#3",
+    "text": "Added where and more selects.",
+    "families": []
+  },
+  {
+    "id": "rel:0.6.0#1",
+    "text": "Added Array2D.",
+    "families": [
+      "api:GenExtensions.Array2D"
+    ]
+  },
+  {
+    "id": "rel:0.6.1#1",
+    "text": "Environment variables rename",
+    "families": []
+  },
+  {
+    "id": "rel:0.7.0#1",
+    "text": "Multithreading testing",
+    "families": []
+  },
+  {
+    "id": "rel:0.8.0#1",
+    "text": "Added DateTime, Enum and Cast",
+    "families": [
+      "api:Gen.DateTime",
+      "api:Gen.Enum"
+    ]
+  },
+  {
+    "id": "rel:0.8.1#1",
+    "text": "Added HashSet and Dictionary",
+    "families": [
+      "api:Gen.Dictionary",
+      "api:GenExtensions.HashSet"
+    ]
+  },
+  {
+    "id": "rel:0.8.2#1",
+    "text": "Added Enumerable and SortedDictionary",
+    "families": [
+      "api:Gen.SortedDictionary"
+    ]
+  },
+  {
+    "id": "rel:0.9.0#1",
+    "text": "Added TimeSpan, DateTimeOffset and Guid.",
+    "families": [
+      "api:Gen.DateTimeOffset",
+      "api:Gen.Guid",
+      "api:Gen.TimeSpan"
+    ]
+  },
+  {
+    "id": "rel:0.9.0#2",
+    "text": "Shortened seed string.",
+    "families": []
+  },
+  {
+    "id": "rel:0.9.0#3",
+    "text": "Added Regression Testing - Example and Hash.",
+    "families": [
+      "api:Check.Hash",
+      "api:Hash"
+    ]
+  },
+  {
+    "id": "rel:0.9.1#1",
+    "text": "Added Skew to UInt, Int and Double.",
+    "families": [
+      "api:Gen.Double",
+      "api:Gen.Int",
+      "api:Gen.UInt"
+    ]
+  },
+  {
+    "id": "rel:0.9.1#2",
+    "text": "Added repeat to Faster.",
+    "families": [
+      "api:Check.Faster"
+    ]
+  },
+  {
+    "id": "rel:0.9.2#1",
+    "text": "Added raiseexception to Faster.",
+    "families": [
+      "api:Check.Faster"
+    ]
+  },
+  {
+    "id": "rel:0.9.2#2",
+    "text": "Added round offset to Hash.",
+    "families": [
+      "api:Check.Hash",
+      "api:Hash"
+    ]
+  },
+  {
+    "id": "rel:0.9.3#1",
+    "text": "Added best round offset to Hash.",
+    "families": [
+      "api:Check.Hash",
+      "api:Hash"
+    ]
+  },
+  {
+    "id": "rel:0.9.4#1",
+    "text": "MedianEstimator float bug fix.",
+    "families": []
+  },
+  {
+    "id": "rel:0.9.5#1",
+    "text": "Added NonNegative and NormalNonNegative to Single, Double and Decimal.",
+    "families": [
+      "api:Check.Single",
+      "api:Gen.Decimal",
+      "api:Gen.Double",
+      "api:Gen.Single",
+      "api:GenInt.NonNegative"
+    ]
+  },
+  {
+    "id": "rel:0.9.5#2",
+    "text": "Make Hash file caching thread safe for parallel running.",
+    "families": [
+      "api:Check.Hash",
+      "api:Hash"
+    ]
+  },
+  {
+    "id": "rel:0.9.6#1",
+    "text": "Refactor of Hash to auto optimise rounding offset.",
+    "families": [
+      "api:Check.Hash",
+      "api:Hash"
+    ]
+  },
+  {
+    "id": "rel:0.9.6#2",
+    "text": "Added to Hash rounding to significant figures as well as decimal places.",
+    "families": [
+      "api:Check.Hash",
+      "api:Hash"
+    ]
+  },
+  {
+    "id": "rel:0.9.6#3",
+    "text": "Added OneTwo to Single and Double.",
+    "families": [
+      "api:Check.Single",
+      "api:Gen.Double",
+      "api:Gen.Single",
+      "api:GenDouble.OneTwo",
+      "api:GenFloat.OneTwo"
+    ]
+  },
+  {
+    "id": "rel:0.9.7#1",
+    "text": "Bug fix for Hash when there are no roundings.",
+    "families": [
+      "api:Check.Hash",
+      "api:Hash"
+    ]
+  },
+  {
+    "id": "rel:0.9.8#1",
+    "text": "Bug fix for Hash. Breaking change for the hash code.",
+    "families": [
+      "api:Check.Hash",
+      "api:Hash"
+    ]
+  },
+  {
+    "id": "rel:1.0.0#1",
+    "text": "Added CsCheck_Threads environment configuration.",
+    "families": []
+  },
+  {
+    "id": "rel:1.0.0#2",
+    "text": "Hash change of function signature for consistency and clarity. No change to the hash algorithm.",
+    "families": [
+      "api:Check.Hash",
+      "api:Hash"
+    ]
+  },
+  {
+    "id": "rel:1.0.0#3",
+    "text": "Performance improvements.",
+    "families": []
+  },
+  {
+    "id": "rel:1.1.0#1",
+    "text": "Added Date, ArrayUnique and Shuffle including picking r from n permutations.",
+    "families": [
+      "api:Gen.Date",
+      "api:Gen.Shuffle",
+      "api:GenExtensions.ArrayUnique"
+    ]
+  },
+  {
+    "id": "rel:1.1.0#2",
+    "text": "Added clearer seed use message in exception.",
+    "families": []
+  },
+  {
+    "id": "rel:1.1.0#3",
+    "text": "Added shrunk sample exception message for simple types and print optional parameter to write your own.",
+    "families": []
+  },
+  {
+    "id": "rel:1.1.0#4",
+    "text": "Bug fix for total run count when using a seed.",
+    "families": []
+  },
+  {
+    "id": "rel:1.1.1#1",
+    "text": "Shift size up 32 for collections. Gives priority to smaller collections.",
+    "families": []
+  },
+  {
+    "id": "rel:1.1.2#1",
+    "text": "Median estimator bug fix and clear interquartile range.",
+    "families": [
+      "api:MedianEstimate.Median"
+    ]
+  },
+  {
+    "id": "rel:1.1.3#1",
+    "text": "Decimal invalid values bug fix.",
+    "families": [
+      "api:Gen.Decimal"
+    ]
+  },
+  {
+    "id": "rel:1.1.3#2",
+    "text": "Strong name the assembly.",
+    "families": []
+  },
+  {
+    "id": "rel:2.0.0-rc1#1",
+    "text": "Added Check.SampleModelBased and Check.SampleConcurrent.",
+    "families": [
+      "api:Check",
+      "api:Check.SampleModelBased"
+    ]
+  },
+  {
+    "id": "rel:2.0.0-rc1#2",
+    "text": "Added more Gen.Select overloads.",
+    "families": [
+      "api:Gen",
+      "api:Gen.Select",
+      "api:Gen<T>",
+      "api:Gen<T>.Generate",
+      "api:Gen<T>.Metamorphic",
+      "api:Gen<T>.Operation"
+    ]
+  },
+  {
+    "id": "rel:2.0.0-rc1#3",
+    "text": "Added Gen.Int.Positive and Gen.Int.NonNegative.",
+    "families": [
+      "api:Gen",
+      "api:Gen.Int",
+      "api:Gen<T>",
+      "api:Gen<T>.Generate",
+      "api:Gen<T>.Metamorphic",
+      "api:Gen<T>.Operation",
+      "api:GenInt.NonNegative",
+      "api:GenInt.Positive"
+    ]
+  },
+  {
+    "id": "rel:2.0.0-rc1#4",
+    "text": "Added Gen.Deferred.",
+    "families": [
+      "api:Gen",
+      "api:Gen<T>",
+      "api:Gen<T>.Generate",
+      "api:Gen<T>.Metamorphic",
+      "api:Gen<T>.Operation"
+    ]
+  },
+  {
+    "id": "rel:2.0.0-rc1#5",
+    "text": "Added documentation xml file.",
+    "families": []
+  },
+  {
+    "id": "rel:2.0.0-rc1#6",
+    "text": "Changed Size to an out parameter instead of tuple return value.",
+    "families": [
+      "api:Size"
+    ]
+  },
+  {
+    "id": "rel:2.0.0-rc1#7",
+    "text": "Replaced IGen interface with covariant IGen<out T>.",
+    "families": [
+      "api:IGen<T>",
+      "api:IGen<T>.Generate"
+    ]
+  },
+  {
+    "id": "rel:2.0.0-rc1#8",
+    "text": "Split Gen.OneOf into OneOf and OneOfConst.",
+    "families": [
+      "api:Gen",
+      "api:Gen.OneOf",
+      "api:Gen<T>",
+      "api:Gen<T>.Generate",
+      "api:Gen<T>.Metamorphic",
+      "api:Gen<T>.Operation"
+    ]
+  },
+  {
+    "id": "rel:2.0.0-rc1#9",
+    "text": "Split Gen.Frequency into OneOf and FrequencyConst.",
+    "families": [
+      "api:Gen",
+      "api:Gen.Frequency",
+      "api:Gen.OneOf",
+      "api:Gen<T>",
+      "api:Gen<T>.Generate",
+      "api:Gen<T>.Metamorphic",
+      "api:Gen<T>.Operation"
+    ]
+  },
+  {
+    "id": "rel:2.0.0-rc1#10",
+    "text": "Removed older Check.Sample multithreading functions.",
+    "families": [
+      "api:Check",
+      "api:Check.Sample"
+    ]
+  },
+  {
+    "id": "rel:2.0.0-rc2#1",
+    "text": "Added Check.SampleModelBased.",
+    "families": [
+      "api:Check",
+      "api:Check.SampleModelBased"
+    ]
+  },
+  {
+    "id": "rel:2.0.0-rc2#2",
+    "text": "Added Check.SampleMetamorphic.",
+    "families": [
+      "api:Check",
+      "api:Check.SampleMetamorphic"
+    ]
+  },
+  {
+    "id": "rel:2.0.0-rc2#3",
+    "text": "Added Check.SampleConcurrent.",
+    "families": [
+      "api:Check"
+    ]
+  },
+  {
+    "id": "rel:2.0.0-rc2#4",
+    "text": "Added Gen.Select overloads.",
+    "families": [
+      "api:Gen",
+      "api:Gen.Select",
+      "api:Gen<T>",
+      "api:Gen<T>.Generate",
+      "api:Gen<T>.Metamorphic",
+      "api:Gen<T>.Operation"
+    ]
+  },
+  {
+    "id": "rel:2.0.0-rc2#5",
+    "text": "Added Gen.Int.Positive and Gen.Int.NonNegative.",
+    "families": [
+      "api:Gen",
+      "api:Gen.Int",
+      "api:Gen<T>",
+      "api:Gen<T>.Generate",
+      "api:Gen<T>.Metamorphic",
+      "api:Gen<T>.Operation",
+      "api:GenInt.NonNegative",
+      "api:GenInt.Positive"
+    ]
+  },
+  {
+    "id": "rel:2.0.0-rc2#6",
+    "text": "Added Gen.Recursive.",
+    "families": [
+      "api:Gen",
+      "api:Gen.Recursive",
+      "api:Gen<T>",
+      "api:Gen<T>.Generate",
+      "api:Gen<T>.Metamorphic",
+      "api:Gen<T>.Operation"
+    ]
+  },
+  {
+    "id": "rel:2.0.0-rc2#7",
+    "text": "Added Gen.Clone.",
+    "families": [
+      "api:Gen",
+      "api:Gen.Clone",
+      "api:Gen<T>",
+      "api:Gen<T>.Generate",
+      "api:Gen<T>.Metamorphic",
+      "api:Gen<T>.Operation"
+    ]
+  },
+  {
+    "id": "rel:2.0.0-rc2#8",
+    "text": "Added Check.Faster hints for time resolution and inconsistent results.",
+    "families": [
+      "api:Check",
+      "api:Check.Faster"
+    ]
+  },
+  {
+    "id": "rel:2.0.0-rc2#9",
+    "text": "Added Check.Hash support for multiple per method.",
+    "families": [
+      "api:Check",
+      "api:Check.Hash",
+      "api:Hash"
+    ]
+  },
+  {
+    "id": "rel:2.0.0-rc2#10",
+    "text": "Added documentation xml file.",
+    "families": []
+  },
+  {
+    "id": "rel:2.0.0-rc2#11",
+    "text": "Changed Size to an out parameter instead of tuple return value.",
+    "families": [
+      "api:Size"
+    ]
+  },
+  {
+    "id": "rel:2.0.0-rc2#12",
+    "text": "Changed Check.Hash cache file to UTF8 strings.",
+    "families": [
+      "api:Check",
+      "api:Check.Hash",
+      "api:Hash"
+    ]
+  },
+  {
+    "id": "rel:2.0.0-rc2#13",
+    "text": "Changed Check.Hash d.p. and s.f. to top level.",
+    "families": [
+      "api:Check",
+      "api:Check.Hash",
+      "api:Hash"
+    ]
+  },
+  {
+    "id": "rel:2.0.0-rc2#14",
+    "text": "Replaced IGen interface with covariant IGen<out T>.",
+    "families": [
+      "api:IGen<T>",
+      "api:IGen<T>.Generate"
+    ]
+  },
+  {
+    "id": "rel:2.0.0-rc2#15",
+    "text": "Split Gen.OneOf into OneOf and OneOfConst.",
+    "families": [
+      "api:Gen",
+      "api:Gen.OneOf",
+      "api:Gen<T>",
+      "api:Gen<T>.Generate",
+      "api:Gen<T>.Metamorphic",
+      "api:Gen<T>.Operation"
+    ]
+  },
+  {
+    "id": "rel:2.0.0-rc2#16",
+    "text": "Split Gen.Frequency into Frequency and FrequencyConst.",
+    "families": [
+      "api:Gen",
+      "api:Gen.Frequency",
+      "api:Gen<T>",
+      "api:Gen<T>.Generate",
+      "api:Gen<T>.Metamorphic",
+      "api:Gen<T>.Operation"
+    ]
+  },
+  {
+    "id": "rel:2.0.0-rc2#17",
+    "text": "Removed Check.Sample older multithreading functions.",
+    "families": [
+      "api:Check",
+      "api:Check.Sample"
+    ]
+  },
+  {
+    "id": "rel:2.0.0#1",
+    "text": "Added Check.SampleModelBased - simple model-based random testing.",
+    "families": [
+      "api:Check",
+      "api:Check.SampleModelBased"
+    ]
+  },
+  {
+    "id": "rel:2.0.0#2",
+    "text": "Added Check.SampleMetamorphic - simple two path random testing.",
+    "families": [
+      "api:Check",
+      "api:Check.SampleMetamorphic"
+    ]
+  },
+  {
+    "id": "rel:2.0.0#3",
+    "text": "Added Check.SampleConcurrent - concurrency testing with full shrinking.",
+    "families": [
+      "api:Check"
+    ]
+  },
+  {
+    "id": "rel:2.0.0#4",
+    "text": "Added Causal.Profile - causal profiling.",
+    "families": [
+      "api:Causal",
+      "api:Causal.Profile"
+    ]
+  },
+  {
+    "id": "rel:2.0.0#5",
+    "text": "Added Gen.Select overloads.",
+    "families": [
+      "api:Gen",
+      "api:Gen.Select",
+      "api:Gen<T>",
+      "api:Gen<T>.Generate",
+      "api:Gen<T>.Metamorphic",
+      "api:Gen<T>.Operation"
+    ]
+  },
+  {
+    "id": "rel:2.0.0#6",
+    "text": "Added Gen.Int.Positive and Gen.Int.NonNegative.",
+    "families": [
+      "api:Gen",
+      "api:Gen.Int",
+      "api:Gen<T>",
+      "api:Gen<T>.Generate",
+      "api:Gen<T>.Metamorphic",
+      "api:Gen<T>.Operation",
+      "api:GenInt.NonNegative",
+      "api:GenInt.Positive"
+    ]
+  },
+  {
+    "id": "rel:2.0.0#7",
+    "text": "Added Gen.Recursive.",
+    "families": [
+      "api:Gen",
+      "api:Gen.Recursive",
+      "api:Gen<T>",
+      "api:Gen<T>.Generate",
+      "api:Gen<T>.Metamorphic",
+      "api:Gen<T>.Operation"
+    ]
+  },
+  {
+    "id": "rel:2.0.0#8",
+    "text": "Added Gen.Clone.",
+    "families": [
+      "api:Gen",
+      "api:Gen.Clone",
+      "api:Gen<T>",
+      "api:Gen<T>.Generate",
+      "api:Gen<T>.Metamorphic",
+      "api:Gen<T>.Operation"
+    ]
+  },
+  {
+    "id": "rel:2.0.0#9",
+    "text": "Added Check.Faster hints for time resolution and inconsistent results.",
+    "families": [
+      "api:Check",
+      "api:Check.Faster"
+    ]
+  },
+  {
+    "id": "rel:2.0.0#10",
+    "text": "Added Check.Hash support for multiple per method.",
+    "families": [
+      "api:Check",
+      "api:Check.Hash",
+      "api:Hash"
+    ]
+  },
+  {
+    "id": "rel:2.0.0#11",
+    "text": "Added documentation xml file.",
+    "families": []
+  },
+  {
+    "id": "rel:2.0.0#12",
+    "text": "Changed Size to an out parameter instead of tuple return value.",
+    "families": [
+      "api:Size"
+    ]
+  },
+  {
+    "id": "rel:2.0.0#13",
+    "text": "Changed Check.Hash cache file to UTF8 strings.",
+    "families": [
+      "api:Check",
+      "api:Check.Hash",
+      "api:Hash"
+    ]
+  },
+  {
+    "id": "rel:2.0.0#14",
+    "text": "Changed Check.Hash d.p. and s.f. to top level.",
+    "families": [
+      "api:Check",
+      "api:Check.Hash",
+      "api:Hash"
+    ]
+  },
+  {
+    "id": "rel:2.0.0#15",
+    "text": "Replaced IGen interface with covariant IGen<out T>.",
+    "families": [
+      "api:IGen<T>",
+      "api:IGen<T>.Generate"
+    ]
+  },
+  {
+    "id": "rel:2.0.0#16",
+    "text": "Split Gen.OneOf into OneOf and OneOfConst.",
+    "families": [
+      "api:Gen",
+      "api:Gen.OneOf",
+      "api:Gen<T>",
+      "api:Gen<T>.Generate",
+      "api:Gen<T>.Metamorphic",
+      "api:Gen<T>.Operation"
+    ]
+  },
+  {
+    "id": "rel:2.0.0#17",
+    "text": "Split Gen.Frequency into Frequency and FrequencyConst.",
+    "families": [
+      "api:Gen",
+      "api:Gen.Frequency",
+      "api:Gen<T>",
+      "api:Gen<T>.Generate",
+      "api:Gen<T>.Metamorphic",
+      "api:Gen<T>.Operation"
+    ]
+  },
+  {
+    "id": "rel:2.0.0#18",
+    "text": "Removed Check.Sample older multithreading functions.",
+    "families": [
+      "api:Check",
+      "api:Check.Sample"
+    ]
+  },
+  {
+    "id": "rel:2.1.0#1",
+    "text": "Added Sample and Faster tuple to Action/Func overloads.",
+    "families": [
+      "api:Check.Faster",
+      "api:Check.Sample",
+      "api:Spec<S>.Action",
+      "api:Transition<S>.Action"
+    ]
+  },
+  {
+    "id": "rel:2.1.0#2",
+    "text": "Added DebugClassify to classify generator output.",
+    "families": []
+  },
+  {
+    "id": "rel:2.1.0#3",
+    "text": "Added Dbg module to collect info, share data and functions and regression test code while debugging.",
+    "families": []
+  },
+  {
+    "id": "rel:2.1.0#4",
+    "text": "Bug fix add Check.Faster hints for all Faster functions.",
+    "families": [
+      "api:Check",
+      "api:Check.Faster"
+    ]
+  },
+  {
+    "id": "rel:2.1.0#5",
+    "text": "Bug fix for Hash file same process multiple runs.",
+    "families": [
+      "api:Check.Hash",
+      "api:Hash"
+    ]
+  },
+  {
+    "id": "rel:2.2.0#1",
+    "text": "Added Check.Equality - check Equity, IEquatable and GetHashCode are consistent.",
+    "families": [
+      "api:Check",
+      "api:Check.Equality",
+      "api:Hash.GetHashCode",
+      "api:HashStream.GetHashCode",
+      "api:SpecFaultResult.GetHashCode",
+      "api:Transition<S>.GetHashCode"
+    ]
+  },
+  {
+    "id": "rel:2.2.0#2",
+    "text": "Added Dbg.Time - simple multi level timer.",
+    "families": [
+      "api:Causal.Result.Row.Time",
+      "api:Check.Time"
+    ]
+  },
+  {
+    "id": "rel:2.2.0#3",
+    "text": "Check.Hash IO performance improvement - only open hash file if hash code check fails.",
+    "families": [
+      "api:Check",
+      "api:Check.Hash",
+      "api:Hash"
+    ]
+  },
+  {
+    "id": "rel:2.2.1#1",
+    "text": "Bug fix Dbg.Time output and make multi-threaded as well as multi-level.",
+    "families": [
+      "api:Causal.Result.Row.Time",
+      "api:Check.Time"
+    ]
+  },
+  {
+    "id": "rel:2.2.2#1",
+    "text": "Dbg.Time rework.",
+    "families": [
+      "api:Causal.Result.Row.Time",
+      "api:Check.Time"
+    ]
+  },
+  {
+    "id": "rel:2.2.3#1",
+    "text": "Bug fix Dbg.Time.",
+    "families": [
+      "api:Causal.Result.Row.Time",
+      "api:Check.Time"
+    ]
+  },
+  {
+    "id": "rel:2.2.4#1",
+    "text": "Added Dbg.Time.Line.",
+    "families": [
+      "api:Causal.Result.Row.Time",
+      "api:Check.Time"
+    ]
+  },
+  {
+    "id": "rel:2.3.0#1",
+    "text": "Added null support in regression testing.",
+    "families": []
+  },
+  {
+    "id": "rel:2.3.0#2",
+    "text": "Added Dbg.Tee to perform an action inline.",
+    "families": []
+  },
+  {
+    "id": "rel:2.3.1#1",
+    "text": "Added more Sample, Faster and Where tuple overloads.",
+    "families": [
+      "api:Check.Faster",
+      "api:Check.Sample",
+      "api:Gen.Where"
+    ]
+  },
+  {
+    "id": "rel:2.3.1#2",
+    "text": "Added Dbg inline functions.",
+    "families": []
+  },
+  {
+    "id": "rel:2.3.2#1",
+    "text": "Added Positive, Negative, NormalPositive, NormalNegative to Gen.Double and Gen.Single.",
+    "families": [
+      "api:Check.Single",
+      "api:Gen",
+      "api:Gen.Double",
+      "api:Gen.Single",
+      "api:Gen<T>",
+      "api:Gen<T>.Generate",
+      "api:Gen<T>.Metamorphic",
+      "api:Gen<T>.Operation",
+      "api:GenInt.Positive"
+    ]
+  },
+  {
+    "id": "rel:2.4.0#1",
+    "text": "Added Nonempty for collections.",
+    "families": [
+      "api:GenArray2D<T>.Nonempty",
+      "api:GenArray<T>.Nonempty",
+      "api:GenArrayUnique<T>.Nonempty",
+      "api:GenDictionary<K, V>.Nonempty",
+      "api:GenHashSet<T>.Nonempty",
+      "api:GenList<T>.Nonempty",
+      "api:GenSortedDictionary<K, V>.Nonempty"
+    ]
+  },
+  {
+    "id": "rel:2.4.0#2",
+    "text": "Added PCG performance improvements.",
+    "families": [
+      "api:PCG"
+    ]
+  },
+  {
+    "id": "rel:2.4.0#3",
+    "text": "Added MedianEstimator performance improvements.",
+    "families": []
+  },
+  {
+    "id": "rel:2.4.1#1",
+    "text": "Added MedianEstimator PCHIP interpolation improvements.",
+    "families": []
+  },
+  {
+    "id": "rel:2.4.2#1",
+    "text": "Added AutoOutput to Dbg.",
+    "families": []
+  },
+  {
+    "id": "rel:2.5.0#1",
+    "text": "Added async Sample methods.",
+    "families": [
+      "api:Check.Sample"
+    ]
+  },
+  {
+    "id": "rel:2.6.0#1",
+    "text": "Added async Faster functions.",
+    "families": [
+      "api:Check.Faster"
+    ]
+  },
+  {
+    "id": "rel:2.7.0#1",
+    "text": "Updated async Sample and Faster function now are SampleAsync and FasterAsync to avoid resolution conflicts.",
+    "families": [
+      "api:Check.Faster",
+      "api:Check.FasterAsync",
+      "api:Check.Sample",
+      "api:Check.SampleAsync"
+    ]
+  },
+  {
+    "id": "rel:2.7.1#1",
+    "text": "Added global default environment variable for Faster timeout.",
+    "families": [
+      "api:Check.Faster"
+    ]
+  },
+  {
+    "id": "rel:2.8.0#1",
+    "text": "Added up to 16 Gen.Select Gen parameters.",
+    "families": [
+      "api:Gen",
+      "api:Gen.Select",
+      "api:Gen<T>",
+      "api:Gen<T>.Generate",
+      "api:Gen<T>.Metamorphic",
+      "api:Gen<T>.Operation"
+    ]
+  },
+  {
+    "id": "rel:2.8.0#2",
+    "text": "Added up to 8 Sample and Faster tuple type parameters.",
+    "families": [
+      "api:Check.Faster",
+      "api:Check.Sample"
+    ]
+  },
+  {
+    "id": "rel:2.8.1#1",
+    "text": "Below minimum size null collection fix.",
+    "families": [
+      "api:Size.Below"
+    ]
+  },
+  {
+    "id": "rel:2.8.1#2",
+    "text": "Sample reset exception on shrink fix.",
+    "families": [
+      "api:Check.Sample"
+    ]
+  },
+  {
+    "id": "rel:2.9.0#1",
+    "text": "Added Gen.Recursive with depth parameter overload.",
+    "families": [
+      "api:Gen",
+      "api:Gen.Recursive",
+      "api:Gen<T>",
+      "api:Gen<T>.Generate",
+      "api:Gen<T>.Metamorphic",
+      "api:Gen<T>.Operation"
+    ]
+  },
+  {
+    "id": "rel:2.9.1#1",
+    "text": "FasterAsync timeout fix.",
+    "families": [
+      "api:Check.FasterAsync"
+    ]
+  },
+  {
+    "id": "rel:2.9.2#1",
+    "text": "Skipped needs to be a long.",
+    "families": []
+  },
+  {
+    "id": "rel:2.10.0#1",
+    "text": "Added SelectMany overloads to deconstruct tuples.",
+    "families": [
+      "api:Gen.SelectMany"
+    ]
+  },
+  {
+    "id": "rel:2.10.0#2",
+    "text": "Added rational Gen.Double[int, int, int].",
+    "families": [
+      "api:Gen",
+      "api:Gen.Double",
+      "api:Gen<T>",
+      "api:Gen<T>.Generate",
+      "api:Gen<T>.Metamorphic",
+      "api:Gen<T>.Operation"
+    ]
+  },
+  {
+    "id": "rel:2.10.0#3",
+    "text": "Sealed classes where possible.",
+    "families": []
+  },
+  {
+    "id": "rel:2.10.1#1",
+    "text": "Improve Dbg.RegressionStream write performance.",
+    "families": []
+  },
+  {
+    "id": "rel:2.11.0#1",
+    "text": "Added Null and Nullable Gens.",
+    "families": [
+      "api:Gen.Null",
+      "api:Gen.Nullable"
+    ]
+  },
+  {
+    "id": "rel:2.12.0#1",
+    "text": "Run one thread using calling thread for sync Sample.",
+    "families": [
+      "api:Check.Sample"
+    ]
+  },
+  {
+    "id": "rel:2.13.0#1",
+    "text": "Added Sample classify overloads.",
+    "families": [
+      "api:Check.Sample"
+    ]
+  },
+  {
+    "id": "rel:2.13.0#2",
+    "text": "Added Gen.Double.WithInt, Gen.Double.WithRational, Gen.Float.WithInt, Gen.Float.WithRational.",
+    "families": [
+      "api:Gen",
+      "api:Gen.Double",
+      "api:Gen.Float",
+      "api:Gen<T>",
+      "api:Gen<T>.Generate",
+      "api:Gen<T>.Metamorphic",
+      "api:Gen<T>.Operation"
+    ]
+  },
+  {
+    "id": "rel:2.13.1#1",
+    "text": "Minor format bug fix in the classify overloads.",
+    "families": []
+  },
+  {
+    "id": "rel:2.14.0#1",
+    "text": "Added classify table format output with timing.",
+    "families": []
+  },
+  {
+    "id": "rel:2.14.1#1",
+    "text": "Fixed classify table bug, more precision for times, and added minimum and maximum.",
+    "families": []
+  },
+  {
+    "id": "rel:3.0.0-rc1#1",
+    "text": "Improved generation for double, float and decimal. Mix of integer, fraction, exponential and evenly distributed.",
+    "families": []
+  },
+  {
+    "id": "rel:3.0.0-rc1#2",
+    "text": "Improved Print for double, float and decimal. Displays small rounded fraction and exponential representation.",
+    "families": [
+      "api:Check.Print",
+      "api:Spec<S>.Print"
+    ]
+  },
+  {
+    "id": "rel:3.0.0-rc1#3",
+    "text": "Improved min size passing and shrinking.",
+    "families": []
+  },
+  {
+    "id": "rel:3.0.0-rc1#4",
+    "text": "Added optimised Timer functionality and funcless IInvoke.",
+    "families": [
+      "api:IInvoke",
+      "api:IInvoke<T, R>",
+      "api:IInvoke<T, R>.Invoke"
+    ]
+  },
+  {
+    "id": "rel:3.0.0-rc1#5",
+    "text": "Performance improvements for Sample and Faster.",
+    "families": [
+      "api:Check.Faster",
+      "api:Check.Sample"
+    ]
+  },
+  {
+    "id": "rel:3.0.0-rc1#6",
+    "text": "Added Gen<T>.Single() that generates a single random value.",
+    "families": [
+      "api:Check.Single",
+      "api:Gen",
+      "api:Gen.Single",
+      "api:Gen<T>",
+      "api:Gen<T>.Generate",
+      "api:Gen<T>.Metamorphic",
+      "api:Gen<T>.Operation"
+    ]
+  },
+  {
+    "id": "rel:3.0.0-rc1#7",
+    "text": "BREAKING CHANGES:",
+    "families": []
+  },
+  {
+    "id": "rel:3.0.0-rc1#8",
+    "text": "Example(predicate) renamed to Single(predicate).",
+    "families": [
+      "api:Check.Single",
+      "api:Gen.Single"
+    ]
+  },
+  {
+    "id": "rel:3.0.0-rc1#9",
+    "text": "Removed SampleOne, use Sample(..., iter: 1, time: -2) instead.",
+    "families": [
+      "api:Check.Sample"
+    ]
+  },
+  {
+    "id": "rel:3.0.0-rc1#10",
+    "text": "Removed Cast, use Select instead (better performance).",
+    "families": [
+      "api:Gen.Select"
+    ]
+  },
+  {
+    "id": "rel:3.0.0-rc1#11",
+    "text": "Removed Create, create a : Gen<T> class instead.",
+    "families": [
+      "api:Gen",
+      "api:Gen<T>",
+      "api:Gen<T>.Generate",
+      "api:Gen<T>.Metamorphic",
+      "api:Gen<T>.Operation",
+      "api:GenMetamorphic.Create",
+      "api:GenOperation.Create",
+      "api:GenOperationAsync.Create"
+    ]
+  },
+  {
+    "id": "rel:3.0.0-rc1#12",
+    "text": "Removed SelectTuple.",
+    "families": []
+  },
+  {
+    "id": "rel:3.0.0-rc1#13",
+    "text": "Removed Gen.Enumerable.",
+    "families": [
+      "api:Gen",
+      "api:Gen<T>",
+      "api:Gen<T>.Generate",
+      "api:Gen<T>.Metamorphic",
+      "api:Gen<T>.Operation"
+    ]
+  },
+  {
+    "id": "rel:3.0.0-rc1#14",
+    "text": "Added max count to Where.",
+    "families": [
+      "api:Gen.Where"
+    ]
+  },
+  {
+    "id": "rel:3.0.0-rc2#1",
+    "text": "Improved generation for double, float and decimal. Mix of integer, fraction, exponential and evenly distributed.",
+    "families": []
+  },
+  {
+    "id": "rel:3.0.0-rc2#2",
+    "text": "Improved Print for double, float and decimal. Displays small rounded fraction and exponential representation.",
+    "families": [
+      "api:Check.Print",
+      "api:Spec<S>.Print"
+    ]
+  },
+  {
+    "id": "rel:3.0.0-rc2#3",
+    "text": "Improved min size passing and shrinking.",
+    "families": []
+  },
+  {
+    "id": "rel:3.0.0-rc2#4",
+    "text": "Large performance improvements for Sample and Faster.",
+    "families": [
+      "api:Check.Faster",
+      "api:Check.Sample"
+    ]
+  },
+  {
+    "id": "rel:3.0.0-rc2#5",
+    "text": "Added optimised Timer functionality and funcless IInvoke.",
+    "families": [
+      "api:IInvoke",
+      "api:IInvoke<T, R>",
+      "api:IInvoke<T, R>.Invoke"
+    ]
+  },
+  {
+    "id": "rel:3.0.0-rc2#6",
+    "text": "Added Gen<T>.Single() that generates a single random value.",
+    "families": [
+      "api:Check.Single",
+      "api:Gen",
+      "api:Gen.Single",
+      "api:Gen<T>",
+      "api:Gen<T>.Generate",
+      "api:Gen<T>.Metamorphic",
+      "api:Gen<T>.Operation"
+    ]
+  },
+  {
+    "id": "rel:3.0.0-rc2#7",
+    "text": "BREAKING CHANGES:",
+    "families": []
+  },
+  {
+    "id": "rel:3.0.0-rc2#8",
+    "text": "Example(predicate) renamed to Single(predicate).",
+    "families": [
+      "api:Check.Single",
+      "api:Gen.Single"
+    ]
+  },
+  {
+    "id": "rel:3.0.0-rc2#9",
+    "text": "Removed SampleOne, use Sample(..., iter: 1, time: -2) instead.",
+    "families": [
+      "api:Check.Sample"
+    ]
+  },
+  {
+    "id": "rel:3.0.0-rc2#10",
+    "text": "Removed Cast, use Select instead (better performance).",
+    "families": [
+      "api:Gen.Select"
+    ]
+  },
+  {
+    "id": "rel:3.0.0-rc2#11",
+    "text": "Removed Create, create a : Gen<T> class instead.",
+    "families": [
+      "api:Gen",
+      "api:Gen<T>",
+      "api:Gen<T>.Generate",
+      "api:Gen<T>.Metamorphic",
+      "api:Gen<T>.Operation",
+      "api:GenMetamorphic.Create",
+      "api:GenOperation.Create",
+      "api:GenOperationAsync.Create"
+    ]
+  },
+  {
+    "id": "rel:3.0.0-rc2#12",
+    "text": "Removed SelectTuple.",
+    "families": []
+  },
+  {
+    "id": "rel:3.0.0-rc2#13",
+    "text": "Removed Gen.Enumerable.",
+    "families": [
+      "api:Gen",
+      "api:Gen<T>",
+      "api:Gen<T>.Generate",
+      "api:Gen<T>.Metamorphic",
+      "api:Gen<T>.Operation"
+    ]
+  },
+  {
+    "id": "rel:3.0.0-rc2#14",
+    "text": "Removed Gen.Double.Positive, Gen.Double.Normal etc",
+    "families": [
+      "api:Gen",
+      "api:Gen.Double",
+      "api:Gen<T>",
+      "api:Gen<T>.Generate",
+      "api:Gen<T>.Metamorphic",
+      "api:Gen<T>.Operation",
+      "api:GenInt.Positive"
+    ]
+  },
+  {
+    "id": "rel:3.0.0-rc2#15",
+    "text": "Added max count to Where.",
+    "families": [
+      "api:Gen.Where"
+    ]
+  },
+  {
+    "id": "rel:3.0.0-rc2#16",
+    "text": "Now targets net6.0, 2.14.1 was the last to target netstandard2.0",
+    "families": []
+  },
+  {
+    "id": "rel:3.0.0-rc3#1",
+    "text": "Improved generation for double, float and decimal. Mix of integer, fraction, exponential and evenly distributed.",
+    "families": []
+  },
+  {
+    "id": "rel:3.0.0-rc3#2",
+    "text": "Improved Print for double, float and decimal. Displays small rounded fraction and exponential representation.",
+    "families": [
+      "api:Check.Print",
+      "api:Spec<S>.Print"
+    ]
+  },
+  {
+    "id": "rel:3.0.0-rc3#3",
+    "text": "Improved min size passing and shrinking.",
+    "families": []
+  },
+  {
+    "id": "rel:3.0.0-rc3#4",
+    "text": "Large performance improvements for Sample and Faster.",
+    "families": [
+      "api:Check.Faster",
+      "api:Check.Sample"
+    ]
+  },
+  {
+    "id": "rel:3.0.0-rc3#5",
+    "text": "Added optimised Timer functionality and funcless IInvoke.",
+    "families": [
+      "api:IInvoke",
+      "api:IInvoke<T, R>",
+      "api:IInvoke<T, R>.Invoke"
+    ]
+  },
+  {
+    "id": "rel:3.0.0-rc3#6",
+    "text": "Added Gen<T>.Single() that generates a single random value.",
+    "families": [
+      "api:Check.Single",
+      "api:Gen",
+      "api:Gen.Single",
+      "api:Gen<T>",
+      "api:Gen<T>.Generate",
+      "api:Gen<T>.Metamorphic",
+      "api:Gen<T>.Operation"
+    ]
+  },
+  {
+    "id": "rel:3.0.0-rc3#7",
+    "text": "BREAKING CHANGES:",
+    "families": []
+  },
+  {
+    "id": "rel:3.0.0-rc3#8",
+    "text": "Example(predicate) renamed to Single(predicate).",
+    "families": [
+      "api:Check.Single",
+      "api:Gen.Single"
+    ]
+  },
+  {
+    "id": "rel:3.0.0-rc3#9",
+    "text": "Removed SampleOne, use Sample(..., iter: 1, time: -2) instead.",
+    "families": [
+      "api:Check.Sample"
+    ]
+  },
+  {
+    "id": "rel:3.0.0-rc3#10",
+    "text": "Removed Cast, use Select instead (better performance).",
+    "families": [
+      "api:Gen.Select"
+    ]
+  },
+  {
+    "id": "rel:3.0.0-rc3#11",
+    "text": "Removed Create, create a : Gen<T> class instead.",
+    "families": [
+      "api:Gen",
+      "api:Gen<T>",
+      "api:Gen<T>.Generate",
+      "api:Gen<T>.Metamorphic",
+      "api:Gen<T>.Operation",
+      "api:GenMetamorphic.Create",
+      "api:GenOperation.Create",
+      "api:GenOperationAsync.Create"
+    ]
+  },
+  {
+    "id": "rel:3.0.0-rc3#12",
+    "text": "Removed SelectTuple.",
+    "families": []
+  },
+  {
+    "id": "rel:3.0.0-rc3#13",
+    "text": "Removed Gen.Enumerable.",
+    "families": [
+      "api:Gen",
+      "api:Gen<T>",
+      "api:Gen<T>.Generate",
+      "api:Gen<T>.Metamorphic",
+      "api:Gen<T>.Operation"
+    ]
+  },
+  {
+    "id": "rel:3.0.0-rc3#14",
+    "text": "Removed Gen.Double.Positive, Gen.Double.Normal etc",
+    "families": [
+      "api:Gen",
+      "api:Gen.Double",
+      "api:Gen<T>",
+      "api:Gen<T>.Generate",
+      "api:Gen<T>.Metamorphic",
+      "api:Gen<T>.Operation",
+      "api:GenInt.Positive"
+    ]
+  },
+  {
+    "id": "rel:3.0.0-rc3#15",
+    "text": "Added max count to Where.",
+    "families": [
+      "api:Gen.Where"
+    ]
+  },
+  {
+    "id": "rel:3.0.0-rc3#16",
+    "text": "Now targets net6.0, 2.14.1 was the last to target netstandard2.0",
+    "families": []
+  },
+  {
+    "id": "rel:3.0.0-rc4#1",
+    "text": "Improved generation for double, float and decimal. Mix of integer, fraction, exponential and evenly distributed.",
+    "families": []
+  },
+  {
+    "id": "rel:3.0.0-rc4#2",
+    "text": "Improved Print for double, float and decimal. Displays small rounded fraction and exponential representation.",
+    "families": [
+      "api:Check.Print",
+      "api:Spec<S>.Print"
+    ]
+  },
+  {
+    "id": "rel:3.0.0-rc4#3",
+    "text": "Improved min size passing and shrinking.",
+    "families": []
+  },
+  {
+    "id": "rel:3.0.0-rc4#4",
+    "text": "Large performance improvements for Sample and Faster.",
+    "families": [
+      "api:Check.Faster",
+      "api:Check.Sample"
+    ]
+  },
+  {
+    "id": "rel:3.0.0-rc4#5",
+    "text": "Added optimised Timer functionality and funcless IInvoke.",
+    "families": [
+      "api:IInvoke",
+      "api:IInvoke<T, R>",
+      "api:IInvoke<T, R>.Invoke"
+    ]
+  },
+  {
+    "id": "rel:3.0.0-rc4#6",
+    "text": "Added Gen<T>.Single() that generates a single random value.",
+    "families": [
+      "api:Check.Single",
+      "api:Gen",
+      "api:Gen.Single",
+      "api:Gen<T>",
+      "api:Gen<T>.Generate",
+      "api:Gen<T>.Metamorphic",
+      "api:Gen<T>.Operation"
+    ]
+  },
+  {
+    "id": "rel:3.0.0-rc4#7",
+    "text": "BREAKING CHANGES:",
+    "families": []
+  },
+  {
+    "id": "rel:3.0.0-rc4#8",
+    "text": "Example(predicate) renamed to Single(predicate).",
+    "families": [
+      "api:Check.Single",
+      "api:Gen.Single"
+    ]
+  },
+  {
+    "id": "rel:3.0.0-rc4#9",
+    "text": "Removed SampleOne, use Sample(..., iter: 1, time: -2) instead.",
+    "families": [
+      "api:Check.Sample"
+    ]
+  },
+  {
+    "id": "rel:3.0.0-rc4#10",
+    "text": "Removed Cast, use Select instead (better performance).",
+    "families": [
+      "api:Gen.Select"
+    ]
+  },
+  {
+    "id": "rel:3.0.0-rc4#11",
+    "text": "Removed Create, create a : Gen<T> class instead.",
+    "families": [
+      "api:Gen",
+      "api:Gen<T>",
+      "api:Gen<T>.Generate",
+      "api:Gen<T>.Metamorphic",
+      "api:Gen<T>.Operation",
+      "api:GenMetamorphic.Create",
+      "api:GenOperation.Create",
+      "api:GenOperationAsync.Create"
+    ]
+  },
+  {
+    "id": "rel:3.0.0-rc4#12",
+    "text": "Removed SelectTuple.",
+    "families": []
+  },
+  {
+    "id": "rel:3.0.0-rc4#13",
+    "text": "Removed Gen.Enumerable.",
+    "families": [
+      "api:Gen",
+      "api:Gen<T>",
+      "api:Gen<T>.Generate",
+      "api:Gen<T>.Metamorphic",
+      "api:Gen<T>.Operation"
+    ]
+  },
+  {
+    "id": "rel:3.0.0-rc4#14",
+    "text": "Removed Gen.Double.Positive, Gen.Double.Normal etc.",
+    "families": [
+      "api:Gen",
+      "api:Gen.Double",
+      "api:Gen<T>",
+      "api:Gen<T>.Generate",
+      "api:Gen<T>.Metamorphic",
+      "api:Gen<T>.Operation",
+      "api:GenInt.Positive"
+    ]
+  },
+  {
+    "id": "rel:3.0.0-rc4#15",
+    "text": "Added max count to Where.",
+    "families": [
+      "api:Gen.Where"
+    ]
+  },
+  {
+    "id": "rel:3.0.0-rc4#16",
+    "text": "WriteLine parameter consist across Sample and Faster.",
+    "families": [
+      "api:Check.Faster",
+      "api:Check.Sample"
+    ]
+  },
+  {
+    "id": "rel:3.0.0-rc4#17",
+    "text": "Now targets net6.0, 2.14.1 was the last to target netstandard2.0.",
+    "families": []
+  },
+  {
+    "id": "rel:3.0.0#1",
+    "text": "Improved generation for double, float and decimal. Mix of integer, fraction, exponential and evenly distributed.",
+    "families": []
+  },
+  {
+    "id": "rel:3.0.0#2",
+    "text": "Improved Print for double, float and decimal. Displays small rounded fraction and exponential representation.",
+    "families": [
+      "api:Check.Print",
+      "api:Spec<S>.Print"
+    ]
+  },
+  {
+    "id": "rel:3.0.0#3",
+    "text": "Improved min size passing and shrinking.",
+    "families": []
+  },
+  {
+    "id": "rel:3.0.0#4",
+    "text": "Improved validation.",
+    "families": []
+  },
+  {
+    "id": "rel:3.0.0#5",
+    "text": "Improved XML documentation.",
+    "families": []
+  },
+  {
+    "id": "rel:3.0.0#6",
+    "text": "Large performance improvements for Sample and Faster.",
+    "families": [
+      "api:Check.Faster",
+      "api:Check.Sample"
+    ]
+  },
+  {
+    "id": "rel:3.0.0#7",
+    "text": "Added optimised Timer functionality and funcless IInvoke.",
+    "families": [
+      "api:IInvoke",
+      "api:IInvoke<T, R>",
+      "api:IInvoke<T, R>.Invoke"
+    ]
+  },
+  {
+    "id": "rel:3.0.0#8",
+    "text": "Added Gen<T>.Single() that generates a single random value.",
+    "families": [
+      "api:Check.Single",
+      "api:Gen",
+      "api:Gen.Single",
+      "api:Gen<T>",
+      "api:Gen<T>.Generate",
+      "api:Gen<T>.Metamorphic",
+      "api:Gen<T>.Operation"
+    ]
+  },
+  {
+    "id": "rel:3.0.0#9",
+    "text": "Added Gen.DateOnly and Gen.TimeOnly.",
+    "families": [
+      "api:Gen",
+      "api:Gen.DateOnly",
+      "api:Gen.TimeOnly",
+      "api:Gen<T>",
+      "api:Gen<T>.Generate",
+      "api:Gen<T>.Metamorphic",
+      "api:Gen<T>.Operation"
+    ]
+  },
+  {
+    "id": "rel:3.0.0#10",
+    "text": "BREAKING CHANGES:",
+    "families": []
+  },
+  {
+    "id": "rel:3.0.0#11",
+    "text": "Example(predicate) renamed to Single(predicate).",
+    "families": [
+      "api:Check.Single",
+      "api:Gen.Single"
+    ]
+  },
+  {
+    "id": "rel:3.0.0#12",
+    "text": "Removed SampleOne, use Sample(..., iter: 1, time: -2) instead.",
+    "families": [
+      "api:Check.Sample"
+    ]
+  },
+  {
+    "id": "rel:3.0.0#13",
+    "text": "Removed Cast, use Select instead (better performance).",
+    "families": [
+      "api:Gen.Select"
+    ]
+  },
+  {
+    "id": "rel:3.0.0#14",
+    "text": "Removed Create, create a : Gen<T> class instead.",
+    "families": [
+      "api:Gen",
+      "api:Gen<T>",
+      "api:Gen<T>.Generate",
+      "api:Gen<T>.Metamorphic",
+      "api:Gen<T>.Operation",
+      "api:GenMetamorphic.Create",
+      "api:GenOperation.Create",
+      "api:GenOperationAsync.Create"
+    ]
+  },
+  {
+    "id": "rel:3.0.0#15",
+    "text": "Removed SelectTuple.",
+    "families": []
+  },
+  {
+    "id": "rel:3.0.0#16",
+    "text": "Removed Gen.Enumerable.",
+    "families": [
+      "api:Gen",
+      "api:Gen<T>",
+      "api:Gen<T>.Generate",
+      "api:Gen<T>.Metamorphic",
+      "api:Gen<T>.Operation"
+    ]
+  },
+  {
+    "id": "rel:3.0.0#17",
+    "text": "Removed Gen.Int.Skew, Gen.UInt.Skew.",
+    "families": [
+      "api:Gen",
+      "api:Gen.Int",
+      "api:Gen.UInt",
+      "api:Gen<T>",
+      "api:Gen<T>.Generate",
+      "api:Gen<T>.Metamorphic",
+      "api:Gen<T>.Operation"
+    ]
+  },
+  {
+    "id": "rel:3.0.0#18",
+    "text": "Removed Gen.Double.Positive, Gen.Double.Normal etc.",
+    "families": [
+      "api:Gen",
+      "api:Gen.Double",
+      "api:Gen<T>",
+      "api:Gen<T>.Generate",
+      "api:Gen<T>.Metamorphic",
+      "api:Gen<T>.Operation",
+      "api:GenInt.Positive"
+    ]
+  },
+  {
+    "id": "rel:3.0.0#19",
+    "text": "Tuples now have normal Item1, Item2 etc instead of V0, V1.",
+    "families": []
+  },
+  {
+    "id": "rel:3.0.0#20",
+    "text": "Added max count to Where.",
+    "families": [
+      "api:Gen.Where"
+    ]
+  },
+  {
+    "id": "rel:3.0.0#21",
+    "text": "WriteLine parameter consist across Sample and Faster.",
+    "families": [
+      "api:Check.Faster",
+      "api:Check.Sample"
+    ]
+  },
+  {
+    "id": "rel:3.0.0#22",
+    "text": "Now targets net6.0, 2.14.1 was the last to target netstandard2.0.",
+    "families": []
+  },
+  {
+    "id": "rel:3.1.0#1",
+    "text": "More obvious stack trace for exceptions in user code.",
+    "families": []
+  },
+  {
+    "id": "rel:3.1.0#2",
+    "text": "Added Faster IInvoke overload and 100 unrolling for IInvokes.",
+    "families": [
+      "api:Check.Faster",
+      "api:IInvoke",
+      "api:IInvoke<T, R>",
+      "api:IInvoke<T, R>.Invoke"
+    ]
+  },
+  {
+    "id": "rel:3.1.0#3",
+    "text": "Increased Faster % to two decimal places and added times ratios.",
+    "families": [
+      "api:Check.Faster"
+    ]
+  },
+  {
+    "id": "rel:3.2.0#1",
+    "text": "Added SampleConcurrent Task Operation overloads.",
+    "families": [
+      "api:Gen.Operation",
+      "api:Gen<T>.Operation"
+    ]
+  },
+  {
+    "id": "rel:3.2.1#1",
+    "text": "Added Dbg.Time stats for completed and running.",
+    "families": [
+      "api:Causal.Result.Row.Time",
+      "api:Check.Time"
+    ]
+  },
+  {
+    "id": "rel:3.2.2#1",
+    "text": "Added option to Dbg.Time stats for completed and running.",
+    "families": [
+      "api:Causal.Result.Row.Time",
+      "api:Check.Time"
+    ]
+  },
+  {
+    "id": "rel:4.0.0#1",
+    "text": "Added SampleParallel overloads using a sequencially run model for linearization.",
+    "families": [
+      "api:Check.SampleParallel"
+    ]
+  },
+  {
+    "id": "rel:4.0.0#2",
+    "text": "Added running operations sequentially before parallel to SampleParallel.",
+    "families": [
+      "api:Check.SampleParallel"
+    ]
+  },
+  {
+    "id": "rel:4.0.0#3",
+    "text": "Added maxSequentialOperations and maxParallelOperations parameters to SampleParallel.",
+    "families": [
+      "api:Check.SampleParallel"
+    ]
+  },
+  {
+    "id": "rel:4.0.0#4",
+    "text": "BREAKING CHANGES:",
+    "families": []
+  },
+  {
+    "id": "rel:4.0.0#5",
+    "text": "Now targets net8.0, version 3.2.2 was the last to target net6.0.",
+    "families": []
+  },
+  {
+    "id": "rel:4.0.0#6",
+    "text": "SampleConcurrent renamed to SampleParallel.",
+    "families": [
+      "api:Check.SampleParallel"
+    ]
+  },
+  {
+    "id": "rel:4.0.0#7",
+    "text": "GenOperation<Actual,Model> takes separate actions for actual and model.",
+    "families": [
+      "api:GenOperation",
+      "api:GenOperation<Actual, Model>",
+      "api:GenOperation<Actual, Model>.AddOpNumber",
+      "api:GenOperation<Actual, Model>.Generate",
+      "api:GenOperation<T>",
+      "api:GenOperation<T>.AddOpNumber",
+      "api:GenOperation<T>.Generate"
+    ]
+  },
+  {
+    "id": "rel:4.1.0#1",
+    "text": "Added ILogger logging Sample parameter with Tyche logging implementation. Thanks @pppls",
+    "families": [
+      "api:Check.Sample"
+    ]
+  },
+  {
+    "id": "rel:4.1.0#2",
+    "text": "Added Debug check to Faster.",
+    "families": [
+      "api:Check.Faster"
+    ]
+  },
+  {
+    "id": "rel:4.1.0#3",
+    "text": "Improved PCG performance.",
+    "families": [
+      "api:PCG"
+    ]
+  },
+  {
+    "id": "rel:4.2.0#1",
+    "text": "Added Uniform for Gen.UInt, Gen.Long and Gen.ULong.",
+    "families": [
+      "api:Gen",
+      "api:Gen.Long",
+      "api:Gen.UInt",
+      "api:Gen.ULong",
+      "api:Gen<T>",
+      "api:Gen<T>.Generate",
+      "api:Gen<T>.Metamorphic",
+      "api:Gen<T>.Operation",
+      "api:GenInt.Uniform",
+      "api:GenInt128.Uniform",
+      "api:GenLong.Uniform",
+      "api:GenUInt.Uniform",
+      "api:GenUInt128.Uniform",
+      "api:GenULong.Uniform"
+    ]
+  },
+  {
+    "id": "rel:4.2.0#2",
+    "text": "Added Gen.Seed.",
+    "families": [
+      "api:Check.Seed",
+      "api:Gen",
+      "api:Gen.Seed",
+      "api:Gen<T>",
+      "api:Gen<T>.Generate",
+      "api:Gen<T>.Metamorphic",
+      "api:Gen<T>.Operation",
+      "api:PCG.Seed"
+    ]
+  },
+  {
+    "id": "rel:4.2.0#3",
+    "text": "Added ShuffleSelect to transform List<Gen<T>> to Gen<List<T>>.",
+    "families": [
+      "api:Gen",
+      "api:Gen.ShuffleSelect",
+      "api:Gen<T>",
+      "api:Gen<T>.Generate",
+      "api:Gen<T>.Metamorphic",
+      "api:Gen<T>.Operation",
+      "api:GenExtensions.List"
+    ]
+  },
+  {
+    "id": "rel:4.2.1#1",
+    "text": "Fix bad check initialization in ArrayUnique.",
+    "families": [
+      "api:GenExtensions.ArrayUnique"
+    ]
+  },
+  {
+    "id": "rel:4.3.0#1",
+    "text": "Add Gen.DateTime.Utc and Gen.DateTime.Local.",
+    "families": [
+      "api:Gen",
+      "api:Gen.DateTime",
+      "api:Gen<T>",
+      "api:Gen<T>.Generate",
+      "api:Gen<T>.Metamorphic",
+      "api:Gen<T>.Operation",
+      "api:GenDateTime.Local",
+      "api:GenDateTime.Utc",
+      "api:Hash.Add",
+      "api:Size.Add"
+    ]
+  },
+  {
+    "id": "rel:4.4.0#1",
+    "text": "Added Big O regression, may change a little and no documentation yet.",
+    "families": []
+  },
+  {
+    "id": "rel:4.4.1#1",
+    "text": "Added Big O regression, may change a little and no documentation yet.",
+    "families": []
+  },
+  {
+    "id": "rel:4.5.0#1",
+    "text": "Added minimum time to Faster output as an idea of timing and for additional diagnostics.",
+    "families": [
+      "api:Check.Faster"
+    ]
+  },
+  {
+    "id": "rel:4.5.0#2",
+    "text": "Added Check.EqualUnordered.",
+    "families": [
+      "api:Check",
+      "api:Check.EqualUnordered"
+    ]
+  },
+  {
+    "id": "rel:4.6.0#1",
+    "text": "Fixed numeric generator for max/min values.",
+    "families": []
+  },
+  {
+    "id": "rel:4.6.1#1",
+    "text": "Fixed Faster statistics locking.",
+    "families": [
+      "api:Check.Faster"
+    ]
+  },
+  {
+    "id": "rel:4.6.2#1",
+    "text": "Fixed classify sort stability.",
+    "families": []
+  },
+  {
+    "id": "rel:4.7.0#1",
+    "text": "Added SampleModelBasedAsync.",
+    "families": [
+      "api:Check.SampleModelBasedAsync"
+    ]
+  },
+  {
+    "id": "rel:4.8.0#1",
+    "text": "Added Check.Equality IEqualityComparer, field checking, completeness and union support.",
+    "families": [
+      "api:Check",
+      "api:Check.Equality"
+    ]
+  },
+  {
+    "id": "rel:4.9.0#1",
+    "text": "Added NEW Spec specification testing.",
+    "families": [
+      "api:Spec",
+      "api:Spec<S>",
+      "api:Spec<S>.Action",
+      "api:Spec<S>.AtMost",
+      "api:Spec<S>.Boundary",
+      "api:Spec<S>.Fault",
+      "api:Spec<S>.GenTrace",
+      "api:Spec<S>.Invariant",
+      "api:Spec<S>.Never",
+      "api:Spec<S>.NeverAfter",
+      "api:Spec<S>.Precedes",
+      "api:Spec<S>.Print",
+      "api:Spec<S>.Reachable",
+      "api:Spec<S>.Response",
+      "api:Spec<S>.Rule",
+      "api:Spec<S>.Terminal"
+    ]
+  },
+  {
+    "id": "rel:4.9.0#2",
+    "text": "Added allocation comparison to Faster.",
+    "families": [
+      "api:Check.Faster"
+    ]
+  },
+  {
+    "id": "rel:4.9.0#3",
+    "text": "Added operation coverage and classify output to SampleModelBased.",
+    "families": [
+      "api:Check.SampleModelBased"
+    ]
+  },
+  {
+    "id": "rel:4.9.1#1",
+    "text": "Fixed Spec mermaid { } encoding.",
+    "families": [
+      "api:Spec",
+      "api:Spec<S>",
+      "api:Spec<S>.Action",
+      "api:Spec<S>.AtMost",
+      "api:Spec<S>.Boundary",
+      "api:Spec<S>.Fault",
+      "api:Spec<S>.GenTrace",
+      "api:Spec<S>.Invariant",
+      "api:Spec<S>.Never",
+      "api:Spec<S>.NeverAfter",
+      "api:Spec<S>.Precedes",
+      "api:Spec<S>.Print",
+      "api:Spec<S>.Reachable",
+      "api:Spec<S>.Response",
+      "api:Spec<S>.Rule",
+      "api:Spec<S>.Terminal"
+    ]
+  },
+  {
+    "id": "rel:4.9.1#2",
+    "text": "Added Spec.Fault on action name parameters overload.",
+    "families": [
+      "api:Spec",
+      "api:Spec<S>",
+      "api:Spec<S>.Action",
+      "api:Spec<S>.AtMost",
+      "api:Spec<S>.Boundary",
+      "api:Spec<S>.Fault",
+      "api:Spec<S>.GenTrace",
+      "api:Spec<S>.Invariant",
+      "api:Spec<S>.Never",
+      "api:Spec<S>.NeverAfter",
+      "api:Spec<S>.Precedes",
+      "api:Spec<S>.Print",
+      "api:Spec<S>.Reachable",
+      "api:Spec<S>.Response",
+      "api:Spec<S>.Rule",
+      "api:Spec<S>.Terminal",
+      "api:SpecFaultResult.Fault"
+    ]
+  },
+  {
+    "id": "rel:4.9.1#3",
+    "text": "Added Spec.Conform apply string? reason return instead of bool.",
+    "families": [
+      "api:Check.Conform",
+      "api:Spec",
+      "api:Spec<S>",
+      "api:Spec<S>.Action",
+      "api:Spec<S>.AtMost",
+      "api:Spec<S>.Boundary",
+      "api:Spec<S>.Fault",
+      "api:Spec<S>.GenTrace",
+      "api:Spec<S>.Invariant",
+      "api:Spec<S>.Never",
+      "api:Spec<S>.NeverAfter",
+      "api:Spec<S>.Precedes",
+      "api:Spec<S>.Print",
+      "api:Spec<S>.Reachable",
+      "api:Spec<S>.Response",
+      "api:Spec<S>.Rule",
+      "api:Spec<S>.Terminal"
+    ]
+  },
+  {
+    "id": "rel:5.0.0-rc1#1",
+    "text": "Added Gen.Int128, Gen.UInt128 and PCG.Next128.",
+    "families": [
+      "api:Gen",
+      "api:Gen.Int128",
+      "api:Gen.UInt128",
+      "api:Gen<T>",
+      "api:Gen<T>.Generate",
+      "api:Gen<T>.Metamorphic",
+      "api:Gen<T>.Operation",
+      "api:PCG",
+      "api:PCG.Next128"
+    ]
+  },
+  {
+    "id": "rel:5.0.0-rc1#2",
+    "text": "Added Gen.Select overloads for 9 to 16 generators.",
+    "families": [
+      "api:Gen",
+      "api:Gen.Select",
+      "api:Gen<T>",
+      "api:Gen<T>.Generate",
+      "api:Gen<T>.Metamorphic",
+      "api:Gen<T>.Operation"
+    ]
+  },
+  {
+    "id": "rel:5.0.0-rc1#3",
+    "text": "Added range indexers to Gen.DateTime.Utc and Gen.DateTime.Local.",
+    "families": [
+      "api:Gen",
+      "api:Gen.DateTime",
+      "api:Gen<T>",
+      "api:Gen<T>.Generate",
+      "api:Gen<T>.Metamorphic",
+      "api:Gen<T>.Operation",
+      "api:GenDateTime.Local",
+      "api:GenDateTime.Utc"
+    ]
+  },
+  {
+    "id": "rel:5.0.0-rc1#4",
+    "text": "Added Spec.ConformExhaustive: checks an implementation on every transition of the proof.",
+    "families": [
+      "api:Check.ConformExhaustive",
+      "api:Spec",
+      "api:Spec<S>",
+      "api:Spec<S>.Action",
+      "api:Spec<S>.AtMost",
+      "api:Spec<S>.Boundary",
+      "api:Spec<S>.Fault",
+      "api:Spec<S>.GenTrace",
+      "api:Spec<S>.Invariant",
+      "api:Spec<S>.Never",
+      "api:Spec<S>.NeverAfter",
+      "api:Spec<S>.Precedes",
+      "api:Spec<S>.Print",
+      "api:Spec<S>.Reachable",
+      "api:Spec<S>.Response",
+      "api:Spec<S>.Rule",
+      "api:Spec<S>.Terminal"
+    ]
+  },
+  {
+    "id": "rel:5.0.0-rc1#5",
+    "text": "Added a Self-loops column and SpecReport.Deadlock to Spec reports.",
+    "families": [
+      "api:Spec",
+      "api:Spec<S>",
+      "api:Spec<S>.Action",
+      "api:Spec<S>.AtMost",
+      "api:Spec<S>.Boundary",
+      "api:Spec<S>.Fault",
+      "api:Spec<S>.GenTrace",
+      "api:Spec<S>.Invariant",
+      "api:Spec<S>.Never",
+      "api:Spec<S>.NeverAfter",
+      "api:Spec<S>.Precedes",
+      "api:Spec<S>.Print",
+      "api:Spec<S>.Reachable",
+      "api:Spec<S>.Response",
+      "api:Spec<S>.Rule",
+      "api:Spec<S>.Terminal",
+      "api:SpecReport<S>",
+      "api:SpecReport<S>.Closed",
+      "api:SpecReport<S>.ConformedStates",
+      "api:SpecReport<S>.ConformedTransitions",
+      "api:SpecReport<S>.Deadlock",
+      "api:SpecReport<S>.DeadlockStates",
+      "api:SpecReport<S>.DeadlockTrace",
+      "api:SpecReport<S>.DeadlockTraces",
+      "api:SpecReport<S>.Depth",
+      "api:SpecReport<S>.NeverFired",
+      "api:SpecReport<S>.NeverTriggered",
+      "api:SpecReport<S>.Note",
+      "api:SpecReport<S>.Pruned",
+      "api:SpecReport<S>.Revisits",
+      "api:SpecReport<S>.States",
+      "api:SpecReport<S>.StepsWalked",
+      "api:SpecReport<S>.TerminalStates",
+      "api:SpecReport<S>.ToString",
+      "api:SpecReport<S>.TracesWalked",
+      "api:SpecReport<S>.Transitions"
+    ]
+  },
+  {
+    "id": "rel:5.0.0-rc1#6",
+    "text": "Added Check.SingleLimit: Single stops after 1,000,000 tries instead of hanging.",
+    "families": [
+      "api:Check",
+      "api:Check.Single",
+      "api:Check.SingleLimit",
+      "api:Gen.Single"
+    ]
+  },
+  {
+    "id": "rel:5.0.0-rc1#7",
+    "text": "Added Faster warmUp, Check.WarmUp and CsCheck_WarmUp: wait for tiered compilation to finish before measuring.",
+    "families": [
+      "api:Check",
+      "api:Check.Faster",
+      "api:Check.WarmUp"
+    ]
+  },
+  {
+    "id": "rel:5.0.0-rc1#8",
+    "text": "Added Native AOT support.",
+    "families": []
+  },
+  {
+    "id": "rel:5.0.0-rc1#9",
+    "text": "Improved Spec Sample, Conform and parallel Exhaustive speed.",
+    "families": [
+      "api:Check.Conform",
+      "api:Check.Exhaustive",
+      "api:Check.Sample",
+      "api:Spec",
+      "api:Spec<S>",
+      "api:Spec<S>.Action",
+      "api:Spec<S>.AtMost",
+      "api:Spec<S>.Boundary",
+      "api:Spec<S>.Fault",
+      "api:Spec<S>.GenTrace",
+      "api:Spec<S>.Invariant",
+      "api:Spec<S>.Never",
+      "api:Spec<S>.NeverAfter",
+      "api:Spec<S>.Precedes",
+      "api:Spec<S>.Print",
+      "api:Spec<S>.Reachable",
+      "api:Spec<S>.Response",
+      "api:Spec<S>.Rule",
+      "api:Spec<S>.Terminal"
+    ]
+  },
+  {
+    "id": "rel:5.0.0-rc1#10",
+    "text": "Improved SampleModelBased speed: its classify table is counts only.",
+    "families": [
+      "api:Check.SampleModelBased"
+    ]
+  },
+  {
+    "id": "rel:5.0.0-rc1#11",
+    "text": "Improved Check.Equal and Check.EqualUnordered speed for sets and bags: items are matched by hash code instead of pairwise.",
+    "families": [
+      "api:Check",
+      "api:Check.Equal",
+      "api:Check.EqualUnordered"
+    ]
+  },
+  {
+    "id": "rel:5.0.0-rc1#12",
+    "text": "Improved SampleParallel speed with a model: replaying the model no longer starts a thread each time.",
+    "families": [
+      "api:Check.SampleParallel"
+    ]
+  },
+  {
+    "id": "rel:5.0.0-rc1#13",
+    "text": "Improved CsCheckException: InnerException is set, and the stack trace points at the test.",
+    "families": [
+      "api:CsCheckException"
+    ]
+  },
+  {
+    "id": "rel:5.0.0-rc1#14",
+    "text": "Improved SelectMany: selectors can return IGen<R>.",
+    "families": [
+      "api:Gen.SelectMany",
+      "api:IGen<T>",
+      "api:IGen<T>.Generate"
+    ]
+  },
+  {
+    "id": "rel:5.0.0-rc1#15",
+    "text": "Improved Faster output: it shows the JIT mode, and warns when the code may be unoptimised tier 0.",
+    "families": [
+      "api:Check.Faster"
+    ]
+  },
+  {
+    "id": "rel:5.0.0-rc1#16",
+    "text": "Fixed Gen.Decimal, Gen.Double and Gen.Float ranges throwing at 0, returning NaN or infinity, and varying by OS or .NET version.",
+    "families": [
+      "api:Gen",
+      "api:Gen.Decimal",
+      "api:Gen.Double",
+      "api:Gen.Float",
+      "api:Gen<T>",
+      "api:Gen<T>.Generate",
+      "api:Gen<T>.Metamorphic",
+      "api:Gen<T>.Operation"
+    ]
+  },
+  {
+    "id": "rel:5.0.0-rc1#17",
+    "text": "Fixed Check.Equal for dictionaries, ImmutableArray, rank 3+ arrays, ReadOnlySet and strings.",
+    "families": [
+      "api:Check",
+      "api:Check.Equal"
+    ]
+  },
+  {
+    "id": "rel:5.0.0-rc1#18",
+    "text": "Fixed Sample hiding failures and printing the wrong value when the generator throws.",
+    "families": [
+      "api:Check.Sample"
+    ]
+  },
+  {
+    "id": "rel:5.0.0-rc1#19",
+    "text": "Fixed SampleParallel false failures and seed replay.",
+    "families": [
+      "api:Check.SampleParallel"
+    ]
+  },
+  {
+    "id": "rel:5.0.0-rc1#20",
+    "text": "Fixed SampleModelBased writing timed operation tables when only writeLine is set.",
+    "families": [
+      "api:Check.SampleModelBased"
+    ]
+  },
+  {
+    "id": "rel:5.0.0-rc1#21",
+    "text": "Fixed classify tables: Op1 counting Op10, a throwing writeLine, and overflow on long runs.",
+    "families": []
+  },
+  {
+    "id": "rel:5.0.0-rc1#22",
+    "text": "Fixed Gen.Frequency with negative weights or totals over int.MaxValue.",
+    "families": [
+      "api:Gen",
+      "api:Gen.Frequency",
+      "api:Gen<T>",
+      "api:Gen<T>.Generate",
+      "api:Gen<T>.Metamorphic",
+      "api:Gen<T>.Operation"
+    ]
+  },
+  {
+    "id": "rel:5.0.0-rc1#23",
+    "text": "Fixed Check.ChiSquared failing correct distributions.",
+    "families": [
+      "api:Check",
+      "api:Check.ChiSquared"
+    ]
+  },
+  {
+    "id": "rel:5.0.0-rc1#24",
+    "text": "Fixed Check.Hash with null strings, repeated HashStream.GetHashCode, and parallel test hosts.",
+    "families": [
+      "api:Check",
+      "api:Check.Hash",
+      "api:Hash",
+      "api:Hash.GetHashCode",
+      "api:HashStream",
+      "api:HashStream.GetHashCode",
+      "api:SpecFaultResult.GetHashCode",
+      "api:Transition<S>.GetHashCode"
+    ]
+  },
+  {
+    "id": "rel:5.0.0-rc1#25",
+    "text": "Fixed Check.Equality accepting an assignment setter that binds as a functional one.",
+    "families": [
+      "api:Check",
+      "api:Check.Equality"
+    ]
+  },
+  {
+    "id": "rel:5.0.0-rc1#26",
+    "text": "Fixed an action-scoped Spec.Fault applying to every action in sampled traces.",
+    "families": [
+      "api:Spec",
+      "api:Spec<S>",
+      "api:Spec<S>.Action",
+      "api:Spec<S>.AtMost",
+      "api:Spec<S>.Boundary",
+      "api:Spec<S>.Fault",
+      "api:Spec<S>.GenTrace",
+      "api:Spec<S>.Invariant",
+      "api:Spec<S>.Never",
+      "api:Spec<S>.NeverAfter",
+      "api:Spec<S>.Precedes",
+      "api:Spec<S>.Print",
+      "api:Spec<S>.Reachable",
+      "api:Spec<S>.Response",
+      "api:Spec<S>.Rule",
+      "api:Spec<S>.Terminal",
+      "api:SpecFaultResult.Fault"
+    ]
+  },
+  {
+    "id": "rel:5.0.0-rc1#27",
+    "text": "Fixed Sample, Faster and Single threads losing AsyncLocal values and culture.",
+    "families": [
+      "api:Check.Faster",
+      "api:Check.Sample",
+      "api:Check.Single",
+      "api:Gen.Single"
+    ]
+  },
+  {
+    "id": "rel:5.0.0-rc1#28",
+    "text": "Fixed Causal.Profile errors being far too small, and overflow on long runs.",
+    "families": [
+      "api:Causal",
+      "api:Causal.Profile"
+    ]
+  },
+  {
+    "id": "rel:5.0.0-rc1#29",
+    "text": "Fixed threads: 0 hanging; below 1 now means the default.",
+    "families": []
+  },
+  {
+    "id": "rel:5.0.0-rc1#30",
+    "text": "Fixed settings that ran nothing or hung, such as CsCheck_Iter=0 or Check.Threads = 0: they now throw, environment variables are read with the invariant culture, and booleans accept yes/no, y/n and 1/0 as well as true/false.",
+    "families": [
+      "api:Check",
+      "api:Check.Threads"
+    ]
+  },
+  {
+    "id": "rel:5.0.0-rc1#31",
+    "text": "Fixed Gen Faster favouring slower on large inputs: each function now gets its own freshly generated copy.",
+    "families": [
+      "api:Check.Faster",
+      "api:Gen",
+      "api:Gen<T>",
+      "api:Gen<T>.Generate",
+      "api:Gen<T>.Metamorphic",
+      "api:Gen<T>.Operation"
+    ]
+  },
+  {
+    "id": "rel:5.0.0-rc1#32",
+    "text": "Fixed FasterAsync for 8-tuple Gens having no writeLine.",
+    "families": [
+      "api:Check.FasterAsync"
+    ]
+  },
+  {
+    "id": "rel:5.0.0-rc1#33",
+    "text": "Fixed Faster returning before its threads stopped, and holding thread-pool threads for the whole run.",
+    "families": [
+      "api:Check.Faster"
+    ]
+  },
+  {
+    "id": "rel:5.0.0-rc1#34",
+    "text": "Fixed Faster with a seed replaying the same inputs on every thread, which overstated sigma: the seed is now only the first input, as in Sample.",
+    "families": [
+      "api:Check.Faster",
+      "api:Check.Sample"
+    ]
+  },
+  {
+    "id": "rel:5.0.0-rc1#35",
+    "text": "BREAKING CHANGES:",
+    "families": []
+  },
+  {
+    "id": "rel:5.0.0-rc1#36",
+    "text": "Now targets net10.0, version 4.9.1 was the last to target net8.0.",
+    "families": []
+  },
+  {
+    "id": "rel:5.0.0-rc1#37",
+    "text": "Removed Gen.UInt4 to Gen.UInt2048, Gen.UInt[0, N - 1] gives the same values. Gen.UInt128 now generates UInt128.",
+    "families": [
+      "api:Gen",
+      "api:Gen.UInt",
+      "api:Gen.UInt128",
+      "api:Gen<T>",
+      "api:Gen<T>.Generate",
+      "api:Gen<T>.Metamorphic",
+      "api:Gen<T>.Operation"
+    ]
+  },
+  {
+    "id": "rel:5.0.0-rc1#38",
+    "text": "OneOfConst and FrequencyConst are now OneOf and Frequency overloads.",
+    "families": [
+      "api:Gen.Frequency",
+      "api:Gen.OneOf"
+    ]
+  },
+  {
+    "id": "rel:5.0.0-rc1#39",
+    "text": "Removed Check.ModelEqual; models default to Check.Equal, so bags count duplicates.",
+    "families": [
+      "api:Check",
+      "api:Check.Equal"
+    ]
+  },
+  {
+    "id": "rel:5.0.0-rc1#40",
+    "text": "Removed Dbg, IRegression and RegressionExtensions; Hash.Add takes collections.",
+    "families": [
+      "api:Check.Hash",
+      "api:Hash",
+      "api:Hash.Add",
+      "api:Size.Add"
+    ]
+  },
+  {
+    "id": "rel:5.0.0-rc1#41",
+    "text": "Removed GenOperationAsync<T>; Gen.Operation with an async lambda is a compile error.",
+    "families": [
+      "api:Gen",
+      "api:Gen.Operation",
+      "api:Gen<T>",
+      "api:Gen<T>.Generate",
+      "api:Gen<T>.Metamorphic",
+      "api:Gen<T>.Operation",
+      "api:GenOperationAsync",
+      "api:GenOperationAsync<Actual, Model>",
+      "api:GenOperationAsync<Actual, Model>.AddOpNumber",
+      "api:GenOperationAsync<Actual, Model>.Generate"
+    ]
+  },
+  {
+    "id": "rel:5.0.0-rc1#42",
+    "text": "Removed Logging.LogProcessor and Logging.CreateLogger.",
+    "families": [
+      "api:Logging"
+    ]
+  },
+  {
+    "id": "rel:5.0.0-rc1#43",
+    "text": "Renamed ILogger to ISampleLogger.",
+    "families": [
+      "api:ISampleLogger"
+    ]
+  },
+  {
+    "id": "rel:5.0.0-rc1#44",
+    "text": "Spec checks return SpecReport<S>, Exhaustive takes writeLine first, and AtMost<T> takes times after over.",
+    "families": [
+      "api:Check.Exhaustive",
+      "api:Spec",
+      "api:Spec<S>",
+      "api:Spec<S>.Action",
+      "api:Spec<S>.AtMost",
+      "api:Spec<S>.Boundary",
+      "api:Spec<S>.Fault",
+      "api:Spec<S>.GenTrace",
+      "api:Spec<S>.Invariant",
+      "api:Spec<S>.Never",
+      "api:Spec<S>.NeverAfter",
+      "api:Spec<S>.Precedes",
+      "api:Spec<S>.Print",
+      "api:Spec<S>.Reachable",
+      "api:Spec<S>.Response",
+      "api:Spec<S>.Rule",
+      "api:Spec<S>.Terminal",
+      "api:SpecReport<S>",
+      "api:SpecReport<S>.Closed",
+      "api:SpecReport<S>.ConformedStates",
+      "api:SpecReport<S>.ConformedTransitions",
+      "api:SpecReport<S>.Deadlock",
+      "api:SpecReport<S>.DeadlockStates",
+      "api:SpecReport<S>.DeadlockTrace",
+      "api:SpecReport<S>.DeadlockTraces",
+      "api:SpecReport<S>.Depth",
+      "api:SpecReport<S>.NeverFired",
+      "api:SpecReport<S>.NeverTriggered",
+      "api:SpecReport<S>.Note",
+      "api:SpecReport<S>.Pruned",
+      "api:SpecReport<S>.Revisits",
+      "api:SpecReport<S>.States",
+      "api:SpecReport<S>.StepsWalked",
+      "api:SpecReport<S>.TerminalStates",
+      "api:SpecReport<S>.ToString",
+      "api:SpecReport<S>.TracesWalked",
+      "api:SpecReport<S>.Transitions"
+    ]
+  },
+  {
+    "id": "rel:5.0.0-rc1#45",
+    "text": "SampleFaults reports FaultOutcome.NotFound, not NotDetected, for a fault it misses.",
+    "families": [
+      "api:Check.SampleFaults",
+      "api:FaultOutcome",
+      "api:FaultOutcome.NotDetected",
+      "api:FaultOutcome.NotFound"
+    ]
+  },
+  {
+    "id": "rel:5.0.0-rc1#46",
+    "text": "Generator fields such as Gen.Int.Uniform are readonly.",
+    "families": [
+      "api:Gen",
+      "api:Gen.Int",
+      "api:Gen<T>",
+      "api:Gen<T>.Generate",
+      "api:Gen<T>.Metamorphic",
+      "api:Gen<T>.Operation",
+      "api:GenInt.Uniform",
+      "api:GenInt128.Uniform",
+      "api:GenLong.Uniform",
+      "api:GenUInt.Uniform",
+      "api:GenUInt128.Uniform",
+      "api:GenULong.Uniform"
+    ]
+  },
+  {
+    "id": "rel:5.0.0-rc1#47",
+    "text": "Gen.Short, Gen.Int, Gen.UInt, Gen.Long, Gen.ULong, Gen.Int128, Gen.UInt128, Gen.Int.Positive and Gen.Int.NonNegative return their extremes on about 1 draw in 64, to find boundary bugs: MinValue or MaxValue when signed, MaxValue otherwise. Exclude them with Where, or use a range.",
+    "families": [
+      "api:Gen",
+      "api:Gen.Int",
+      "api:Gen.Int128",
+      "api:Gen.Long",
+      "api:Gen.Short",
+      "api:Gen.UInt",
+      "api:Gen.UInt128",
+      "api:Gen.ULong",
+      "api:Gen.Where",
+      "api:Gen<T>",
+      "api:Gen<T>.Generate",
+      "api:Gen<T>.Metamorphic",
+      "api:Gen<T>.Operation",
+      "api:GenInt.NonNegative",
+      "api:GenInt.Positive"
+    ]
+  },
+  {
+    "id": "rel:5.0.0-rc1#48",
+    "text": "Array, Array2D, List, HashSet and ArrayUnique are extension properties, so they need using CsCheck, the Check settings such as Check.Iter are properties, and Faster and FasterAsync take a warmUp parameter: code built against 4.x needs rebuilding.",
+    "families": [
+      "api:Check",
+      "api:Check.Faster",
+      "api:Check.FasterAsync",
+      "api:Check.Iter",
+      "api:GenExtensions.Array",
+      "api:GenExtensions.Array2D",
+      "api:GenExtensions.ArrayUnique",
+      "api:GenExtensions.HashSet",
+      "api:GenExtensions.List"
+    ]
+  },
+  {
+    "id": "rel:5.0.0-rc1#49",
+    "text": "Invalid Check settings and CsCheck_ environment variables throw, where they used to be clamped or ignored.",
+    "families": [
+      "api:Check"
+    ]
+  },
+  {
+    "id": "rel:5.0.0-rc1#50",
+    "text": "No longer public: Classifier, MedianEstimator, ThrowHelper, HashHelper, the Timer types, Zigzag, and the Hash and MedianEstimate constructors.",
+    "families": [
+      "api:Check.Hash",
+      "api:Hash",
+      "api:MedianEstimate"
+    ]
+  },
+  {
+    "id": "rel:5.0.0-rc1#51",
+    "text": "CsCheckException.Message no longer includes the inner exception's message.",
+    "families": [
+      "api:CsCheckException"
+    ]
+  },
+  {
+    "id": "rel:5.0.0-rc1#52",
+    "text": "Seeds and Check.Hash expected values change for Gen.Decimal, Gen.Double, Gen.Float, about half of Gen.Seed values and about 1 in 64 default integer draws.",
+    "families": [
+      "api:Check",
+      "api:Check.Hash",
+      "api:Check.Seed",
+      "api:Gen",
+      "api:Gen.Decimal",
+      "api:Gen.Double",
+      "api:Gen.Float",
+      "api:Gen.Seed",
+      "api:Gen<T>",
+      "api:Gen<T>.Generate",
+      "api:Gen<T>.Metamorphic",
+      "api:Gen<T>.Operation",
+      "api:Hash",
+      "api:PCG.Seed"
+    ]
+  },
+  {
+    "id": "rel:5.0.0-rc2#1",
+    "text": "Added Gen.Int128, Gen.UInt128 and PCG.Next128.",
+    "families": [
+      "api:Gen",
+      "api:Gen.Int128",
+      "api:Gen.UInt128",
+      "api:Gen<T>",
+      "api:Gen<T>.Generate",
+      "api:Gen<T>.Metamorphic",
+      "api:Gen<T>.Operation",
+      "api:PCG",
+      "api:PCG.Next128"
+    ]
+  },
+  {
+    "id": "rel:5.0.0-rc2#2",
+    "text": "Added Gen.Select overloads for 9 to 16 generators.",
+    "families": [
+      "api:Gen",
+      "api:Gen.Select",
+      "api:Gen<T>",
+      "api:Gen<T>.Generate",
+      "api:Gen<T>.Metamorphic",
+      "api:Gen<T>.Operation"
+    ]
+  },
+  {
+    "id": "rel:5.0.0-rc2#3",
+    "text": "Added range indexers to Gen.DateTime.Utc and Gen.DateTime.Local.",
+    "families": [
+      "api:Gen",
+      "api:Gen.DateTime",
+      "api:Gen<T>",
+      "api:Gen<T>.Generate",
+      "api:Gen<T>.Metamorphic",
+      "api:Gen<T>.Operation",
+      "api:GenDateTime.Local",
+      "api:GenDateTime.Utc"
+    ]
+  },
+  {
+    "id": "rel:5.0.0-rc2#4",
+    "text": "Added Spec.ConformExhaustive: checks an implementation on every transition of the proof.",
+    "families": [
+      "api:Check.ConformExhaustive",
+      "api:Spec",
+      "api:Spec<S>",
+      "api:Spec<S>.Action",
+      "api:Spec<S>.AtMost",
+      "api:Spec<S>.Boundary",
+      "api:Spec<S>.Fault",
+      "api:Spec<S>.GenTrace",
+      "api:Spec<S>.Invariant",
+      "api:Spec<S>.Never",
+      "api:Spec<S>.NeverAfter",
+      "api:Spec<S>.Precedes",
+      "api:Spec<S>.Print",
+      "api:Spec<S>.Reachable",
+      "api:Spec<S>.Response",
+      "api:Spec<S>.Rule",
+      "api:Spec<S>.Terminal"
+    ]
+  },
+  {
+    "id": "rel:5.0.0-rc2#5",
+    "text": "Added Check.Equality support for C# union types on net11.",
+    "families": [
+      "api:Check",
+      "api:Check.Equality"
+    ]
+  },
+  {
+    "id": "rel:5.0.0-rc2#6",
+    "text": "Added a Self-loops column and SpecReport.Deadlock to Spec reports.",
+    "families": [
+      "api:Spec",
+      "api:Spec<S>",
+      "api:Spec<S>.Action",
+      "api:Spec<S>.AtMost",
+      "api:Spec<S>.Boundary",
+      "api:Spec<S>.Fault",
+      "api:Spec<S>.GenTrace",
+      "api:Spec<S>.Invariant",
+      "api:Spec<S>.Never",
+      "api:Spec<S>.NeverAfter",
+      "api:Spec<S>.Precedes",
+      "api:Spec<S>.Print",
+      "api:Spec<S>.Reachable",
+      "api:Spec<S>.Response",
+      "api:Spec<S>.Rule",
+      "api:Spec<S>.Terminal",
+      "api:SpecReport<S>",
+      "api:SpecReport<S>.Closed",
+      "api:SpecReport<S>.ConformedStates",
+      "api:SpecReport<S>.ConformedTransitions",
+      "api:SpecReport<S>.Deadlock",
+      "api:SpecReport<S>.DeadlockStates",
+      "api:SpecReport<S>.DeadlockTrace",
+      "api:SpecReport<S>.DeadlockTraces",
+      "api:SpecReport<S>.Depth",
+      "api:SpecReport<S>.NeverFired",
+      "api:SpecReport<S>.NeverTriggered",
+      "api:SpecReport<S>.Note",
+      "api:SpecReport<S>.Pruned",
+      "api:SpecReport<S>.Revisits",
+      "api:SpecReport<S>.States",
+      "api:SpecReport<S>.StepsWalked",
+      "api:SpecReport<S>.TerminalStates",
+      "api:SpecReport<S>.ToString",
+      "api:SpecReport<S>.TracesWalked",
+      "api:SpecReport<S>.Transitions"
+    ]
+  },
+  {
+    "id": "rel:5.0.0-rc2#7",
+    "text": "Added Check.SingleLimit: Single stops after 1,000,000 tries instead of hanging.",
+    "families": [
+      "api:Check",
+      "api:Check.Single",
+      "api:Check.SingleLimit",
+      "api:Gen.Single"
+    ]
+  },
+  {
+    "id": "rel:5.0.0-rc2#8",
+    "text": "Added Faster warmUp, Check.WarmUp and CsCheck_WarmUp: wait for tiered compilation to finish before measuring.",
+    "families": [
+      "api:Check",
+      "api:Check.Faster",
+      "api:Check.WarmUp"
+    ]
+  },
+  {
+    "id": "rel:5.0.0-rc2#9",
+    "text": "Added Native AOT support.",
+    "families": []
+  },
+  {
+    "id": "rel:5.0.0-rc2#10",
+    "text": "Improved Spec Sample, Conform and parallel Exhaustive speed.",
+    "families": [
+      "api:Check.Conform",
+      "api:Check.Exhaustive",
+      "api:Check.Sample",
+      "api:Spec",
+      "api:Spec<S>",
+      "api:Spec<S>.Action",
+      "api:Spec<S>.AtMost",
+      "api:Spec<S>.Boundary",
+      "api:Spec<S>.Fault",
+      "api:Spec<S>.GenTrace",
+      "api:Spec<S>.Invariant",
+      "api:Spec<S>.Never",
+      "api:Spec<S>.NeverAfter",
+      "api:Spec<S>.Precedes",
+      "api:Spec<S>.Print",
+      "api:Spec<S>.Reachable",
+      "api:Spec<S>.Response",
+      "api:Spec<S>.Rule",
+      "api:Spec<S>.Terminal"
+    ]
+  },
+  {
+    "id": "rel:5.0.0-rc2#11",
+    "text": "Improved SampleModelBased speed: its classify table is counts only.",
+    "families": [
+      "api:Check.SampleModelBased"
+    ]
+  },
+  {
+    "id": "rel:5.0.0-rc2#12",
+    "text": "Improved Check.Equal and Check.EqualUnordered speed for sets and bags.",
+    "families": [
+      "api:Check",
+      "api:Check.Equal",
+      "api:Check.EqualUnordered"
+    ]
+  },
+  {
+    "id": "rel:5.0.0-rc2#13",
+    "text": "Improved SampleParallel speed with a model: replaying the model no longer starts a thread each time.",
+    "families": [
+      "api:Check.SampleParallel"
+    ]
+  },
+  {
+    "id": "rel:5.0.0-rc2#14",
+    "text": "Improved CsCheckException: InnerException is set, and the stack trace points at the test.",
+    "families": [
+      "api:CsCheckException"
+    ]
+  },
+  {
+    "id": "rel:5.0.0-rc2#15",
+    "text": "Improved SelectMany: selectors can return IGen<R>.",
+    "families": [
+      "api:Gen.SelectMany",
+      "api:IGen<T>",
+      "api:IGen<T>.Generate"
+    ]
+  },
+  {
+    "id": "rel:5.0.0-rc2#16",
+    "text": "Improved Faster output: it shows the JIT mode, and warns when the code may be unoptimised tier 0.",
+    "families": [
+      "api:Check.Faster"
+    ]
+  },
+  {
+    "id": "rel:5.0.0-rc2#17",
+    "text": "Improved Check.ChiSquared with Wilson-Hilferty correction.",
+    "families": [
+      "api:Check",
+      "api:Check.ChiSquared"
+    ]
+  },
+  {
+    "id": "rel:5.0.0-rc2#18",
+    "text": "Improved settings validation.",
+    "families": []
+  },
+  {
+    "id": "rel:5.0.0-rc2#19",
+    "text": "Fixed Gen.Decimal, Gen.Double and Gen.Float returning NaN or infinity, and varying by OS or .NET.",
+    "families": [
+      "api:Gen",
+      "api:Gen.Decimal",
+      "api:Gen.Double",
+      "api:Gen.Float",
+      "api:Gen<T>",
+      "api:Gen<T>.Generate",
+      "api:Gen<T>.Metamorphic",
+      "api:Gen<T>.Operation"
+    ]
+  },
+  {
+    "id": "rel:5.0.0-rc2#20",
+    "text": "Fixed Check.Equal for dictionaries, ImmutableArray, rank 3+ arrays, ReadOnlySet and strings.",
+    "families": [
+      "api:Check",
+      "api:Check.Equal"
+    ]
+  },
+  {
+    "id": "rel:5.0.0-rc2#21",
+    "text": "Fixed Sample hiding failures and printing the wrong value when the generator throws.",
+    "families": [
+      "api:Check.Sample"
+    ]
+  },
+  {
+    "id": "rel:5.0.0-rc2#22",
+    "text": "Fixed SampleParallel false failures and seed replay.",
+    "families": [
+      "api:Check.SampleParallel"
+    ]
+  },
+  {
+    "id": "rel:5.0.0-rc2#23",
+    "text": "Fixed SampleModelBased writing timed operation tables when only writeLine is set.",
+    "families": [
+      "api:Check.SampleModelBased"
+    ]
+  },
+  {
+    "id": "rel:5.0.0-rc2#24",
+    "text": "Fixed classify tables: Op1 counting Op10, a throwing writeLine, and overflow on long runs.",
+    "families": []
+  },
+  {
+    "id": "rel:5.0.0-rc2#25",
+    "text": "Fixed Gen.Frequency with negative weights or totals over int.MaxValue.",
+    "families": [
+      "api:Gen",
+      "api:Gen.Frequency",
+      "api:Gen<T>",
+      "api:Gen<T>.Generate",
+      "api:Gen<T>.Metamorphic",
+      "api:Gen<T>.Operation"
+    ]
+  },
+  {
+    "id": "rel:5.0.0-rc2#26",
+    "text": "Fixed Check.Hash with null strings, repeated HashStream.GetHashCode, and parallel test hosts.",
+    "families": [
+      "api:Check",
+      "api:Check.Hash",
+      "api:Hash",
+      "api:Hash.GetHashCode",
+      "api:HashStream",
+      "api:HashStream.GetHashCode",
+      "api:SpecFaultResult.GetHashCode",
+      "api:Transition<S>.GetHashCode"
+    ]
+  },
+  {
+    "id": "rel:5.0.0-rc2#27",
+    "text": "Fixed Check.Equality accepting an assignment setter that binds as a functional one.",
+    "families": [
+      "api:Check",
+      "api:Check.Equality"
+    ]
+  },
+  {
+    "id": "rel:5.0.0-rc2#28",
+    "text": "Fixed an action-scoped Spec.Fault applying to every action in sampled traces.",
+    "families": [
+      "api:Spec",
+      "api:Spec<S>",
+      "api:Spec<S>.Action",
+      "api:Spec<S>.AtMost",
+      "api:Spec<S>.Boundary",
+      "api:Spec<S>.Fault",
+      "api:Spec<S>.GenTrace",
+      "api:Spec<S>.Invariant",
+      "api:Spec<S>.Never",
+      "api:Spec<S>.NeverAfter",
+      "api:Spec<S>.Precedes",
+      "api:Spec<S>.Print",
+      "api:Spec<S>.Reachable",
+      "api:Spec<S>.Response",
+      "api:Spec<S>.Rule",
+      "api:Spec<S>.Terminal",
+      "api:SpecFaultResult.Fault"
+    ]
+  },
+  {
+    "id": "rel:5.0.0-rc2#29",
+    "text": "Fixed Sample, Faster and Single threads losing AsyncLocal values and culture.",
+    "families": [
+      "api:Check.Faster",
+      "api:Check.Sample",
+      "api:Check.Single",
+      "api:Gen.Single"
+    ]
+  },
+  {
+    "id": "rel:5.0.0-rc2#30",
+    "text": "Fixed Causal.Profile errors being far too small, and overflow on long runs.",
+    "families": [
+      "api:Causal",
+      "api:Causal.Profile"
+    ]
+  },
+  {
+    "id": "rel:5.0.0-rc2#31",
+    "text": "Fixed threads: 0 hanging; below 1 now means the default.",
+    "families": []
+  },
+  {
+    "id": "rel:5.0.0-rc2#32",
+    "text": "Fixed Gen Faster favouring slower on large inputs: each function now gets its own freshly generated copy.",
+    "families": [
+      "api:Check.Faster",
+      "api:Gen",
+      "api:Gen<T>",
+      "api:Gen<T>.Generate",
+      "api:Gen<T>.Metamorphic",
+      "api:Gen<T>.Operation"
+    ]
+  },
+  {
+    "id": "rel:5.0.0-rc2#33",
+    "text": "Fixed FasterAsync for 8-tuple Gens having no writeLine.",
+    "families": [
+      "api:Check.FasterAsync"
+    ]
+  },
+  {
+    "id": "rel:5.0.0-rc2#34",
+    "text": "Fixed Faster returning before its threads stopped, and holding thread-pool threads for the whole run.",
+    "families": [
+      "api:Check.Faster"
+    ]
+  },
+  {
+    "id": "rel:5.0.0-rc2#35",
+    "text": "Fixed Faster with a seed replaying the same inputs on every thread.",
+    "families": [
+      "api:Check.Faster"
+    ]
+  },
+  {
+    "id": "rel:5.0.0-rc2#36",
+    "text": "BREAKING CHANGES:",
+    "families": []
+  },
+  {
+    "id": "rel:5.0.0-rc2#37",
+    "text": "Now targets net10.0 and net11.0, version 4.9.1 was the last to target net8.0.",
+    "families": []
+  },
+  {
+    "id": "rel:5.0.0-rc2#38",
+    "text": "Removed Gen.UInt4 to Gen.UInt2048, Gen.UInt[0, N - 1] gives the same values. Gen.UInt128 now generates UInt128.",
+    "families": [
+      "api:Gen",
+      "api:Gen.UInt",
+      "api:Gen.UInt128",
+      "api:Gen<T>",
+      "api:Gen<T>.Generate",
+      "api:Gen<T>.Metamorphic",
+      "api:Gen<T>.Operation"
+    ]
+  },
+  {
+    "id": "rel:5.0.0-rc2#39",
+    "text": "OneOfConst and FrequencyConst are now OneOf and Frequency overloads.",
+    "families": [
+      "api:Gen.Frequency",
+      "api:Gen.OneOf"
+    ]
+  },
+  {
+    "id": "rel:5.0.0-rc2#40",
+    "text": "Removed Check.ModelEqual; models default to Check.Equal, so bags count duplicates.",
+    "families": [
+      "api:Check",
+      "api:Check.Equal"
+    ]
+  },
+  {
+    "id": "rel:5.0.0-rc2#41",
+    "text": "Removed Dbg, IRegression and RegressionExtensions; Hash.Add takes collections.",
+    "families": [
+      "api:Check.Hash",
+      "api:Hash",
+      "api:Hash.Add",
+      "api:Size.Add"
+    ]
+  },
+  {
+    "id": "rel:5.0.0-rc2#42",
+    "text": "Removed GenOperationAsync<T>; Gen.Operation with an async lambda is a compile error.",
+    "families": [
+      "api:Gen",
+      "api:Gen.Operation",
+      "api:Gen<T>",
+      "api:Gen<T>.Generate",
+      "api:Gen<T>.Metamorphic",
+      "api:Gen<T>.Operation",
+      "api:GenOperationAsync",
+      "api:GenOperationAsync<Actual, Model>",
+      "api:GenOperationAsync<Actual, Model>.AddOpNumber",
+      "api:GenOperationAsync<Actual, Model>.Generate"
+    ]
+  },
+  {
+    "id": "rel:5.0.0-rc2#43",
+    "text": "Removed Logging.LogProcessor and Logging.CreateLogger.",
+    "families": [
+      "api:Logging"
+    ]
+  },
+  {
+    "id": "rel:5.0.0-rc2#44",
+    "text": "Renamed ILogger to ISampleLogger.",
+    "families": [
+      "api:ISampleLogger"
+    ]
+  },
+  {
+    "id": "rel:5.0.0-rc2#45",
+    "text": "Spec checks return SpecReport<S>, Exhaustive takes writeLine first, and AtMost<T> takes times after over.",
+    "families": [
+      "api:Check.Exhaustive",
+      "api:Spec",
+      "api:Spec<S>",
+      "api:Spec<S>.Action",
+      "api:Spec<S>.AtMost",
+      "api:Spec<S>.Boundary",
+      "api:Spec<S>.Fault",
+      "api:Spec<S>.GenTrace",
+      "api:Spec<S>.Invariant",
+      "api:Spec<S>.Never",
+      "api:Spec<S>.NeverAfter",
+      "api:Spec<S>.Precedes",
+      "api:Spec<S>.Print",
+      "api:Spec<S>.Reachable",
+      "api:Spec<S>.Response",
+      "api:Spec<S>.Rule",
+      "api:Spec<S>.Terminal",
+      "api:SpecReport<S>",
+      "api:SpecReport<S>.Closed",
+      "api:SpecReport<S>.ConformedStates",
+      "api:SpecReport<S>.ConformedTransitions",
+      "api:SpecReport<S>.Deadlock",
+      "api:SpecReport<S>.DeadlockStates",
+      "api:SpecReport<S>.DeadlockTrace",
+      "api:SpecReport<S>.DeadlockTraces",
+      "api:SpecReport<S>.Depth",
+      "api:SpecReport<S>.NeverFired",
+      "api:SpecReport<S>.NeverTriggered",
+      "api:SpecReport<S>.Note",
+      "api:SpecReport<S>.Pruned",
+      "api:SpecReport<S>.Revisits",
+      "api:SpecReport<S>.States",
+      "api:SpecReport<S>.StepsWalked",
+      "api:SpecReport<S>.TerminalStates",
+      "api:SpecReport<S>.ToString",
+      "api:SpecReport<S>.TracesWalked",
+      "api:SpecReport<S>.Transitions"
+    ]
+  },
+  {
+    "id": "rel:5.0.0-rc2#46",
+    "text": "SampleFaults reports FaultOutcome.NotFound, not NotDetected, for a fault it misses.",
+    "families": [
+      "api:Check.SampleFaults",
+      "api:FaultOutcome",
+      "api:FaultOutcome.NotDetected",
+      "api:FaultOutcome.NotFound"
+    ]
+  },
+  {
+    "id": "rel:5.0.0-rc2#47",
+    "text": "Generator fields such as Gen.Int.Uniform are readonly.",
+    "families": [
+      "api:Gen",
+      "api:Gen.Int",
+      "api:Gen<T>",
+      "api:Gen<T>.Generate",
+      "api:Gen<T>.Metamorphic",
+      "api:Gen<T>.Operation",
+      "api:GenInt.Uniform",
+      "api:GenInt128.Uniform",
+      "api:GenLong.Uniform",
+      "api:GenUInt.Uniform",
+      "api:GenUInt128.Uniform",
+      "api:GenULong.Uniform"
+    ]
+  },
+  {
+    "id": "rel:5.0.0-rc2#48",
+    "text": "Gen.Short, .Int, .UInt, .Long, .ULong, .Int128, .UInt128, .Int.Positive and .Int.NonNegative range.",
+    "families": [
+      "api:Gen",
+      "api:Gen.Int",
+      "api:Gen.Int128",
+      "api:Gen.Long",
+      "api:Gen.Short",
+      "api:Gen.UInt",
+      "api:Gen.UInt128",
+      "api:Gen.ULong",
+      "api:Gen<T>",
+      "api:Gen<T>.Generate",
+      "api:Gen<T>.Metamorphic",
+      "api:Gen<T>.Operation",
+      "api:GenInt.NonNegative",
+      "api:GenInt.Positive"
+    ]
+  },
+  {
+    "id": "rel:5.0.0-rc2#49",
+    "text": "Array, Array2D, List, HashSet and ArrayUnique are extension properties for AOT.",
+    "families": [
+      "api:GenExtensions.Array",
+      "api:GenExtensions.Array2D",
+      "api:GenExtensions.ArrayUnique",
+      "api:GenExtensions.HashSet",
+      "api:GenExtensions.List"
+    ]
+  },
+  {
+    "id": "rel:5.0.0-rc2#50",
+    "text": "Invalid Check settings and CsCheck_ environment variables throw, where they used to be clamped or ignored.",
+    "families": [
+      "api:Check"
+    ]
+  },
+  {
+    "id": "rel:5.0.0-rc2#51",
+    "text": "No longer public: Classifier, MedianEstimator, ThrowHelper, HashHelper, Timer types, Zigzag, Hash and MedianEstimate.",
+    "families": [
+      "api:Check.Hash",
+      "api:Hash",
+      "api:MedianEstimate"
+    ]
+  },
+  {
+    "id": "rel:5.0.0-rc2#52",
+    "text": "CsCheckException.Message no longer includes the inner exception's message.",
+    "families": [
+      "api:CsCheckException"
+    ]
+  },
+  {
+    "id": "rel:5.0.0-rc2#53",
+    "text": "Seeds and Check.Hash expected values change for Gen.Decimal, Gen.Double, Gen.Float.",
+    "families": [
+      "api:Check",
+      "api:Check.Hash",
+      "api:Gen",
+      "api:Gen.Decimal",
+      "api:Gen.Double",
+      "api:Gen.Float",
+      "api:Gen<T>",
+      "api:Gen<T>.Generate",
+      "api:Gen<T>.Metamorphic",
+      "api:Gen<T>.Operation",
+      "api:Hash"
+    ]
+  },
+  {
+    "id": "rel:5.0.0#1",
+    "text": "Added Native AOT support.",
+    "families": []
+  },
+  {
+    "id": "rel:5.0.0#2",
+    "text": "Added Spec.ConformExhaustive: checks an implementation on every transition of the proof.",
+    "families": [
+      "api:Check.ConformExhaustive",
+      "api:Spec",
+      "api:Spec<S>",
+      "api:Spec<S>.Action",
+      "api:Spec<S>.AtMost",
+      "api:Spec<S>.Boundary",
+      "api:Spec<S>.Fault",
+      "api:Spec<S>.GenTrace",
+      "api:Spec<S>.Invariant",
+      "api:Spec<S>.Never",
+      "api:Spec<S>.NeverAfter",
+      "api:Spec<S>.Precedes",
+      "api:Spec<S>.Print",
+      "api:Spec<S>.Reachable",
+      "api:Spec<S>.Response",
+      "api:Spec<S>.Rule",
+      "api:Spec<S>.Terminal"
+    ]
+  },
+  {
+    "id": "rel:5.0.0#3",
+    "text": "Added a Self-loops column and SpecReport.Deadlock to Spec reports.",
+    "families": [
+      "api:Spec",
+      "api:Spec<S>",
+      "api:Spec<S>.Action",
+      "api:Spec<S>.AtMost",
+      "api:Spec<S>.Boundary",
+      "api:Spec<S>.Fault",
+      "api:Spec<S>.GenTrace",
+      "api:Spec<S>.Invariant",
+      "api:Spec<S>.Never",
+      "api:Spec<S>.NeverAfter",
+      "api:Spec<S>.Precedes",
+      "api:Spec<S>.Print",
+      "api:Spec<S>.Reachable",
+      "api:Spec<S>.Response",
+      "api:Spec<S>.Rule",
+      "api:Spec<S>.Terminal",
+      "api:SpecReport<S>",
+      "api:SpecReport<S>.Closed",
+      "api:SpecReport<S>.ConformedStates",
+      "api:SpecReport<S>.ConformedTransitions",
+      "api:SpecReport<S>.Deadlock",
+      "api:SpecReport<S>.DeadlockStates",
+      "api:SpecReport<S>.DeadlockTrace",
+      "api:SpecReport<S>.DeadlockTraces",
+      "api:SpecReport<S>.Depth",
+      "api:SpecReport<S>.NeverFired",
+      "api:SpecReport<S>.NeverTriggered",
+      "api:SpecReport<S>.Note",
+      "api:SpecReport<S>.Pruned",
+      "api:SpecReport<S>.Revisits",
+      "api:SpecReport<S>.States",
+      "api:SpecReport<S>.StepsWalked",
+      "api:SpecReport<S>.TerminalStates",
+      "api:SpecReport<S>.ToString",
+      "api:SpecReport<S>.TracesWalked",
+      "api:SpecReport<S>.Transitions"
+    ]
+  },
+  {
+    "id": "rel:5.0.0#4",
+    "text": "Added Faster warmUp, Check.WarmUp and CsCheck_WarmUp: wait for tiered compilation to finish before measuring.",
+    "families": [
+      "api:Check",
+      "api:Check.Faster",
+      "api:Check.WarmUp"
+    ]
+  },
+  {
+    "id": "rel:5.0.0#5",
+    "text": "Added net11 FrameworkTarget and Check.Equality support for C# union types.",
+    "families": [
+      "api:Check",
+      "api:Check.Equality"
+    ]
+  },
+  {
+    "id": "rel:5.0.0#6",
+    "text": "Added Gen.Select overloads for 9 to 16 generators.",
+    "families": [
+      "api:Gen",
+      "api:Gen.Select",
+      "api:Gen<T>",
+      "api:Gen<T>.Generate",
+      "api:Gen<T>.Metamorphic",
+      "api:Gen<T>.Operation"
+    ]
+  },
+  {
+    "id": "rel:5.0.0#7",
+    "text": "Added Gen.Int128, Gen.UInt128 and PCG.Next128.",
+    "families": [
+      "api:Gen",
+      "api:Gen.Int128",
+      "api:Gen.UInt128",
+      "api:Gen<T>",
+      "api:Gen<T>.Generate",
+      "api:Gen<T>.Metamorphic",
+      "api:Gen<T>.Operation",
+      "api:PCG",
+      "api:PCG.Next128"
+    ]
+  },
+  {
+    "id": "rel:5.0.0#8",
+    "text": "Added range indexers to Gen.DateTime.Utc and Gen.DateTime.Local.",
+    "families": [
+      "api:Gen",
+      "api:Gen.DateTime",
+      "api:Gen<T>",
+      "api:Gen<T>.Generate",
+      "api:Gen<T>.Metamorphic",
+      "api:Gen<T>.Operation",
+      "api:GenDateTime.Local",
+      "api:GenDateTime.Utc"
+    ]
+  },
+  {
+    "id": "rel:5.0.0#9",
+    "text": "Added Check.SingleLimit: Single stops after 1,000,000 tries instead of hanging.",
+    "families": [
+      "api:Check",
+      "api:Check.Single",
+      "api:Check.SingleLimit",
+      "api:Gen.Single"
+    ]
+  },
+  {
+    "id": "rel:5.0.0#10",
+    "text": "Improved Spec Sample, Conform and parallel Exhaustive speed.",
+    "families": [
+      "api:Check.Conform",
+      "api:Check.Exhaustive",
+      "api:Check.Sample",
+      "api:Spec",
+      "api:Spec<S>",
+      "api:Spec<S>.Action",
+      "api:Spec<S>.AtMost",
+      "api:Spec<S>.Boundary",
+      "api:Spec<S>.Fault",
+      "api:Spec<S>.GenTrace",
+      "api:Spec<S>.Invariant",
+      "api:Spec<S>.Never",
+      "api:Spec<S>.NeverAfter",
+      "api:Spec<S>.Precedes",
+      "api:Spec<S>.Print",
+      "api:Spec<S>.Reachable",
+      "api:Spec<S>.Response",
+      "api:Spec<S>.Rule",
+      "api:Spec<S>.Terminal"
+    ]
+  },
+  {
+    "id": "rel:5.0.0#11",
+    "text": "Improved SampleModelBased speed: its classify table is counts only.",
+    "families": [
+      "api:Check.SampleModelBased"
+    ]
+  },
+  {
+    "id": "rel:5.0.0#12",
+    "text": "Improved Check.Equal and Check.EqualUnordered speed for sets and bags.",
+    "families": [
+      "api:Check",
+      "api:Check.Equal",
+      "api:Check.EqualUnordered"
+    ]
+  },
+  {
+    "id": "rel:5.0.0#13",
+    "text": "Improved SampleParallel speed with a model: replaying the model no longer starts a thread each time.",
+    "families": [
+      "api:Check.SampleParallel"
+    ]
+  },
+  {
+    "id": "rel:5.0.0#14",
+    "text": "Improved CsCheckException: InnerException is set, and the stack trace points at the test.",
+    "families": [
+      "api:CsCheckException"
+    ]
+  },
+  {
+    "id": "rel:5.0.0#15",
+    "text": "Improved SelectMany: selectors can return IGen<R>.",
+    "families": [
+      "api:Gen.SelectMany",
+      "api:IGen<T>",
+      "api:IGen<T>.Generate"
+    ]
+  },
+  {
+    "id": "rel:5.0.0#16",
+    "text": "Improved Faster output: it shows the JIT mode, and warns when the code may be unoptimised tier 0.",
+    "families": [
+      "api:Check.Faster"
+    ]
+  },
+  {
+    "id": "rel:5.0.0#17",
+    "text": "Improved Check.ChiSquared with Wilson-Hilferty correction.",
+    "families": [
+      "api:Check",
+      "api:Check.ChiSquared"
+    ]
+  },
+  {
+    "id": "rel:5.0.0#18",
+    "text": "Improved settings validation.",
+    "families": []
+  },
+  {
+    "id": "rel:5.0.0#19",
+    "text": "Fixed Gen.Decimal, Gen.Double and Gen.Float returning NaN or infinity, and varying by OS or .NET.",
+    "families": [
+      "api:Gen",
+      "api:Gen.Decimal",
+      "api:Gen.Double",
+      "api:Gen.Float",
+      "api:Gen<T>",
+      "api:Gen<T>.Generate",
+      "api:Gen<T>.Metamorphic",
+      "api:Gen<T>.Operation"
+    ]
+  },
+  {
+    "id": "rel:5.0.0#20",
+    "text": "Fixed Check.Equal for dictionaries, ImmutableArray, rank 3+ arrays, ReadOnlySet and strings.",
+    "families": [
+      "api:Check",
+      "api:Check.Equal"
+    ]
+  },
+  {
+    "id": "rel:5.0.0#21",
+    "text": "Fixed Sample hiding failures and printing the wrong value when the generator throws.",
+    "families": [
+      "api:Check.Sample"
+    ]
+  },
+  {
+    "id": "rel:5.0.0#22",
+    "text": "Fixed SampleParallel false failures and seed replay.",
+    "families": [
+      "api:Check.SampleParallel"
+    ]
+  },
+  {
+    "id": "rel:5.0.0#23",
+    "text": "Fixed SampleModelBased writing timed operation tables when only writeLine is set.",
+    "families": [
+      "api:Check.SampleModelBased"
+    ]
+  },
+  {
+    "id": "rel:5.0.0#24",
+    "text": "Fixed classify tables: Op1 counting Op10, a throwing writeLine, and overflow on long runs.",
+    "families": []
+  },
+  {
+    "id": "rel:5.0.0#25",
+    "text": "Fixed Gen.Frequency with negative weights or totals over int.MaxValue.",
+    "families": [
+      "api:Gen",
+      "api:Gen.Frequency",
+      "api:Gen<T>",
+      "api:Gen<T>.Generate",
+      "api:Gen<T>.Metamorphic",
+      "api:Gen<T>.Operation"
+    ]
+  },
+  {
+    "id": "rel:5.0.0#26",
+    "text": "Fixed Check.Hash with null strings, repeated HashStream.GetHashCode, and parallel test hosts.",
+    "families": [
+      "api:Check",
+      "api:Check.Hash",
+      "api:Hash",
+      "api:Hash.GetHashCode",
+      "api:HashStream",
+      "api:HashStream.GetHashCode",
+      "api:SpecFaultResult.GetHashCode",
+      "api:Transition<S>.GetHashCode"
+    ]
+  },
+  {
+    "id": "rel:5.0.0#27",
+    "text": "Fixed Check.Equality accepting an assignment setter that binds as a functional one.",
+    "families": [
+      "api:Check",
+      "api:Check.Equality"
+    ]
+  },
+  {
+    "id": "rel:5.0.0#28",
+    "text": "Fixed an action-scoped Spec.Fault applying to every action in sampled traces.",
+    "families": [
+      "api:Spec",
+      "api:Spec<S>",
+      "api:Spec<S>.Action",
+      "api:Spec<S>.AtMost",
+      "api:Spec<S>.Boundary",
+      "api:Spec<S>.Fault",
+      "api:Spec<S>.GenTrace",
+      "api:Spec<S>.Invariant",
+      "api:Spec<S>.Never",
+      "api:Spec<S>.NeverAfter",
+      "api:Spec<S>.Precedes",
+      "api:Spec<S>.Print",
+      "api:Spec<S>.Reachable",
+      "api:Spec<S>.Response",
+      "api:Spec<S>.Rule",
+      "api:Spec<S>.Terminal",
+      "api:SpecFaultResult.Fault"
+    ]
+  },
+  {
+    "id": "rel:5.0.0#29",
+    "text": "Fixed Sample, Faster and Single threads losing AsyncLocal values and culture.",
+    "families": [
+      "api:Check.Faster",
+      "api:Check.Sample",
+      "api:Check.Single",
+      "api:Gen.Single"
+    ]
+  },
+  {
+    "id": "rel:5.0.0#30",
+    "text": "Fixed Causal.Profile errors being far too small, and overflow on long runs.",
+    "families": [
+      "api:Causal",
+      "api:Causal.Profile"
+    ]
+  },
+  {
+    "id": "rel:5.0.0#31",
+    "text": "Fixed threads: 0 hanging; below 1 now means the default.",
+    "families": []
+  },
+  {
+    "id": "rel:5.0.0#32",
+    "text": "Fixed Gen Faster favouring slower on large inputs: each function now gets its own freshly generated copy.",
+    "families": [
+      "api:Check.Faster",
+      "api:Gen",
+      "api:Gen<T>",
+      "api:Gen<T>.Generate",
+      "api:Gen<T>.Metamorphic",
+      "api:Gen<T>.Operation"
+    ]
+  },
+  {
+    "id": "rel:5.0.0#33",
+    "text": "Fixed FasterAsync for 8-tuple Gens having no writeLine.",
+    "families": [
+      "api:Check.FasterAsync"
+    ]
+  },
+  {
+    "id": "rel:5.0.0#34",
+    "text": "Fixed Faster returning before its threads stopped, and holding thread-pool threads for the whole run.",
+    "families": [
+      "api:Check.Faster"
+    ]
+  },
+  {
+    "id": "rel:5.0.0#35",
+    "text": "Fixed Faster with a seed replaying the same inputs on every thread.",
+    "families": [
+      "api:Check.Faster"
+    ]
+  },
+  {
+    "id": "rel:5.0.0#36",
+    "text": "BREAKING CHANGES:",
+    "families": []
+  },
+  {
+    "id": "rel:5.0.0#37",
+    "text": "Now targets net10.0 and net11.0, version 4.9.1 was the last to target net8.0.",
+    "families": []
+  },
+  {
+    "id": "rel:5.0.0#38",
+    "text": "Removed Gen.UInt4 to Gen.UInt2048, Gen.UInt[0, N-1] gives the same values. Gen.UInt128 now generates UInt128.",
+    "families": [
+      "api:Gen",
+      "api:Gen.UInt",
+      "api:Gen.UInt128",
+      "api:Gen<T>",
+      "api:Gen<T>.Generate",
+      "api:Gen<T>.Metamorphic",
+      "api:Gen<T>.Operation"
+    ]
+  },
+  {
+    "id": "rel:5.0.0#39",
+    "text": "OneOfConst and FrequencyConst are now OneOf and Frequency overloads.",
+    "families": [
+      "api:Gen.Frequency",
+      "api:Gen.OneOf"
+    ]
+  },
+  {
+    "id": "rel:5.0.0#40",
+    "text": "Removed Check.ModelEqual; models default to Check.Equal, so bags count duplicates.",
+    "families": [
+      "api:Check",
+      "api:Check.Equal"
+    ]
+  },
+  {
+    "id": "rel:5.0.0#41",
+    "text": "Removed Dbg, IRegression and RegressionExtensions; Hash.Add takes collections.",
+    "families": [
+      "api:Check.Hash",
+      "api:Hash",
+      "api:Hash.Add",
+      "api:Size.Add"
+    ]
+  },
+  {
+    "id": "rel:5.0.0#42",
+    "text": "Removed GenOperationAsync<T>. Gen.Operation with an async lambda is a compile error.",
+    "families": [
+      "api:Gen",
+      "api:Gen.Operation",
+      "api:Gen<T>",
+      "api:Gen<T>.Generate",
+      "api:Gen<T>.Metamorphic",
+      "api:Gen<T>.Operation",
+      "api:GenOperationAsync",
+      "api:GenOperationAsync<Actual, Model>",
+      "api:GenOperationAsync<Actual, Model>.AddOpNumber",
+      "api:GenOperationAsync<Actual, Model>.Generate"
+    ]
+  },
+  {
+    "id": "rel:5.0.0#43",
+    "text": "Removed Logging.LogProcessor and Logging.CreateLogger.",
+    "families": [
+      "api:Logging"
+    ]
+  },
+  {
+    "id": "rel:5.0.0#44",
+    "text": "Renamed ILogger to ISampleLogger.",
+    "families": [
+      "api:ISampleLogger"
+    ]
+  },
+  {
+    "id": "rel:5.0.0#45",
+    "text": "Spec checks return SpecReport<S>, Exhaustive takes writeLine first, and AtMost<T> takes times after over.",
+    "families": [
+      "api:Check.Exhaustive",
+      "api:Spec",
+      "api:Spec<S>",
+      "api:Spec<S>.Action",
+      "api:Spec<S>.AtMost",
+      "api:Spec<S>.Boundary",
+      "api:Spec<S>.Fault",
+      "api:Spec<S>.GenTrace",
+      "api:Spec<S>.Invariant",
+      "api:Spec<S>.Never",
+      "api:Spec<S>.NeverAfter",
+      "api:Spec<S>.Precedes",
+      "api:Spec<S>.Print",
+      "api:Spec<S>.Reachable",
+      "api:Spec<S>.Response",
+      "api:Spec<S>.Rule",
+      "api:Spec<S>.Terminal",
+      "api:SpecReport<S>",
+      "api:SpecReport<S>.Closed",
+      "api:SpecReport<S>.ConformedStates",
+      "api:SpecReport<S>.ConformedTransitions",
+      "api:SpecReport<S>.Deadlock",
+      "api:SpecReport<S>.DeadlockStates",
+      "api:SpecReport<S>.DeadlockTrace",
+      "api:SpecReport<S>.DeadlockTraces",
+      "api:SpecReport<S>.Depth",
+      "api:SpecReport<S>.NeverFired",
+      "api:SpecReport<S>.NeverTriggered",
+      "api:SpecReport<S>.Note",
+      "api:SpecReport<S>.Pruned",
+      "api:SpecReport<S>.Revisits",
+      "api:SpecReport<S>.States",
+      "api:SpecReport<S>.StepsWalked",
+      "api:SpecReport<S>.TerminalStates",
+      "api:SpecReport<S>.ToString",
+      "api:SpecReport<S>.TracesWalked",
+      "api:SpecReport<S>.Transitions"
+    ]
+  },
+  {
+    "id": "rel:5.0.0#46",
+    "text": "SampleFaults reports FaultOutcome.NotFound, not NotDetected, for a fault it misses.",
+    "families": [
+      "api:Check.SampleFaults",
+      "api:FaultOutcome",
+      "api:FaultOutcome.NotDetected",
+      "api:FaultOutcome.NotFound"
+    ]
+  },
+  {
+    "id": "rel:5.0.0#47",
+    "text": "Generator fields such as Gen.Int.Uniform are readonly.",
+    "families": [
+      "api:Gen",
+      "api:Gen.Int",
+      "api:Gen<T>",
+      "api:Gen<T>.Generate",
+      "api:Gen<T>.Metamorphic",
+      "api:Gen<T>.Operation",
+      "api:GenInt.Uniform",
+      "api:GenInt128.Uniform",
+      "api:GenLong.Uniform",
+      "api:GenUInt.Uniform",
+      "api:GenUInt128.Uniform",
+      "api:GenULong.Uniform"
+    ]
+  },
+  {
+    "id": "rel:5.0.0#48",
+    "text": "Gen.Short, .Int, .UInt, .Long, .ULong, .Int128, .UInt128, .Int.Positive and .Int.NonNegative range.",
+    "families": [
+      "api:Gen",
+      "api:Gen.Int",
+      "api:Gen.Int128",
+      "api:Gen.Long",
+      "api:Gen.Short",
+      "api:Gen.UInt",
+      "api:Gen.UInt128",
+      "api:Gen.ULong",
+      "api:Gen<T>",
+      "api:Gen<T>.Generate",
+      "api:Gen<T>.Metamorphic",
+      "api:Gen<T>.Operation",
+      "api:GenInt.NonNegative",
+      "api:GenInt.Positive"
+    ]
+  },
+  {
+    "id": "rel:5.0.0#49",
+    "text": "Array, Array2D, List, HashSet and ArrayUnique are extension properties for AOT.",
+    "families": [
+      "api:GenExtensions.Array",
+      "api:GenExtensions.Array2D",
+      "api:GenExtensions.ArrayUnique",
+      "api:GenExtensions.HashSet",
+      "api:GenExtensions.List"
+    ]
+  },
+  {
+    "id": "rel:5.0.0#50",
+    "text": "Invalid Check settings and CsCheck_ environment variables throw, where they used to be clamped or ignored.",
+    "families": [
+      "api:Check"
+    ]
+  },
+  {
+    "id": "rel:5.0.0#51",
+    "text": "Now internal: Classifier, MedianEstimator, ThrowHelper, HashHelper, Timer types, Zigzag, Hash, MedianEstimate.",
+    "families": [
+      "api:Check.Hash",
+      "api:Hash",
+      "api:MedianEstimate"
+    ]
+  },
+  {
+    "id": "rel:5.0.0#52",
+    "text": "CsCheckException.Message no longer includes the inner exception's message.",
+    "families": [
+      "api:CsCheckException"
+    ]
+  },
+  {
+    "id": "rel:5.0.0#53",
+    "text": "Seeds and Check.Hash expected values change for Gen.Decimal, Gen.Double, Gen.Float.",
+    "families": [
+      "api:Check",
+      "api:Check.Hash",
+      "api:Gen",
+      "api:Gen.Decimal",
+      "api:Gen.Double",
+      "api:Gen.Float",
+      "api:Gen<T>",
+      "api:Gen<T>.Generate",
+      "api:Gen<T>.Metamorphic",
+      "api:Gen<T>.Operation",
+      "api:Hash"
+    ]
+  },
+  {
+    "id": "rel:5.0.1#1",
+    "text": "Fixed type initializers for WebAssembly.",
+    "families": []
+  },
+  {
+    "id": "rel:5.0.1#2",
+    "text": "Improved Spec.ConformExhaustive now fully parallel.",
+    "families": [
+      "api:Check.ConformExhaustive",
+      "api:Spec",
+      "api:Spec<S>",
+      "api:Spec<S>.Action",
+      "api:Spec<S>.AtMost",
+      "api:Spec<S>.Boundary",
+      "api:Spec<S>.Fault",
+      "api:Spec<S>.GenTrace",
+      "api:Spec<S>.Invariant",
+      "api:Spec<S>.Never",
+      "api:Spec<S>.NeverAfter",
+      "api:Spec<S>.Precedes",
+      "api:Spec<S>.Print",
+      "api:Spec<S>.Reachable",
+      "api:Spec<S>.Response",
+      "api:Spec<S>.Rule",
+      "api:Spec<S>.Terminal"
+    ]
+  },
+  {
+    "id": "rel:5.0.2#1",
+    "text": "Fixed Check.Equal to compare FrozenSet, FrozenDictionary and subclasses of the known set and dictionary types as unordered collections.",
+    "families": [
+      "api:Check",
+      "api:Check.Equal"
+    ]
+  },
+  {
+    "id": "rel:5.0.2#2",
+    "text": "Fixed Check.Equality to still run when time is set below three.",
+    "families": [
+      "api:Check",
+      "api:Check.Equality"
+    ]
+  }
+]

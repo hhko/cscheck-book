@@ -1,0 +1,275 @@
+# yaml-language-server: $schema=schemas/sut-catalog.schema.json
+# 테스트 대상(SUT) 등록부 SSOT. 버그 설명은 정답 해설에만 노출합니다.
+suts:
+  - id: "sut:midpoint"
+    chapter: C01
+    type: Midpoint
+    purpose: "두 정수의 중간값. 예제 테스트는 통과하지만 큰 값에서 오버플로가 납니다."
+    variants:
+      - { name: Midpoint, kind: correct }
+      - { name: MidpointBug1, kind: bug, description: "(a + b) / 2로 계산해 큰 값에서 오버플로" }
+  - id: "sut:text-truncate"
+    chapter: C01
+    type: TextTruncate
+    purpose: "문자열을 최대 길이로 자릅니다."
+    variants:
+      - { name: TextTruncate, kind: correct }
+      - { name: TextTruncateBug1, kind: bug, description: "서로게이트 쌍 중간에서 자름" }
+      - { name: TextTruncateMutants, kind: mutant, description: "경계 비교 연산자 변형" }
+  - id: "sut:string-codec"
+    chapter: C02
+    type: StringCodec
+    purpose: "문자열 이스케이프 인코딩·디코딩."
+    variants:
+      - { name: StringCodec, kind: correct }
+      - { name: StringCodecBug1, kind: bug, description: "이스케이프 문자 자체를 처리하지 않음" }
+  - id: "sut:fizzbuzz"
+    chapter: C02
+    type: FizzBuzz
+    purpose: "FizzBuzz 규칙."
+    variants:
+      - { name: FizzBuzz, kind: correct }
+  - id: "sut:abs-distance"
+    chapter: C03
+    type: AbsDistance
+    purpose: "두 정수의 거리."
+    variants:
+      - { name: AbsDistance, kind: correct }
+      - { name: AbsDistanceBug1, kind: bug, description: "Math.Abs(a - b)가 MinValue에서 실패" }
+  - id: "sut:version-triple"
+    chapter: C03
+    type: VersionTriple
+    purpose: "major.minor.patch 비교."
+    variants:
+      - { name: VersionTriple, kind: correct }
+      - { name: VersionTripleBug1, kind: bug, description: "문자열로 비교해 10 < 9가 됨" }
+  - id: "sut:varint"
+    chapter: C04
+    type: Varint
+    purpose: "가변 길이 정수 인코딩."
+    variants:
+      - { name: Varint, kind: correct }
+  - id: "sut:run-length"
+    chapter: C04
+    type: RunLength
+    purpose: "런 렝스 인코딩."
+    variants:
+      - { name: RunLength, kind: correct }
+      - { name: RunLengthBug1, kind: bug, description: "255개를 넘는 반복을 잘못 인코딩" }
+  - id: "sut:slug"
+    chapter: C04
+    type: Slug
+    purpose: "URL 슬러그 생성(멱등)."
+    variants:
+      - { name: Slug, kind: correct }
+  - id: "sut:sorting"
+    chapter: C04
+    type: Sorting
+    purpose: "정렬 구현과 변형."
+    variants:
+      - { name: InsertionSort, kind: correct }
+      - { name: SortingMutants, kind: mutant, description: "비교·경계·교환 변형" }
+  - id: "sut:quadratic-solver"
+    chapter: C04
+    type: QuadraticSolver
+    purpose: "이차 방정식 근."
+    variants:
+      - { name: QuadraticSolver, kind: correct }
+  - id: "sut:allocator"
+    chapter: C04
+    type: Allocator
+    purpose: "금액을 가중치대로 배분."
+    variants:
+      - { name: Allocator, kind: correct }
+  - id: "sut:percent"
+    chapter: C05
+    type: Percent
+    purpose: "백분율 계산."
+    variants:
+      - { name: Percent, kind: correct }
+      - { name: PercentBug1, kind: bug, description: "NaN·무한대 처리 누락" }
+  - id: "sut:date-range"
+    chapter: C05
+    type: DateRange
+    purpose: "날짜 구간 계산."
+    variants:
+      - { name: DateRange, kind: correct }
+      - { name: DateRangeBug1, kind: bug, description: "윤년 2월 29일 처리 오류" }
+  - id: "sut:dedupe"
+    chapter: C06
+    type: Dedupe
+    purpose: "순서를 유지하는 중복 제거."
+    variants:
+      - { name: Dedupe, kind: correct }
+  - id: "sut:top-k"
+    chapter: C06
+    type: TopK
+    purpose: "상위 k개."
+    variants:
+      - { name: TopK, kind: correct }
+      - { name: TopKBug1, kind: bug, description: "동점 처리 오류" }
+  - id: "sut:shipping-fee"
+    chapter: C07
+    type: ShippingFee
+    purpose: "무게·금액 구간별 배송비."
+    variants:
+      - { name: ShippingFee, kind: correct }
+      - { name: ShippingFeeBug1, kind: bug, description: "구간 경계 포함 여부 오류" }
+  - id: "sut:interval-merge"
+    chapter: C08
+    type: IntervalMerge
+    purpose: "겹치는 구간 병합."
+    variants:
+      - { name: IntervalMerge, kind: correct }
+      - { name: IntervalMergeBug1, kind: bug, description: "맞닿은 구간을 병합하지 않음" }
+      - { name: IntervalMergeMutants, kind: mutant, description: "비교 연산자 변형" }
+  - id: "sut:expr-tree"
+    chapter: C09
+    type: ExprTree
+    purpose: "수식 트리 평가와 단순화."
+    variants:
+      - { name: ExprTree, kind: correct }
+      - { name: ExprTreeBug1, kind: bug, description: "0으로 곱하기 단순화 오류" }
+  - id: "sut:reservoir-sampler"
+    chapter: C10
+    type: ReservoirSampler
+    purpose: "저수지 표본 추출."
+    variants:
+      - { name: ReservoirSampler, kind: correct }
+      - { name: ReservoirSamplerBug1, kind: bug, description: "확률 계산의 off-by-one으로 편향" }
+  - id: "sut:semver"
+    chapter: C11
+    type: SemVer
+    purpose: "시맨틱 버전 파싱·비교."
+    variants:
+      - { name: SemVer, kind: correct }
+      - { name: SemVerMutants, kind: mutant, description: "프리릴리스 비교 변형" }
+  - id: "sut:shrink-targets"
+    chapter: C12
+    type: ShrinkTargets
+    purpose: "Shrinking Challenge 대상 함수."
+    variants:
+      - { name: ShrinkTargets, kind: correct }
+  - id: "sut:culture-parser"
+    chapter: C13
+    type: CultureParser
+    purpose: "문화권별 숫자 파싱."
+    variants:
+      - { name: CultureParser, kind: correct }
+      - { name: CultureParserBug1, kind: bug, description: "현재 문화권에 의존" }
+  - id: "sut:ring-buffer"
+    chapter: C14
+    type: RingBuffer
+    purpose: "고정 크기 원형 버퍼."
+    variants:
+      - { name: RingBuffer, kind: correct }
+      - { name: RingBufferBug1, kind: bug, description: "가득 찬 뒤 덮어쓰기 위치 오류" }
+      - { name: RingBufferMutants, kind: mutant, description: "인덱스 계산 변형" }
+  - id: "sut:sieve-lru-cache"
+    chapter: C14
+    type: SieveLruCache
+    purpose: "SIEVE 축출 캐시."
+    variants:
+      - { name: SieveLruCache, kind: correct }
+      - { name: SieveLruCacheBug1, kind: bug, description: "방문 비트를 지우지 않음" }
+  - id: "sut:discount-allocator"
+    chapter: C15
+    type: DiscountAllocator
+    purpose: "할인 금액 배분."
+    variants:
+      - { name: DiscountAllocator, kind: correct }
+      - { name: DiscountAllocatorBug1, kind: bug, description: "라인 순서에 따라 결과가 달라짐" }
+  - id: "sut:counter"
+    chapter: C16
+    type: Counter
+    purpose: "동시 카운터."
+    variants:
+      - { name: AtomicCounter, kind: correct }
+      - { name: RacyCounter, kind: bug, description: "읽고-쓰기 경쟁 조건" }
+  - id: "sut:lock-free-stack"
+    chapter: C16
+    type: LockFreeStack
+    purpose: "락 없는 스택."
+    variants:
+      - { name: LockFreeStack, kind: correct }
+      - { name: LockFreeStackBug1, kind: bug, description: "Pop의 CAS 경쟁" }
+  - id: "sut:single-flight-cache"
+    chapter: C17
+    type: SingleFlightCache
+    purpose: "같은 키 요청을 합치는 비동기 캐시."
+    variants:
+      - { name: SingleFlightCache, kind: correct }
+      - { name: SingleFlightCacheBug1, kind: bug, description: "동시 요청이 원본을 여러 번 호출" }
+  - id: "sut:pricing-engine"
+    chapter: C18
+    type: PricingEngine
+    purpose: "가격 계산 엔진과 리팩터링판."
+    variants:
+      - { name: PricingEngine, kind: correct }
+      - { name: PricingEngineRefactored, kind: correct }
+      - { name: PricingEngineBug1, kind: bug, description: "리팩터링 중 반올림 순서 변경" }
+  - id: "sut:money"
+    chapter: C19
+    type: Money
+    purpose: "통화가 있는 금액 값 객체."
+    variants:
+      - { name: Money, kind: correct }
+      - { name: OrderLineBug1, kind: bug, description: "Equals에서 필드 하나를 빠뜨림" }
+  - id: "sut:sum-variants"
+    chapter: C20
+    type: SumVariants
+    purpose: "합계 구현 비교."
+    variants:
+      - { name: SumVariants, kind: correct }
+  - id: "sut:dedupe-complexity"
+    chapter: C21
+    type: DedupeComplexity
+    purpose: "선형·이차 중복 제거."
+    variants:
+      - { name: DedupeComplexity, kind: correct }
+  - id: "sut:order-lifecycle-mini"
+    chapter: C22
+    type: OrderLifecycleMini
+    purpose: "Spec 입문용 주문 상태 기계."
+    variants:
+      - { name: OrderLifecycleMini, kind: correct }
+  - id: "sut:vending-machine"
+    chapter: C23
+    type: VendingMachine
+    purpose: "자판기 상태 기계."
+    variants:
+      - { name: VendingMachine, kind: correct }
+  - id: "sut:bounded-queue"
+    chapter: C25
+    type: BoundedQueue
+    purpose: "크기 제한 큐."
+    variants:
+      - { name: BoundedQueue, kind: correct }
+      - { name: BoundedQueueBug1, kind: bug, description: "용량 검사 off-by-one" }
+  - id: "sut:dining-philosophers"
+    chapter: C26
+    type: DiningPhilosophers
+    purpose: "식사하는 철학자(축소판)."
+    variants:
+      - { name: DiningPhilosophers, kind: correct }
+  - id: "sut:legacy-calculator"
+    chapter: C27
+    type: LegacyCalculator
+    purpose: "구버전·신버전 계산기."
+    variants:
+      - { name: LegacyCalculator, kind: correct }
+      - { name: ModernCalculator, kind: correct }
+      - { name: ModernCalculatorMutants, kind: mutant, description: "리팩터링 중 생길 만한 변형" }
+  - id: "sut:anti-pattern-targets"
+    chapter: C28
+    type: AntiPatternTargets
+    purpose: "안티패턴 시연 대상(시계 의존, 공유 상태 등)."
+    variants:
+      - { name: AntiPatternTargets, kind: correct }
+      - { name: WeakSuiteMutants, kind: mutant, description: "약한 테스트가 놓치는 변형" }
+  - id: "sut:gap-target"
+    chapter: C29
+    type: GapTarget
+    purpose: "테스트 갭 측정 대상 라이브러리."
+    variants:
+      - { name: GapTarget, kind: correct }

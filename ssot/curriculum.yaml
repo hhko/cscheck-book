@@ -1,0 +1,928 @@
+# yaml-language-server: $schema=schemas/curriculum.schema.json
+# 목차·학습목표·장 상태 SSOT. status는 gate.ps1만 바꿉니다(planned/coded는 손으로 둘 수 있음).
+template_sections: ["gen:head", "핵심 개념", "예제 해설", "gen:qa", "gen:exercises", "정답 해설", "gen:practices", "gen:releases", "gen:sources"]
+parts:
+  - id: P0
+    slug: getting-started
+    title: "Part 0. 시작하기"
+    summary: "교재 구성과 실습 환경, 스크립트로 장을 빌드하고 실행하는 방법을 익힙니다."
+  - id: P1
+    slug: pbt-first-steps
+    title: "Part I. 속성 기반 테스트 첫걸음"
+    summary: "기존 테스트의 한계에서 출발해 첫 속성을 쓰고, 실패를 읽고 재현하고, 좋은 속성을 찾는 패턴을 익힙니다."
+  - id: P2
+    slug: generators
+    title: "Part II. 생성기 완전 정복"
+    summary: "기본 생성기부터 컬렉션, 조합자, 도메인·재귀 생성기, 분포 확인, 사용자 정의 생성기까지 다룹니다."
+  - id: P3
+    slug: engine-and-operations
+    title: "Part III. 엔진 원리와 운영"
+    summary: "축소가 어떻게 동작하는지와 실행 설정, CI, 로깅을 다룹니다."
+  - id: P4
+    slug: stateful-systems
+    title: "Part IV. 상태가 있는 시스템"
+    summary: "모델 기반, 메타모픽, 병렬, 비동기 테스트로 상태와 동시성을 검증합니다."
+  - id: P5
+    slug: regression-equality-performance
+    title: "Part V. 회귀·동등성·성능"
+    summary: "회귀 고정, 동등성 계약, 성능 비교, 복잡도와 인과 프로파일링을 다룹니다."
+  - id: P6
+    slug: specification
+    title: "Part VI. 명세(Spec) 테스트"
+    summary: "요구사항을 상태 기계로 옮겨 전수 탐색으로 증명하고, 결함 주입과 구현 적합성까지 확인합니다."
+  - id: P7
+    slug: practice
+    title: "Part VII. 실전 모범 사례와 생태계"
+    summary: "실전 도입 전략, 모범 사례와 안티패턴, AI 에이전트와 테스트 갭을 다룹니다."
+  - id: P8
+    slug: capstone
+    title: "Part VIII. 최종 실무 예제: 주문 처리 서비스 OrderFlow"
+    summary: "레이어드 솔루션 하나에 앞의 모든 기법을 적용합니다."
+paths:
+  - id: beginner
+    title: 입문 경로
+    description: "PBT를 처음 접하는 독자가 첫 속성부터 생성기와 축소까지 익히는 경로입니다."
+    chapters: [C00, C01, C02, C03, C04, C05, C06, C07, C10, C12]
+  - id: practitioner
+    title: 실무 빠른 경로
+    description: "바로 실무에 적용하려는 독자를 위한 경로입니다."
+    chapters: [C00, C01, C02, C03, C04, C07, C08, C13, C14, C16, C18, C27, C28, C30, C31, C32]
+  - id: spec
+    title: Spec 심화 경로
+    description: "요구사항을 명세로 옮겨 증명하는 기법을 익히는 경로입니다."
+    chapters: [C00, C02, C03, C14, C22, C23, C24, C25, C26, C33]
+chapters:
+  - id: C00
+    part: P0
+    slug: setup
+    title: "교재 안내와 실습 환경"
+    project: labs/C00-setup
+    helpers: []
+    purpose: "교재의 구성과 실습 프로젝트, 실행 스크립트를 익혀 장마다 코드를 빌드하고 실행할 수 있게 합니다."
+    background: "이 교재는 장마다 자기완결 실습 프로젝트를 둡니다. 스크립트가 실행하는 dotnet 명령을 이해하면 스크립트 없이도 같은 일을 할 수 있습니다."
+    prerequisites: []
+    objectives:
+      - id: C00-O1
+        text: "장마다 하나인 실습 프로젝트의 폴더 구성(Sut·Examples·Facts·Exercises·Solutions)과 scripts/*.ps1로 빌드·실행·과제 실행을 합니다."
+        api: ["api:Check.Sample", "api:Gen.Int"]
+      - id: C00-O2
+        text: "CsCheck의 writeLine 출력을 TUnit 테스트 출력으로 연결하고 Release로 실행하는 이유를 설명합니다."
+        api: ["api:Check.Sample", "api:GenInt.this[]"]
+      - id: C00-O3
+        text: "스크립트가 출력하는 dotnet test --project와 --treenode-filter 명령, [Explicit] 과제 규칙과 종료 코드를 읽습니다."
+        api: []
+      - id: C00-O4
+        text: "용어집과 SSOT(목차·과제·문답)를 학습 자료로 활용합니다."
+        api: []
+    terms: [t:lab, t:ssot, t:test-filter, t:explicit-test, t:attribute-csharp, t:test-output]
+    sources: [src:tunitx-writeline, src:agents-md]
+    releases: ["rel:5.0.0#1", "rel:5.0.0#37"]
+    status: coded
+  - id: C01
+    part: P1
+    slug: why-pbt
+    title: "기존 테스트의 한계와 PBT가 필요한 이유"
+    project: labs/C01-why-pbt
+    helpers: [MutantAssert]
+    purpose: "예제 기반 테스트가 무엇을 보장하고 무엇을 놓치는지 코드로 확인하고, 속성 기반 테스트가 그 틈을 어떻게 메우는지 이해합니다."
+    background: "예제 기반 테스트는 작성자가 떠올린 입력만 검사합니다. 테스트가 모두 통과하고 라인 커버리지가 100%여도, 작성자와 구현이 같은 오해를 공유하면 버그는 남습니다. 속성 기반 테스트는 QuickCheck(1999)에서 시작해 FsCheck, Hedgehog를 거쳐 CsCheck로 이어졌습니다."
+    prerequisites: [C00]
+    objectives:
+      - id: C01-O1
+        text: "예제 기반 테스트의 한계(선택 편향, 경계값 누락, 조합 폭발, 공유된 오해)를 코드로 확인합니다."
+        api: []
+      - id: C01-O2
+        text: "통과하는 예제 테스트와 100% 라인 커버리지에도 남는 버그(중간값 계산의 정수 오버플로, 서로게이트 쌍을 자르는 문자열 절단)를 속성 하나로 찾습니다."
+        api: ["api:Check.Sample", "api:Gen.Int", "api:Gen.String", "api:CsCheckException"]
+      - id: C01-O3
+        text: "뮤턴트 검출 수로 예제 테스트와 속성의 강도를 비교합니다."
+        api: ["api:Check.Sample"]
+      - id: C01-O4
+        text: "PBT가 더하는 것(규칙 서술, 입력 자동 탐색, 축소, 시드 재현)과 비용, 예제 테스트가 더 나은 경우를 설명합니다."
+        api: []
+      - id: C01-O5
+        text: "CsCheck가 지원하는 테스트 스타일(random, model-based, metamorphic, parallel, regression, performance, spec)과 교재의 학습 경로를 파악합니다."
+        api: []
+    terms: [t:example-based-testing, t:property-based-testing, t:sut, t:selection-bias, t:boundary-value, t:combinatorial-explosion, t:line-coverage, t:mutant, t:mutation-testing, t:test-oracle, t:random-testing]
+    sources: [src:gettingstarted-why, src:gettingstarted-when, src:why-md, src:comparison-md, src:readme-intro]
+    releases: []
+    status: planned
+  - id: C02
+    part: P1
+    slug: from-examples-to-rules
+    title: "예제에서 규칙으로: 첫 속성"
+    project: labs/C02-from-examples-to-rules
+    helpers: []
+    purpose: "예제 테스트를 규칙으로 바꾸어 첫 속성을 작성합니다."
+    background: "예제는 \"이 입력이면 이 출력\"을 적고, 속성은 \"모든 입력에 대해 이 규칙이 성립한다\"를 적습니다. 입력은 생성기에 맡깁니다."
+    prerequisites: [C01]
+    objectives:
+      - id: C02-O1
+        text: "예제 테스트를 \"규칙 + 생성기\" 형태의 속성으로 바꿉니다."
+        api: ["api:Check.Sample", "api:Gen.Int"]
+      - id: C02-O2
+        text: "Sample의 bool 반환 형태와 예외(Action) 형태를 구분해 쓰고, 기본 반복 수(100회)를 확인합니다."
+        api: ["api:Check.Sample"]
+      - id: C02-O3
+        text: "왕복 속성을 작성합니다."
+        api: ["api:Gen.String", "api:GenString.this[]", "api:Gen.Char"]
+      - id: C02-O4
+        text: "찾은 반례를 이름 있는 예제 테스트로 남겨 두 방식을 함께 씁니다."
+        api: []
+    terms: [t:property-pbt, t:property-csharp, t:generator, t:sample, t:iteration, t:round-trip, t:counterexample]
+    sources: [src:fizzbuzz-induction, src:gettingstarted-first]
+    releases: []
+    status: planned
+  - id: C03
+    part: P1
+    slug: failure-shrinking-seed
+    title: "실패·축소·시드 재현"
+    project: labs/C03-failure-shrinking-seed
+    helpers: []
+    purpose: "실패 메시지를 읽고, 같은 실패를 재현하고, 더 단순한 반례를 얻는 법을 익힙니다."
+    background: "예제 테스트의 실패와 달리 PBT의 실패 입력은 생성된 값입니다. 재현할 수 있는지와 반례가 얼마나 단순한지가 실무 가치를 결정합니다."
+    prerequisites: [C02]
+    objectives:
+      - id: C03-O1
+        text: "실패 메시지(seed, shrinks, skipped, total, 마지막 줄의 반례)를 해석합니다."
+        api: ["api:CsCheckException", "api:Check.Sample"]
+      - id: C03-O2
+        text: "seed: 인자와 CsCheck_Seed로 실패를 재현하고 축소를 이어 갑니다."
+        api: ["api:Check.Seed"]
+      - id: C03-O3
+        text: "print:로 반례 출력을 읽기 쉽게 바꾸고, InnerException으로 원래 예외를 확인합니다."
+        api: ["api:Check.Print"]
+      - id: C03-O4
+        text: "반례를 예제 테스트로 승격하고, Where로 반례를 제외해 다른 종류의 실패를 찾습니다."
+        api: ["api:Gen.Where"]
+    terms: [t:shrinking, t:seed, t:skipped, t:reproduction, t:minimal-counterexample]
+    sources: [src:gentests-abs-minvalue, src:checktests-throwing-generator-seed, src:comparison-md]
+    releases: ["rel:5.0.0#14", "rel:5.0.0#21", "rel:5.0.0#52", "rel:5.0.0#53"]
+    status: planned
+  - id: C04
+    part: P1
+    slug: property-patterns
+    title: "좋은 속성 찾기: 패턴 카탈로그"
+    project: labs/C04-property-patterns
+    helpers: [MutantAssert]
+    purpose: "속성을 떠올리는 대표 패턴을 익히고, 의미 없는 속성을 피하는 법을 배웁니다."
+    background: "\"무엇을 검사할지\"가 PBT에서 가장 어려운 부분입니다. 왕복, 불변식, 멱등, 오라클, 귀납, 대수 법칙 같은 패턴이 출발점이 됩니다."
+    prerequisites: [C03]
+    objectives:
+      - id: C04-O1
+        text: "왕복·불변식·멱등 패턴으로 속성을 작성합니다."
+        api: ["api:GenExtensions.Array", "api:Gen.Byte", "api:Gen.Long"]
+      - id: C04-O2
+        text: "오라클·귀납·대수 법칙 패턴을 쓰고, 부동소수점은 AreClose·Ulps로 근사 비교합니다."
+        api: ["api:Check.AreClose", "api:Check.Ulps", "api:Check.UlpsBetween", "api:Gen.Double"]
+      - id: C04-O3
+        text: "답을 먼저 생성하는 속성과 \"예외 없음\" 속성을 작성합니다."
+        api: ["api:Gen.Select"]
+      - id: C04-O4
+        text: "동어반복 속성과 공유된 버그 맹점을 피하고, 오라클 자체를 검증합니다."
+        api: []
+    terms: [t:invariant, t:idempotence, t:tautological-property, t:algebraic-law, t:commutativity, t:associativity, t:induction-property, t:ulp]
+    sources: [src:arrayserializer-varint, src:checktests-commutative, src:mathx-fsum, src:solveroot-quadratic, src:allocator-total, src:fizzbuzz-induction]
+    releases: []
+    status: planned
+  - id: C05
+    part: P2
+    slug: primitive-generators
+    title: "기본 생성기와 값 분포"
+    project: labs/C05-primitive-generators
+    helpers: []
+    purpose: "정수·실수·문자·문자열·날짜·기타 기본 생성기와 그 분포를 익힙니다."
+    background: "CsCheck 5.0의 정수 생성기는 약 64번에 1번 극값을 내고, 실수 생성기는 네 가지 분포를 섞습니다. 생성기가 무엇을 내는지 알아야 속성이 무엇을 검사하는지 압니다."
+    prerequisites: [C04]
+    objectives:
+      - id: C05-O1
+        text: "정수 생성기의 범위 인덱서와 Uniform·Positive·NonNegative, 5.0의 극값 분포를 사용합니다."
+        api: ["api:Gen.Int", "api:GenInt.this[]", "api:GenInt.Uniform", "api:GenInt.Positive", "api:GenInt.NonNegative", "api:Gen.Long", "api:GenLong.this[]", "api:GenLong.Uniform", "api:Gen.Short", "api:GenShort.this[]", "api:Gen.Byte", "api:GenByte.this[]", "api:Gen.SByte", "api:GenSByte.this[]", "api:Gen.UShort", "api:GenUShort.this[]", "api:Gen.UInt", "api:GenUInt.this[]", "api:GenUInt.Uniform", "api:Gen.ULong", "api:GenULong.this[]", "api:GenULong.Uniform", "api:Gen.Int128", "api:GenInt128.this[]", "api:GenInt128.Uniform", "api:Gen.UInt128", "api:GenUInt128.this[]", "api:GenUInt128.Uniform"]
+      - id: C05-O2
+        text: "실수 생성기의 기본 분포와 Unit·OneTwo·Special, Decimal 생성기를 사용합니다."
+        api: ["api:Gen.Double", "api:GenDouble.this[]", "api:GenDouble.Unit", "api:GenDouble.OneTwo", "api:GenDouble.Special", "api:Gen.Float", "api:GenFloat.this[]", "api:GenFloat.Unit", "api:GenFloat.OneTwo", "api:GenFloat.Special", "api:Gen.Decimal", "api:GenDecimal.this[]", "api:GenDecimal.Unit"]
+      - id: C05-O3
+        text: "문자·문자열 생성기의 범위와 문자 집합, AlphaNumeric을 사용합니다."
+        api: ["api:Gen.Char", "api:GenChar.this[]", "api:GenChar.AlphaNumeric", "api:Gen.String", "api:GenString.this[]", "api:GenString.AlphaNumeric"]
+      - id: C05-O4
+        text: "날짜·시간 생성기를 사용하고 범위 지정이 없는 타입을 다룹니다."
+        api: ["api:Gen.Date", "api:GenDate.this[]", "api:Gen.DateOnly", "api:GenDateOnly.this[]", "api:Gen.TimeOnly", "api:GenTimeOnly.this[]", "api:Gen.DateTime", "api:GenDateTime.this[]", "api:GenDateTime.Utc", "api:GenDateTime.Local", "api:GenDateTimeUtc.this[]", "api:GenDateTimeLocal.this[]", "api:Gen.DateTimeOffset", "api:Gen.TimeSpan", "api:GenTimeSpan.this[]"]
+      - id: C05-O5
+        text: "Bool·Guid·Enum 생성기를 쓰고, Gen.Single(float)과 gen.Single()의 이름 혼동을 피합니다."
+        api: ["api:Gen.Bool", "api:Gen.Guid", "api:Gen.Enum", "api:Gen.Single"]
+    terms: [t:range-indexer, t:distribution, t:uniform-distribution, t:extreme-value, t:special-value]
+    sources: [src:gentests-int-extremes, src:gentests-double-distribution, src:gentests-datetime-utc-local]
+    releases: ["rel:5.0.0#7", "rel:5.0.0#8", "rel:5.0.0#19", "rel:5.0.0#38", "rel:5.0.0#47", "rel:5.0.0#48"]
+    status: planned
+  - id: C06
+    part: P2
+    slug: collection-generators
+    title: "컬렉션 생성기"
+    project: labs/C06-collection-generators
+    helpers: []
+    purpose: "배열·리스트·집합·사전 생성기와 길이 지정, 유일 컬렉션을 익힙니다."
+    background: "컬렉션 생성기는 길이를 먼저 정하고 원소를 만듭니다. 축소도 길이부터 줄입니다. 5.0부터 Array·List 등은 확장 프로퍼티라 using CsCheck가 필요합니다."
+    prerequisites: [C05]
+    objectives:
+      - id: C06-O1
+        text: "Array·List·HashSet·Dictionary·SortedDictionary·Array2D 생성기를 사용합니다."
+        api: ["api:GenExtensions.Array", "api:GenExtensions.List", "api:GenExtensions.HashSet", "api:GenExtensions.Array2D", "api:Gen.Dictionary", "api:Gen.SortedDictionary", "api:GenArray<T>.this[]", "api:GenList<T>.this[]", "api:GenHashSet<T>.this[]", "api:GenArray2D<T>.this[]", "api:GenDictionary<K, V>.this[]", "api:GenSortedDictionary<K, V>.this[]"]
+      - id: C06-O2
+        text: "길이 지정과 Nonempty, 기본 길이(0~127)와 길이 우선 축소를 이해합니다."
+        api: ["api:GenArray<T>.Nonempty", "api:GenList<T>.Nonempty", "api:GenHashSet<T>.Nonempty", "api:GenArray2D<T>.Nonempty", "api:GenDictionary<K, V>.Nonempty", "api:GenSortedDictionary<K, V>.Nonempty"]
+      - id: C06-O3
+        text: "유일 원소 컬렉션(ArrayUnique)과 그 한계를 다룹니다."
+        api: ["api:GenExtensions.ArrayUnique", "api:GenArrayUnique<T>.this[]", "api:GenArrayUnique<T>.Nonempty"]
+      - id: C06-O4
+        text: "확장 프로퍼티에 using CsCheck가 필요한 이유(CS1061)를 설명합니다."
+        api: []
+    terms: [t:extension-property, t:nonempty]
+    sources: [src:gentests-arrayunique-skips, src:gentests-dictionary]
+    releases: ["rel:5.0.0#49"]
+    status: planned
+  - id: C07
+    part: P2
+    slug: combinators-1
+    title: "조합 I: Select·Where·OneOf·Frequency"
+    project: labs/C07-combinators-1
+    helpers: []
+    purpose: "생성기를 변환하고 조합하고 거르고 섞는 기본 조합자를 익힙니다."
+    background: "조합자는 기존 생성기로 새 생성기를 만듭니다. 생성 단계에서 조건을 만족시키는 편이 생성 후 거르는 것보다 빠르고 분포도 덜 왜곡됩니다."
+    prerequisites: [C06]
+    objectives:
+      - id: C07-O1
+        text: "Select로 값을 변환하고 생성기 2~16개를 조합합니다."
+        api: ["api:Gen.Select"]
+      - id: C07-O2
+        text: "Where와 WhereLimit을 쓰고, 필터 대신 생성으로 조건을 만족시킵니다."
+        api: ["api:Gen.Where", "api:Check.WhereLimit"]
+      - id: C07-O3
+        text: "OneOf·Frequency로 경계값과 특수 사례를 섞습니다."
+        api: ["api:Gen.OneOf", "api:Gen.Frequency"]
+      - id: C07-O4
+        text: "Const·Null·Nullable 생성기를 사용합니다."
+        api: ["api:Gen.Const", "api:Gen.Null", "api:Gen.Nullable"]
+    terms: [t:combinator, t:filtering, t:weighted-choice]
+    sources: [src:gentests-frequency, src:gentests-oneof-const, src:gentests-select-9-16]
+    releases: ["rel:5.0.0#6", "rel:5.0.0#25", "rel:5.0.0#39"]
+    status: planned
+  - id: C08
+    part: P2
+    slug: combinators-2
+    title: "조합 II: SelectMany·쿼리 구문·섞기"
+    project: labs/C08-combinators-2
+    helpers: []
+    purpose: "앞 값에 의존하는 생성과 LINQ 쿼리 구문, 섞기와 복제를 익힙니다."
+    background: "SelectMany는 앞서 만든 값으로 다음 생성기를 고릅니다. 쿼리 구문은 이를 읽기 쉽게 하지만 축소 순서에 영향을 줍니다."
+    prerequisites: [C07]
+    objectives:
+      - id: C08-O1
+        text: "SelectMany로 의존 생성을 하고, 5.0부터 IGen<R>을 돌려줄 수 있음을 활용합니다."
+        api: ["api:Gen.SelectMany", "api:IGen<T>.Generate"]
+      - id: C08-O2
+        text: "LINQ 쿼리 구문으로 생성기를 조합하고 축소 순서를 이해합니다."
+        api: ["api:Gen.Select", "api:Gen.SelectMany"]
+      - id: C08-O3
+        text: "Shuffle·ShuffleSelect·Clone을 사용합니다."
+        api: ["api:Gen.Shuffle", "api:Gen.ShuffleSelect", "api:Gen.Clone"]
+    terms: [t:dependent-generation, t:query-syntax, t:shuffle]
+    sources: [src:gentests-shuffle, src:gentests-selectmany-skips]
+    releases: ["rel:5.0.0#15"]
+    status: planned
+  - id: C09
+    part: P2
+    slug: domain-and-recursive
+    title: "도메인 모델·재귀·경계 생성"
+    project: labs/C09-domain-and-recursive
+    helpers: []
+    purpose: "도메인 생성기 라이브러리와 재귀 구조 생성, 경계 사례 생성을 익힙니다."
+    background: "실무 테스트는 도메인 객체를 생성해야 합니다. 구성으로 만든 생성기는 필터로 만든 생성기보다 빠르고, 재귀 구조는 깊이를 제한해야 합니다."
+    prerequisites: [C08]
+    objectives:
+      - id: C09-O1
+        text: "record 도메인 생성기 라이브러리를 만들고, 필터 대신 구성으로 제약을 만족시킵니다."
+        api: ["api:Gen.Select"]
+      - id: C09-O2
+        text: "Recursive로 깊이를 제한한 재귀 구조를 만들고, GenMap으로 깊이별 생성기를 바꿉니다."
+        api: ["api:Gen.Recursive"]
+      - id: C09-O3
+        text: "동점과 \"같은 값 다른 표현\"(예: 1m과 1.00m)을 생성해 경계를 검사합니다."
+        api: ["api:Gen.OneOf"]
+    terms: [t:domain-generator, t:recursive-generator]
+    sources: [src:modeltests-portfolio, src:gentests-recursive, src:shrinking-binheap]
+    releases: []
+    status: planned
+  - id: C10
+    part: P2
+    slug: distribution
+    title: "분포 확인"
+    project: labs/C10-distribution
+    helpers: []
+    purpose: "생성기가 의도한 분포를 내는지 확인하는 법을 익힙니다."
+    background: "1%로만 나오는 입력 형태는 100회 반복에서 63%의 확률로 한 번 이상 나오고, 37%의 확률로 아예 나오지 않습니다. 분포를 확인하지 않은 생성기는 검사하지 못하는 영역을 숨깁니다."
+    prerequisites: [C09]
+    objectives:
+      - id: C10-O1
+        text: "classify로 분포 표를 출력하고 \"/\"로 중첩한 라벨을 읽습니다."
+        api: ["api:Check.Sample"]
+      - id: C10-O2
+        text: "Check.ChiSquared로 분포를 통계적으로 검정합니다."
+        api: ["api:Check.ChiSquared"]
+      - id: C10-O3
+        text: "gen.Single()로 생성값을 미리 봅니다."
+        api: ["api:Gen.Single"]
+    terms: [t:classify, t:chi-squared-test]
+    sources: [src:checktests-chisquared, src:gentests-bool-distribution]
+    releases: ["rel:5.0.0#17", "rel:5.0.0#24"]
+    status: planned
+  - id: C11
+    part: P2
+    slug: custom-generators
+    title: "사용자 정의 생성기"
+    project: labs/C11-custom-generators
+    helpers: []
+    purpose: "Gen<T>를 직접 구현하는 규약과 PCG·Size를 익힙니다."
+    background: "대부분의 생성기는 조합으로 충분하지만, 성능이나 특수한 축소 순서가 필요하면 Generate(PCG, Size?, out Size)를 직접 구현합니다."
+    prerequisites: [C10]
+    objectives:
+      - id: C11-O1
+        text: "Gen<T>를 상속해 Generate(PCG, Size?, out Size) 규약을 지키는 생성기를 구현합니다."
+        api: ["api:Gen<T>.Generate", "api:IGen<T>.Generate"]
+      - id: C11-O2
+        text: "PCG의 공개 멤버로 난수를 뽑고 시드를 다룹니다."
+        api: ["api:PCG..ctor", "api:PCG.Next", "api:PCG.Next64", "api:PCG.Next128", "api:PCG.Parse", "api:PCG.Seed", "api:PCG.State", "api:PCG.Stream", "api:PCG.ThreadPCG", "api:PCG.ToString"]
+      - id: C11-O3
+        text: "Size의 순서와 min 인자를 이용한 조기 중단을 구현합니다."
+        api: ["api:Size..ctor", "api:Size.Add", "api:Size.Append", "api:Size.Below", "api:Size.I", "api:Size.IsLessThan", "api:Size.Next"]
+      - id: C11-O4
+        text: "결정론을 지키고 Gen.Seed로 시드 생성기를 씁니다."
+        api: ["api:Gen.Seed"]
+    terms: [t:pcg, t:size, t:determinism]
+    sources: [src:pcgtests-demo, src:pcgtests-tostring-roundtrip]
+    releases: ["rel:5.0.0#7"]
+    status: planned
+  - id: C12
+    part: P3
+    slug: shrinking
+    title: "축소의 원리"
+    project: labs/C12-shrinking
+    helpers: []
+    purpose: "CsCheck의 축소가 어떻게 동작하는지 이해하고 축소 품질을 판단합니다."
+    background: "CsCheck는 축소기를 따로 두지 않고, 여러 스레드가 무작위로 생성한 값 중 크기가 더 작은 실패를 계속 찾아 공유합니다."
+    prerequisites: [C11]
+    objectives:
+      - id: C12-O1
+        text: "병렬 몬테카를로 축소와 공유 최소값, skipped의 의미를 설명합니다."
+        api: ["api:Check.Sample"]
+      - id: C12-O2
+        text: "Arb 방식·트리 방식 축소와 비교해 장단점을 설명합니다."
+        api: []
+      - id: C12-O3
+        text: "축소를 시드로 이어 가고, Shrinking Challenge 문제로 축소 품질을 확인합니다."
+        api: ["api:Check.Seed"]
+    terms: [t:integrated-shrinking, t:monte-carlo-search, t:arbitrary]
+    sources: [src:shrinking-challenge, src:comparison-md]
+    releases: []
+    status: planned
+  - id: C13
+    part: P3
+    slug: settings-ci-logging
+    title: "실행 설정·CI·로깅"
+    project: labs/C13-settings-ci-logging
+    helpers: []
+    purpose: "반복 수·시간·시드·스레드 설정과 환경변수, CI 전략, 로깅을 익힙니다."
+    background: "설정은 메서드 인자, Check 정적 프로퍼티, CsCheck_* 환경변수 순으로 적용됩니다. 5.0부터 잘못된 설정은 예외를 던집니다."
+    prerequisites: [C12]
+    objectives:
+      - id: C13-O1
+        text: "iter·time·seed·threads의 우선순위와 Check 정적 프로퍼티를 사용합니다."
+        api: ["api:Check.Iter", "api:Check.Time", "api:Check.Threads"]
+      - id: C13-O2
+        text: "CsCheck_* 환경변수와 5.0의 설정 검증을 확인합니다."
+        api: []
+      - id: C13-O3
+        text: "iter: 0 같은 공허한 참과 threads: 1이 필요한 경우를 구분합니다."
+        api: []
+      - id: C13-O4
+        text: "Tyche 로거와 사용자 정의 ISampleLogger로 표본을 기록합니다."
+        api: ["api:Logging.CreateTycheLogger", "api:ISampleLogger.WrapAssert"]
+    terms: [t:environment-variable, t:vacuous-truth, t:sample-logger]
+    sources: [src:utilstests-settings-reject, src:utilstests-env-invariant, src:loggingtests-tyche]
+    releases: ["rel:5.0.0#18", "rel:5.0.0#29", "rel:5.0.0#31", "rel:5.0.0#43", "rel:5.0.0#44", "rel:5.0.0#50"]
+    status: planned
+  - id: C14
+    part: P4
+    slug: model-based
+    title: "모델 기반 테스트"
+    project: labs/C14-model-based
+    helpers: []
+    purpose: "실제 구현과 단순한 모델에 같은 연산을 적용해 비교하는 테스트를 익힙니다."
+    background: "상태가 있는 객체는 연산 순서에 따라 버그가 드러납니다. 모델 기반 테스트는 연산 순서를 생성하고 축소해 버그를 일으키는 최소 순서를 찾습니다."
+    prerequisites: [C13]
+    objectives:
+      - id: C14-O1
+        text: "SampleModelBased와 Gen.Operation으로 모델 기반 테스트를 작성합니다."
+        api: ["api:Check.SampleModelBased", "api:Gen.Operation", "api:Gen<T>.Operation", "api:GenOperation.Create"]
+      - id: C14-O2
+        text: "Check.Equal과 EqualUnordered의 비교 의미를 이해합니다."
+        api: ["api:Check.Equal", "api:Check.EqualUnordered"]
+      - id: C14-O3
+        text: "반환값은 연산 안에서 검사하고, print와 classify로 연산 커버리지를 확인합니다."
+        api: ["api:Check.Print"]
+    terms: [t:model-based-testing, t:model, t:operation]
+    sources: [src:sievelru-modelbased, src:checktests-modelbased-classify, src:checktests-equal-bag]
+    releases: ["rel:5.0.0#11", "rel:5.0.0#12", "rel:5.0.0#20", "rel:5.0.0#23", "rel:5.0.0#24", "rel:5.0.0#40", "rel:5.0.2#1"]
+    status: planned
+  - id: C15
+    part: P4
+    slug: metamorphic
+    title: "메타모픽 테스트"
+    project: labs/C15-metamorphic
+    helpers: []
+    purpose: "정답을 모를 때 두 실행 사이의 관계로 검사하는 법을 익힙니다."
+    background: "복잡한 계산은 정답을 알기 어렵습니다. 입력을 바꿨을 때 결과가 어떻게 달라져야 하는지는 알 수 있습니다."
+    prerequisites: [C14]
+    objectives:
+      - id: C15-O1
+        text: "SampleMetamorphic과 Gen.Metamorphic으로 메타모픽 테스트를 작성합니다."
+        api: ["api:Check.SampleMetamorphic", "api:Gen<T>.Metamorphic", "api:GenMetamorphic.Create"]
+      - id: C15-O2
+        text: "메타모픽 관계 카탈로그(순서 무관, 부호 대칭, 분할·병합, 단조성)를 적용합니다."
+        api: []
+      - id: C15-O3
+        text: "Sample로 메타모픽 관계를 직접 검사하고, Alabama paradox 같은 사례를 다룹니다."
+        api: ["api:Check.Sample"]
+    terms: [t:metamorphic-testing, t:metamorphic-relation]
+    sources: [src:slimcollections-metamorphic, src:allocator-alabama]
+    releases: []
+    status: planned
+  - id: C16
+    part: P4
+    slug: parallel
+    title: "병렬·동시성 테스트"
+    project: labs/C16-parallel
+    helpers: []
+    purpose: "동시 실행 결과의 선형화 가능성을 검사하는 법을 익힙니다."
+    background: "동시성 버그는 드물게 나타나고 재현이 어렵습니다. SampleParallel은 순차 접두부와 병렬 연산을 생성해 선형화 가능성을 검사하고, 실패를 재생합니다."
+    prerequisites: [C15]
+    objectives:
+      - id: C16-O1
+        text: "선형화 가능성의 의미를 설명합니다."
+        api: []
+      - id: C16-O2
+        text: "SampleParallel 기본형과 모델 버전을 사용합니다."
+        api: ["api:Check.SampleParallel", "api:Gen.Operation"]
+      - id: C16-O3
+        text: "replay와 스레드 접미사가 붙은 시드로 실패를 재생합니다."
+        api: ["api:Check.Replay"]
+      - id: C16-O4
+        text: "경쟁 조건 버그를 찾아 고칩니다."
+        api: []
+    terms: [t:linearizability, t:race-condition, t:replay]
+    sources: [src:checktests-sampleparallel-dictionary, src:checktests-sampleparallel-replay]
+    releases: ["rel:5.0.0#13", "rel:5.0.0#22"]
+    status: planned
+  - id: C17
+    part: P4
+    slug: async
+    title: "비동기 코드 테스트"
+    project: labs/C17-async
+    helpers: []
+    purpose: "비동기 코드를 표본 검사와 모델 기반으로 검사하는 법을 익힙니다."
+    background: "async 코드는 대기 중 다른 작업이 끼어듭니다. SampleAsync와 SampleModelBasedAsync는 Task를 돌려주는 속성과 연산을 지원합니다."
+    prerequisites: [C16]
+    objectives:
+      - id: C17-O1
+        text: "SampleAsync의 여러 형태를 사용합니다."
+        api: ["api:Check.SampleAsync"]
+      - id: C17-O2
+        text: "SampleModelBasedAsync와 비동기 연산을 사용합니다."
+        api: ["api:Check.SampleModelBasedAsync", "api:GenOperationAsync.Create"]
+      - id: C17-O3
+        text: "중복 호출 병합 캐시를 검증하고, Gen.Operation에 async 람다를 쓰면 안 되는 이유를 설명합니다."
+        api: []
+    terms: [t:single-flight, t:cache-stampede]
+    sources: [src:cachetests-stampede, src:checktests-modelbasedasync]
+    releases: ["rel:5.0.0#42"]
+    status: planned
+  - id: C18
+    part: P5
+    slug: regression
+    title: "회귀 테스트"
+    project: labs/C18-regression
+    helpers: []
+    purpose: "Single과 Check.Hash로 결과를 고정해 회귀를 잡는 법을 익힙니다."
+    background: "리팩터링이나 최적화 후에도 결과가 같아야 할 때, 많은 출력을 해시 하나로 고정하면 작은 변화도 잡습니다."
+    prerequisites: [C17]
+    objectives:
+      - id: C18-O1
+        text: "Single(predicate)로 조건을 만족하는 예를 찾아 시드로 고정하고, SingleLimit을 이해합니다."
+        api: ["api:Check.Single", "api:Check.SingleLimit"]
+      - id: C18-O2
+        text: "Check.Hash로 결과를 고정하고 반올림·캐시·첫 차이 보고를 이해합니다."
+        api: ["api:Check.Hash", "api:Hash.Add"]
+      - id: C18-O3
+        text: "HashStream으로 직렬화 결과를 해시합니다."
+        api: ["api:HashStream..ctor", "api:HashStream.Write", "api:HashStream.GetHashCode"]
+    terms: [t:regression-test, t:hash-check]
+    sources: [src:hashtests-example, src:hashtests-hashstream-parts]
+    releases: ["rel:5.0.0#9", "rel:5.0.0#26", "rel:5.0.0#41", "rel:5.0.0#53"]
+    status: planned
+  - id: C19
+    part: P5
+    slug: equality
+    title: "동등성 계약 테스트"
+    project: labs/C19-equality
+    helpers: []
+    purpose: "Equals·GetHashCode·== 계약과 필드 완전성을 Check.Equality로 검증합니다."
+    background: "동등성 버그는 컬렉션과 캐시에서 조용히 문제를 일으킵니다. Check.Equality는 계약, 필드 선언, 완전성을 단계적으로 검사하고, C# 15 union 타입의 경우별 동등성도 검사합니다."
+    prerequisites: [C18]
+    objectives:
+      - id: C19-O1
+        text: "Check.Equality로 동등성 계약을 검사합니다."
+        api: ["api:Check.Equality"]
+      - id: C19-O2
+        text: "Compared·Ignored로 필드를 선언하고, 세터 오버로드 함정을 피합니다."
+        api: ["api:EqualityFields<T>.Compared", "api:EqualityFields<T>.Ignored"]
+      - id: C19-O3
+        text: "IEqualityComparer와 Case·Union으로 공용체 타입을 검사하고, C# 15 union 타입은 UnionFields로 검사합니다."
+        api: ["api:EqualityFields<T>.Case", "api:EqualityFields<T>.Union", "api:UnionFields<T, TField>.Case", "api:UnionFields<T, TField>.op_Implicit", "api:UnionFields<T>.Case", "api:UnionFields<T>.op_Implicit"]
+      - id: C19-O4
+        text: "CompareTo처럼 Equality가 다루지 않는 계약은 Sample로 검사합니다."
+        api: ["api:Check.Sample"]
+    terms: [t:equality-contract, t:discriminated-union, t:closed-hierarchy]
+    sources: [src:checktests-equality-fields, src:checktests-equality-either]
+    releases: ["rel:5.0.0#5", "rel:5.0.0#27", "rel:5.0.2#2"]
+    status: planned
+  - id: C20
+    part: P5
+    slug: performance
+    title: "성능 테스트"
+    project: labs/C20-performance
+    helpers: []
+    purpose: "Faster로 두 구현의 속도를 통계적으로 비교하는 법을 익힙니다."
+    background: "성능 측정은 잡음이 많습니다. Faster는 두 구현을 번갈아 실행하고 부호 검정으로 어느 쪽이 빠른지 판단합니다."
+    prerequisites: [C19]
+    objectives:
+      - id: C20-O1
+        text: "Faster를 실행하고 출력(배율, sigma)을 해석합니다."
+        api: ["api:Check.Faster", "api:Check.Sigma"]
+      - id: C20-O2
+        text: "repeat·timeout·raiseexception과 EqualSkip, IInvoke를 사용합니다."
+        api: ["api:Check.Timeout", "api:Check.EqualSkip", "api:IInvoke.Invoke", "api:IInvoke<T, R>.Invoke"]
+      - id: C20-O3
+        text: "FasterAsync로 비동기 코드를 비교합니다."
+        api: ["api:Check.FasterAsync"]
+      - id: C20-O4
+        text: "계층형 컴파일과 warmUp, allocAll로 측정을 정확하게 합니다."
+        api: ["api:Check.WarmUp", "api:Check.AllocAll"]
+    terms: [t:sign-test, t:sigma, t:tiered-compilation, t:warm-up]
+    sources: [src:checktests-faster-matrix, src:checktests-faster-warmup, src:perf-md]
+    releases: ["rel:5.0.0#4", "rel:5.0.0#16", "rel:5.0.0#32", "rel:5.0.0#33", "rel:5.0.0#34", "rel:5.0.0#35"]
+    status: planned
+  - id: C21
+    part: P5
+    slug: bigo-and-causal
+    title: "복잡도·인과 프로파일링"
+    project: labs/C21-bigo-and-causal
+    helpers: []
+    purpose: "BigO로 복잡도를 추정하고 Causal.Profile로 개선 효과가 큰 영역을 찾습니다."
+    background: "최적화는 효과가 큰 곳에 해야 합니다. 인과 프로파일링은 영역을 가상으로 빠르게 했을 때 전체가 얼마나 빨라지는지 측정합니다."
+    prerequisites: [C20]
+    objectives:
+      - id: C21-O1
+        text: "Check.BigO로 알고리즘의 점근 복잡도를 추정합니다."
+        api: ["api:Check.BigO", "api:BigO.Constant", "api:BigO.Logarithmic", "api:BigO.Linear", "api:BigO.Linearithmic", "api:BigO.Quadratic", "api:BigO.Cubic", "api:BigO.Quartic", "api:BigO.Exponential"]
+      - id: C21-O2
+        text: "Causal.Profile과 RegionStart·RegionEnd로 인과 프로파일링을 합니다."
+        api: ["api:Causal.Profile", "api:Causal.RegionStart", "api:Causal.RegionEnd", "api:Causal.Region.Name"]
+      - id: C21-O3
+        text: "Causal.Result와 MedianEstimate를 해석합니다."
+        api: ["api:Causal.Result.Output", "api:Causal.Result.Rows", "api:Causal.Result.ToString", "api:Causal.Result.Row.Count", "api:Causal.Result.Row.Region", "api:Causal.Result.Row.Time", "api:Causal.Result.Row.N5", "api:Causal.Result.Row.N10", "api:Causal.Result.Row.N15", "api:Causal.Result.Row.N20", "api:Causal.Result.Row.P5", "api:Causal.Result.Row.P10", "api:MedianEstimate.Median", "api:MedianEstimate.Error", "api:MedianEstimate.op_Division", "api:MedianEstimate.op_Multiply", "api:MedianEstimate.op_Subtraction"]
+    terms: [t:big-o, t:causal-profiling, t:median-estimate]
+    sources: [src:utilstests-bigo, src:causal-cs]
+    releases: ["rel:5.0.0#30", "rel:5.0.0#51"]
+    status: planned
+  - id: C22
+    part: P6
+    slug: spec-intro
+    title: "Spec 입문"
+    project: labs/C22-spec-intro
+    helpers: [SpecAssert]
+    purpose: "요구사항을 상태 기계로 옮기고 전수 탐색으로 증명합니다."
+    background: "문서의 요구사항을 테스트로 옮기면 문서와 코드가 함께 검증됩니다. 상태 공간이 작으면 전수 탐색으로 모든 경우를 증명할 수 있습니다."
+    prerequisites: [C21]
+    objectives:
+      - id: C22-O1
+        text: "Spec.From·Action·Terminal로 요구사항을 상태 기계로 옮깁니다."
+        api: ["api:Spec.From", "api:Spec<S>.Action", "api:Spec<S>.Terminal"]
+      - id: C22-O2
+        text: "Invariant·Reachable·Never·Rule 요구사항과 Print를 사용합니다."
+        api: ["api:Spec<S>.Invariant", "api:Spec<S>.Reachable", "api:Spec<S>.Never", "api:Spec<S>.Rule", "api:Spec<S>.Print"]
+      - id: C22-O3
+        text: "Check.Exhaustive 결과(SpecReport)를 읽고 상태·전이 수를 테스트에 고정합니다."
+        api: ["api:Check.Exhaustive", "api:SpecReport<S>.Closed", "api:SpecReport<S>.States", "api:SpecReport<S>.Transitions", "api:SpecReport<S>.Depth", "api:SpecReport<S>.Revisits", "api:SpecReport<S>.TerminalStates", "api:SpecReport<S>.DeadlockStates", "api:SpecReport<S>.Deadlock", "api:SpecReport<S>.DeadlockTrace", "api:SpecReport<S>.NeverFired", "api:SpecReport<S>.NeverTriggered", "api:SpecReport<S>.Note", "api:SpecReport<S>.ToString"]
+      - id: C22-O4
+        text: "Check.Mermaid로 상태도를 문서에 넣습니다."
+        api: ["api:Check.Mermaid"]
+    terms: [t:specification, t:state-machine, t:requirement, t:model-checking, t:exhaustive-search, t:state-space, t:deadlock, t:terminal-state]
+    sources: [src:specintro-exhaustive, src:specintro-mermaid, src:spec-md]
+    releases: ["rel:5.0.0#3", "rel:5.0.0#45"]
+    status: planned
+  - id: C23
+    part: P6
+    slug: spec-requirements
+    title: "요구사항 심화"
+    project: labs/C23-spec-requirements
+    helpers: [SpecAssert]
+    purpose: "시간 순서와 횟수에 관한 요구사항, 위반 분석, 표본 탐색과 경계를 익힙니다."
+    background: "\"요청이 오면 결국 응답한다\", \"확인 전에는 출금하지 않는다\" 같은 요구는 상태 하나가 아니라 전이의 순서에 관한 것입니다."
+    prerequisites: [C22]
+    objectives:
+      - id: C23-O1
+        text: "Response·Precedes·NeverAfter·AtMost 요구사항을 쓰고 until·over의 함정을 피합니다."
+        api: ["api:Spec<S>.Response", "api:Spec<S>.Precedes", "api:Spec<S>.NeverAfter", "api:Spec<S>.AtMost"]
+      - id: C23-O2
+        text: "Exhaustive(out violation)로 위반을 받아 SpecViolation을 분석합니다."
+        api: ["api:SpecViolation<S>.Id", "api:SpecViolation<S>.Quote", "api:SpecViolation<S>.Detail", "api:SpecViolation<S>.StepIndex", "api:SpecViolation<S>.Trace", "api:SpecViolation<S>.ToString"]
+      - id: C23-O3
+        text: "큰 상태 공간은 Check.Sample로 표본 탐색하고 Boundary로 경계를 정합니다."
+        api: ["api:Spec<S>.Boundary", "api:SpecReport<S>.Pruned", "api:SpecReport<S>.TracesWalked", "api:SpecReport<S>.StepsWalked", "api:SpecReport<S>.DeadlockTraces"]
+      - id: C23-O4
+        text: "사용자 정의 Equals와 대칭 축소가 탐색을 망치는 경우를 구분합니다."
+        api: []
+    terms: [t:safety-property, t:liveness-property, t:search-boundary]
+    sources: [src:spec-md, src:specdesign-md]
+    releases: ["rel:5.0.0#10", "rel:5.0.0#45"]
+    status: planned
+  - id: C24
+    part: P6
+    slug: spec-faults
+    title: "결함 주입"
+    project: labs/C24-spec-faults
+    helpers: [SpecAssert]
+    purpose: "명세에 결함을 넣어 요구사항이 충분한지 확인합니다."
+    background: "요구사항이 통과한다고 충분한 것은 아닙니다. 일부러 넣은 결함을 요구사항이 잡지 못하면 빠진 요구사항이 있다는 뜻입니다."
+    prerequisites: [C23]
+    objectives:
+      - id: C24-O1
+        text: "Fault를 선언하고 Faults·SampleFaults로 검사합니다."
+        api: ["api:Spec<S>.Fault", "api:Check.Faults", "api:Check.SampleFaults"]
+      - id: C24-O2
+        text: "FaultOutcome·CaughtBy·Unexercised로 결과를 해석합니다."
+        api: ["api:FaultOutcome.Caught", "api:FaultOutcome.NotDetected", "api:FaultOutcome.Inconclusive", "api:FaultOutcome.NotFound", "api:SpecFaultsReport.CaughtBy", "api:SpecFaultsReport.Results", "api:SpecFaultsReport.Uncaught", "api:SpecFaultsReport.Inconclusive", "api:SpecFaultsReport.Unexercised", "api:SpecFaultsReport.ToString", "api:SpecFaultResult.Fault", "api:SpecFaultResult.Outcome", "api:SpecFaultResult.CaughtBy", "api:SpecFaultResult.Steps"]
+      - id: C24-O3
+        text: "퇴화 방지 쌍으로 요구사항이 항상 참이 되는 것을 막습니다."
+        api: []
+    terms: [t:fault-injection, t:fault, t:anti-degeneracy]
+    sources: [src:specintro-faults]
+    releases: ["rel:5.0.0#28", "rel:5.0.0#46"]
+    status: planned
+  - id: C25
+    part: P6
+    slug: spec-conformance
+    title: "구현 적합성"
+    project: labs/C25-spec-conformance
+    helpers: [SpecAssert]
+    purpose: "실제 구현이 명세를 따르는지 Conform·ConformExhaustive로 검증합니다."
+    background: "명세가 증명돼도 구현이 다르게 동작하면 소용없습니다. 의존 방향은 구현 → 명세 → 테스트이며, 테스트가 둘을 연결합니다."
+    prerequisites: [C24]
+    objectives:
+      - id: C25-O1
+        text: "Conform으로 구현을 명세의 무작위 트레이스에 따라 실행하고 Transition을 해석합니다."
+        api: ["api:Check.Conform", "api:Transition<S>.Action", "api:Transition<S>.ActionIndex", "api:Transition<S>.Arg", "api:Transition<S>.ArgIndex", "api:Transition<S>.Before", "api:Transition<S>.After", "api:Transition<S>.Index", "api:SpecReport<S>.ConformedStates", "api:SpecReport<S>.ConformedTransitions"]
+      - id: C25-O2
+        text: "ConformExhaustive와 clone:으로 모든 전이에서 구현을 검사합니다."
+        api: ["api:Check.ConformExhaustive"]
+      - id: C25-O3
+        text: "구현의 비결정성을 다룹니다."
+        api: []
+      - id: C25-O4
+        text: "GenTrace와 Trace로 트레이스를 직접 생성하고 출력합니다."
+        api: ["api:Spec<S>.GenTrace", "api:Trace<S>.Initial", "api:Trace<S>.Steps", "api:Trace<S>.NoActionEnabled", "api:Trace<S>.ToString"]
+    terms: [t:conformance, t:trace, t:nondeterminism]
+    sources: [src:blockingqueue-tests, src:spec-md]
+    releases: ["rel:5.0.0#2", "rel:5.0.0#10", "rel:5.0.1#2"]
+    status: planned
+  - id: C26
+    part: P6
+    slug: spec-case-studies
+    title: "Spec 사례 연구"
+    project: labs/C26-spec-case-studies
+    helpers: [SpecAssert]
+    purpose: "upstream의 명세 사례를 읽고 축소판을 다시 구현합니다."
+    background: "BlockingQueue, Fencing, RefreshCache, AlternatingBit, FIX, Disruptor, TerminationDetection, SpecScale 사례는 실무 명세의 패턴을 보여 줍니다."
+    prerequisites: [C25]
+    objectives:
+      - id: C26-O1
+        text: "upstream 명세 사례의 상태 설계와 요구사항 패턴을 읽어 냅니다."
+        api: []
+      - id: C26-O2
+        text: "사례 하나를 축소판으로 다시 구현하고 전수 탐색으로 증명합니다."
+        api: ["api:Check.Exhaustive"]
+    terms: []
+    sources: [src:blockingqueue-spec, src:fencing-spec, src:refreshcache-spec, src:spec-md]
+    releases: []
+    status: planned
+  - id: C27
+    part: P7
+    slug: practical-strategies
+    title: "실전 도입 전략"
+    project: labs/C27-practical-strategies
+    helpers: [MutantAssert]
+    purpose: "기존 프로젝트에 PBT를 들이는 순서와 기법 선택 기준을 익힙니다."
+    background: "모든 테스트를 PBT로 바꿀 필요는 없습니다. 문제 유형에 맞는 기법을 고르고, 예제 테스트와 함께 쓰는 것이 실무적입니다."
+    prerequisites: [C26]
+    objectives:
+      - id: C27-O1
+        text: "문제 유형별로 Sample·ModelBased·Metamorphic·Parallel·Hash·Faster·Spec 중 알맞은 기법을 고릅니다."
+        api: []
+      - id: C27-O2
+        text: "기존 테스트 스위트에 PBT를 들이는 순서와 예제 테스트와의 공존 방식을 정합니다."
+        api: []
+      - id: C27-O3
+        text: "장시간 실행과 뮤턴트로 통과한 테스트를 믿을 근거를 만듭니다."
+        api: []
+      - id: C27-O4
+        text: "구버전을 오라클로 삼고 Faster로 성능까지 확인하는 리팩터링 안전망을 만듭니다."
+        api: ["api:Check.Faster"]
+    terms: [t:safety-net]
+    sources: [src:gettingstarted-when, src:readme-intro]
+    releases: []
+    status: planned
+  - id: C28
+    part: P7
+    slug: best-practices
+    title: "PBT·CsCheck 모범 사례와 안티패턴"
+    project: labs/C28-best-practices
+    helpers: [MutantAssert]
+    purpose: "분야별 모범 사례를 익히고, 안티패턴을 코드로 재현해 고친 버전과 비교합니다."
+    background: "upstream AGENTS.md, llms.txt, 플러그인 스킬에는 실무 권고가 흩어져 있습니다. 이를 체크리스트로 모으고 시연 테스트로 검증합니다."
+    prerequisites: [C27]
+    objectives:
+      - id: C28-O1
+        text: "속성·생성기·실패 처리·실행 예산·상태·회귀·성능·Spec·코드 구성 분야의 모범 사례 체크리스트를 적용합니다."
+        api: []
+      - id: C28-O2
+        text: "안티패턴마다 문제를 재현하는 테스트와 고친 테스트를 비교합니다."
+        api: ["api:Check.Sample"]
+      - id: C28-O3
+        text: "upstream 권고를 체크리스트로 정리합니다."
+        api: []
+      - id: C28-O4
+        text: "리뷰 체크리스트로 약한 테스트 모음을 진단하고 고칩니다."
+        api: []
+    terms: [t:best-practice, t:anti-pattern, t:flaky-test]
+    sources: [src:agents-md, src:llms-txt, src:skill-writing-tests]
+    releases: []
+    status: planned
+  - id: C29
+    part: P7
+    slug: ai-and-test-gaps
+    title: "AI 에이전트와 테스트 갭"
+    project: labs/C29-ai-and-test-gaps
+    helpers: []
+    purpose: "AI 에이전트용 문서와 플러그인 스킬을 이해하고 테스트 갭을 측정합니다."
+    background: "CsCheck는 llms.txt, AGENTS.md, 에이전트 스킬을 제공합니다. 갭 측정 스크립트는 커버리지와 뮤턴트로 테스트가 놓친 곳을 찾습니다."
+    prerequisites: [C28]
+    objectives:
+      - id: C29-O1
+        text: "llms.txt·AGENTS.md와 플러그인 스킬 3종의 역할을 설명합니다."
+        api: []
+      - id: C29-O2
+        text: "uncovered·candidates·mutants 스크립트로 테스트 갭을 측정하고 결과를 기록합니다."
+        api: []
+    terms: [t:test-gap, t:ai-agent]
+    sources: [src:llms-txt, src:skill-finding-gaps, src:skill-closing-gaps]
+    releases: []
+    status: planned
+  - id: C30
+    part: P8
+    slug: capstone-overview
+    title: "실무 예제 개요와 테스트 전략"
+    project: capstone/OrderFlow
+    helpers: []
+    purpose: "비즈니스 규칙서를 읽고, 규칙마다 검증 기법을 고르고, 도메인 생성기 라이브러리를 설계합니다."
+    background: "OrderFlow는 주문 생성부터 결제, 출고, 취소, 환불까지를 다루는 레이어드 서비스입니다. 실무 저장소처럼 테스트 유틸리티 프로젝트를 둡니다."
+    prerequisites: [C29]
+    objectives:
+      - id: C30-O1
+        text: "비즈니스 규칙서와 솔루션 구조를 이해합니다."
+        api: []
+      - id: C30-O2
+        text: "규칙마다 검증 기법을 고르는 테스트 전략 표를 작성합니다."
+        api: []
+      - id: C30-O3
+        text: "도메인 생성기 라이브러리(OrderFlow.Testing)를 설계합니다."
+        api: ["api:Gen.Select", "api:Gen.Frequency"]
+      - id: C30-O4
+        text: "빠른 스위트와 야간 장시간 실행으로 CI 계획을 세웁니다."
+        api: []
+    terms: [t:business-rule, t:test-strategy]
+    sources: []
+    releases: []
+    status: planned
+  - id: C31
+    part: P8
+    slug: capstone-domain
+    title: "도메인 계층 검증"
+    project: capstone/OrderFlow
+    helpers: []
+    purpose: "값 객체의 동등성과 가격·할인·세금 규칙을 속성으로 검증합니다."
+    background: "도메인 계층은 순수 함수가 많아 속성 기반 테스트가 가장 잘 맞는 곳입니다."
+    prerequisites: [C30]
+    objectives:
+      - id: C31-O1
+        text: "Money·Quantity·Sku 값 객체의 동등성 계약을 검증합니다."
+        api: ["api:Check.Equality"]
+      - id: C31-O2
+        text: "주문 합계·할인·세금 규칙을 불변식·오라클·메타모픽 속성으로 검증합니다."
+        api: ["api:Check.Sample"]
+      - id: C31-O3
+        text: "할인 배분의 합계 보존과 단조성, 반올림 경계를 검증합니다."
+        api: []
+      - id: C31-O4
+        text: "가격 엔진 결과를 Single과 Hash로 고정합니다."
+        api: ["api:Check.Hash", "api:Check.Single"]
+    terms: [t:value-object]
+    sources: []
+    releases: []
+    status: planned
+  - id: C32
+    part: P8
+    slug: capstone-application
+    title: "애플리케이션·인프라 계층: 상태·동시성·영속성"
+    project: capstone/OrderFlow
+    helpers: []
+    purpose: "재고 예약, 동시 예약, 비동기 저장소, 직렬화와 영속성 왕복을 검증합니다."
+    background: "애플리케이션 계층은 상태와 동시성, 인프라 계층은 표현 변환에서 버그가 납니다."
+    prerequisites: [C31]
+    objectives:
+      - id: C32-O1
+        text: "재고 예약을 모델 기반으로 검증합니다."
+        api: ["api:Check.SampleModelBased"]
+      - id: C32-O2
+        text: "동시 예약의 선형화 가능성을 검사해 초과 예약 버그를 찾습니다."
+        api: ["api:Check.SampleParallel"]
+      - id: C32-O3
+        text: "비동기 저장소와 중복 호출 병합 캐시를 검증합니다."
+        api: ["api:Check.SampleAsync"]
+      - id: C32-O4
+        text: "JSON DTO와 EF Core·SQLite 저장소의 왕복을 검증하고 decimal·DateTimeOffset 표현 함정을 찾습니다."
+        api: []
+    terms: [t:repository]
+    sources: []
+    releases: []
+    status: planned
+  - id: C33
+    part: P8
+    slug: capstone-lifecycle-spec
+    title: "주문 수명주기 명세와 적합성"
+    project: capstone/OrderFlow
+    helpers: []
+    purpose: "규칙서를 명세로 옮겨 증명하고, 실제 OrderService가 명세를 따르는지 검증합니다."
+    background: "주문 수명주기는 상태 기계입니다. 규칙서 문장을 요구사항 인용문으로 그대로 쓰면 문서와 코드가 함께 검증됩니다."
+    prerequisites: [C32]
+    objectives:
+      - id: C33-O1
+        text: "규칙서를 Spec으로 옮기고(인용문 = BR 문장) Exhaustive로 증명합니다."
+        api: ["api:Check.Exhaustive"]
+      - id: C33-O2
+        text: "Faults와 CaughtBy로 요구사항이 충분한지 확인합니다."
+        api: ["api:Check.Faults"]
+      - id: C33-O3
+        text: "ConformExhaustive로 OrderService가 명세를 따르는지 검증합니다."
+        api: ["api:Check.ConformExhaustive"]
+      - id: C33-O4
+        text: "Mermaid 상태도를 문서에 넣습니다."
+        api: ["api:Check.Mermaid"]
+    terms: []
+    sources: []
+    releases: []
+    status: planned
+  - id: C34
+    part: P8
+    slug: capstone-api-ops
+    title: "API 계약·성능·운영과 회고"
+    project: capstone/OrderFlow
+    helpers: []
+    purpose: "API 계약을 검증하고, 성능 회귀를 막고, 운영 절차와 테스트 강도를 회고합니다."
+    background: "실무 서비스는 API 계약, 성능, 장애 대응 절차까지 검증해야 합니다."
+    prerequisites: [C33]
+    objectives:
+      - id: C34-O1
+        text: "WebApplicationFactory에 생성된 요청을 보내 왕복·멱등 키·검증 오류 응답을 확인합니다."
+        api: ["api:Check.SampleAsync"]
+      - id: C34-O2
+        text: "Faster로 최적화를 검증하고 BigO로 복잡도 회귀를 막습니다."
+        api: ["api:Check.Faster", "api:Check.BigO"]
+      - id: C34-O3
+        text: "시드 재현 절차와 반례 승격으로 CI 실패에 대응합니다."
+        api: []
+      - id: C34-O4
+        text: "뮤턴트로 테스트 강도를 측정하고 회고합니다."
+        api: []
+    terms: [t:contract-test, t:idempotency-key]
+    sources: []
+    releases: []
+    status: planned

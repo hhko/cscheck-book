@@ -1,0 +1,86 @@
+# PROGRESS
+
+진행 SSOT입니다. 장 상태는 `ssot/curriculum.yaml`(게이트만 변경)에 있고 여기에는 작업 체크리스트만 둡니다.
+완료 표시 `[x]`에는 PASS인 게이트 ID(`G-####`)가 있어야 합니다(D-011).
+
+<!-- GENERATED:status from ssot/curriculum.yaml + book/gate-log.jsonl — 직접 수정 금지 -->
+- 현재 단계: **1단계**
+- 장 상태: planned 34 · coded 1 · verified 0 · written 0 (전체 35)
+- 마지막 게이트: G-0002 turn  **PASS** (2026-12-04 17:26:36)
+<!-- /GENERATED -->
+
+## 현재 초점
+
+- 1단계: SSOT 초기 작성과 실행 스크립트
+
+## 단계별 체크리스트
+
+### 1단계 (사용자 승인)
+
+- [ ] S1-01 작업 공간: git, PLAN.md, PROGRESS.md, decisions.md, CLAUDE.md, gates.yaml
+- [ ] S1-02 빌드 기반: global.json, Directory.*.props/targets, .editorconfig, labs 공통 설정, lab 템플릿
+- [ ] S1-03 도구 v1: snapshot·release-notes·usage·coverage·ssot·scaffold·render·terms·sources·gate·ledger·reference·check·selftest
+- [ ] S1-04 SSOT 초기 작성: curriculum·glossary·sources·release-map·api-scope·exercises·qa·sut-catalog·practices·STYLE-GUIDE·README·business-rules
+- [ ] S1-05 scaffold와 render: labs C00~C29, C19 Net11, capstone 뼈대, 장 md, 부록, slnx, chapters.json
+- [ ] S1-06 실행 스크립트 9종과 _common.ps1
+- [ ] S1-07 스크립트 시나리오(PS 5.1·7)와 실수 주입 검증
+- [ ] S1-08 계획 커버리지 100%
+- [ ] S1-09 1단계 게이트(기준선 기록)
+
+### 2단계 (코드 우선 구현)
+
+- [ ] S2-P1 Part I(C01~C04) 장 게이트 verified와 Part 게이트
+- [ ] S2-P2 Part II(C05~C11)
+- [ ] S2-P3 Part III(C12~C13)
+- [ ] S2-P4 Part IV(C14~C17)
+- [ ] S2-P5 Part V(C18~C21)
+- [ ] S2-P6 Part VI(C22~C26)
+- [ ] S2-P7 Part VII(C27~C29)
+- [ ] S2-P8 Part VIII(C30~C34, OrderFlow)
+- [ ] S2-P0 Part 0(C00) verified
+- [ ] S2-99 2단계 게이트
+
+### 3단계 (MD 본문)
+
+- [ ] S3-01 장 본문 C00~C34 written과 Part 게이트
+- [ ] S3-02 부록 C·D 작성
+- [ ] S3-99 3단계 게이트
+
+### 4단계 (최종 검증)
+
+- [ ] S4-01 README 완성과 지표 요약
+- [ ] S4-99 4단계 게이트
+
+## 막힌 점 / 결정 대기
+
+- (없음)
+
+## 다음 할 일
+
+1. 실행 스크립트 작성
+2. 스크립트 시나리오 검증
+
+<!-- GENERATED:gates from book/gate-log.jsonl — 직접 수정 금지 -->
+| 게이트 | 수준 | 대상 | 결과 | 시각 | 커밋 | 상태 변경 |
+|---|---|---|---|---|---|---|
+| G-0002 | turn |  | PASS | 2026-12-04 17:26:36 | + |  |
+| G-0001 | turn |  | FAIL | 2026-12-04 17:24:15 | + |  |
+<!-- /GENERATED -->
+
+<!-- GENERATED:last-check from tool gate record — 직접 수정 금지 -->
+G-0002 turn  **PASS** (2026-12-04 17:26:36)
+
+| 단계 | 결과 | 시간(초) |
+|---|---|---|
+| validate | PASS | 2.8 |
+| render | PASS | 12.1 |
+| scaffold | PASS | 18.8 |
+| csharp | PASS | 8.4 |
+| encoding | PASS | 8.4 |
+| terms | PASS | 11.6 |
+| sources | PASS | 2.0 |
+| ledger | PASS | 7.2 |
+| reference | PASS | 1.9 |
+| gates | PASS | 2.2 |
+| progress | PASS | 1.9 |
+<!-- /GENERATED -->

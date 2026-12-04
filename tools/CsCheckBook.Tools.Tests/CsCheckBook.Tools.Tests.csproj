@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- 도구 골든 테스트: tool csharp 규칙, 인코딩 검사, 해시 정규화. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <IsTestProject>true</IsTestProject>
+    <RootNamespace>CsCheckBook.Tools.Tests</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="TUnit" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../CsCheckBook.Tools/CsCheckBook.Tools.csproj" />
+  </ItemGroup>
+
+</Project>

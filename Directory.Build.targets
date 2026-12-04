@@ -1,0 +1,18 @@
+<Project>
+  <!--
+    usage 분석 입력 기록: CsCheckBookUsage=true인 프로젝트는 컴파일할 때 소스 파일, 참조 어셈블리,
+    전처리 기호를 obj/<구성>/<TFM>/cscheckbook.compile.txt에 남긴다.
+    tools/CsCheckBook.Tools의 usage 명령이 이 파일로 Roslyn Compilation을 만든다.
+  -->
+  <Target Name="CsCheckBookWriteCompileInputs" AfterTargets="CoreCompile" Condition="'$(CsCheckBookUsage)' == 'true'">
+    <ItemGroup>
+      <_CsCheckBookLine Include="P|$(MSBuildProjectFullPath)" />
+      <_CsCheckBookLine Include="A|$(AssemblyName)" />
+      <_CsCheckBookLine Include="L|$(LangVersion)" />
+      <_CsCheckBookLine Include="D|$(DefineConstants.Replace(';', ','))" />
+      <_CsCheckBookLine Include="@(Compile->'C|%(FullPath)')" />
+      <_CsCheckBookLine Include="@(ReferencePathWithRefAssemblies->'R|%(FullPath)')" />
+    </ItemGroup>
+    <WriteLinesToFile File="$(IntermediateOutputPath)cscheckbook.compile.txt" Lines="@(_CsCheckBookLine)" Overwrite="true" WriteOnlyWhenDifferent="true" />
+  </Target>
+</Project>

@@ -1,0 +1,1027 @@
+{
+  "generatedFrom": "ssot/gates.yaml (tool render) — 직접 수정 금지",
+  "version": 1,
+  "levels": {
+    "turn": {
+      "description": "매 턴 끝, 커밋 전. 정적 검사만 합니다.",
+      "steps": [
+        {
+          "id": "validate",
+          "description": "SSOT 스키마·교차 참조",
+          "run": "tool",
+          "args": [
+            "ssot",
+            "validate",
+            "--quiet"
+          ]
+        },
+        {
+          "id": "render",
+          "description": "생성물이 최신인지",
+          "run": "tool",
+          "args": [
+            "render",
+            "--verify"
+          ]
+        },
+        {
+          "id": "scaffold",
+          "description": "lab 구조·Common 동기화·자기완결",
+          "run": "tool",
+          "args": [
+            "scaffold",
+            "--verify"
+          ]
+        },
+        {
+          "id": "csharp",
+          "description": "C# 15 문법 강제(CB###)",
+          "run": "tool",
+          "args": [
+            "csharp"
+          ]
+        },
+        {
+          "id": "encoding",
+          "description": "인코딩 정책(ps1 BOM 필수·그 밖 BOM 금지)",
+          "run": "tool",
+          "args": [
+            "encoding"
+          ]
+        },
+        {
+          "id": "terms",
+          "description": "바뀐 파일의 용어 린트",
+          "run": "tool",
+          "args": [
+            "terms",
+            "--changed"
+          ]
+        },
+        {
+          "id": "sources",
+          "description": "출처 해시",
+          "run": "tool",
+          "args": [
+            "sources",
+            "drift"
+          ]
+        },
+        {
+          "id": "ledger",
+          "description": "테스트 원장(삭제·Skip·Explicit)",
+          "run": "tool",
+          "args": [
+            "ledger"
+          ]
+        },
+        {
+          "id": "reference",
+          "description": "reference 트리 해시",
+          "run": "tool",
+          "args": [
+            "reference"
+          ]
+        },
+        {
+          "id": "gates",
+          "description": "게이트 정의 해시",
+          "run": "tool",
+          "args": [
+            "gates"
+          ]
+        },
+        {
+          "id": "progress",
+          "description": "PROGRESS 완료 표시의 증거",
+          "run": "tool",
+          "args": [
+            "progress"
+          ]
+        }
+      ]
+    },
+    "chapter": {
+      "description": "장 완료. 턴 검사에 장 빌드·테스트·계약을 더합니다.",
+      "steps": [
+        {
+          "id": "validate",
+          "description": "SSOT 스키마·교차 참조",
+          "run": "tool",
+          "args": [
+            "ssot",
+            "validate",
+            "--quiet"
+          ]
+        },
+        {
+          "id": "render",
+          "description": "생성물이 최신인지",
+          "run": "tool",
+          "args": [
+            "render",
+            "--verify"
+          ]
+        },
+        {
+          "id": "scaffold",
+          "description": "lab 구조·Common 동기화·자기완결",
+          "run": "tool",
+          "args": [
+            "scaffold",
+            "--verify"
+          ]
+        },
+        {
+          "id": "csharp",
+          "description": "C# 15 문법 강제(CB###)",
+          "run": "tool",
+          "args": [
+            "csharp"
+          ]
+        },
+        {
+          "id": "encoding",
+          "description": "인코딩 정책(ps1 BOM 필수·그 밖 BOM 금지)",
+          "run": "tool",
+          "args": [
+            "encoding"
+          ]
+        },
+        {
+          "id": "terms",
+          "description": "바뀐 파일의 용어 린트",
+          "run": "tool",
+          "args": [
+            "terms",
+            "--changed"
+          ]
+        },
+        {
+          "id": "sources",
+          "description": "출처 해시",
+          "run": "tool",
+          "args": [
+            "sources",
+            "drift"
+          ]
+        },
+        {
+          "id": "ledger",
+          "description": "테스트 원장(삭제·Skip·Explicit)",
+          "run": "tool",
+          "args": [
+            "ledger"
+          ]
+        },
+        {
+          "id": "reference",
+          "description": "reference 트리 해시",
+          "run": "tool",
+          "args": [
+            "reference"
+          ]
+        },
+        {
+          "id": "gates",
+          "description": "게이트 정의 해시",
+          "run": "tool",
+          "args": [
+            "gates"
+          ]
+        },
+        {
+          "id": "progress",
+          "description": "PROGRESS 완료 표시의 증거",
+          "run": "tool",
+          "args": [
+            "progress"
+          ]
+        },
+        {
+          "id": "build",
+          "description": "장 빌드",
+          "run": "script",
+          "args": [
+            "build.ps1",
+            "-Chapter",
+            "{target}"
+          ]
+        },
+        {
+          "id": "test",
+          "description": "장 테스트(예제·Fact·명세·정답)",
+          "run": "script",
+          "args": [
+            "test.ps1",
+            "-Chapter",
+            "{target}",
+            "-ResultsDir",
+            "{results}"
+          ]
+        },
+        {
+          "id": "usage",
+          "description": "장 API 사용 수집",
+          "run": "tool",
+          "args": [
+            "usage",
+            "--chapter",
+            "{target}"
+          ]
+        },
+        {
+          "id": "contract",
+          "description": "장 계약",
+          "run": "tool",
+          "args": [
+            "contract",
+            "{target}",
+            "--trx",
+            "{results}"
+          ]
+        },
+        {
+          "id": "terms-strict",
+          "description": "장 본문 용어 첫 등장 규칙",
+          "run": "tool",
+          "args": [
+            "terms",
+            "--strict",
+            "--chapter",
+            "{target}"
+          ],
+          "when": "promote=written"
+        },
+        {
+          "id": "book",
+          "description": "장 본문 필수 섹션·링크",
+          "run": "tool",
+          "args": [
+            "verify-book",
+            "--chapter",
+            "{target}"
+          ],
+          "when": "promote=written"
+        }
+      ]
+    },
+    "part": {
+      "description": "Part 완료. Part 안 모든 장을 다시 검사합니다(회귀 시 강등).",
+      "steps": [
+        {
+          "id": "validate",
+          "description": "SSOT 스키마·교차 참조",
+          "run": "tool",
+          "args": [
+            "ssot",
+            "validate",
+            "--quiet"
+          ]
+        },
+        {
+          "id": "render",
+          "description": "생성물이 최신인지",
+          "run": "tool",
+          "args": [
+            "render",
+            "--verify"
+          ]
+        },
+        {
+          "id": "scaffold",
+          "description": "lab 구조·Common 동기화·자기완결",
+          "run": "tool",
+          "args": [
+            "scaffold",
+            "--verify"
+          ]
+        },
+        {
+          "id": "csharp",
+          "description": "C# 15 문법 강제(CB###)",
+          "run": "tool",
+          "args": [
+            "csharp"
+          ]
+        },
+        {
+          "id": "encoding",
+          "description": "인코딩 정책(ps1 BOM 필수·그 밖 BOM 금지)",
+          "run": "tool",
+          "args": [
+            "encoding"
+          ]
+        },
+        {
+          "id": "terms",
+          "description": "바뀐 파일의 용어 린트",
+          "run": "tool",
+          "args": [
+            "terms",
+            "--changed"
+          ]
+        },
+        {
+          "id": "sources",
+          "description": "출처 해시",
+          "run": "tool",
+          "args": [
+            "sources",
+            "drift"
+          ]
+        },
+        {
+          "id": "ledger",
+          "description": "테스트 원장(삭제·Skip·Explicit)",
+          "run": "tool",
+          "args": [
+            "ledger"
+          ]
+        },
+        {
+          "id": "reference",
+          "description": "reference 트리 해시",
+          "run": "tool",
+          "args": [
+            "reference"
+          ]
+        },
+        {
+          "id": "gates",
+          "description": "게이트 정의 해시",
+          "run": "tool",
+          "args": [
+            "gates"
+          ]
+        },
+        {
+          "id": "progress",
+          "description": "PROGRESS 완료 표시의 증거",
+          "run": "tool",
+          "args": [
+            "progress"
+          ]
+        },
+        {
+          "id": "build",
+          "description": "Part 빌드",
+          "run": "script",
+          "args": [
+            "build.ps1",
+            "-Part",
+            "{target}"
+          ]
+        },
+        {
+          "id": "test",
+          "description": "장 테스트",
+          "run": "script",
+          "args": [
+            "test.ps1",
+            "-Chapter",
+            "{chapter}",
+            "-ResultsDir",
+            "{results}"
+          ],
+          "forEach": "each-chapter"
+        },
+        {
+          "id": "contract",
+          "description": "장 계약",
+          "run": "tool",
+          "args": [
+            "contract",
+            "{chapter}",
+            "--trx",
+            "{results}"
+          ],
+          "forEach": "each-chapter"
+        },
+        {
+          "id": "part-terms",
+          "description": "Part 용어 일관성",
+          "run": "tool",
+          "args": [
+            "terms",
+            "--part",
+            "{target}"
+          ]
+        },
+        {
+          "id": "usage",
+          "description": "전체 API 사용 수집",
+          "run": "tool",
+          "args": [
+            "usage"
+          ]
+        },
+        {
+          "id": "coverage",
+          "description": "커버리지 보고서 갱신",
+          "run": "tool",
+          "args": [
+            "coverage"
+          ]
+        }
+      ]
+    },
+    "stage-1": {
+      "description": "1단계 종료. 기준선(reference·gates 해시, 테스트 원장)을 기록합니다.",
+      "steps": [
+        {
+          "id": "validate",
+          "description": "SSOT 스키마·교차 참조",
+          "run": "tool",
+          "args": [
+            "ssot",
+            "validate",
+            "--quiet"
+          ]
+        },
+        {
+          "id": "render",
+          "description": "생성물이 최신인지",
+          "run": "tool",
+          "args": [
+            "render",
+            "--verify"
+          ]
+        },
+        {
+          "id": "scaffold",
+          "description": "lab 구조·Common 동기화·자기완결",
+          "run": "tool",
+          "args": [
+            "scaffold",
+            "--verify"
+          ]
+        },
+        {
+          "id": "csharp",
+          "description": "C# 15 문법 강제(CB###)",
+          "run": "tool",
+          "args": [
+            "csharp"
+          ]
+        },
+        {
+          "id": "encoding",
+          "description": "인코딩 정책(ps1 BOM 필수·그 밖 BOM 금지)",
+          "run": "tool",
+          "args": [
+            "encoding"
+          ]
+        },
+        {
+          "id": "terms",
+          "description": "바뀐 파일의 용어 린트",
+          "run": "tool",
+          "args": [
+            "terms",
+            "--changed"
+          ]
+        },
+        {
+          "id": "sources",
+          "description": "출처 해시",
+          "run": "tool",
+          "args": [
+            "sources",
+            "drift"
+          ]
+        },
+        {
+          "id": "ledger",
+          "description": "테스트 원장(삭제·Skip·Explicit)",
+          "run": "tool",
+          "args": [
+            "ledger"
+          ]
+        },
+        {
+          "id": "reference",
+          "description": "reference 트리 해시",
+          "run": "tool",
+          "args": [
+            "reference"
+          ]
+        },
+        {
+          "id": "gates",
+          "description": "게이트 정의 해시",
+          "run": "tool",
+          "args": [
+            "gates"
+          ]
+        },
+        {
+          "id": "progress",
+          "description": "PROGRESS 완료 표시의 증거",
+          "run": "tool",
+          "args": [
+            "progress"
+          ]
+        },
+        {
+          "id": "tools-tests",
+          "description": "도구 골든 테스트",
+          "run": "script",
+          "args": [
+            "test.ps1",
+            "-Tools"
+          ]
+        },
+        {
+          "id": "build-all",
+          "description": "전체 Release 빌드",
+          "run": "script",
+          "args": [
+            "build.ps1"
+          ]
+        },
+        {
+          "id": "test-all",
+          "description": "전체 스모크 테스트",
+          "run": "script",
+          "args": [
+            "test.ps1",
+            "-ResultsDir",
+            "{results}"
+          ]
+        },
+        {
+          "id": "coverage-planned",
+          "description": "계획 커버리지 100%",
+          "run": "tool",
+          "args": [
+            "coverage",
+            "--planned",
+            "--check"
+          ]
+        },
+        {
+          "id": "selftest",
+          "description": "실수 주입 시나리오",
+          "run": "tool",
+          "args": [
+            "selftest"
+          ]
+        }
+      ]
+    },
+    "stage-2": {
+      "description": "2단계 종료. 모든 장 verified, API 커버리지 100%.",
+      "steps": [
+        {
+          "id": "validate",
+          "description": "SSOT 스키마·교차 참조",
+          "run": "tool",
+          "args": [
+            "ssot",
+            "validate",
+            "--quiet"
+          ]
+        },
+        {
+          "id": "render",
+          "description": "생성물이 최신인지",
+          "run": "tool",
+          "args": [
+            "render",
+            "--verify"
+          ]
+        },
+        {
+          "id": "scaffold",
+          "description": "lab 구조·Common 동기화·자기완결",
+          "run": "tool",
+          "args": [
+            "scaffold",
+            "--verify"
+          ]
+        },
+        {
+          "id": "csharp",
+          "description": "C# 15 문법 강제(CB###)",
+          "run": "tool",
+          "args": [
+            "csharp"
+          ]
+        },
+        {
+          "id": "encoding",
+          "description": "인코딩 정책(ps1 BOM 필수·그 밖 BOM 금지)",
+          "run": "tool",
+          "args": [
+            "encoding"
+          ]
+        },
+        {
+          "id": "terms",
+          "description": "바뀐 파일의 용어 린트",
+          "run": "tool",
+          "args": [
+            "terms",
+            "--changed"
+          ]
+        },
+        {
+          "id": "sources",
+          "description": "출처 해시",
+          "run": "tool",
+          "args": [
+            "sources",
+            "drift"
+          ]
+        },
+        {
+          "id": "ledger",
+          "description": "테스트 원장(삭제·Skip·Explicit)",
+          "run": "tool",
+          "args": [
+            "ledger"
+          ]
+        },
+        {
+          "id": "reference",
+          "description": "reference 트리 해시",
+          "run": "tool",
+          "args": [
+            "reference"
+          ]
+        },
+        {
+          "id": "gates",
+          "description": "게이트 정의 해시",
+          "run": "tool",
+          "args": [
+            "gates"
+          ]
+        },
+        {
+          "id": "progress",
+          "description": "PROGRESS 완료 표시의 증거",
+          "run": "tool",
+          "args": [
+            "progress"
+          ]
+        },
+        {
+          "id": "build-all",
+          "description": "전체 Release 빌드",
+          "run": "script",
+          "args": [
+            "build.ps1"
+          ]
+        },
+        {
+          "id": "test-all",
+          "description": "전체 테스트",
+          "run": "script",
+          "args": [
+            "test.ps1",
+            "-ResultsDir",
+            "{results}"
+          ]
+        },
+        {
+          "id": "usage",
+          "description": "전체 API 사용 수집",
+          "run": "tool",
+          "args": [
+            "usage"
+          ]
+        },
+        {
+          "id": "coverage",
+          "description": "사용 커버리지 100%·장별 주장 일치",
+          "run": "tool",
+          "args": [
+            "coverage",
+            "--check"
+          ]
+        },
+        {
+          "id": "status",
+          "description": "모든 장 verified 이상",
+          "run": "tool",
+          "args": [
+            "status",
+            "--min",
+            "verified"
+          ]
+        }
+      ]
+    },
+    "stage-3": {
+      "description": "3단계 종료. 모든 장 written, 교재 전체 검증.",
+      "steps": [
+        {
+          "id": "validate",
+          "description": "SSOT 스키마·교차 참조",
+          "run": "tool",
+          "args": [
+            "ssot",
+            "validate",
+            "--quiet"
+          ]
+        },
+        {
+          "id": "render",
+          "description": "생성물이 최신인지",
+          "run": "tool",
+          "args": [
+            "render",
+            "--verify"
+          ]
+        },
+        {
+          "id": "scaffold",
+          "description": "lab 구조·Common 동기화·자기완결",
+          "run": "tool",
+          "args": [
+            "scaffold",
+            "--verify"
+          ]
+        },
+        {
+          "id": "csharp",
+          "description": "C# 15 문법 강제(CB###)",
+          "run": "tool",
+          "args": [
+            "csharp"
+          ]
+        },
+        {
+          "id": "encoding",
+          "description": "인코딩 정책(ps1 BOM 필수·그 밖 BOM 금지)",
+          "run": "tool",
+          "args": [
+            "encoding"
+          ]
+        },
+        {
+          "id": "terms",
+          "description": "바뀐 파일의 용어 린트",
+          "run": "tool",
+          "args": [
+            "terms",
+            "--changed"
+          ]
+        },
+        {
+          "id": "sources",
+          "description": "출처 해시",
+          "run": "tool",
+          "args": [
+            "sources",
+            "drift"
+          ]
+        },
+        {
+          "id": "ledger",
+          "description": "테스트 원장(삭제·Skip·Explicit)",
+          "run": "tool",
+          "args": [
+            "ledger"
+          ]
+        },
+        {
+          "id": "reference",
+          "description": "reference 트리 해시",
+          "run": "tool",
+          "args": [
+            "reference"
+          ]
+        },
+        {
+          "id": "gates",
+          "description": "게이트 정의 해시",
+          "run": "tool",
+          "args": [
+            "gates"
+          ]
+        },
+        {
+          "id": "progress",
+          "description": "PROGRESS 완료 표시의 증거",
+          "run": "tool",
+          "args": [
+            "progress"
+          ]
+        },
+        {
+          "id": "build-all",
+          "description": "전체 Release 빌드",
+          "run": "script",
+          "args": [
+            "build.ps1"
+          ]
+        },
+        {
+          "id": "test-all",
+          "description": "전체 테스트",
+          "run": "script",
+          "args": [
+            "test.ps1",
+            "-ResultsDir",
+            "{results}"
+          ]
+        },
+        {
+          "id": "status",
+          "description": "모든 장 written",
+          "run": "tool",
+          "args": [
+            "status",
+            "--min",
+            "written"
+          ]
+        },
+        {
+          "id": "terms-strict",
+          "description": "전체 용어 린트",
+          "run": "tool",
+          "args": [
+            "terms",
+            "--strict"
+          ]
+        },
+        {
+          "id": "book",
+          "description": "장·부록 본문 검증",
+          "run": "tool",
+          "args": [
+            "verify-book",
+            "--appendix"
+          ]
+        }
+      ]
+    },
+    "stage-4": {
+      "description": "최종 판정.",
+      "steps": [
+        {
+          "id": "validate",
+          "description": "SSOT 스키마·교차 참조",
+          "run": "tool",
+          "args": [
+            "ssot",
+            "validate",
+            "--quiet"
+          ]
+        },
+        {
+          "id": "render",
+          "description": "생성물이 최신인지",
+          "run": "tool",
+          "args": [
+            "render",
+            "--verify"
+          ]
+        },
+        {
+          "id": "scaffold",
+          "description": "lab 구조·Common 동기화·자기완결",
+          "run": "tool",
+          "args": [
+            "scaffold",
+            "--verify"
+          ]
+        },
+        {
+          "id": "csharp",
+          "description": "C# 15 문법 강제(CB###)",
+          "run": "tool",
+          "args": [
+            "csharp"
+          ]
+        },
+        {
+          "id": "encoding",
+          "description": "인코딩 정책(ps1 BOM 필수·그 밖 BOM 금지)",
+          "run": "tool",
+          "args": [
+            "encoding"
+          ]
+        },
+        {
+          "id": "terms",
+          "description": "바뀐 파일의 용어 린트",
+          "run": "tool",
+          "args": [
+            "terms",
+            "--changed"
+          ]
+        },
+        {
+          "id": "sources",
+          "description": "출처 해시",
+          "run": "tool",
+          "args": [
+            "sources",
+            "drift"
+          ]
+        },
+        {
+          "id": "ledger",
+          "description": "테스트 원장(삭제·Skip·Explicit)",
+          "run": "tool",
+          "args": [
+            "ledger"
+          ]
+        },
+        {
+          "id": "reference",
+          "description": "reference 트리 해시",
+          "run": "tool",
+          "args": [
+            "reference"
+          ]
+        },
+        {
+          "id": "gates",
+          "description": "게이트 정의 해시",
+          "run": "tool",
+          "args": [
+            "gates"
+          ]
+        },
+        {
+          "id": "progress",
+          "description": "PROGRESS 완료 표시의 증거",
+          "run": "tool",
+          "args": [
+            "progress"
+          ]
+        },
+        {
+          "id": "build-all",
+          "description": "전체 Release 빌드",
+          "run": "script",
+          "args": [
+            "build.ps1"
+          ]
+        },
+        {
+          "id": "test-all",
+          "description": "전체 테스트",
+          "run": "script",
+          "args": [
+            "test.ps1",
+            "-ResultsDir",
+            "{results}"
+          ]
+        },
+        {
+          "id": "test-slow",
+          "description": "Slow 테스트",
+          "run": "script",
+          "args": [
+            "test.ps1",
+            "-Slow",
+            "-ResultsDir",
+            "{results}"
+          ]
+        },
+        {
+          "id": "usage",
+          "description": "전체 API 사용 수집",
+          "run": "tool",
+          "args": [
+            "usage"
+          ]
+        },
+        {
+          "id": "check-all",
+          "description": "정적 검사 전체",
+          "run": "tool",
+          "args": [
+            "check",
+            "--all"
+          ]
+        },
+        {
+          "id": "status",
+          "description": "모든 장 written",
+          "run": "tool",
+          "args": [
+            "status",
+            "--min",
+            "written"
+          ]
+        },
+        {
+          "id": "progress-complete",
+          "description": "PROGRESS 전 항목 완료",
+          "run": "tool",
+          "args": [
+            "progress",
+            "--complete"
+          ]
+        }
+      ]
+    }
+  }
+}

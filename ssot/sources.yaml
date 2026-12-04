@@ -1,0 +1,71 @@
+# yaml-language-server: $schema=schemas/sources.schema.json
+# upstream 인용 출처 SSOT. 경로는 reference/CsCheck-master 기준. sha256은 tool sources rehash가 채웁니다.
+sources:
+  - { id: src:tunitx-writeline, path: Tests/TUnitX.cs, lines: "9-9", sha256: "49c23c43fadaf1cd", description: "CsCheck 출력을 TUnit 테스트 출력으로 보내는 헬퍼" }
+  - { id: src:agents-md, path: AGENTS.md, sha256: "0f3c9e04bd6ecd5b", description: "upstream 에이전트·기여 지침(테스트 작성 권고 포함)" }
+  - { id: src:llms-txt, path: llms.txt, sha256: "87fda4b2e6df07a7", description: "언어 모델용 CsCheck 요약" }
+  - { id: src:readme-intro, path: README.md, sha256: "4c1c89b9ed0f2986", description: "README 머리말과 기능 개요" }
+  - { id: src:gettingstarted-why, path: docs/GettingStarted.md, lines: "5-32", sha256: "0e5ff254a0919c02", description: "예제 테스트와 함께 PBT를 쓰는 이유" }
+  - { id: src:gettingstarted-when, path: docs/GettingStarted.md, lines: "113-117", sha256: "da453cad63df42c4", description: "CsCheck를 쓸 상황" }
+  - { id: src:gettingstarted-first, path: docs/GettingStarted.md, sha256: "0f107ee372a949e3", description: "입문 문서 전체" }
+  - { id: src:why-md, path: docs/Why.md, sha256: "3d675769ef78c9d0", description: "CsCheck를 만든 이유" }
+  - { id: src:comparison-md, path: docs/Comparison.md, sha256: "939e97df33862c61", description: "다른 PBT 라이브러리와 비교(축소 방식, 버전 간 시드 호환)" }
+  - { id: src:spec-md, path: docs/Spec.md, sha256: "ee5f538639754d59", description: "Spec 사용 설명서" }
+  - { id: src:specdesign-md, path: docs/SpecDesign.md, sha256: "cd6cfed0560e2078", description: "Spec 설계 문서" }
+  - { id: src:fizzbuzz-induction, path: Tests/FizzBuzzTests.cs, lines: "24-34", symbol: Induction_Random, sha256: "6711f2390b91b994", description: "FizzBuzz 귀납 속성" }
+  - { id: src:gentests-abs-minvalue, path: Tests/GenTests.cs, lines: "489-494", symbol: Int_Finds_Math_Abs_Of_MinValue, sha256: "c33b632da2c2160e", description: "Math.Abs(int.MinValue) 반례를 찾는 테스트" }
+  - { id: src:gentests-int-extremes, path: Tests/GenTests.cs, lines: "460-487", symbol: Integers_Return_Their_Extremes_About_One_Draw_In_64, sha256: "2794a702b9f25f6f", description: "5.0 정수 생성기의 극값 빈도" }
+  - { id: src:gentests-double-distribution, path: Tests/GenTests.cs, lines: "700-712", symbol: Double_Distribution, sha256: "a596ea885a4f6bcb", description: "실수 생성기 분포" }
+  - { id: src:gentests-datetime-utc-local, path: Tests/GenTests.cs, lines: "872-884", symbol: DateTime_Utc_Local_Range, sha256: "db3bdbbb4d9c8cd9", description: "DateTime Utc·Local 범위 인덱서" }
+  - { id: src:gentests-bool-distribution, path: Tests/GenTests.cs, lines: "25-33", symbol: Bool_Distribution, sha256: "78163ed5b5faa613", description: "Bool 분포 검정" }
+  - { id: src:gentests-arrayunique-skips, path: Tests/GenTests.cs, lines: "1080-1087", symbol: ArrayUnique_Skips_Under_Shrinking_But_Throws_At_Root, sha256: "9d45c3facf21e89b", description: "ArrayUnique가 축소 중에는 건너뛰고 루트에서는 예외를 던짐" }
+  - { id: src:gentests-dictionary, path: Tests/GenTests.cs, lines: "1098-1104", symbol: Dictionary, sha256: "2abe501ae5bc474a", description: "Dictionary 생성기" }
+  - { id: src:gentests-frequency, path: Tests/GenTests.cs, lines: "1144-1155", symbol: Frequency, sha256: "7b405ec825a815ed", description: "Frequency 생성기" }
+  - { id: src:gentests-oneof-const, path: Tests/GenTests.cs, lines: "1132-1136", symbol: OneOf_Const, sha256: "0182117ced2d7b92", description: "OneOf 상수 오버로드(5.0에서 OneOfConst 통합)" }
+  - { id: src:gentests-select-9-16, path: Tests/GenTests.cs, lines: "1020-1033", symbol: Select_9_To_16_Matches_Generating_Each_In_Turn, sha256: "d4bd323c98e2e61d", description: "Select 9~16 오버로드" }
+  - { id: src:gentests-shuffle, path: Tests/GenTests.cs, lines: "1209-1219", symbol: Shuffle, sha256: "620ee32438178d48", description: "Shuffle 생성기" }
+  - { id: src:gentests-selectmany-skips, path: Tests/GenTests.cs, lines: "1060-1069", symbol: SelectMany_Skips_When_Result_Is_Not_Smaller, sha256: "ae9c8a38c57c8342", description: "SelectMany 축소" }
+  - { id: src:gentests-recursive, path: Tests/GenTests.cs, lines: "1260-1272", symbol: RecursiveDepth, sha256: "709629091a2ad9f5", description: "Recursive 깊이 제한" }
+  - { id: src:checktests-commutative, path: Tests/CheckTests.cs, lines: "24-37", symbol: Sample_Addition_Is_Commutative, sha256: "2a31bbe485e73e51", description: "덧셈 교환 법칙" }
+  - { id: src:checktests-throwing-generator-seed, path: Tests/CheckTests.cs, lines: "332-346", symbol: Sample_Reports_A_Throwing_Generator_With_A_Seed_That_Reproduces_It, sha256: "0ec22efd4adcfa86", description: "생성기 예외도 시드로 재현" }
+  - { id: src:checktests-modelbased-classify, path: Tests/CheckTests.cs, lines: "412-429", symbol: SampleModelBased_Classify, sha256: "722ff53adc92b8fe", description: "모델 기반 테스트의 연산 분류 표" }
+  - { id: src:checktests-equal-bag, path: Tests/CheckTests.cs, lines: "218-223", symbol: Equal_ConcurrentBag_Counts_Duplicates, sha256: "9c6221adb02d249f", description: "Check.Equal의 백 비교" }
+  - { id: src:checktests-modelbasedasync, path: Tests/CheckTests.cs, lines: "396-405", symbol: SampleModelBasedAsync_ConcurrentBag, sha256: "7648b37511754d88", description: "비동기 모델 기반 테스트" }
+  - { id: src:checktests-sampleparallel-dictionary, path: Tests/CheckTests.cs, lines: "589-600", symbol: SampleParallel_ConcurrentDictionary, sha256: "cb3fbc05f87a4918", description: "SampleParallel 기본" }
+  - { id: src:checktests-sampleparallel-replay, path: Tests/CheckTests.cs, lines: "846-853", symbol: SampleParallel_Seed_Replay_Reports_A_Later_Failing_Pass, sha256: "c7c45687de4a1e36", description: "병렬 실패 재생" }
+  - { id: src:checktests-chisquared, path: Tests/CheckTests.cs, lines: "933-938", symbol: ChiSquared_Fails_A_Generator_That_Misses_Buckets, sha256: "a558a36ab8e5dd76", description: "카이제곱 검정" }
+  - { id: src:checktests-equality-fields, path: Tests/CheckTests.cs, lines: "997-1003", symbol: Equality_Fields, sha256: "5e01a225af48cde9", description: "Check.Equality 필드 선언" }
+  - { id: src:checktests-equality-either, path: Tests/CheckTests.cs, lines: "1135-1139", symbol: Equality_Fields_Either, sha256: "18d6a9eaac232597", description: "Check.Equality 공용체(Either)" }
+  - { id: src:checktests-faster-matrix, path: Tests/CheckTests.cs, lines: "138-148", symbol: Faster_Matrix_Multiply_Range, sha256: "8f26fc95156ff8bf", description: "Faster 기본 예" }
+  - { id: src:checktests-faster-warmup, path: Tests/CheckTests.cs, lines: "626-638", symbol: Faster_WarmUp_Runs_For_Each_Kind_Of_Overload, sha256: "59df8a7a15f31c79", description: "Faster warmUp" }
+  - { id: src:arrayserializer-varint, path: Tests/ArraySerializerTests.cs, lines: "9-20", symbol: Varint, sha256: "f0a043e004ab9f51", description: "Varint 왕복" }
+  - { id: src:mathx-fsum, path: Tests/MathXTests.cs, lines: "118-129", symbol: FSum_Shuffle_Check, sha256: "6d53c20acdc3c3df", description: "순서를 섞어도 같은 합(메타모픽)" }
+  - { id: src:solveroot-quadratic, path: Tests/SolveRootTests.cs, lines: "168-184", symbol: QuadraticRoot_Correct, sha256: "9f4ca1e828710a60", description: "이차 방정식 근" }
+  - { id: src:allocator-total, path: Tests/Allocator_Tests.cs, lines: "26-30", symbol: Allocate_TotalCorrectly, sha256: "cde5fc106c97071a", description: "배분 합계 보존" }
+  - { id: src:allocator-alabama, path: Tests/Allocator_Tests.cs, lines: "348-352", symbol: Allocate_BalinskiYoung_NoAlabamaParadox, sha256: "31186b1f3c80d0ae", description: "Alabama paradox 없음" }
+  - { id: src:modeltests-portfolio, path: Tests/ModelTests.cs, lines: "66-85", symbol: Portfolio_Small_Mixed_Example, sha256: "2c41125689ec8583", description: "도메인 모델 생성기" }
+  - { id: src:shrinking-challenge, path: Tests/ShrinkingChallengeTests.cs, sha256: "927446dd0add9b06", description: "Shrinking Challenge 문제 모음" }
+  - { id: src:shrinking-binheap, path: Tests/ShrinkingChallengeTests.cs, lines: "126-186", symbol: No7_BinHeap, sha256: "4a488fce8bbe112f", description: "재귀 구조(BinHeap) 축소" }
+  - { id: src:pcgtests-demo, path: Tests/PCGTests.cs, lines: "12-36", symbol: PCG_Demo_1, sha256: "9ecb02fa15f1cee3", description: "PCG 사용 예" }
+  - { id: src:pcgtests-tostring-roundtrip, path: Tests/PCGTests.cs, lines: "201-210", symbol: PCG_ToString_Roundtrip, sha256: "135aab393cd2decc", description: "PCG 시드 문자열 왕복" }
+  - { id: src:utilstests-settings-reject, path: Tests/UtilsTests.cs, lines: "106-122", symbol: Settings_Reject_Values_That_Run_Nothing_Or_Hang, sha256: "bf5842d1231723ba", description: "5.0 설정 검증" }
+  - { id: src:utilstests-env-invariant, path: Tests/UtilsTests.cs, lines: "124-161", symbol: Environment_Variables_Use_The_Invariant_Culture_And_Fail_Loudly, sha256: "0be70585802a2888", description: "환경변수 해석" }
+  - { id: src:utilstests-bigo, path: Tests/UtilsTests.cs, lines: "308-318", symbol: BigO_Exact_Examples, sha256: "ff384dc9537a2e2e", description: "BigO 예" }
+  - { id: src:loggingtests-tyche, path: Tests/LoggingTests.cs, lines: "15-63", symbol: Bool_Distribution_WithTycheLogs, sha256: "246b4194fd465521", description: "Tyche 로거" }
+  - { id: src:sievelru-modelbased, path: Tests/SieveLruCacheTests.cs, lines: "86-98", symbol: SampleModelBased, sha256: "8cf2e7cc77345587", description: "SIEVE LRU 캐시 모델 기반 테스트" }
+  - { id: src:slimcollections-metamorphic, path: Tests/SlimCollectionsTests.cs, lines: "105-115", symbol: MapSlim_Metamorphic, sha256: "55e898b541acbe46", description: "MapSlim 메타모픽 테스트" }
+  - { id: src:cachetests-stampede, path: Tests/CacheTests.cs, lines: "30-54", symbol: Cache_GetOrAdd_StampedeFree, sha256: "25bcfd53ec2798fc", description: "캐시 쇄도 없음 검증" }
+  - { id: src:hashtests-example, path: Tests/HashTests.cs, lines: "130-158", symbol: Hash_Example, sha256: "1c54db9c497c4902", description: "Check.Hash 예" }
+  - { id: src:hashtests-hashstream-parts, path: Tests/HashTests.cs, lines: "160-174", symbol: HashStream_Parts, sha256: "0644f5bbca6870ee", description: "HashStream 사용" }
+  - { id: src:causal-cs, path: CsCheck/Causal.cs, lines: "102-183", sha256: "8e3d204c0e385572", description: "Causal.Profile 구현" }
+  - { id: src:specintro-exhaustive, path: Tests/Specs/SpecIntroTests.cs, lines: "101-114", symbol: Exhaustive_Proof, sha256: "687c054cdaf7818b", description: "Spec 입문: 전수 탐색 증명" }
+  - { id: src:specintro-faults, path: Tests/Specs/SpecIntroTests.cs, lines: "120-124", symbol: Faults_Are_All_Caught, sha256: "c79f1caa5b8f152c", description: "Spec 입문: 결함이 모두 잡힘" }
+  - { id: src:specintro-mermaid, path: Tests/Specs/SpecIntroTests.cs, lines: "155-172", symbol: State_Graph_As_Mermaid, sha256: "ba50cfaf9655e8d9", description: "Spec 입문: Mermaid 상태도" }
+  - { id: src:blockingqueue-spec, path: Tests/Specs/BlockingQueueSpec.cs, sha256: "97d1fb3413e3f82b", description: "BlockingQueue 명세" }
+  - { id: src:blockingqueue-tests, path: Tests/Specs/BlockingQueueTests.cs, sha256: "485e189ce02649cd", description: "BlockingQueue 명세 테스트와 적합성" }
+  - { id: src:fencing-spec, path: Tests/Specs/FencingSpec.cs, sha256: "8bab86894b936ff6", description: "Fencing 토큰 명세" }
+  - { id: src:refreshcache-spec, path: Tests/Specs/RefreshCacheSpec.cs, sha256: "7def08a2ca3b623a", description: "RefreshCache 명세" }
+  - { id: src:perf-md, path: plugins/cscheck/skills/writing-cscheck-tests/references/performance.md, sha256: "54267552a89cd007", description: "성능 테스트 권고" }
+  - { id: src:skill-writing-tests, path: plugins/cscheck/skills/writing-cscheck-tests/SKILL.md, sha256: "910a5de1b67117e3", description: "CsCheck 테스트 작성 스킬" }
+  - { id: src:skill-finding-gaps, path: plugins/cscheck/skills/finding-test-gaps/SKILL.md, sha256: "6dd474417456abec", description: "테스트 갭 찾기 스킬" }
+  - { id: src:skill-closing-gaps, path: plugins/cscheck/skills/closing-test-gaps/SKILL.md, sha256: "090911d8a3be3460", description: "테스트 갭 메우기 스킬" }

@@ -1,0 +1,3013 @@
+{
+  "generatedFrom": "ssot/curriculum.yaml + ssot/exercises.yaml (tool render) — 직접 수정 금지",
+  "solution": "CsCheckBook.slnx",
+  "capstone": {
+    "dir": "capstone/OrderFlow",
+    "solution": "capstone/OrderFlow/OrderFlow.slnx",
+    "tests": "capstone/OrderFlow/tests/OrderFlow.Tests/OrderFlow.Tests.csproj",
+    "learning": "capstone/OrderFlow/tests/OrderFlow.Learning/OrderFlow.Learning.csproj"
+  },
+  "tools": {
+    "project": "tools/CsCheckBook.Tools/CsCheckBook.Tools.csproj",
+    "tests": "tools/CsCheckBook.Tools.Tests/CsCheckBook.Tools.Tests.csproj",
+    "dll": "tools/CsCheckBook.Tools/bin/Release/net11.0/CsCheckBook.Tools.dll"
+  },
+  "parts": [
+    {
+      "id": "P0",
+      "title": "Part 0. 시작하기",
+      "chapters": [
+        "C00"
+      ]
+    },
+    {
+      "id": "P1",
+      "title": "Part I. 속성 기반 테스트 첫걸음",
+      "chapters": [
+        "C01",
+        "C02",
+        "C03",
+        "C04"
+      ]
+    },
+    {
+      "id": "P2",
+      "title": "Part II. 생성기 완전 정복",
+      "chapters": [
+        "C05",
+        "C06",
+        "C07",
+        "C08",
+        "C09",
+        "C10",
+        "C11"
+      ]
+    },
+    {
+      "id": "P3",
+      "title": "Part III. 엔진 원리와 운영",
+      "chapters": [
+        "C12",
+        "C13"
+      ]
+    },
+    {
+      "id": "P4",
+      "title": "Part IV. 상태가 있는 시스템",
+      "chapters": [
+        "C14",
+        "C15",
+        "C16",
+        "C17"
+      ]
+    },
+    {
+      "id": "P5",
+      "title": "Part V. 회귀·동등성·성능",
+      "chapters": [
+        "C18",
+        "C19",
+        "C20",
+        "C21"
+      ]
+    },
+    {
+      "id": "P6",
+      "title": "Part VI. 명세(Spec) 테스트",
+      "chapters": [
+        "C22",
+        "C23",
+        "C24",
+        "C25",
+        "C26"
+      ]
+    },
+    {
+      "id": "P7",
+      "title": "Part VII. 실전 모범 사례와 생태계",
+      "chapters": [
+        "C27",
+        "C28",
+        "C29"
+      ]
+    },
+    {
+      "id": "P8",
+      "title": "Part VIII. 최종 실무 예제: 주문 처리 서비스 OrderFlow",
+      "chapters": [
+        "C30",
+        "C31",
+        "C32",
+        "C33",
+        "C34"
+      ]
+    }
+  ],
+  "chapters": [
+    {
+      "id": "C00",
+      "part": "P0",
+      "title": "교재 안내와 실습 환경",
+      "slug": "setup",
+      "status": "coded",
+      "kind": "lab",
+      "dir": "labs/C00-setup",
+      "project": "labs/C00-setup/C00-setup.csproj",
+      "runs": [
+        {
+          "project": "labs/C00-setup/C00-setup.csproj",
+          "allowEmpty": false
+        }
+      ],
+      "kinds": {
+        "Examples": {
+          "project": "labs/C00-setup/C00-setup.csproj",
+          "filter": "/*/CsCheckBook.C00.Examples/*/*",
+          "allowEmpty": false
+        },
+        "Facts": {
+          "project": "labs/C00-setup/C00-setup.csproj",
+          "filter": "/*/CsCheckBook.C00.Facts/*/*",
+          "allowEmpty": false
+        },
+        "Specs": {
+          "project": "labs/C00-setup/C00-setup.csproj",
+          "filter": "/*/CsCheckBook.C00.Specs/*/*",
+          "allowEmpty": false
+        },
+        "Solutions": {
+          "project": "labs/C00-setup/C00-setup.csproj",
+          "filter": "/*/CsCheckBook.C00.Solutions/*/*",
+          "allowEmpty": false
+        },
+        "Exercises": {
+          "project": "labs/C00-setup/C00-setup.csproj",
+          "filter": "/*/CsCheckBook.C00.Exercises/*/*",
+          "allowEmpty": false
+        },
+        "Slow": {
+          "project": "labs/C00-setup/C00-setup.csproj",
+          "filter": "/*/*/*/*[Category=Slow]",
+          "allowEmpty": false
+        }
+      },
+      "exercises": [
+        {
+          "id": "C00-E1",
+          "type": "A",
+          "title": "첫 속성 실행하기",
+          "stub": {
+            "project": "labs/C00-setup/C00-setup.csproj",
+            "filter": "/*/CsCheckBook.C00.Exercises/*/*[Exercise=C00-E1]",
+            "allowEmpty": false
+          },
+          "solution": {
+            "project": "labs/C00-setup/C00-setup.csproj",
+            "filter": "/*/CsCheckBook.C00.Solutions/*/*[Exercise=C00-E1]",
+            "allowEmpty": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "C01",
+      "part": "P1",
+      "title": "기존 테스트의 한계와 PBT가 필요한 이유",
+      "slug": "why-pbt",
+      "status": "planned",
+      "kind": "lab",
+      "dir": "labs/C01-why-pbt",
+      "project": "labs/C01-why-pbt/C01-why-pbt.csproj",
+      "runs": [
+        {
+          "project": "labs/C01-why-pbt/C01-why-pbt.csproj",
+          "allowEmpty": false
+        }
+      ],
+      "kinds": {
+        "Examples": {
+          "project": "labs/C01-why-pbt/C01-why-pbt.csproj",
+          "filter": "/*/CsCheckBook.C01.Examples/*/*",
+          "allowEmpty": false
+        },
+        "Facts": {
+          "project": "labs/C01-why-pbt/C01-why-pbt.csproj",
+          "filter": "/*/CsCheckBook.C01.Facts/*/*",
+          "allowEmpty": false
+        },
+        "Specs": {
+          "project": "labs/C01-why-pbt/C01-why-pbt.csproj",
+          "filter": "/*/CsCheckBook.C01.Specs/*/*",
+          "allowEmpty": false
+        },
+        "Solutions": {
+          "project": "labs/C01-why-pbt/C01-why-pbt.csproj",
+          "filter": "/*/CsCheckBook.C01.Solutions/*/*",
+          "allowEmpty": false
+        },
+        "Exercises": {
+          "project": "labs/C01-why-pbt/C01-why-pbt.csproj",
+          "filter": "/*/CsCheckBook.C01.Exercises/*/*",
+          "allowEmpty": false
+        },
+        "Slow": {
+          "project": "labs/C01-why-pbt/C01-why-pbt.csproj",
+          "filter": "/*/*/*/*[Category=Slow]",
+          "allowEmpty": false
+        }
+      },
+      "exercises": [
+        {
+          "id": "C01-E1",
+          "type": "A",
+          "title": "중간값 속성 쓰기",
+          "stub": {
+            "project": "labs/C01-why-pbt/C01-why-pbt.csproj",
+            "filter": "/*/CsCheckBook.C01.Exercises/*/*[Exercise=C01-E1]",
+            "allowEmpty": false
+          },
+          "solution": {
+            "project": "labs/C01-why-pbt/C01-why-pbt.csproj",
+            "filter": "/*/CsCheckBook.C01.Solutions/*/*[Exercise=C01-E1]",
+            "allowEmpty": false
+          }
+        },
+        {
+          "id": "C01-E2",
+          "type": "D",
+          "title": "예제 테스트보다 강한 속성",
+          "stub": {
+            "project": "labs/C01-why-pbt/C01-why-pbt.csproj",
+            "filter": "/*/CsCheckBook.C01.Exercises/*/*[Exercise=C01-E2]",
+            "allowEmpty": false
+          },
+          "solution": {
+            "project": "labs/C01-why-pbt/C01-why-pbt.csproj",
+            "filter": "/*/CsCheckBook.C01.Solutions/*/*[Exercise=C01-E2]",
+            "allowEmpty": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "C02",
+      "part": "P1",
+      "title": "예제에서 규칙으로: 첫 속성",
+      "slug": "from-examples-to-rules",
+      "status": "planned",
+      "kind": "lab",
+      "dir": "labs/C02-from-examples-to-rules",
+      "project": "labs/C02-from-examples-to-rules/C02-from-examples-to-rules.csproj",
+      "runs": [
+        {
+          "project": "labs/C02-from-examples-to-rules/C02-from-examples-to-rules.csproj",
+          "allowEmpty": false
+        }
+      ],
+      "kinds": {
+        "Examples": {
+          "project": "labs/C02-from-examples-to-rules/C02-from-examples-to-rules.csproj",
+          "filter": "/*/CsCheckBook.C02.Examples/*/*",
+          "allowEmpty": false
+        },
+        "Facts": {
+          "project": "labs/C02-from-examples-to-rules/C02-from-examples-to-rules.csproj",
+          "filter": "/*/CsCheckBook.C02.Facts/*/*",
+          "allowEmpty": false
+        },
+        "Specs": {
+          "project": "labs/C02-from-examples-to-rules/C02-from-examples-to-rules.csproj",
+          "filter": "/*/CsCheckBook.C02.Specs/*/*",
+          "allowEmpty": false
+        },
+        "Solutions": {
+          "project": "labs/C02-from-examples-to-rules/C02-from-examples-to-rules.csproj",
+          "filter": "/*/CsCheckBook.C02.Solutions/*/*",
+          "allowEmpty": false
+        },
+        "Exercises": {
+          "project": "labs/C02-from-examples-to-rules/C02-from-examples-to-rules.csproj",
+          "filter": "/*/CsCheckBook.C02.Exercises/*/*",
+          "allowEmpty": false
+        },
+        "Slow": {
+          "project": "labs/C02-from-examples-to-rules/C02-from-examples-to-rules.csproj",
+          "filter": "/*/*/*/*[Category=Slow]",
+          "allowEmpty": false
+        }
+      },
+      "exercises": [
+        {
+          "id": "C02-E1",
+          "type": "A",
+          "title": "예제를 규칙으로",
+          "stub": {
+            "project": "labs/C02-from-examples-to-rules/C02-from-examples-to-rules.csproj",
+            "filter": "/*/CsCheckBook.C02.Exercises/*/*[Exercise=C02-E1]",
+            "allowEmpty": false
+          },
+          "solution": {
+            "project": "labs/C02-from-examples-to-rules/C02-from-examples-to-rules.csproj",
+            "filter": "/*/CsCheckBook.C02.Solutions/*/*[Exercise=C02-E1]",
+            "allowEmpty": false
+          }
+        },
+        {
+          "id": "C02-E2",
+          "type": "A",
+          "title": "왕복 속성",
+          "stub": {
+            "project": "labs/C02-from-examples-to-rules/C02-from-examples-to-rules.csproj",
+            "filter": "/*/CsCheckBook.C02.Exercises/*/*[Exercise=C02-E2]",
+            "allowEmpty": false
+          },
+          "solution": {
+            "project": "labs/C02-from-examples-to-rules/C02-from-examples-to-rules.csproj",
+            "filter": "/*/CsCheckBook.C02.Solutions/*/*[Exercise=C02-E2]",
+            "allowEmpty": false
+          }
+        },
+        {
+          "id": "C02-E3",
+          "type": "B",
+          "title": "코덱 버그 찾기",
+          "stub": {
+            "project": "labs/C02-from-examples-to-rules/C02-from-examples-to-rules.csproj",
+            "filter": "/*/CsCheckBook.C02.Exercises/*/*[Exercise=C02-E3]",
+            "allowEmpty": false
+          },
+          "solution": {
+            "project": "labs/C02-from-examples-to-rules/C02-from-examples-to-rules.csproj",
+            "filter": "/*/CsCheckBook.C02.Solutions/*/*[Exercise=C02-E3]",
+            "allowEmpty": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "C03",
+      "part": "P1",
+      "title": "실패·축소·시드 재현",
+      "slug": "failure-shrinking-seed",
+      "status": "planned",
+      "kind": "lab",
+      "dir": "labs/C03-failure-shrinking-seed",
+      "project": "labs/C03-failure-shrinking-seed/C03-failure-shrinking-seed.csproj",
+      "runs": [
+        {
+          "project": "labs/C03-failure-shrinking-seed/C03-failure-shrinking-seed.csproj",
+          "allowEmpty": false
+        }
+      ],
+      "kinds": {
+        "Examples": {
+          "project": "labs/C03-failure-shrinking-seed/C03-failure-shrinking-seed.csproj",
+          "filter": "/*/CsCheckBook.C03.Examples/*/*",
+          "allowEmpty": false
+        },
+        "Facts": {
+          "project": "labs/C03-failure-shrinking-seed/C03-failure-shrinking-seed.csproj",
+          "filter": "/*/CsCheckBook.C03.Facts/*/*",
+          "allowEmpty": false
+        },
+        "Specs": {
+          "project": "labs/C03-failure-shrinking-seed/C03-failure-shrinking-seed.csproj",
+          "filter": "/*/CsCheckBook.C03.Specs/*/*",
+          "allowEmpty": false
+        },
+        "Solutions": {
+          "project": "labs/C03-failure-shrinking-seed/C03-failure-shrinking-seed.csproj",
+          "filter": "/*/CsCheckBook.C03.Solutions/*/*",
+          "allowEmpty": false
+        },
+        "Exercises": {
+          "project": "labs/C03-failure-shrinking-seed/C03-failure-shrinking-seed.csproj",
+          "filter": "/*/CsCheckBook.C03.Exercises/*/*",
+          "allowEmpty": false
+        },
+        "Slow": {
+          "project": "labs/C03-failure-shrinking-seed/C03-failure-shrinking-seed.csproj",
+          "filter": "/*/*/*/*[Category=Slow]",
+          "allowEmpty": false
+        }
+      },
+      "exercises": [
+        {
+          "id": "C03-E1",
+          "type": "B",
+          "title": "거리 계산 버그",
+          "stub": {
+            "project": "labs/C03-failure-shrinking-seed/C03-failure-shrinking-seed.csproj",
+            "filter": "/*/CsCheckBook.C03.Exercises/*/*[Exercise=C03-E1]",
+            "allowEmpty": false
+          },
+          "solution": {
+            "project": "labs/C03-failure-shrinking-seed/C03-failure-shrinking-seed.csproj",
+            "filter": "/*/CsCheckBook.C03.Solutions/*/*[Exercise=C03-E1]",
+            "allowEmpty": false
+          }
+        },
+        {
+          "id": "C03-E2",
+          "type": "B",
+          "title": "버전 비교 버그",
+          "stub": {
+            "project": "labs/C03-failure-shrinking-seed/C03-failure-shrinking-seed.csproj",
+            "filter": "/*/CsCheckBook.C03.Exercises/*/*[Exercise=C03-E2]",
+            "allowEmpty": false
+          },
+          "solution": {
+            "project": "labs/C03-failure-shrinking-seed/C03-failure-shrinking-seed.csproj",
+            "filter": "/*/CsCheckBook.C03.Solutions/*/*[Exercise=C03-E2]",
+            "allowEmpty": false
+          }
+        },
+        {
+          "id": "C03-E3",
+          "type": "A",
+          "title": "시드로 재현하기",
+          "stub": {
+            "project": "labs/C03-failure-shrinking-seed/C03-failure-shrinking-seed.csproj",
+            "filter": "/*/CsCheckBook.C03.Exercises/*/*[Exercise=C03-E3]",
+            "allowEmpty": false
+          },
+          "solution": {
+            "project": "labs/C03-failure-shrinking-seed/C03-failure-shrinking-seed.csproj",
+            "filter": "/*/CsCheckBook.C03.Solutions/*/*[Exercise=C03-E3]",
+            "allowEmpty": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "C04",
+      "part": "P1",
+      "title": "좋은 속성 찾기: 패턴 카탈로그",
+      "slug": "property-patterns",
+      "status": "planned",
+      "kind": "lab",
+      "dir": "labs/C04-property-patterns",
+      "project": "labs/C04-property-patterns/C04-property-patterns.csproj",
+      "runs": [
+        {
+          "project": "labs/C04-property-patterns/C04-property-patterns.csproj",
+          "allowEmpty": false
+        }
+      ],
+      "kinds": {
+        "Examples": {
+          "project": "labs/C04-property-patterns/C04-property-patterns.csproj",
+          "filter": "/*/CsCheckBook.C04.Examples/*/*",
+          "allowEmpty": false
+        },
+        "Facts": {
+          "project": "labs/C04-property-patterns/C04-property-patterns.csproj",
+          "filter": "/*/CsCheckBook.C04.Facts/*/*",
+          "allowEmpty": false
+        },
+        "Specs": {
+          "project": "labs/C04-property-patterns/C04-property-patterns.csproj",
+          "filter": "/*/CsCheckBook.C04.Specs/*/*",
+          "allowEmpty": false
+        },
+        "Solutions": {
+          "project": "labs/C04-property-patterns/C04-property-patterns.csproj",
+          "filter": "/*/CsCheckBook.C04.Solutions/*/*",
+          "allowEmpty": false
+        },
+        "Exercises": {
+          "project": "labs/C04-property-patterns/C04-property-patterns.csproj",
+          "filter": "/*/CsCheckBook.C04.Exercises/*/*",
+          "allowEmpty": false
+        },
+        "Slow": {
+          "project": "labs/C04-property-patterns/C04-property-patterns.csproj",
+          "filter": "/*/*/*/*[Category=Slow]",
+          "allowEmpty": false
+        }
+      },
+      "exercises": [
+        {
+          "id": "C04-E1",
+          "type": "A",
+          "title": "왕복과 멱등",
+          "stub": {
+            "project": "labs/C04-property-patterns/C04-property-patterns.csproj",
+            "filter": "/*/CsCheckBook.C04.Exercises/*/*[Exercise=C04-E1]",
+            "allowEmpty": false
+          },
+          "solution": {
+            "project": "labs/C04-property-patterns/C04-property-patterns.csproj",
+            "filter": "/*/CsCheckBook.C04.Solutions/*/*[Exercise=C04-E1]",
+            "allowEmpty": false
+          }
+        },
+        {
+          "id": "C04-E2",
+          "type": "A",
+          "title": "오라클과 근사 비교",
+          "stub": {
+            "project": "labs/C04-property-patterns/C04-property-patterns.csproj",
+            "filter": "/*/CsCheckBook.C04.Exercises/*/*[Exercise=C04-E2]",
+            "allowEmpty": false
+          },
+          "solution": {
+            "project": "labs/C04-property-patterns/C04-property-patterns.csproj",
+            "filter": "/*/CsCheckBook.C04.Solutions/*/*[Exercise=C04-E2]",
+            "allowEmpty": false
+          }
+        },
+        {
+          "id": "C04-E3",
+          "type": "B",
+          "title": "런 렝스 버그",
+          "stub": {
+            "project": "labs/C04-property-patterns/C04-property-patterns.csproj",
+            "filter": "/*/CsCheckBook.C04.Exercises/*/*[Exercise=C04-E3]",
+            "allowEmpty": false
+          },
+          "solution": {
+            "project": "labs/C04-property-patterns/C04-property-patterns.csproj",
+            "filter": "/*/CsCheckBook.C04.Solutions/*/*[Exercise=C04-E3]",
+            "allowEmpty": false
+          }
+        },
+        {
+          "id": "C04-E4",
+          "type": "D",
+          "title": "정렬 뮤턴트 잡기",
+          "stub": {
+            "project": "labs/C04-property-patterns/C04-property-patterns.csproj",
+            "filter": "/*/CsCheckBook.C04.Exercises/*/*[Exercise=C04-E4]",
+            "allowEmpty": false
+          },
+          "solution": {
+            "project": "labs/C04-property-patterns/C04-property-patterns.csproj",
+            "filter": "/*/CsCheckBook.C04.Solutions/*/*[Exercise=C04-E4]",
+            "allowEmpty": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "C05",
+      "part": "P2",
+      "title": "기본 생성기와 값 분포",
+      "slug": "primitive-generators",
+      "status": "planned",
+      "kind": "lab",
+      "dir": "labs/C05-primitive-generators",
+      "project": "labs/C05-primitive-generators/C05-primitive-generators.csproj",
+      "runs": [
+        {
+          "project": "labs/C05-primitive-generators/C05-primitive-generators.csproj",
+          "allowEmpty": false
+        }
+      ],
+      "kinds": {
+        "Examples": {
+          "project": "labs/C05-primitive-generators/C05-primitive-generators.csproj",
+          "filter": "/*/CsCheckBook.C05.Examples/*/*",
+          "allowEmpty": false
+        },
+        "Facts": {
+          "project": "labs/C05-primitive-generators/C05-primitive-generators.csproj",
+          "filter": "/*/CsCheckBook.C05.Facts/*/*",
+          "allowEmpty": false
+        },
+        "Specs": {
+          "project": "labs/C05-primitive-generators/C05-primitive-generators.csproj",
+          "filter": "/*/CsCheckBook.C05.Specs/*/*",
+          "allowEmpty": false
+        },
+        "Solutions": {
+          "project": "labs/C05-primitive-generators/C05-primitive-generators.csproj",
+          "filter": "/*/CsCheckBook.C05.Solutions/*/*",
+          "allowEmpty": false
+        },
+        "Exercises": {
+          "project": "labs/C05-primitive-generators/C05-primitive-generators.csproj",
+          "filter": "/*/CsCheckBook.C05.Exercises/*/*",
+          "allowEmpty": false
+        },
+        "Slow": {
+          "project": "labs/C05-primitive-generators/C05-primitive-generators.csproj",
+          "filter": "/*/*/*/*[Category=Slow]",
+          "allowEmpty": false
+        }
+      },
+      "exercises": [
+        {
+          "id": "C05-E1",
+          "type": "C",
+          "title": "경계값이 섞인 생성기",
+          "stub": {
+            "project": "labs/C05-primitive-generators/C05-primitive-generators.csproj",
+            "filter": "/*/CsCheckBook.C05.Exercises/*/*[Exercise=C05-E1]",
+            "allowEmpty": false
+          },
+          "solution": {
+            "project": "labs/C05-primitive-generators/C05-primitive-generators.csproj",
+            "filter": "/*/CsCheckBook.C05.Solutions/*/*[Exercise=C05-E1]",
+            "allowEmpty": false
+          }
+        },
+        {
+          "id": "C05-E2",
+          "type": "B",
+          "title": "특수값 버그",
+          "stub": {
+            "project": "labs/C05-primitive-generators/C05-primitive-generators.csproj",
+            "filter": "/*/CsCheckBook.C05.Exercises/*/*[Exercise=C05-E2]",
+            "allowEmpty": false
+          },
+          "solution": {
+            "project": "labs/C05-primitive-generators/C05-primitive-generators.csproj",
+            "filter": "/*/CsCheckBook.C05.Solutions/*/*[Exercise=C05-E2]",
+            "allowEmpty": false
+          }
+        },
+        {
+          "id": "C05-E3",
+          "type": "B",
+          "title": "윤년 버그",
+          "stub": {
+            "project": "labs/C05-primitive-generators/C05-primitive-generators.csproj",
+            "filter": "/*/CsCheckBook.C05.Exercises/*/*[Exercise=C05-E3]",
+            "allowEmpty": false
+          },
+          "solution": {
+            "project": "labs/C05-primitive-generators/C05-primitive-generators.csproj",
+            "filter": "/*/CsCheckBook.C05.Solutions/*/*[Exercise=C05-E3]",
+            "allowEmpty": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "C06",
+      "part": "P2",
+      "title": "컬렉션 생성기",
+      "slug": "collection-generators",
+      "status": "planned",
+      "kind": "lab",
+      "dir": "labs/C06-collection-generators",
+      "project": "labs/C06-collection-generators/C06-collection-generators.csproj",
+      "runs": [
+        {
+          "project": "labs/C06-collection-generators/C06-collection-generators.csproj",
+          "allowEmpty": false
+        }
+      ],
+      "kinds": {
+        "Examples": {
+          "project": "labs/C06-collection-generators/C06-collection-generators.csproj",
+          "filter": "/*/CsCheckBook.C06.Examples/*/*",
+          "allowEmpty": false
+        },
+        "Facts": {
+          "project": "labs/C06-collection-generators/C06-collection-generators.csproj",
+          "filter": "/*/CsCheckBook.C06.Facts/*/*",
+          "allowEmpty": false
+        },
+        "Specs": {
+          "project": "labs/C06-collection-generators/C06-collection-generators.csproj",
+          "filter": "/*/CsCheckBook.C06.Specs/*/*",
+          "allowEmpty": false
+        },
+        "Solutions": {
+          "project": "labs/C06-collection-generators/C06-collection-generators.csproj",
+          "filter": "/*/CsCheckBook.C06.Solutions/*/*",
+          "allowEmpty": false
+        },
+        "Exercises": {
+          "project": "labs/C06-collection-generators/C06-collection-generators.csproj",
+          "filter": "/*/CsCheckBook.C06.Exercises/*/*",
+          "allowEmpty": false
+        },
+        "Slow": {
+          "project": "labs/C06-collection-generators/C06-collection-generators.csproj",
+          "filter": "/*/*/*/*[Category=Slow]",
+          "allowEmpty": false
+        }
+      },
+      "exercises": [
+        {
+          "id": "C06-E1",
+          "type": "A",
+          "title": "중복 제거 속성",
+          "stub": {
+            "project": "labs/C06-collection-generators/C06-collection-generators.csproj",
+            "filter": "/*/CsCheckBook.C06.Exercises/*/*[Exercise=C06-E1]",
+            "allowEmpty": false
+          },
+          "solution": {
+            "project": "labs/C06-collection-generators/C06-collection-generators.csproj",
+            "filter": "/*/CsCheckBook.C06.Solutions/*/*[Exercise=C06-E1]",
+            "allowEmpty": false
+          }
+        },
+        {
+          "id": "C06-E2",
+          "type": "B",
+          "title": "상위 k개 버그",
+          "stub": {
+            "project": "labs/C06-collection-generators/C06-collection-generators.csproj",
+            "filter": "/*/CsCheckBook.C06.Exercises/*/*[Exercise=C06-E2]",
+            "allowEmpty": false
+          },
+          "solution": {
+            "project": "labs/C06-collection-generators/C06-collection-generators.csproj",
+            "filter": "/*/CsCheckBook.C06.Solutions/*/*[Exercise=C06-E2]",
+            "allowEmpty": false
+          }
+        },
+        {
+          "id": "C06-E3",
+          "type": "C",
+          "title": "유일 원소 생성기",
+          "stub": {
+            "project": "labs/C06-collection-generators/C06-collection-generators.csproj",
+            "filter": "/*/CsCheckBook.C06.Exercises/*/*[Exercise=C06-E3]",
+            "allowEmpty": false
+          },
+          "solution": {
+            "project": "labs/C06-collection-generators/C06-collection-generators.csproj",
+            "filter": "/*/CsCheckBook.C06.Solutions/*/*[Exercise=C06-E3]",
+            "allowEmpty": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "C07",
+      "part": "P2",
+      "title": "조합 I: Select·Where·OneOf·Frequency",
+      "slug": "combinators-1",
+      "status": "planned",
+      "kind": "lab",
+      "dir": "labs/C07-combinators-1",
+      "project": "labs/C07-combinators-1/C07-combinators-1.csproj",
+      "runs": [
+        {
+          "project": "labs/C07-combinators-1/C07-combinators-1.csproj",
+          "allowEmpty": false
+        }
+      ],
+      "kinds": {
+        "Examples": {
+          "project": "labs/C07-combinators-1/C07-combinators-1.csproj",
+          "filter": "/*/CsCheckBook.C07.Examples/*/*",
+          "allowEmpty": false
+        },
+        "Facts": {
+          "project": "labs/C07-combinators-1/C07-combinators-1.csproj",
+          "filter": "/*/CsCheckBook.C07.Facts/*/*",
+          "allowEmpty": false
+        },
+        "Specs": {
+          "project": "labs/C07-combinators-1/C07-combinators-1.csproj",
+          "filter": "/*/CsCheckBook.C07.Specs/*/*",
+          "allowEmpty": false
+        },
+        "Solutions": {
+          "project": "labs/C07-combinators-1/C07-combinators-1.csproj",
+          "filter": "/*/CsCheckBook.C07.Solutions/*/*",
+          "allowEmpty": false
+        },
+        "Exercises": {
+          "project": "labs/C07-combinators-1/C07-combinators-1.csproj",
+          "filter": "/*/CsCheckBook.C07.Exercises/*/*",
+          "allowEmpty": false
+        },
+        "Slow": {
+          "project": "labs/C07-combinators-1/C07-combinators-1.csproj",
+          "filter": "/*/*/*/*[Category=Slow]",
+          "allowEmpty": false
+        }
+      },
+      "exercises": [
+        {
+          "id": "C07-E1",
+          "type": "A",
+          "title": "배송비 속성",
+          "stub": {
+            "project": "labs/C07-combinators-1/C07-combinators-1.csproj",
+            "filter": "/*/CsCheckBook.C07.Exercises/*/*[Exercise=C07-E1]",
+            "allowEmpty": false
+          },
+          "solution": {
+            "project": "labs/C07-combinators-1/C07-combinators-1.csproj",
+            "filter": "/*/CsCheckBook.C07.Solutions/*/*[Exercise=C07-E1]",
+            "allowEmpty": false
+          }
+        },
+        {
+          "id": "C07-E2",
+          "type": "B",
+          "title": "배송비 경계 버그",
+          "stub": {
+            "project": "labs/C07-combinators-1/C07-combinators-1.csproj",
+            "filter": "/*/CsCheckBook.C07.Exercises/*/*[Exercise=C07-E2]",
+            "allowEmpty": false
+          },
+          "solution": {
+            "project": "labs/C07-combinators-1/C07-combinators-1.csproj",
+            "filter": "/*/CsCheckBook.C07.Solutions/*/*[Exercise=C07-E2]",
+            "allowEmpty": false
+          }
+        },
+        {
+          "id": "C07-E3",
+          "type": "C",
+          "title": "Where 없이 만들기",
+          "stub": {
+            "project": "labs/C07-combinators-1/C07-combinators-1.csproj",
+            "filter": "/*/CsCheckBook.C07.Exercises/*/*[Exercise=C07-E3]",
+            "allowEmpty": false
+          },
+          "solution": {
+            "project": "labs/C07-combinators-1/C07-combinators-1.csproj",
+            "filter": "/*/CsCheckBook.C07.Solutions/*/*[Exercise=C07-E3]",
+            "allowEmpty": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "C08",
+      "part": "P2",
+      "title": "조합 II: SelectMany·쿼리 구문·섞기",
+      "slug": "combinators-2",
+      "status": "planned",
+      "kind": "lab",
+      "dir": "labs/C08-combinators-2",
+      "project": "labs/C08-combinators-2/C08-combinators-2.csproj",
+      "runs": [
+        {
+          "project": "labs/C08-combinators-2/C08-combinators-2.csproj",
+          "allowEmpty": false
+        }
+      ],
+      "kinds": {
+        "Examples": {
+          "project": "labs/C08-combinators-2/C08-combinators-2.csproj",
+          "filter": "/*/CsCheckBook.C08.Examples/*/*",
+          "allowEmpty": false
+        },
+        "Facts": {
+          "project": "labs/C08-combinators-2/C08-combinators-2.csproj",
+          "filter": "/*/CsCheckBook.C08.Facts/*/*",
+          "allowEmpty": false
+        },
+        "Specs": {
+          "project": "labs/C08-combinators-2/C08-combinators-2.csproj",
+          "filter": "/*/CsCheckBook.C08.Specs/*/*",
+          "allowEmpty": false
+        },
+        "Solutions": {
+          "project": "labs/C08-combinators-2/C08-combinators-2.csproj",
+          "filter": "/*/CsCheckBook.C08.Solutions/*/*",
+          "allowEmpty": false
+        },
+        "Exercises": {
+          "project": "labs/C08-combinators-2/C08-combinators-2.csproj",
+          "filter": "/*/CsCheckBook.C08.Exercises/*/*",
+          "allowEmpty": false
+        },
+        "Slow": {
+          "project": "labs/C08-combinators-2/C08-combinators-2.csproj",
+          "filter": "/*/*/*/*[Category=Slow]",
+          "allowEmpty": false
+        }
+      },
+      "exercises": [
+        {
+          "id": "C08-E1",
+          "type": "A",
+          "title": "구간 생성기",
+          "stub": {
+            "project": "labs/C08-combinators-2/C08-combinators-2.csproj",
+            "filter": "/*/CsCheckBook.C08.Exercises/*/*[Exercise=C08-E1]",
+            "allowEmpty": false
+          },
+          "solution": {
+            "project": "labs/C08-combinators-2/C08-combinators-2.csproj",
+            "filter": "/*/CsCheckBook.C08.Solutions/*/*[Exercise=C08-E1]",
+            "allowEmpty": false
+          }
+        },
+        {
+          "id": "C08-E2",
+          "type": "B",
+          "title": "구간 병합 버그",
+          "stub": {
+            "project": "labs/C08-combinators-2/C08-combinators-2.csproj",
+            "filter": "/*/CsCheckBook.C08.Exercises/*/*[Exercise=C08-E2]",
+            "allowEmpty": false
+          },
+          "solution": {
+            "project": "labs/C08-combinators-2/C08-combinators-2.csproj",
+            "filter": "/*/CsCheckBook.C08.Solutions/*/*[Exercise=C08-E2]",
+            "allowEmpty": false
+          }
+        },
+        {
+          "id": "C08-E3",
+          "type": "D",
+          "title": "구간 병합 뮤턴트",
+          "stub": {
+            "project": "labs/C08-combinators-2/C08-combinators-2.csproj",
+            "filter": "/*/CsCheckBook.C08.Exercises/*/*[Exercise=C08-E3]",
+            "allowEmpty": false
+          },
+          "solution": {
+            "project": "labs/C08-combinators-2/C08-combinators-2.csproj",
+            "filter": "/*/CsCheckBook.C08.Solutions/*/*[Exercise=C08-E3]",
+            "allowEmpty": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "C09",
+      "part": "P2",
+      "title": "도메인 모델·재귀·경계 생성",
+      "slug": "domain-and-recursive",
+      "status": "planned",
+      "kind": "lab",
+      "dir": "labs/C09-domain-and-recursive",
+      "project": "labs/C09-domain-and-recursive/C09-domain-and-recursive.csproj",
+      "runs": [
+        {
+          "project": "labs/C09-domain-and-recursive/C09-domain-and-recursive.csproj",
+          "allowEmpty": false
+        }
+      ],
+      "kinds": {
+        "Examples": {
+          "project": "labs/C09-domain-and-recursive/C09-domain-and-recursive.csproj",
+          "filter": "/*/CsCheckBook.C09.Examples/*/*",
+          "allowEmpty": false
+        },
+        "Facts": {
+          "project": "labs/C09-domain-and-recursive/C09-domain-and-recursive.csproj",
+          "filter": "/*/CsCheckBook.C09.Facts/*/*",
+          "allowEmpty": false
+        },
+        "Specs": {
+          "project": "labs/C09-domain-and-recursive/C09-domain-and-recursive.csproj",
+          "filter": "/*/CsCheckBook.C09.Specs/*/*",
+          "allowEmpty": false
+        },
+        "Solutions": {
+          "project": "labs/C09-domain-and-recursive/C09-domain-and-recursive.csproj",
+          "filter": "/*/CsCheckBook.C09.Solutions/*/*",
+          "allowEmpty": false
+        },
+        "Exercises": {
+          "project": "labs/C09-domain-and-recursive/C09-domain-and-recursive.csproj",
+          "filter": "/*/CsCheckBook.C09.Exercises/*/*",
+          "allowEmpty": false
+        },
+        "Slow": {
+          "project": "labs/C09-domain-and-recursive/C09-domain-and-recursive.csproj",
+          "filter": "/*/*/*/*[Category=Slow]",
+          "allowEmpty": false
+        }
+      },
+      "exercises": [
+        {
+          "id": "C09-E1",
+          "type": "A",
+          "title": "도메인 생성기 라이브러리",
+          "stub": {
+            "project": "labs/C09-domain-and-recursive/C09-domain-and-recursive.csproj",
+            "filter": "/*/CsCheckBook.C09.Exercises/*/*[Exercise=C09-E1]",
+            "allowEmpty": false
+          },
+          "solution": {
+            "project": "labs/C09-domain-and-recursive/C09-domain-and-recursive.csproj",
+            "filter": "/*/CsCheckBook.C09.Solutions/*/*[Exercise=C09-E1]",
+            "allowEmpty": false
+          }
+        },
+        {
+          "id": "C09-E2",
+          "type": "B",
+          "title": "수식 단순화 버그",
+          "stub": {
+            "project": "labs/C09-domain-and-recursive/C09-domain-and-recursive.csproj",
+            "filter": "/*/CsCheckBook.C09.Exercises/*/*[Exercise=C09-E2]",
+            "allowEmpty": false
+          },
+          "solution": {
+            "project": "labs/C09-domain-and-recursive/C09-domain-and-recursive.csproj",
+            "filter": "/*/CsCheckBook.C09.Solutions/*/*[Exercise=C09-E2]",
+            "allowEmpty": false
+          }
+        },
+        {
+          "id": "C09-E3",
+          "type": "C",
+          "title": "같은 값 다른 표현",
+          "stub": {
+            "project": "labs/C09-domain-and-recursive/C09-domain-and-recursive.csproj",
+            "filter": "/*/CsCheckBook.C09.Exercises/*/*[Exercise=C09-E3]",
+            "allowEmpty": false
+          },
+          "solution": {
+            "project": "labs/C09-domain-and-recursive/C09-domain-and-recursive.csproj",
+            "filter": "/*/CsCheckBook.C09.Solutions/*/*[Exercise=C09-E3]",
+            "allowEmpty": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "C10",
+      "part": "P2",
+      "title": "분포 확인",
+      "slug": "distribution",
+      "status": "planned",
+      "kind": "lab",
+      "dir": "labs/C10-distribution",
+      "project": "labs/C10-distribution/C10-distribution.csproj",
+      "runs": [
+        {
+          "project": "labs/C10-distribution/C10-distribution.csproj",
+          "allowEmpty": false
+        }
+      ],
+      "kinds": {
+        "Examples": {
+          "project": "labs/C10-distribution/C10-distribution.csproj",
+          "filter": "/*/CsCheckBook.C10.Examples/*/*",
+          "allowEmpty": false
+        },
+        "Facts": {
+          "project": "labs/C10-distribution/C10-distribution.csproj",
+          "filter": "/*/CsCheckBook.C10.Facts/*/*",
+          "allowEmpty": false
+        },
+        "Specs": {
+          "project": "labs/C10-distribution/C10-distribution.csproj",
+          "filter": "/*/CsCheckBook.C10.Specs/*/*",
+          "allowEmpty": false
+        },
+        "Solutions": {
+          "project": "labs/C10-distribution/C10-distribution.csproj",
+          "filter": "/*/CsCheckBook.C10.Solutions/*/*",
+          "allowEmpty": false
+        },
+        "Exercises": {
+          "project": "labs/C10-distribution/C10-distribution.csproj",
+          "filter": "/*/CsCheckBook.C10.Exercises/*/*",
+          "allowEmpty": false
+        },
+        "Slow": {
+          "project": "labs/C10-distribution/C10-distribution.csproj",
+          "filter": "/*/*/*/*[Category=Slow]",
+          "allowEmpty": false
+        }
+      },
+      "exercises": [
+        {
+          "id": "C10-E1",
+          "type": "C",
+          "title": "분류 표 읽기",
+          "stub": {
+            "project": "labs/C10-distribution/C10-distribution.csproj",
+            "filter": "/*/CsCheckBook.C10.Exercises/*/*[Exercise=C10-E1]",
+            "allowEmpty": false
+          },
+          "solution": {
+            "project": "labs/C10-distribution/C10-distribution.csproj",
+            "filter": "/*/CsCheckBook.C10.Solutions/*/*[Exercise=C10-E1]",
+            "allowEmpty": false
+          }
+        },
+        {
+          "id": "C10-E2",
+          "type": "C",
+          "title": "카이제곱 검정",
+          "stub": {
+            "project": "labs/C10-distribution/C10-distribution.csproj",
+            "filter": "/*/CsCheckBook.C10.Exercises/*/*[Exercise=C10-E2]",
+            "allowEmpty": false
+          },
+          "solution": {
+            "project": "labs/C10-distribution/C10-distribution.csproj",
+            "filter": "/*/CsCheckBook.C10.Solutions/*/*[Exercise=C10-E2]",
+            "allowEmpty": false
+          }
+        },
+        {
+          "id": "C10-E3",
+          "type": "B",
+          "title": "편향된 표본 추출",
+          "stub": {
+            "project": "labs/C10-distribution/C10-distribution.csproj",
+            "filter": "/*/CsCheckBook.C10.Exercises/*/*[Exercise=C10-E3]",
+            "allowEmpty": false
+          },
+          "solution": {
+            "project": "labs/C10-distribution/C10-distribution.csproj",
+            "filter": "/*/CsCheckBook.C10.Solutions/*/*[Exercise=C10-E3]",
+            "allowEmpty": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "C11",
+      "part": "P2",
+      "title": "사용자 정의 생성기",
+      "slug": "custom-generators",
+      "status": "planned",
+      "kind": "lab",
+      "dir": "labs/C11-custom-generators",
+      "project": "labs/C11-custom-generators/C11-custom-generators.csproj",
+      "runs": [
+        {
+          "project": "labs/C11-custom-generators/C11-custom-generators.csproj",
+          "allowEmpty": false
+        }
+      ],
+      "kinds": {
+        "Examples": {
+          "project": "labs/C11-custom-generators/C11-custom-generators.csproj",
+          "filter": "/*/CsCheckBook.C11.Examples/*/*",
+          "allowEmpty": false
+        },
+        "Facts": {
+          "project": "labs/C11-custom-generators/C11-custom-generators.csproj",
+          "filter": "/*/CsCheckBook.C11.Facts/*/*",
+          "allowEmpty": false
+        },
+        "Specs": {
+          "project": "labs/C11-custom-generators/C11-custom-generators.csproj",
+          "filter": "/*/CsCheckBook.C11.Specs/*/*",
+          "allowEmpty": false
+        },
+        "Solutions": {
+          "project": "labs/C11-custom-generators/C11-custom-generators.csproj",
+          "filter": "/*/CsCheckBook.C11.Solutions/*/*",
+          "allowEmpty": false
+        },
+        "Exercises": {
+          "project": "labs/C11-custom-generators/C11-custom-generators.csproj",
+          "filter": "/*/CsCheckBook.C11.Exercises/*/*",
+          "allowEmpty": false
+        },
+        "Slow": {
+          "project": "labs/C11-custom-generators/C11-custom-generators.csproj",
+          "filter": "/*/*/*/*[Category=Slow]",
+          "allowEmpty": false
+        }
+      },
+      "exercises": [
+        {
+          "id": "C11-E1",
+          "type": "C",
+          "title": "단말 생성기",
+          "stub": {
+            "project": "labs/C11-custom-generators/C11-custom-generators.csproj",
+            "filter": "/*/CsCheckBook.C11.Exercises/*/*[Exercise=C11-E1]",
+            "allowEmpty": false
+          },
+          "solution": {
+            "project": "labs/C11-custom-generators/C11-custom-generators.csproj",
+            "filter": "/*/CsCheckBook.C11.Solutions/*/*[Exercise=C11-E1]",
+            "allowEmpty": false
+          }
+        },
+        {
+          "id": "C11-E2",
+          "type": "A",
+          "title": "PCG 다루기",
+          "stub": {
+            "project": "labs/C11-custom-generators/C11-custom-generators.csproj",
+            "filter": "/*/CsCheckBook.C11.Exercises/*/*[Exercise=C11-E2]",
+            "allowEmpty": false
+          },
+          "solution": {
+            "project": "labs/C11-custom-generators/C11-custom-generators.csproj",
+            "filter": "/*/CsCheckBook.C11.Solutions/*/*[Exercise=C11-E2]",
+            "allowEmpty": false
+          }
+        },
+        {
+          "id": "C11-E3",
+          "type": "D",
+          "title": "버전 비교 뮤턴트",
+          "stub": {
+            "project": "labs/C11-custom-generators/C11-custom-generators.csproj",
+            "filter": "/*/CsCheckBook.C11.Exercises/*/*[Exercise=C11-E3]",
+            "allowEmpty": false
+          },
+          "solution": {
+            "project": "labs/C11-custom-generators/C11-custom-generators.csproj",
+            "filter": "/*/CsCheckBook.C11.Solutions/*/*[Exercise=C11-E3]",
+            "allowEmpty": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "C12",
+      "part": "P3",
+      "title": "축소의 원리",
+      "slug": "shrinking",
+      "status": "planned",
+      "kind": "lab",
+      "dir": "labs/C12-shrinking",
+      "project": "labs/C12-shrinking/C12-shrinking.csproj",
+      "runs": [
+        {
+          "project": "labs/C12-shrinking/C12-shrinking.csproj",
+          "allowEmpty": false
+        }
+      ],
+      "kinds": {
+        "Examples": {
+          "project": "labs/C12-shrinking/C12-shrinking.csproj",
+          "filter": "/*/CsCheckBook.C12.Examples/*/*",
+          "allowEmpty": false
+        },
+        "Facts": {
+          "project": "labs/C12-shrinking/C12-shrinking.csproj",
+          "filter": "/*/CsCheckBook.C12.Facts/*/*",
+          "allowEmpty": false
+        },
+        "Specs": {
+          "project": "labs/C12-shrinking/C12-shrinking.csproj",
+          "filter": "/*/CsCheckBook.C12.Specs/*/*",
+          "allowEmpty": false
+        },
+        "Solutions": {
+          "project": "labs/C12-shrinking/C12-shrinking.csproj",
+          "filter": "/*/CsCheckBook.C12.Solutions/*/*",
+          "allowEmpty": false
+        },
+        "Exercises": {
+          "project": "labs/C12-shrinking/C12-shrinking.csproj",
+          "filter": "/*/CsCheckBook.C12.Exercises/*/*",
+          "allowEmpty": false
+        },
+        "Slow": {
+          "project": "labs/C12-shrinking/C12-shrinking.csproj",
+          "filter": "/*/*/*/*[Category=Slow]",
+          "allowEmpty": false
+        }
+      },
+      "exercises": [
+        {
+          "id": "C12-E1",
+          "type": "A",
+          "title": "축소 품질 확인",
+          "stub": {
+            "project": "labs/C12-shrinking/C12-shrinking.csproj",
+            "filter": "/*/CsCheckBook.C12.Exercises/*/*[Exercise=C12-E1]",
+            "allowEmpty": false
+          },
+          "solution": {
+            "project": "labs/C12-shrinking/C12-shrinking.csproj",
+            "filter": "/*/CsCheckBook.C12.Solutions/*/*[Exercise=C12-E1]",
+            "allowEmpty": false
+          }
+        },
+        {
+          "id": "C12-E2",
+          "type": "A",
+          "title": "축소 이어가기",
+          "stub": {
+            "project": "labs/C12-shrinking/C12-shrinking.csproj",
+            "filter": "/*/CsCheckBook.C12.Exercises/*/*[Exercise=C12-E2]",
+            "allowEmpty": false
+          },
+          "solution": {
+            "project": "labs/C12-shrinking/C12-shrinking.csproj",
+            "filter": "/*/CsCheckBook.C12.Solutions/*/*[Exercise=C12-E2]",
+            "allowEmpty": false
+          }
+        },
+        {
+          "id": "C12-E3",
+          "type": "A",
+          "title": "축소 방식 비교",
+          "stub": {
+            "project": "labs/C12-shrinking/C12-shrinking.csproj",
+            "filter": "/*/CsCheckBook.C12.Exercises/*/*[Exercise=C12-E3]",
+            "allowEmpty": false
+          },
+          "solution": {
+            "project": "labs/C12-shrinking/C12-shrinking.csproj",
+            "filter": "/*/CsCheckBook.C12.Solutions/*/*[Exercise=C12-E3]",
+            "allowEmpty": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "C13",
+      "part": "P3",
+      "title": "실행 설정·CI·로깅",
+      "slug": "settings-ci-logging",
+      "status": "planned",
+      "kind": "lab",
+      "dir": "labs/C13-settings-ci-logging",
+      "project": "labs/C13-settings-ci-logging/C13-settings-ci-logging.csproj",
+      "runs": [
+        {
+          "project": "labs/C13-settings-ci-logging/C13-settings-ci-logging.csproj",
+          "allowEmpty": false
+        }
+      ],
+      "kinds": {
+        "Examples": {
+          "project": "labs/C13-settings-ci-logging/C13-settings-ci-logging.csproj",
+          "filter": "/*/CsCheckBook.C13.Examples/*/*",
+          "allowEmpty": false
+        },
+        "Facts": {
+          "project": "labs/C13-settings-ci-logging/C13-settings-ci-logging.csproj",
+          "filter": "/*/CsCheckBook.C13.Facts/*/*",
+          "allowEmpty": false
+        },
+        "Specs": {
+          "project": "labs/C13-settings-ci-logging/C13-settings-ci-logging.csproj",
+          "filter": "/*/CsCheckBook.C13.Specs/*/*",
+          "allowEmpty": false
+        },
+        "Solutions": {
+          "project": "labs/C13-settings-ci-logging/C13-settings-ci-logging.csproj",
+          "filter": "/*/CsCheckBook.C13.Solutions/*/*",
+          "allowEmpty": false
+        },
+        "Exercises": {
+          "project": "labs/C13-settings-ci-logging/C13-settings-ci-logging.csproj",
+          "filter": "/*/CsCheckBook.C13.Exercises/*/*",
+          "allowEmpty": false
+        },
+        "Slow": {
+          "project": "labs/C13-settings-ci-logging/C13-settings-ci-logging.csproj",
+          "filter": "/*/*/*/*[Category=Slow]",
+          "allowEmpty": false
+        }
+      },
+      "exercises": [
+        {
+          "id": "C13-E1",
+          "type": "A",
+          "title": "설정 우선순위",
+          "stub": {
+            "project": "labs/C13-settings-ci-logging/C13-settings-ci-logging.csproj",
+            "filter": "/*/CsCheckBook.C13.Exercises/*/*[Exercise=C13-E1]",
+            "allowEmpty": false
+          },
+          "solution": {
+            "project": "labs/C13-settings-ci-logging/C13-settings-ci-logging.csproj",
+            "filter": "/*/CsCheckBook.C13.Solutions/*/*[Exercise=C13-E1]",
+            "allowEmpty": false
+          }
+        },
+        {
+          "id": "C13-E2",
+          "type": "B",
+          "title": "문화권 의존 버그",
+          "stub": {
+            "project": "labs/C13-settings-ci-logging/C13-settings-ci-logging.csproj",
+            "filter": "/*/CsCheckBook.C13.Exercises/*/*[Exercise=C13-E2]",
+            "allowEmpty": false
+          },
+          "solution": {
+            "project": "labs/C13-settings-ci-logging/C13-settings-ci-logging.csproj",
+            "filter": "/*/CsCheckBook.C13.Solutions/*/*[Exercise=C13-E2]",
+            "allowEmpty": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "C14",
+      "part": "P4",
+      "title": "모델 기반 테스트",
+      "slug": "model-based",
+      "status": "planned",
+      "kind": "lab",
+      "dir": "labs/C14-model-based",
+      "project": "labs/C14-model-based/C14-model-based.csproj",
+      "runs": [
+        {
+          "project": "labs/C14-model-based/C14-model-based.csproj",
+          "allowEmpty": false
+        }
+      ],
+      "kinds": {
+        "Examples": {
+          "project": "labs/C14-model-based/C14-model-based.csproj",
+          "filter": "/*/CsCheckBook.C14.Examples/*/*",
+          "allowEmpty": false
+        },
+        "Facts": {
+          "project": "labs/C14-model-based/C14-model-based.csproj",
+          "filter": "/*/CsCheckBook.C14.Facts/*/*",
+          "allowEmpty": false
+        },
+        "Specs": {
+          "project": "labs/C14-model-based/C14-model-based.csproj",
+          "filter": "/*/CsCheckBook.C14.Specs/*/*",
+          "allowEmpty": false
+        },
+        "Solutions": {
+          "project": "labs/C14-model-based/C14-model-based.csproj",
+          "filter": "/*/CsCheckBook.C14.Solutions/*/*",
+          "allowEmpty": false
+        },
+        "Exercises": {
+          "project": "labs/C14-model-based/C14-model-based.csproj",
+          "filter": "/*/CsCheckBook.C14.Exercises/*/*",
+          "allowEmpty": false
+        },
+        "Slow": {
+          "project": "labs/C14-model-based/C14-model-based.csproj",
+          "filter": "/*/*/*/*[Category=Slow]",
+          "allowEmpty": false
+        }
+      },
+      "exercises": [
+        {
+          "id": "C14-E1",
+          "type": "A",
+          "title": "원형 버퍼 모델",
+          "stub": {
+            "project": "labs/C14-model-based/C14-model-based.csproj",
+            "filter": "/*/CsCheckBook.C14.Exercises/*/*[Exercise=C14-E1]",
+            "allowEmpty": false
+          },
+          "solution": {
+            "project": "labs/C14-model-based/C14-model-based.csproj",
+            "filter": "/*/CsCheckBook.C14.Solutions/*/*[Exercise=C14-E1]",
+            "allowEmpty": false
+          }
+        },
+        {
+          "id": "C14-E2",
+          "type": "B",
+          "title": "원형 버퍼 버그",
+          "stub": {
+            "project": "labs/C14-model-based/C14-model-based.csproj",
+            "filter": "/*/CsCheckBook.C14.Exercises/*/*[Exercise=C14-E2]",
+            "allowEmpty": false
+          },
+          "solution": {
+            "project": "labs/C14-model-based/C14-model-based.csproj",
+            "filter": "/*/CsCheckBook.C14.Solutions/*/*[Exercise=C14-E2]",
+            "allowEmpty": false
+          }
+        },
+        {
+          "id": "C14-E3",
+          "type": "B",
+          "title": "SIEVE 캐시 버그",
+          "stub": {
+            "project": "labs/C14-model-based/C14-model-based.csproj",
+            "filter": "/*/CsCheckBook.C14.Exercises/*/*[Exercise=C14-E3]",
+            "allowEmpty": false
+          },
+          "solution": {
+            "project": "labs/C14-model-based/C14-model-based.csproj",
+            "filter": "/*/CsCheckBook.C14.Solutions/*/*[Exercise=C14-E3]",
+            "allowEmpty": false
+          }
+        },
+        {
+          "id": "C14-E4",
+          "type": "D",
+          "title": "원형 버퍼 뮤턴트",
+          "stub": {
+            "project": "labs/C14-model-based/C14-model-based.csproj",
+            "filter": "/*/CsCheckBook.C14.Exercises/*/*[Exercise=C14-E4]",
+            "allowEmpty": false
+          },
+          "solution": {
+            "project": "labs/C14-model-based/C14-model-based.csproj",
+            "filter": "/*/CsCheckBook.C14.Solutions/*/*[Exercise=C14-E4]",
+            "allowEmpty": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "C15",
+      "part": "P4",
+      "title": "메타모픽 테스트",
+      "slug": "metamorphic",
+      "status": "planned",
+      "kind": "lab",
+      "dir": "labs/C15-metamorphic",
+      "project": "labs/C15-metamorphic/C15-metamorphic.csproj",
+      "runs": [
+        {
+          "project": "labs/C15-metamorphic/C15-metamorphic.csproj",
+          "allowEmpty": false
+        }
+      ],
+      "kinds": {
+        "Examples": {
+          "project": "labs/C15-metamorphic/C15-metamorphic.csproj",
+          "filter": "/*/CsCheckBook.C15.Examples/*/*",
+          "allowEmpty": false
+        },
+        "Facts": {
+          "project": "labs/C15-metamorphic/C15-metamorphic.csproj",
+          "filter": "/*/CsCheckBook.C15.Facts/*/*",
+          "allowEmpty": false
+        },
+        "Specs": {
+          "project": "labs/C15-metamorphic/C15-metamorphic.csproj",
+          "filter": "/*/CsCheckBook.C15.Specs/*/*",
+          "allowEmpty": false
+        },
+        "Solutions": {
+          "project": "labs/C15-metamorphic/C15-metamorphic.csproj",
+          "filter": "/*/CsCheckBook.C15.Solutions/*/*",
+          "allowEmpty": false
+        },
+        "Exercises": {
+          "project": "labs/C15-metamorphic/C15-metamorphic.csproj",
+          "filter": "/*/CsCheckBook.C15.Exercises/*/*",
+          "allowEmpty": false
+        },
+        "Slow": {
+          "project": "labs/C15-metamorphic/C15-metamorphic.csproj",
+          "filter": "/*/*/*/*[Category=Slow]",
+          "allowEmpty": false
+        }
+      },
+      "exercises": [
+        {
+          "id": "C15-E1",
+          "type": "A",
+          "title": "메타모픽 관계 쓰기",
+          "stub": {
+            "project": "labs/C15-metamorphic/C15-metamorphic.csproj",
+            "filter": "/*/CsCheckBook.C15.Exercises/*/*[Exercise=C15-E1]",
+            "allowEmpty": false
+          },
+          "solution": {
+            "project": "labs/C15-metamorphic/C15-metamorphic.csproj",
+            "filter": "/*/CsCheckBook.C15.Solutions/*/*[Exercise=C15-E1]",
+            "allowEmpty": false
+          }
+        },
+        {
+          "id": "C15-E2",
+          "type": "A",
+          "title": "Sample 기반 메타모픽",
+          "stub": {
+            "project": "labs/C15-metamorphic/C15-metamorphic.csproj",
+            "filter": "/*/CsCheckBook.C15.Exercises/*/*[Exercise=C15-E2]",
+            "allowEmpty": false
+          },
+          "solution": {
+            "project": "labs/C15-metamorphic/C15-metamorphic.csproj",
+            "filter": "/*/CsCheckBook.C15.Solutions/*/*[Exercise=C15-E2]",
+            "allowEmpty": false
+          }
+        },
+        {
+          "id": "C15-E3",
+          "type": "B",
+          "title": "배분 순서 버그",
+          "stub": {
+            "project": "labs/C15-metamorphic/C15-metamorphic.csproj",
+            "filter": "/*/CsCheckBook.C15.Exercises/*/*[Exercise=C15-E3]",
+            "allowEmpty": false
+          },
+          "solution": {
+            "project": "labs/C15-metamorphic/C15-metamorphic.csproj",
+            "filter": "/*/CsCheckBook.C15.Solutions/*/*[Exercise=C15-E3]",
+            "allowEmpty": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "C16",
+      "part": "P4",
+      "title": "병렬·동시성 테스트",
+      "slug": "parallel",
+      "status": "planned",
+      "kind": "lab",
+      "dir": "labs/C16-parallel",
+      "project": "labs/C16-parallel/C16-parallel.csproj",
+      "runs": [
+        {
+          "project": "labs/C16-parallel/C16-parallel.csproj",
+          "allowEmpty": false
+        }
+      ],
+      "kinds": {
+        "Examples": {
+          "project": "labs/C16-parallel/C16-parallel.csproj",
+          "filter": "/*/CsCheckBook.C16.Examples/*/*",
+          "allowEmpty": false
+        },
+        "Facts": {
+          "project": "labs/C16-parallel/C16-parallel.csproj",
+          "filter": "/*/CsCheckBook.C16.Facts/*/*",
+          "allowEmpty": false
+        },
+        "Specs": {
+          "project": "labs/C16-parallel/C16-parallel.csproj",
+          "filter": "/*/CsCheckBook.C16.Specs/*/*",
+          "allowEmpty": false
+        },
+        "Solutions": {
+          "project": "labs/C16-parallel/C16-parallel.csproj",
+          "filter": "/*/CsCheckBook.C16.Solutions/*/*",
+          "allowEmpty": false
+        },
+        "Exercises": {
+          "project": "labs/C16-parallel/C16-parallel.csproj",
+          "filter": "/*/CsCheckBook.C16.Exercises/*/*",
+          "allowEmpty": false
+        },
+        "Slow": {
+          "project": "labs/C16-parallel/C16-parallel.csproj",
+          "filter": "/*/*/*/*[Category=Slow]",
+          "allowEmpty": false
+        }
+      },
+      "exercises": [
+        {
+          "id": "C16-E1",
+          "type": "B",
+          "title": "경쟁 카운터",
+          "stub": {
+            "project": "labs/C16-parallel/C16-parallel.csproj",
+            "filter": "/*/CsCheckBook.C16.Exercises/*/*[Exercise=C16-E1]",
+            "allowEmpty": false
+          },
+          "solution": {
+            "project": "labs/C16-parallel/C16-parallel.csproj",
+            "filter": "/*/CsCheckBook.C16.Solutions/*/*[Exercise=C16-E1]",
+            "allowEmpty": false
+          }
+        },
+        {
+          "id": "C16-E2",
+          "type": "B",
+          "title": "락 없는 스택",
+          "stub": {
+            "project": "labs/C16-parallel/C16-parallel.csproj",
+            "filter": "/*/CsCheckBook.C16.Exercises/*/*[Exercise=C16-E2]",
+            "allowEmpty": false
+          },
+          "solution": {
+            "project": "labs/C16-parallel/C16-parallel.csproj",
+            "filter": "/*/CsCheckBook.C16.Solutions/*/*[Exercise=C16-E2]",
+            "allowEmpty": false
+          }
+        },
+        {
+          "id": "C16-E3",
+          "type": "A",
+          "title": "모델 버전 병렬 테스트",
+          "stub": {
+            "project": "labs/C16-parallel/C16-parallel.csproj",
+            "filter": "/*/CsCheckBook.C16.Exercises/*/*[Exercise=C16-E3]",
+            "allowEmpty": false
+          },
+          "solution": {
+            "project": "labs/C16-parallel/C16-parallel.csproj",
+            "filter": "/*/CsCheckBook.C16.Solutions/*/*[Exercise=C16-E3]",
+            "allowEmpty": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "C17",
+      "part": "P4",
+      "title": "비동기 코드 테스트",
+      "slug": "async",
+      "status": "planned",
+      "kind": "lab",
+      "dir": "labs/C17-async",
+      "project": "labs/C17-async/C17-async.csproj",
+      "runs": [
+        {
+          "project": "labs/C17-async/C17-async.csproj",
+          "allowEmpty": false
+        }
+      ],
+      "kinds": {
+        "Examples": {
+          "project": "labs/C17-async/C17-async.csproj",
+          "filter": "/*/CsCheckBook.C17.Examples/*/*",
+          "allowEmpty": false
+        },
+        "Facts": {
+          "project": "labs/C17-async/C17-async.csproj",
+          "filter": "/*/CsCheckBook.C17.Facts/*/*",
+          "allowEmpty": false
+        },
+        "Specs": {
+          "project": "labs/C17-async/C17-async.csproj",
+          "filter": "/*/CsCheckBook.C17.Specs/*/*",
+          "allowEmpty": false
+        },
+        "Solutions": {
+          "project": "labs/C17-async/C17-async.csproj",
+          "filter": "/*/CsCheckBook.C17.Solutions/*/*",
+          "allowEmpty": false
+        },
+        "Exercises": {
+          "project": "labs/C17-async/C17-async.csproj",
+          "filter": "/*/CsCheckBook.C17.Exercises/*/*",
+          "allowEmpty": false
+        },
+        "Slow": {
+          "project": "labs/C17-async/C17-async.csproj",
+          "filter": "/*/*/*/*[Category=Slow]",
+          "allowEmpty": false
+        }
+      },
+      "exercises": [
+        {
+          "id": "C17-E1",
+          "type": "A",
+          "title": "비동기 저장소",
+          "stub": {
+            "project": "labs/C17-async/C17-async.csproj",
+            "filter": "/*/CsCheckBook.C17.Exercises/*/*[Exercise=C17-E1]",
+            "allowEmpty": false
+          },
+          "solution": {
+            "project": "labs/C17-async/C17-async.csproj",
+            "filter": "/*/CsCheckBook.C17.Solutions/*/*[Exercise=C17-E1]",
+            "allowEmpty": false
+          }
+        },
+        {
+          "id": "C17-E2",
+          "type": "B",
+          "title": "중복 호출 병합",
+          "stub": {
+            "project": "labs/C17-async/C17-async.csproj",
+            "filter": "/*/CsCheckBook.C17.Exercises/*/*[Exercise=C17-E2]",
+            "allowEmpty": false
+          },
+          "solution": {
+            "project": "labs/C17-async/C17-async.csproj",
+            "filter": "/*/CsCheckBook.C17.Solutions/*/*[Exercise=C17-E2]",
+            "allowEmpty": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "C18",
+      "part": "P5",
+      "title": "회귀 테스트",
+      "slug": "regression",
+      "status": "planned",
+      "kind": "lab",
+      "dir": "labs/C18-regression",
+      "project": "labs/C18-regression/C18-regression.csproj",
+      "runs": [
+        {
+          "project": "labs/C18-regression/C18-regression.csproj",
+          "allowEmpty": false
+        }
+      ],
+      "kinds": {
+        "Examples": {
+          "project": "labs/C18-regression/C18-regression.csproj",
+          "filter": "/*/CsCheckBook.C18.Examples/*/*",
+          "allowEmpty": false
+        },
+        "Facts": {
+          "project": "labs/C18-regression/C18-regression.csproj",
+          "filter": "/*/CsCheckBook.C18.Facts/*/*",
+          "allowEmpty": false
+        },
+        "Specs": {
+          "project": "labs/C18-regression/C18-regression.csproj",
+          "filter": "/*/CsCheckBook.C18.Specs/*/*",
+          "allowEmpty": false
+        },
+        "Solutions": {
+          "project": "labs/C18-regression/C18-regression.csproj",
+          "filter": "/*/CsCheckBook.C18.Solutions/*/*",
+          "allowEmpty": false
+        },
+        "Exercises": {
+          "project": "labs/C18-regression/C18-regression.csproj",
+          "filter": "/*/CsCheckBook.C18.Exercises/*/*",
+          "allowEmpty": false
+        },
+        "Slow": {
+          "project": "labs/C18-regression/C18-regression.csproj",
+          "filter": "/*/*/*/*[Category=Slow]",
+          "allowEmpty": false
+        }
+      },
+      "exercises": [
+        {
+          "id": "C18-E1",
+          "type": "A",
+          "title": "가격 엔진 고정",
+          "stub": {
+            "project": "labs/C18-regression/C18-regression.csproj",
+            "filter": "/*/CsCheckBook.C18.Exercises/*/*[Exercise=C18-E1]",
+            "allowEmpty": false
+          },
+          "solution": {
+            "project": "labs/C18-regression/C18-regression.csproj",
+            "filter": "/*/CsCheckBook.C18.Solutions/*/*[Exercise=C18-E1]",
+            "allowEmpty": false
+          }
+        },
+        {
+          "id": "C18-E2",
+          "type": "B",
+          "title": "리팩터링 회귀",
+          "stub": {
+            "project": "labs/C18-regression/C18-regression.csproj",
+            "filter": "/*/CsCheckBook.C18.Exercises/*/*[Exercise=C18-E2]",
+            "allowEmpty": false
+          },
+          "solution": {
+            "project": "labs/C18-regression/C18-regression.csproj",
+            "filter": "/*/CsCheckBook.C18.Solutions/*/*[Exercise=C18-E2]",
+            "allowEmpty": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "C19",
+      "part": "P5",
+      "title": "동등성 계약 테스트",
+      "slug": "equality",
+      "status": "planned",
+      "kind": "lab",
+      "dir": "labs/C19-equality",
+      "project": "labs/C19-equality/C19-equality.csproj",
+      "runs": [
+        {
+          "project": "labs/C19-equality/C19-equality.csproj",
+          "allowEmpty": false
+        }
+      ],
+      "kinds": {
+        "Examples": {
+          "project": "labs/C19-equality/C19-equality.csproj",
+          "filter": "/*/CsCheckBook.C19.Examples/*/*",
+          "allowEmpty": false
+        },
+        "Facts": {
+          "project": "labs/C19-equality/C19-equality.csproj",
+          "filter": "/*/CsCheckBook.C19.Facts/*/*",
+          "allowEmpty": false
+        },
+        "Specs": {
+          "project": "labs/C19-equality/C19-equality.csproj",
+          "filter": "/*/CsCheckBook.C19.Specs/*/*",
+          "allowEmpty": false
+        },
+        "Solutions": {
+          "project": "labs/C19-equality/C19-equality.csproj",
+          "filter": "/*/CsCheckBook.C19.Solutions/*/*",
+          "allowEmpty": false
+        },
+        "Exercises": {
+          "project": "labs/C19-equality/C19-equality.csproj",
+          "filter": "/*/CsCheckBook.C19.Exercises/*/*",
+          "allowEmpty": false
+        },
+        "Slow": {
+          "project": "labs/C19-equality/C19-equality.csproj",
+          "filter": "/*/*/*/*[Category=Slow]",
+          "allowEmpty": false
+        }
+      },
+      "exercises": [
+        {
+          "id": "C19-E1",
+          "type": "B",
+          "title": "빠진 필드",
+          "stub": {
+            "project": "labs/C19-equality/C19-equality.csproj",
+            "filter": "/*/CsCheckBook.C19.Exercises/*/*[Exercise=C19-E1]",
+            "allowEmpty": false
+          },
+          "solution": {
+            "project": "labs/C19-equality/C19-equality.csproj",
+            "filter": "/*/CsCheckBook.C19.Solutions/*/*[Exercise=C19-E1]",
+            "allowEmpty": false
+          }
+        },
+        {
+          "id": "C19-E2",
+          "type": "B",
+          "title": "세터 오버로드 함정",
+          "stub": {
+            "project": "labs/C19-equality/C19-equality.csproj",
+            "filter": "/*/CsCheckBook.C19.Exercises/*/*[Exercise=C19-E2]",
+            "allowEmpty": false
+          },
+          "solution": {
+            "project": "labs/C19-equality/C19-equality.csproj",
+            "filter": "/*/CsCheckBook.C19.Solutions/*/*[Exercise=C19-E2]",
+            "allowEmpty": false
+          }
+        },
+        {
+          "id": "C19-E3",
+          "type": "A",
+          "title": "공용체 동등성",
+          "stub": {
+            "project": "labs/C19-equality/C19-equality.csproj",
+            "filter": "/*/CsCheckBook.C19.Exercises/*/*[Exercise=C19-E3]",
+            "allowEmpty": false
+          },
+          "solution": {
+            "project": "labs/C19-equality/C19-equality.csproj",
+            "filter": "/*/CsCheckBook.C19.Solutions/*/*[Exercise=C19-E3]",
+            "allowEmpty": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "C20",
+      "part": "P5",
+      "title": "성능 테스트",
+      "slug": "performance",
+      "status": "planned",
+      "kind": "lab",
+      "dir": "labs/C20-performance",
+      "project": "labs/C20-performance/C20-performance.csproj",
+      "runs": [
+        {
+          "project": "labs/C20-performance/C20-performance.csproj",
+          "allowEmpty": false
+        }
+      ],
+      "kinds": {
+        "Examples": {
+          "project": "labs/C20-performance/C20-performance.csproj",
+          "filter": "/*/CsCheckBook.C20.Examples/*/*",
+          "allowEmpty": false
+        },
+        "Facts": {
+          "project": "labs/C20-performance/C20-performance.csproj",
+          "filter": "/*/CsCheckBook.C20.Facts/*/*",
+          "allowEmpty": false
+        },
+        "Specs": {
+          "project": "labs/C20-performance/C20-performance.csproj",
+          "filter": "/*/CsCheckBook.C20.Specs/*/*",
+          "allowEmpty": false
+        },
+        "Solutions": {
+          "project": "labs/C20-performance/C20-performance.csproj",
+          "filter": "/*/CsCheckBook.C20.Solutions/*/*",
+          "allowEmpty": false
+        },
+        "Exercises": {
+          "project": "labs/C20-performance/C20-performance.csproj",
+          "filter": "/*/CsCheckBook.C20.Exercises/*/*",
+          "allowEmpty": false
+        },
+        "Slow": {
+          "project": "labs/C20-performance/C20-performance.csproj",
+          "filter": "/*/*/*/*[Category=Slow]",
+          "allowEmpty": false
+        }
+      },
+      "exercises": [
+        {
+          "id": "C20-E1",
+          "type": "A",
+          "title": "두 구현 비교",
+          "stub": {
+            "project": "labs/C20-performance/C20-performance.csproj",
+            "filter": "/*/CsCheckBook.C20.Exercises/*/*[Exercise=C20-E1]",
+            "allowEmpty": false
+          },
+          "solution": {
+            "project": "labs/C20-performance/C20-performance.csproj",
+            "filter": "/*/CsCheckBook.C20.Solutions/*/*[Exercise=C20-E1]",
+            "allowEmpty": false
+          }
+        },
+        {
+          "id": "C20-E2",
+          "type": "A",
+          "title": "측정 위생",
+          "stub": {
+            "project": "labs/C20-performance/C20-performance.csproj",
+            "filter": "/*/CsCheckBook.C20.Exercises/*/*[Exercise=C20-E2]",
+            "allowEmpty": false
+          },
+          "solution": {
+            "project": "labs/C20-performance/C20-performance.csproj",
+            "filter": "/*/CsCheckBook.C20.Solutions/*/*[Exercise=C20-E2]",
+            "allowEmpty": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "C21",
+      "part": "P5",
+      "title": "복잡도·인과 프로파일링",
+      "slug": "bigo-and-causal",
+      "status": "planned",
+      "kind": "lab",
+      "dir": "labs/C21-bigo-and-causal",
+      "project": "labs/C21-bigo-and-causal/C21-bigo-and-causal.csproj",
+      "runs": [
+        {
+          "project": "labs/C21-bigo-and-causal/C21-bigo-and-causal.csproj",
+          "allowEmpty": false
+        }
+      ],
+      "kinds": {
+        "Examples": {
+          "project": "labs/C21-bigo-and-causal/C21-bigo-and-causal.csproj",
+          "filter": "/*/CsCheckBook.C21.Examples/*/*",
+          "allowEmpty": false
+        },
+        "Facts": {
+          "project": "labs/C21-bigo-and-causal/C21-bigo-and-causal.csproj",
+          "filter": "/*/CsCheckBook.C21.Facts/*/*",
+          "allowEmpty": false
+        },
+        "Specs": {
+          "project": "labs/C21-bigo-and-causal/C21-bigo-and-causal.csproj",
+          "filter": "/*/CsCheckBook.C21.Specs/*/*",
+          "allowEmpty": false
+        },
+        "Solutions": {
+          "project": "labs/C21-bigo-and-causal/C21-bigo-and-causal.csproj",
+          "filter": "/*/CsCheckBook.C21.Solutions/*/*",
+          "allowEmpty": false
+        },
+        "Exercises": {
+          "project": "labs/C21-bigo-and-causal/C21-bigo-and-causal.csproj",
+          "filter": "/*/CsCheckBook.C21.Exercises/*/*",
+          "allowEmpty": false
+        },
+        "Slow": {
+          "project": "labs/C21-bigo-and-causal/C21-bigo-and-causal.csproj",
+          "filter": "/*/*/*/*[Category=Slow]",
+          "allowEmpty": false
+        }
+      },
+      "exercises": [
+        {
+          "id": "C21-E1",
+          "type": "A",
+          "title": "복잡도 추정",
+          "stub": {
+            "project": "labs/C21-bigo-and-causal/C21-bigo-and-causal.csproj",
+            "filter": "/*/CsCheckBook.C21.Exercises/*/*[Exercise=C21-E1]",
+            "allowEmpty": false
+          },
+          "solution": {
+            "project": "labs/C21-bigo-and-causal/C21-bigo-and-causal.csproj",
+            "filter": "/*/CsCheckBook.C21.Solutions/*/*[Exercise=C21-E1]",
+            "allowEmpty": false
+          }
+        },
+        {
+          "id": "C21-E2",
+          "type": "A",
+          "title": "인과 프로파일링",
+          "stub": {
+            "project": "labs/C21-bigo-and-causal/C21-bigo-and-causal.csproj",
+            "filter": "/*/CsCheckBook.C21.Exercises/*/*[Exercise=C21-E2]",
+            "allowEmpty": false
+          },
+          "solution": {
+            "project": "labs/C21-bigo-and-causal/C21-bigo-and-causal.csproj",
+            "filter": "/*/CsCheckBook.C21.Solutions/*/*[Exercise=C21-E2]",
+            "allowEmpty": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "C22",
+      "part": "P6",
+      "title": "Spec 입문",
+      "slug": "spec-intro",
+      "status": "planned",
+      "kind": "lab",
+      "dir": "labs/C22-spec-intro",
+      "project": "labs/C22-spec-intro/C22-spec-intro.csproj",
+      "runs": [
+        {
+          "project": "labs/C22-spec-intro/C22-spec-intro.csproj",
+          "allowEmpty": false
+        }
+      ],
+      "kinds": {
+        "Examples": {
+          "project": "labs/C22-spec-intro/C22-spec-intro.csproj",
+          "filter": "/*/CsCheckBook.C22.Examples/*/*",
+          "allowEmpty": false
+        },
+        "Facts": {
+          "project": "labs/C22-spec-intro/C22-spec-intro.csproj",
+          "filter": "/*/CsCheckBook.C22.Facts/*/*",
+          "allowEmpty": false
+        },
+        "Specs": {
+          "project": "labs/C22-spec-intro/C22-spec-intro.csproj",
+          "filter": "/*/CsCheckBook.C22.Specs/*/*",
+          "allowEmpty": false
+        },
+        "Solutions": {
+          "project": "labs/C22-spec-intro/C22-spec-intro.csproj",
+          "filter": "/*/CsCheckBook.C22.Solutions/*/*",
+          "allowEmpty": false
+        },
+        "Exercises": {
+          "project": "labs/C22-spec-intro/C22-spec-intro.csproj",
+          "filter": "/*/CsCheckBook.C22.Exercises/*/*",
+          "allowEmpty": false
+        },
+        "Slow": {
+          "project": "labs/C22-spec-intro/C22-spec-intro.csproj",
+          "filter": "/*/*/*/*[Category=Slow]",
+          "allowEmpty": false
+        }
+      },
+      "exercises": [
+        {
+          "id": "C22-E1",
+          "type": "E",
+          "title": "신호등 명세",
+          "stub": {
+            "project": "labs/C22-spec-intro/C22-spec-intro.csproj",
+            "filter": "/*/CsCheckBook.C22.Exercises/*/*[Exercise=C22-E1]",
+            "allowEmpty": false
+          },
+          "solution": {
+            "project": "labs/C22-spec-intro/C22-spec-intro.csproj",
+            "filter": "/*/CsCheckBook.C22.Solutions/*/*[Exercise=C22-E1]",
+            "allowEmpty": false
+          }
+        },
+        {
+          "id": "C22-E2",
+          "type": "E",
+          "title": "주문 상태 명세",
+          "stub": {
+            "project": "labs/C22-spec-intro/C22-spec-intro.csproj",
+            "filter": "/*/CsCheckBook.C22.Exercises/*/*[Exercise=C22-E2]",
+            "allowEmpty": false
+          },
+          "solution": {
+            "project": "labs/C22-spec-intro/C22-spec-intro.csproj",
+            "filter": "/*/CsCheckBook.C22.Solutions/*/*[Exercise=C22-E2]",
+            "allowEmpty": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "C23",
+      "part": "P6",
+      "title": "요구사항 심화",
+      "slug": "spec-requirements",
+      "status": "planned",
+      "kind": "lab",
+      "dir": "labs/C23-spec-requirements",
+      "project": "labs/C23-spec-requirements/C23-spec-requirements.csproj",
+      "runs": [
+        {
+          "project": "labs/C23-spec-requirements/C23-spec-requirements.csproj",
+          "allowEmpty": false
+        }
+      ],
+      "kinds": {
+        "Examples": {
+          "project": "labs/C23-spec-requirements/C23-spec-requirements.csproj",
+          "filter": "/*/CsCheckBook.C23.Examples/*/*",
+          "allowEmpty": false
+        },
+        "Facts": {
+          "project": "labs/C23-spec-requirements/C23-spec-requirements.csproj",
+          "filter": "/*/CsCheckBook.C23.Facts/*/*",
+          "allowEmpty": false
+        },
+        "Specs": {
+          "project": "labs/C23-spec-requirements/C23-spec-requirements.csproj",
+          "filter": "/*/CsCheckBook.C23.Specs/*/*",
+          "allowEmpty": false
+        },
+        "Solutions": {
+          "project": "labs/C23-spec-requirements/C23-spec-requirements.csproj",
+          "filter": "/*/CsCheckBook.C23.Solutions/*/*",
+          "allowEmpty": false
+        },
+        "Exercises": {
+          "project": "labs/C23-spec-requirements/C23-spec-requirements.csproj",
+          "filter": "/*/CsCheckBook.C23.Exercises/*/*",
+          "allowEmpty": false
+        },
+        "Slow": {
+          "project": "labs/C23-spec-requirements/C23-spec-requirements.csproj",
+          "filter": "/*/*/*/*[Category=Slow]",
+          "allowEmpty": false
+        }
+      },
+      "exercises": [
+        {
+          "id": "C23-E1",
+          "type": "E",
+          "title": "자판기 요구사항",
+          "stub": {
+            "project": "labs/C23-spec-requirements/C23-spec-requirements.csproj",
+            "filter": "/*/CsCheckBook.C23.Exercises/*/*[Exercise=C23-E1]",
+            "allowEmpty": false
+          },
+          "solution": {
+            "project": "labs/C23-spec-requirements/C23-spec-requirements.csproj",
+            "filter": "/*/CsCheckBook.C23.Solutions/*/*[Exercise=C23-E1]",
+            "allowEmpty": false
+          }
+        },
+        {
+          "id": "C23-E2",
+          "type": "E",
+          "title": "재시도 정책",
+          "stub": {
+            "project": "labs/C23-spec-requirements/C23-spec-requirements.csproj",
+            "filter": "/*/CsCheckBook.C23.Exercises/*/*[Exercise=C23-E2]",
+            "allowEmpty": false
+          },
+          "solution": {
+            "project": "labs/C23-spec-requirements/C23-spec-requirements.csproj",
+            "filter": "/*/CsCheckBook.C23.Solutions/*/*[Exercise=C23-E2]",
+            "allowEmpty": false
+          }
+        },
+        {
+          "id": "C23-E3",
+          "type": "B",
+          "title": "위반 분석",
+          "stub": {
+            "project": "labs/C23-spec-requirements/C23-spec-requirements.csproj",
+            "filter": "/*/CsCheckBook.C23.Exercises/*/*[Exercise=C23-E3]",
+            "allowEmpty": false
+          },
+          "solution": {
+            "project": "labs/C23-spec-requirements/C23-spec-requirements.csproj",
+            "filter": "/*/CsCheckBook.C23.Solutions/*/*[Exercise=C23-E3]",
+            "allowEmpty": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "C24",
+      "part": "P6",
+      "title": "결함 주입",
+      "slug": "spec-faults",
+      "status": "planned",
+      "kind": "lab",
+      "dir": "labs/C24-spec-faults",
+      "project": "labs/C24-spec-faults/C24-spec-faults.csproj",
+      "runs": [
+        {
+          "project": "labs/C24-spec-faults/C24-spec-faults.csproj",
+          "allowEmpty": false
+        }
+      ],
+      "kinds": {
+        "Examples": {
+          "project": "labs/C24-spec-faults/C24-spec-faults.csproj",
+          "filter": "/*/CsCheckBook.C24.Examples/*/*",
+          "allowEmpty": false
+        },
+        "Facts": {
+          "project": "labs/C24-spec-faults/C24-spec-faults.csproj",
+          "filter": "/*/CsCheckBook.C24.Facts/*/*",
+          "allowEmpty": false
+        },
+        "Specs": {
+          "project": "labs/C24-spec-faults/C24-spec-faults.csproj",
+          "filter": "/*/CsCheckBook.C24.Specs/*/*",
+          "allowEmpty": false
+        },
+        "Solutions": {
+          "project": "labs/C24-spec-faults/C24-spec-faults.csproj",
+          "filter": "/*/CsCheckBook.C24.Solutions/*/*",
+          "allowEmpty": false
+        },
+        "Exercises": {
+          "project": "labs/C24-spec-faults/C24-spec-faults.csproj",
+          "filter": "/*/CsCheckBook.C24.Exercises/*/*",
+          "allowEmpty": false
+        },
+        "Slow": {
+          "project": "labs/C24-spec-faults/C24-spec-faults.csproj",
+          "filter": "/*/*/*/*[Category=Slow]",
+          "allowEmpty": false
+        }
+      },
+      "exercises": [
+        {
+          "id": "C24-E1",
+          "type": "E",
+          "title": "결함 표 만들기",
+          "stub": {
+            "project": "labs/C24-spec-faults/C24-spec-faults.csproj",
+            "filter": "/*/CsCheckBook.C24.Exercises/*/*[Exercise=C24-E1]",
+            "allowEmpty": false
+          },
+          "solution": {
+            "project": "labs/C24-spec-faults/C24-spec-faults.csproj",
+            "filter": "/*/CsCheckBook.C24.Solutions/*/*[Exercise=C24-E1]",
+            "allowEmpty": false
+          }
+        },
+        {
+          "id": "C24-E2",
+          "type": "E",
+          "title": "빠진 요구사항",
+          "stub": {
+            "project": "labs/C24-spec-faults/C24-spec-faults.csproj",
+            "filter": "/*/CsCheckBook.C24.Exercises/*/*[Exercise=C24-E2]",
+            "allowEmpty": false
+          },
+          "solution": {
+            "project": "labs/C24-spec-faults/C24-spec-faults.csproj",
+            "filter": "/*/CsCheckBook.C24.Solutions/*/*[Exercise=C24-E2]",
+            "allowEmpty": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "C25",
+      "part": "P6",
+      "title": "구현 적합성",
+      "slug": "spec-conformance",
+      "status": "planned",
+      "kind": "lab",
+      "dir": "labs/C25-spec-conformance",
+      "project": "labs/C25-spec-conformance/C25-spec-conformance.csproj",
+      "runs": [
+        {
+          "project": "labs/C25-spec-conformance/C25-spec-conformance.csproj",
+          "allowEmpty": false
+        }
+      ],
+      "kinds": {
+        "Examples": {
+          "project": "labs/C25-spec-conformance/C25-spec-conformance.csproj",
+          "filter": "/*/CsCheckBook.C25.Examples/*/*",
+          "allowEmpty": false
+        },
+        "Facts": {
+          "project": "labs/C25-spec-conformance/C25-spec-conformance.csproj",
+          "filter": "/*/CsCheckBook.C25.Facts/*/*",
+          "allowEmpty": false
+        },
+        "Specs": {
+          "project": "labs/C25-spec-conformance/C25-spec-conformance.csproj",
+          "filter": "/*/CsCheckBook.C25.Specs/*/*",
+          "allowEmpty": false
+        },
+        "Solutions": {
+          "project": "labs/C25-spec-conformance/C25-spec-conformance.csproj",
+          "filter": "/*/CsCheckBook.C25.Solutions/*/*",
+          "allowEmpty": false
+        },
+        "Exercises": {
+          "project": "labs/C25-spec-conformance/C25-spec-conformance.csproj",
+          "filter": "/*/CsCheckBook.C25.Exercises/*/*",
+          "allowEmpty": false
+        },
+        "Slow": {
+          "project": "labs/C25-spec-conformance/C25-spec-conformance.csproj",
+          "filter": "/*/*/*/*[Category=Slow]",
+          "allowEmpty": false
+        }
+      },
+      "exercises": [
+        {
+          "id": "C25-E1",
+          "type": "E",
+          "title": "큐 적합성",
+          "stub": {
+            "project": "labs/C25-spec-conformance/C25-spec-conformance.csproj",
+            "filter": "/*/CsCheckBook.C25.Exercises/*/*[Exercise=C25-E1]",
+            "allowEmpty": false
+          },
+          "solution": {
+            "project": "labs/C25-spec-conformance/C25-spec-conformance.csproj",
+            "filter": "/*/CsCheckBook.C25.Solutions/*/*[Exercise=C25-E1]",
+            "allowEmpty": false
+          }
+        },
+        {
+          "id": "C25-E2",
+          "type": "B",
+          "title": "큐 off-by-one",
+          "stub": {
+            "project": "labs/C25-spec-conformance/C25-spec-conformance.csproj",
+            "filter": "/*/CsCheckBook.C25.Exercises/*/*[Exercise=C25-E2]",
+            "allowEmpty": false
+          },
+          "solution": {
+            "project": "labs/C25-spec-conformance/C25-spec-conformance.csproj",
+            "filter": "/*/CsCheckBook.C25.Solutions/*/*[Exercise=C25-E2]",
+            "allowEmpty": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "C26",
+      "part": "P6",
+      "title": "Spec 사례 연구",
+      "slug": "spec-case-studies",
+      "status": "planned",
+      "kind": "lab",
+      "dir": "labs/C26-spec-case-studies",
+      "project": "labs/C26-spec-case-studies/C26-spec-case-studies.csproj",
+      "runs": [
+        {
+          "project": "labs/C26-spec-case-studies/C26-spec-case-studies.csproj",
+          "allowEmpty": false
+        }
+      ],
+      "kinds": {
+        "Examples": {
+          "project": "labs/C26-spec-case-studies/C26-spec-case-studies.csproj",
+          "filter": "/*/CsCheckBook.C26.Examples/*/*",
+          "allowEmpty": false
+        },
+        "Facts": {
+          "project": "labs/C26-spec-case-studies/C26-spec-case-studies.csproj",
+          "filter": "/*/CsCheckBook.C26.Facts/*/*",
+          "allowEmpty": false
+        },
+        "Specs": {
+          "project": "labs/C26-spec-case-studies/C26-spec-case-studies.csproj",
+          "filter": "/*/CsCheckBook.C26.Specs/*/*",
+          "allowEmpty": false
+        },
+        "Solutions": {
+          "project": "labs/C26-spec-case-studies/C26-spec-case-studies.csproj",
+          "filter": "/*/CsCheckBook.C26.Solutions/*/*",
+          "allowEmpty": false
+        },
+        "Exercises": {
+          "project": "labs/C26-spec-case-studies/C26-spec-case-studies.csproj",
+          "filter": "/*/CsCheckBook.C26.Exercises/*/*",
+          "allowEmpty": false
+        },
+        "Slow": {
+          "project": "labs/C26-spec-case-studies/C26-spec-case-studies.csproj",
+          "filter": "/*/*/*/*[Category=Slow]",
+          "allowEmpty": false
+        }
+      },
+      "exercises": [
+        {
+          "id": "C26-E1",
+          "type": "E",
+          "title": "식사하는 철학자",
+          "stub": {
+            "project": "labs/C26-spec-case-studies/C26-spec-case-studies.csproj",
+            "filter": "/*/CsCheckBook.C26.Exercises/*/*[Exercise=C26-E1]",
+            "allowEmpty": false
+          },
+          "solution": {
+            "project": "labs/C26-spec-case-studies/C26-spec-case-studies.csproj",
+            "filter": "/*/CsCheckBook.C26.Solutions/*/*[Exercise=C26-E1]",
+            "allowEmpty": false
+          }
+        },
+        {
+          "id": "C26-E2",
+          "type": "E",
+          "title": "2단계 커밋 축소판",
+          "stub": {
+            "project": "labs/C26-spec-case-studies/C26-spec-case-studies.csproj",
+            "filter": "/*/CsCheckBook.C26.Exercises/*/*[Exercise=C26-E2]",
+            "allowEmpty": false
+          },
+          "solution": {
+            "project": "labs/C26-spec-case-studies/C26-spec-case-studies.csproj",
+            "filter": "/*/CsCheckBook.C26.Solutions/*/*[Exercise=C26-E2]",
+            "allowEmpty": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "C27",
+      "part": "P7",
+      "title": "실전 도입 전략",
+      "slug": "practical-strategies",
+      "status": "planned",
+      "kind": "lab",
+      "dir": "labs/C27-practical-strategies",
+      "project": "labs/C27-practical-strategies/C27-practical-strategies.csproj",
+      "runs": [
+        {
+          "project": "labs/C27-practical-strategies/C27-practical-strategies.csproj",
+          "allowEmpty": false
+        }
+      ],
+      "kinds": {
+        "Examples": {
+          "project": "labs/C27-practical-strategies/C27-practical-strategies.csproj",
+          "filter": "/*/CsCheckBook.C27.Examples/*/*",
+          "allowEmpty": false
+        },
+        "Facts": {
+          "project": "labs/C27-practical-strategies/C27-practical-strategies.csproj",
+          "filter": "/*/CsCheckBook.C27.Facts/*/*",
+          "allowEmpty": false
+        },
+        "Specs": {
+          "project": "labs/C27-practical-strategies/C27-practical-strategies.csproj",
+          "filter": "/*/CsCheckBook.C27.Specs/*/*",
+          "allowEmpty": false
+        },
+        "Solutions": {
+          "project": "labs/C27-practical-strategies/C27-practical-strategies.csproj",
+          "filter": "/*/CsCheckBook.C27.Solutions/*/*",
+          "allowEmpty": false
+        },
+        "Exercises": {
+          "project": "labs/C27-practical-strategies/C27-practical-strategies.csproj",
+          "filter": "/*/CsCheckBook.C27.Exercises/*/*",
+          "allowEmpty": false
+        },
+        "Slow": {
+          "project": "labs/C27-practical-strategies/C27-practical-strategies.csproj",
+          "filter": "/*/*/*/*[Category=Slow]",
+          "allowEmpty": false
+        }
+      },
+      "exercises": [
+        {
+          "id": "C27-E1",
+          "type": "A",
+          "title": "구버전 오라클",
+          "stub": {
+            "project": "labs/C27-practical-strategies/C27-practical-strategies.csproj",
+            "filter": "/*/CsCheckBook.C27.Exercises/*/*[Exercise=C27-E1]",
+            "allowEmpty": false
+          },
+          "solution": {
+            "project": "labs/C27-practical-strategies/C27-practical-strategies.csproj",
+            "filter": "/*/CsCheckBook.C27.Solutions/*/*[Exercise=C27-E1]",
+            "allowEmpty": false
+          }
+        },
+        {
+          "id": "C27-E2",
+          "type": "D",
+          "title": "리팩터링 안전망",
+          "stub": {
+            "project": "labs/C27-practical-strategies/C27-practical-strategies.csproj",
+            "filter": "/*/CsCheckBook.C27.Exercises/*/*[Exercise=C27-E2]",
+            "allowEmpty": false
+          },
+          "solution": {
+            "project": "labs/C27-practical-strategies/C27-practical-strategies.csproj",
+            "filter": "/*/CsCheckBook.C27.Solutions/*/*[Exercise=C27-E2]",
+            "allowEmpty": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "C28",
+      "part": "P7",
+      "title": "PBT·CsCheck 모범 사례와 안티패턴",
+      "slug": "best-practices",
+      "status": "planned",
+      "kind": "lab",
+      "dir": "labs/C28-best-practices",
+      "project": "labs/C28-best-practices/C28-best-practices.csproj",
+      "runs": [
+        {
+          "project": "labs/C28-best-practices/C28-best-practices.csproj",
+          "allowEmpty": false
+        }
+      ],
+      "kinds": {
+        "Examples": {
+          "project": "labs/C28-best-practices/C28-best-practices.csproj",
+          "filter": "/*/CsCheckBook.C28.Examples/*/*",
+          "allowEmpty": false
+        },
+        "Facts": {
+          "project": "labs/C28-best-practices/C28-best-practices.csproj",
+          "filter": "/*/CsCheckBook.C28.Facts/*/*",
+          "allowEmpty": false
+        },
+        "Specs": {
+          "project": "labs/C28-best-practices/C28-best-practices.csproj",
+          "filter": "/*/CsCheckBook.C28.Specs/*/*",
+          "allowEmpty": false
+        },
+        "Solutions": {
+          "project": "labs/C28-best-practices/C28-best-practices.csproj",
+          "filter": "/*/CsCheckBook.C28.Solutions/*/*",
+          "allowEmpty": false
+        },
+        "Exercises": {
+          "project": "labs/C28-best-practices/C28-best-practices.csproj",
+          "filter": "/*/CsCheckBook.C28.Exercises/*/*",
+          "allowEmpty": false
+        },
+        "Slow": {
+          "project": "labs/C28-best-practices/C28-best-practices.csproj",
+          "filter": "/*/*/*/*[Category=Slow]",
+          "allowEmpty": false
+        }
+      },
+      "exercises": [
+        {
+          "id": "C28-E1",
+          "type": "A",
+          "title": "안티패턴 고치기",
+          "stub": {
+            "project": "labs/C28-best-practices/C28-best-practices.csproj",
+            "filter": "/*/CsCheckBook.C28.Exercises/*/*[Exercise=C28-E1]",
+            "allowEmpty": false
+          },
+          "solution": {
+            "project": "labs/C28-best-practices/C28-best-practices.csproj",
+            "filter": "/*/CsCheckBook.C28.Solutions/*/*[Exercise=C28-E1]",
+            "allowEmpty": false
+          }
+        },
+        {
+          "id": "C28-E2",
+          "type": "D",
+          "title": "약한 테스트 진단",
+          "stub": {
+            "project": "labs/C28-best-practices/C28-best-practices.csproj",
+            "filter": "/*/CsCheckBook.C28.Exercises/*/*[Exercise=C28-E2]",
+            "allowEmpty": false
+          },
+          "solution": {
+            "project": "labs/C28-best-practices/C28-best-practices.csproj",
+            "filter": "/*/CsCheckBook.C28.Solutions/*/*[Exercise=C28-E2]",
+            "allowEmpty": false
+          }
+        },
+        {
+          "id": "C28-E3",
+          "type": "D",
+          "title": "동어반복 속성 고치기",
+          "stub": {
+            "project": "labs/C28-best-practices/C28-best-practices.csproj",
+            "filter": "/*/CsCheckBook.C28.Exercises/*/*[Exercise=C28-E3]",
+            "allowEmpty": false
+          },
+          "solution": {
+            "project": "labs/C28-best-practices/C28-best-practices.csproj",
+            "filter": "/*/CsCheckBook.C28.Solutions/*/*[Exercise=C28-E3]",
+            "allowEmpty": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "C29",
+      "part": "P7",
+      "title": "AI 에이전트와 테스트 갭",
+      "slug": "ai-and-test-gaps",
+      "status": "planned",
+      "kind": "lab",
+      "dir": "labs/C29-ai-and-test-gaps",
+      "project": "labs/C29-ai-and-test-gaps/C29-ai-and-test-gaps.csproj",
+      "runs": [
+        {
+          "project": "labs/C29-ai-and-test-gaps/C29-ai-and-test-gaps.csproj",
+          "allowEmpty": false
+        }
+      ],
+      "kinds": {
+        "Examples": {
+          "project": "labs/C29-ai-and-test-gaps/C29-ai-and-test-gaps.csproj",
+          "filter": "/*/CsCheckBook.C29.Examples/*/*",
+          "allowEmpty": false
+        },
+        "Facts": {
+          "project": "labs/C29-ai-and-test-gaps/C29-ai-and-test-gaps.csproj",
+          "filter": "/*/CsCheckBook.C29.Facts/*/*",
+          "allowEmpty": false
+        },
+        "Specs": {
+          "project": "labs/C29-ai-and-test-gaps/C29-ai-and-test-gaps.csproj",
+          "filter": "/*/CsCheckBook.C29.Specs/*/*",
+          "allowEmpty": false
+        },
+        "Solutions": {
+          "project": "labs/C29-ai-and-test-gaps/C29-ai-and-test-gaps.csproj",
+          "filter": "/*/CsCheckBook.C29.Solutions/*/*",
+          "allowEmpty": false
+        },
+        "Exercises": {
+          "project": "labs/C29-ai-and-test-gaps/C29-ai-and-test-gaps.csproj",
+          "filter": "/*/CsCheckBook.C29.Exercises/*/*",
+          "allowEmpty": false
+        },
+        "Slow": {
+          "project": "labs/C29-ai-and-test-gaps/C29-ai-and-test-gaps.csproj",
+          "filter": "/*/*/*/*[Category=Slow]",
+          "allowEmpty": false
+        }
+      },
+      "exercises": [
+        {
+          "id": "C29-E1",
+          "type": "A",
+          "title": "테스트 갭 기록",
+          "stub": {
+            "project": "labs/C29-ai-and-test-gaps/C29-ai-and-test-gaps.csproj",
+            "filter": "/*/CsCheckBook.C29.Exercises/*/*[Exercise=C29-E1]",
+            "allowEmpty": false
+          },
+          "solution": {
+            "project": "labs/C29-ai-and-test-gaps/C29-ai-and-test-gaps.csproj",
+            "filter": "/*/CsCheckBook.C29.Solutions/*/*[Exercise=C29-E1]",
+            "allowEmpty": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "C30",
+      "part": "P8",
+      "title": "실무 예제 개요와 테스트 전략",
+      "slug": "capstone-overview",
+      "status": "planned",
+      "kind": "capstone",
+      "dir": "capstone/OrderFlow",
+      "project": "capstone/OrderFlow/tests/OrderFlow.Tests/OrderFlow.Tests.csproj",
+      "runs": [
+        {
+          "project": "capstone/OrderFlow/tests/OrderFlow.Tests/OrderFlow.Tests.csproj",
+          "filter": "/*/*/*/*[Chapter=C30]",
+          "allowEmpty": false
+        },
+        {
+          "project": "capstone/OrderFlow/tests/OrderFlow.Learning/OrderFlow.Learning.csproj",
+          "filter": "/*/OrderFlow.Learning.Solutions/*/*[Chapter=C30]",
+          "allowEmpty": true
+        }
+      ],
+      "kinds": {
+        "Examples": {
+          "project": "capstone/OrderFlow/tests/OrderFlow.Tests/OrderFlow.Tests.csproj",
+          "filter": "/*/*/*/*[Chapter=C30]",
+          "allowEmpty": false
+        },
+        "Specs": {
+          "project": "capstone/OrderFlow/tests/OrderFlow.Tests/OrderFlow.Tests.csproj",
+          "filter": "/*/OrderFlow.Tests.Specs/*/*[Chapter=C30]",
+          "allowEmpty": false
+        },
+        "Solutions": {
+          "project": "capstone/OrderFlow/tests/OrderFlow.Learning/OrderFlow.Learning.csproj",
+          "filter": "/*/OrderFlow.Learning.Solutions/*/*[Chapter=C30]",
+          "allowEmpty": false
+        },
+        "Exercises": {
+          "project": "capstone/OrderFlow/tests/OrderFlow.Learning/OrderFlow.Learning.csproj",
+          "filter": "/*/OrderFlow.Learning.Exercises/*/*[Chapter=C30]",
+          "allowEmpty": false
+        },
+        "Slow": {
+          "project": "capstone/OrderFlow/tests/OrderFlow.Tests/OrderFlow.Tests.csproj",
+          "filter": "/*/*/*/*[(Chapter=C30)&(Category=Slow)]",
+          "allowEmpty": false
+        }
+      },
+      "exercises": []
+    },
+    {
+      "id": "C31",
+      "part": "P8",
+      "title": "도메인 계층 검증",
+      "slug": "capstone-domain",
+      "status": "planned",
+      "kind": "capstone",
+      "dir": "capstone/OrderFlow",
+      "project": "capstone/OrderFlow/tests/OrderFlow.Tests/OrderFlow.Tests.csproj",
+      "runs": [
+        {
+          "project": "capstone/OrderFlow/tests/OrderFlow.Tests/OrderFlow.Tests.csproj",
+          "filter": "/*/*/*/*[Chapter=C31]",
+          "allowEmpty": false
+        },
+        {
+          "project": "capstone/OrderFlow/tests/OrderFlow.Learning/OrderFlow.Learning.csproj",
+          "filter": "/*/OrderFlow.Learning.Solutions/*/*[Chapter=C31]",
+          "allowEmpty": true
+        }
+      ],
+      "kinds": {
+        "Examples": {
+          "project": "capstone/OrderFlow/tests/OrderFlow.Tests/OrderFlow.Tests.csproj",
+          "filter": "/*/*/*/*[Chapter=C31]",
+          "allowEmpty": false
+        },
+        "Specs": {
+          "project": "capstone/OrderFlow/tests/OrderFlow.Tests/OrderFlow.Tests.csproj",
+          "filter": "/*/OrderFlow.Tests.Specs/*/*[Chapter=C31]",
+          "allowEmpty": false
+        },
+        "Solutions": {
+          "project": "capstone/OrderFlow/tests/OrderFlow.Learning/OrderFlow.Learning.csproj",
+          "filter": "/*/OrderFlow.Learning.Solutions/*/*[Chapter=C31]",
+          "allowEmpty": false
+        },
+        "Exercises": {
+          "project": "capstone/OrderFlow/tests/OrderFlow.Learning/OrderFlow.Learning.csproj",
+          "filter": "/*/OrderFlow.Learning.Exercises/*/*[Chapter=C31]",
+          "allowEmpty": false
+        },
+        "Slow": {
+          "project": "capstone/OrderFlow/tests/OrderFlow.Tests/OrderFlow.Tests.csproj",
+          "filter": "/*/*/*/*[(Chapter=C31)&(Category=Slow)]",
+          "allowEmpty": false
+        }
+      },
+      "exercises": []
+    },
+    {
+      "id": "C32",
+      "part": "P8",
+      "title": "애플리케이션·인프라 계층: 상태·동시성·영속성",
+      "slug": "capstone-application",
+      "status": "planned",
+      "kind": "capstone",
+      "dir": "capstone/OrderFlow",
+      "project": "capstone/OrderFlow/tests/OrderFlow.Tests/OrderFlow.Tests.csproj",
+      "runs": [
+        {
+          "project": "capstone/OrderFlow/tests/OrderFlow.Tests/OrderFlow.Tests.csproj",
+          "filter": "/*/*/*/*[Chapter=C32]",
+          "allowEmpty": false
+        },
+        {
+          "project": "capstone/OrderFlow/tests/OrderFlow.Learning/OrderFlow.Learning.csproj",
+          "filter": "/*/OrderFlow.Learning.Solutions/*/*[Chapter=C32]",
+          "allowEmpty": true
+        }
+      ],
+      "kinds": {
+        "Examples": {
+          "project": "capstone/OrderFlow/tests/OrderFlow.Tests/OrderFlow.Tests.csproj",
+          "filter": "/*/*/*/*[Chapter=C32]",
+          "allowEmpty": false
+        },
+        "Specs": {
+          "project": "capstone/OrderFlow/tests/OrderFlow.Tests/OrderFlow.Tests.csproj",
+          "filter": "/*/OrderFlow.Tests.Specs/*/*[Chapter=C32]",
+          "allowEmpty": false
+        },
+        "Solutions": {
+          "project": "capstone/OrderFlow/tests/OrderFlow.Learning/OrderFlow.Learning.csproj",
+          "filter": "/*/OrderFlow.Learning.Solutions/*/*[Chapter=C32]",
+          "allowEmpty": false
+        },
+        "Exercises": {
+          "project": "capstone/OrderFlow/tests/OrderFlow.Learning/OrderFlow.Learning.csproj",
+          "filter": "/*/OrderFlow.Learning.Exercises/*/*[Chapter=C32]",
+          "allowEmpty": false
+        },
+        "Slow": {
+          "project": "capstone/OrderFlow/tests/OrderFlow.Tests/OrderFlow.Tests.csproj",
+          "filter": "/*/*/*/*[(Chapter=C32)&(Category=Slow)]",
+          "allowEmpty": false
+        }
+      },
+      "exercises": []
+    },
+    {
+      "id": "C33",
+      "part": "P8",
+      "title": "주문 수명주기 명세와 적합성",
+      "slug": "capstone-lifecycle-spec",
+      "status": "planned",
+      "kind": "capstone",
+      "dir": "capstone/OrderFlow",
+      "project": "capstone/OrderFlow/tests/OrderFlow.Tests/OrderFlow.Tests.csproj",
+      "runs": [
+        {
+          "project": "capstone/OrderFlow/tests/OrderFlow.Tests/OrderFlow.Tests.csproj",
+          "filter": "/*/*/*/*[Chapter=C33]",
+          "allowEmpty": false
+        },
+        {
+          "project": "capstone/OrderFlow/tests/OrderFlow.Learning/OrderFlow.Learning.csproj",
+          "filter": "/*/OrderFlow.Learning.Solutions/*/*[Chapter=C33]",
+          "allowEmpty": true
+        }
+      ],
+      "kinds": {
+        "Examples": {
+          "project": "capstone/OrderFlow/tests/OrderFlow.Tests/OrderFlow.Tests.csproj",
+          "filter": "/*/*/*/*[Chapter=C33]",
+          "allowEmpty": false
+        },
+        "Specs": {
+          "project": "capstone/OrderFlow/tests/OrderFlow.Tests/OrderFlow.Tests.csproj",
+          "filter": "/*/OrderFlow.Tests.Specs/*/*[Chapter=C33]",
+          "allowEmpty": false
+        },
+        "Solutions": {
+          "project": "capstone/OrderFlow/tests/OrderFlow.Learning/OrderFlow.Learning.csproj",
+          "filter": "/*/OrderFlow.Learning.Solutions/*/*[Chapter=C33]",
+          "allowEmpty": false
+        },
+        "Exercises": {
+          "project": "capstone/OrderFlow/tests/OrderFlow.Learning/OrderFlow.Learning.csproj",
+          "filter": "/*/OrderFlow.Learning.Exercises/*/*[Chapter=C33]",
+          "allowEmpty": false
+        },
+        "Slow": {
+          "project": "capstone/OrderFlow/tests/OrderFlow.Tests/OrderFlow.Tests.csproj",
+          "filter": "/*/*/*/*[(Chapter=C33)&(Category=Slow)]",
+          "allowEmpty": false
+        }
+      },
+      "exercises": []
+    },
+    {
+      "id": "C34",
+      "part": "P8",
+      "title": "API 계약·성능·운영과 회고",
+      "slug": "capstone-api-ops",
+      "status": "planned",
+      "kind": "capstone",
+      "dir": "capstone/OrderFlow",
+      "project": "capstone/OrderFlow/tests/OrderFlow.Tests/OrderFlow.Tests.csproj",
+      "runs": [
+        {
+          "project": "capstone/OrderFlow/tests/OrderFlow.Tests/OrderFlow.Tests.csproj",
+          "filter": "/*/*/*/*[Chapter=C34]",
+          "allowEmpty": false
+        },
+        {
+          "project": "capstone/OrderFlow/tests/OrderFlow.Learning/OrderFlow.Learning.csproj",
+          "filter": "/*/OrderFlow.Learning.Solutions/*/*[Chapter=C34]",
+          "allowEmpty": true
+        }
+      ],
+      "kinds": {
+        "Examples": {
+          "project": "capstone/OrderFlow/tests/OrderFlow.Tests/OrderFlow.Tests.csproj",
+          "filter": "/*/*/*/*[Chapter=C34]",
+          "allowEmpty": false
+        },
+        "Specs": {
+          "project": "capstone/OrderFlow/tests/OrderFlow.Tests/OrderFlow.Tests.csproj",
+          "filter": "/*/OrderFlow.Tests.Specs/*/*[Chapter=C34]",
+          "allowEmpty": false
+        },
+        "Solutions": {
+          "project": "capstone/OrderFlow/tests/OrderFlow.Learning/OrderFlow.Learning.csproj",
+          "filter": "/*/OrderFlow.Learning.Solutions/*/*[Chapter=C34]",
+          "allowEmpty": false
+        },
+        "Exercises": {
+          "project": "capstone/OrderFlow/tests/OrderFlow.Learning/OrderFlow.Learning.csproj",
+          "filter": "/*/OrderFlow.Learning.Exercises/*/*[Chapter=C34]",
+          "allowEmpty": false
+        },
+        "Slow": {
+          "project": "capstone/OrderFlow/tests/OrderFlow.Tests/OrderFlow.Tests.csproj",
+          "filter": "/*/*/*/*[(Chapter=C34)&(Category=Slow)]",
+          "allowEmpty": false
+        }
+      },
+      "exercises": []
+    }
+  ]
+}

@@ -1,0 +1,686 @@
+{
+  "gate": "G-0002",
+  "tests": [
+    {
+      "fqn": "CsCheckBook.C00.Examples.FirstSampleExamples.Adding_zero_does_not_change_an_integer",
+      "file": "labs/C00-setup/Examples/FirstSampleExamples.cs",
+      "line": 10,
+      "project": "labs/C00-setup/C00-setup.csproj",
+      "chapter": "C00",
+      "properties": {
+        "Chapter": [
+          "C00"
+        ],
+        "Objective": [
+          "C00-O1"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "ba4df0ea9f3bd4f10be07402d1e21b54dab137b0abd0d4395b9f0648e4109672",
+      "namespace": "CsCheckBook.C00.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C00.Examples.FirstSampleExamples.WriteLine_goes_to_the_test_output",
+      "file": "labs/C00-setup/Examples/FirstSampleExamples.cs",
+      "line": 17,
+      "project": "labs/C00-setup/C00-setup.csproj",
+      "chapter": "C00",
+      "properties": {
+        "Chapter": [
+          "C00"
+        ],
+        "Objective": [
+          "C00-O2"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "99a99be8c21d44e98d40bfc86872593cce95088cab251e71ef94450ba566d7ce",
+      "namespace": "CsCheckBook.C00.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C00.Exercises.C00E1_FirstPropertyExercise.Adding_zero_is_identity",
+      "file": "labs/C00-setup/Exercises/C00E1_FirstPropertyExercise.cs",
+      "line": 8,
+      "project": "labs/C00-setup/C00-setup.csproj",
+      "chapter": "C00",
+      "properties": {
+        "Exercise": [
+          "C00-E1"
+        ]
+      },
+      "categories": [],
+      "explicit": true,
+      "skip": false,
+      "bodySha256": "7a444aae8e4bf252e6adcd303ac2ecfb9ff42ebd1c0041ab8ae53b16bcbbaf0e",
+      "namespace": "CsCheckBook.C00.Exercises",
+      "kind": "Exercises"
+    },
+    {
+      "fqn": "CsCheckBook.C00.Solutions.C00E1_FirstPropertySolution.Adding_zero_is_identity",
+      "file": "labs/C00-setup/Solutions/C00E1_FirstPropertySolution.cs",
+      "line": 7,
+      "project": "labs/C00-setup/C00-setup.csproj",
+      "chapter": "C00",
+      "properties": {
+        "Exercise": [
+          "C00-E1"
+        ],
+        "Objective": [
+          "C00-O1"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "e2a7c43e341b3297a886c9b4f3a7b116bae8c804e0fd23423d18a3992804b2d3",
+      "namespace": "CsCheckBook.C00.Solutions",
+      "kind": "Solutions"
+    },
+    {
+      "fqn": "CsCheckBook.Common.LabSmokeTest.Lab_is_wired",
+      "file": "labs/C00-setup/Common/LabSmokeTest.cs",
+      "line": 12,
+      "project": "labs/C00-setup/C00-setup.csproj",
+      "chapter": "C00",
+      "properties": {},
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "33a28584821e2f5be8b8f3219ae06d49fbbee098f1d6c582c410984a8e94b4fb",
+      "namespace": "CsCheckBook.Common",
+      "kind": "Common"
+    },
+    {
+      "fqn": "CsCheckBook.Common.LabSmokeTest.Lab_is_wired",
+      "file": "labs/C01-why-pbt/Common/LabSmokeTest.cs",
+      "line": 12,
+      "project": "labs/C01-why-pbt/C01-why-pbt.csproj",
+      "chapter": "C01",
+      "properties": {},
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "33a28584821e2f5be8b8f3219ae06d49fbbee098f1d6c582c410984a8e94b4fb",
+      "namespace": "CsCheckBook.Common",
+      "kind": "Common"
+    },
+    {
+      "fqn": "CsCheckBook.Common.LabSmokeTest.Lab_is_wired",
+      "file": "labs/C02-from-examples-to-rules/Common/LabSmokeTest.cs",
+      "line": 12,
+      "project": "labs/C02-from-examples-to-rules/C02-from-examples-to-rules.csproj",
+      "chapter": "C02",
+      "properties": {},
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "33a28584821e2f5be8b8f3219ae06d49fbbee098f1d6c582c410984a8e94b4fb",
+      "namespace": "CsCheckBook.Common",
+      "kind": "Common"
+    },
+    {
+      "fqn": "CsCheckBook.Common.LabSmokeTest.Lab_is_wired",
+      "file": "labs/C03-failure-shrinking-seed/Common/LabSmokeTest.cs",
+      "line": 12,
+      "project": "labs/C03-failure-shrinking-seed/C03-failure-shrinking-seed.csproj",
+      "chapter": "C03",
+      "properties": {},
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "33a28584821e2f5be8b8f3219ae06d49fbbee098f1d6c582c410984a8e94b4fb",
+      "namespace": "CsCheckBook.Common",
+      "kind": "Common"
+    },
+    {
+      "fqn": "CsCheckBook.Common.LabSmokeTest.Lab_is_wired",
+      "file": "labs/C04-property-patterns/Common/LabSmokeTest.cs",
+      "line": 12,
+      "project": "labs/C04-property-patterns/C04-property-patterns.csproj",
+      "chapter": "C04",
+      "properties": {},
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "33a28584821e2f5be8b8f3219ae06d49fbbee098f1d6c582c410984a8e94b4fb",
+      "namespace": "CsCheckBook.Common",
+      "kind": "Common"
+    },
+    {
+      "fqn": "CsCheckBook.Common.LabSmokeTest.Lab_is_wired",
+      "file": "labs/C05-primitive-generators/Common/LabSmokeTest.cs",
+      "line": 12,
+      "project": "labs/C05-primitive-generators/C05-primitive-generators.csproj",
+      "chapter": "C05",
+      "properties": {},
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "33a28584821e2f5be8b8f3219ae06d49fbbee098f1d6c582c410984a8e94b4fb",
+      "namespace": "CsCheckBook.Common",
+      "kind": "Common"
+    },
+    {
+      "fqn": "CsCheckBook.Common.LabSmokeTest.Lab_is_wired",
+      "file": "labs/C06-collection-generators/Common/LabSmokeTest.cs",
+      "line": 12,
+      "project": "labs/C06-collection-generators/C06-collection-generators.csproj",
+      "chapter": "C06",
+      "properties": {},
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "33a28584821e2f5be8b8f3219ae06d49fbbee098f1d6c582c410984a8e94b4fb",
+      "namespace": "CsCheckBook.Common",
+      "kind": "Common"
+    },
+    {
+      "fqn": "CsCheckBook.Common.LabSmokeTest.Lab_is_wired",
+      "file": "labs/C07-combinators-1/Common/LabSmokeTest.cs",
+      "line": 12,
+      "project": "labs/C07-combinators-1/C07-combinators-1.csproj",
+      "chapter": "C07",
+      "properties": {},
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "33a28584821e2f5be8b8f3219ae06d49fbbee098f1d6c582c410984a8e94b4fb",
+      "namespace": "CsCheckBook.Common",
+      "kind": "Common"
+    },
+    {
+      "fqn": "CsCheckBook.Common.LabSmokeTest.Lab_is_wired",
+      "file": "labs/C08-combinators-2/Common/LabSmokeTest.cs",
+      "line": 12,
+      "project": "labs/C08-combinators-2/C08-combinators-2.csproj",
+      "chapter": "C08",
+      "properties": {},
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "33a28584821e2f5be8b8f3219ae06d49fbbee098f1d6c582c410984a8e94b4fb",
+      "namespace": "CsCheckBook.Common",
+      "kind": "Common"
+    },
+    {
+      "fqn": "CsCheckBook.Common.LabSmokeTest.Lab_is_wired",
+      "file": "labs/C09-domain-and-recursive/Common/LabSmokeTest.cs",
+      "line": 12,
+      "project": "labs/C09-domain-and-recursive/C09-domain-and-recursive.csproj",
+      "chapter": "C09",
+      "properties": {},
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "33a28584821e2f5be8b8f3219ae06d49fbbee098f1d6c582c410984a8e94b4fb",
+      "namespace": "CsCheckBook.Common",
+      "kind": "Common"
+    },
+    {
+      "fqn": "CsCheckBook.Common.LabSmokeTest.Lab_is_wired",
+      "file": "labs/C10-distribution/Common/LabSmokeTest.cs",
+      "line": 12,
+      "project": "labs/C10-distribution/C10-distribution.csproj",
+      "chapter": "C10",
+      "properties": {},
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "33a28584821e2f5be8b8f3219ae06d49fbbee098f1d6c582c410984a8e94b4fb",
+      "namespace": "CsCheckBook.Common",
+      "kind": "Common"
+    },
+    {
+      "fqn": "CsCheckBook.Common.LabSmokeTest.Lab_is_wired",
+      "file": "labs/C11-custom-generators/Common/LabSmokeTest.cs",
+      "line": 12,
+      "project": "labs/C11-custom-generators/C11-custom-generators.csproj",
+      "chapter": "C11",
+      "properties": {},
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "33a28584821e2f5be8b8f3219ae06d49fbbee098f1d6c582c410984a8e94b4fb",
+      "namespace": "CsCheckBook.Common",
+      "kind": "Common"
+    },
+    {
+      "fqn": "CsCheckBook.Common.LabSmokeTest.Lab_is_wired",
+      "file": "labs/C12-shrinking/Common/LabSmokeTest.cs",
+      "line": 12,
+      "project": "labs/C12-shrinking/C12-shrinking.csproj",
+      "chapter": "C12",
+      "properties": {},
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "33a28584821e2f5be8b8f3219ae06d49fbbee098f1d6c582c410984a8e94b4fb",
+      "namespace": "CsCheckBook.Common",
+      "kind": "Common"
+    },
+    {
+      "fqn": "CsCheckBook.Common.LabSmokeTest.Lab_is_wired",
+      "file": "labs/C13-settings-ci-logging/Common/LabSmokeTest.cs",
+      "line": 12,
+      "project": "labs/C13-settings-ci-logging/C13-settings-ci-logging.csproj",
+      "chapter": "C13",
+      "properties": {},
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "33a28584821e2f5be8b8f3219ae06d49fbbee098f1d6c582c410984a8e94b4fb",
+      "namespace": "CsCheckBook.Common",
+      "kind": "Common"
+    },
+    {
+      "fqn": "CsCheckBook.Common.LabSmokeTest.Lab_is_wired",
+      "file": "labs/C14-model-based/Common/LabSmokeTest.cs",
+      "line": 12,
+      "project": "labs/C14-model-based/C14-model-based.csproj",
+      "chapter": "C14",
+      "properties": {},
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "33a28584821e2f5be8b8f3219ae06d49fbbee098f1d6c582c410984a8e94b4fb",
+      "namespace": "CsCheckBook.Common",
+      "kind": "Common"
+    },
+    {
+      "fqn": "CsCheckBook.Common.LabSmokeTest.Lab_is_wired",
+      "file": "labs/C15-metamorphic/Common/LabSmokeTest.cs",
+      "line": 12,
+      "project": "labs/C15-metamorphic/C15-metamorphic.csproj",
+      "chapter": "C15",
+      "properties": {},
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "33a28584821e2f5be8b8f3219ae06d49fbbee098f1d6c582c410984a8e94b4fb",
+      "namespace": "CsCheckBook.Common",
+      "kind": "Common"
+    },
+    {
+      "fqn": "CsCheckBook.Common.LabSmokeTest.Lab_is_wired",
+      "file": "labs/C16-parallel/Common/LabSmokeTest.cs",
+      "line": 12,
+      "project": "labs/C16-parallel/C16-parallel.csproj",
+      "chapter": "C16",
+      "properties": {},
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "33a28584821e2f5be8b8f3219ae06d49fbbee098f1d6c582c410984a8e94b4fb",
+      "namespace": "CsCheckBook.Common",
+      "kind": "Common"
+    },
+    {
+      "fqn": "CsCheckBook.Common.LabSmokeTest.Lab_is_wired",
+      "file": "labs/C17-async/Common/LabSmokeTest.cs",
+      "line": 12,
+      "project": "labs/C17-async/C17-async.csproj",
+      "chapter": "C17",
+      "properties": {},
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "33a28584821e2f5be8b8f3219ae06d49fbbee098f1d6c582c410984a8e94b4fb",
+      "namespace": "CsCheckBook.Common",
+      "kind": "Common"
+    },
+    {
+      "fqn": "CsCheckBook.Common.LabSmokeTest.Lab_is_wired",
+      "file": "labs/C18-regression/Common/LabSmokeTest.cs",
+      "line": 12,
+      "project": "labs/C18-regression/C18-regression.csproj",
+      "chapter": "C18",
+      "properties": {},
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "33a28584821e2f5be8b8f3219ae06d49fbbee098f1d6c582c410984a8e94b4fb",
+      "namespace": "CsCheckBook.Common",
+      "kind": "Common"
+    },
+    {
+      "fqn": "CsCheckBook.Common.LabSmokeTest.Lab_is_wired",
+      "file": "labs/C19-equality/Common/LabSmokeTest.cs",
+      "line": 12,
+      "project": "labs/C19-equality/C19-equality.csproj",
+      "chapter": "C19",
+      "properties": {},
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "33a28584821e2f5be8b8f3219ae06d49fbbee098f1d6c582c410984a8e94b4fb",
+      "namespace": "CsCheckBook.Common",
+      "kind": "Common"
+    },
+    {
+      "fqn": "CsCheckBook.Common.LabSmokeTest.Lab_is_wired",
+      "file": "labs/C20-performance/Common/LabSmokeTest.cs",
+      "line": 12,
+      "project": "labs/C20-performance/C20-performance.csproj",
+      "chapter": "C20",
+      "properties": {},
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "33a28584821e2f5be8b8f3219ae06d49fbbee098f1d6c582c410984a8e94b4fb",
+      "namespace": "CsCheckBook.Common",
+      "kind": "Common"
+    },
+    {
+      "fqn": "CsCheckBook.Common.LabSmokeTest.Lab_is_wired",
+      "file": "labs/C21-bigo-and-causal/Common/LabSmokeTest.cs",
+      "line": 12,
+      "project": "labs/C21-bigo-and-causal/C21-bigo-and-causal.csproj",
+      "chapter": "C21",
+      "properties": {},
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "33a28584821e2f5be8b8f3219ae06d49fbbee098f1d6c582c410984a8e94b4fb",
+      "namespace": "CsCheckBook.Common",
+      "kind": "Common"
+    },
+    {
+      "fqn": "CsCheckBook.Common.LabSmokeTest.Lab_is_wired",
+      "file": "labs/C22-spec-intro/Common/LabSmokeTest.cs",
+      "line": 12,
+      "project": "labs/C22-spec-intro/C22-spec-intro.csproj",
+      "chapter": "C22",
+      "properties": {},
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "33a28584821e2f5be8b8f3219ae06d49fbbee098f1d6c582c410984a8e94b4fb",
+      "namespace": "CsCheckBook.Common",
+      "kind": "Common"
+    },
+    {
+      "fqn": "CsCheckBook.Common.LabSmokeTest.Lab_is_wired",
+      "file": "labs/C23-spec-requirements/Common/LabSmokeTest.cs",
+      "line": 12,
+      "project": "labs/C23-spec-requirements/C23-spec-requirements.csproj",
+      "chapter": "C23",
+      "properties": {},
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "33a28584821e2f5be8b8f3219ae06d49fbbee098f1d6c582c410984a8e94b4fb",
+      "namespace": "CsCheckBook.Common",
+      "kind": "Common"
+    },
+    {
+      "fqn": "CsCheckBook.Common.LabSmokeTest.Lab_is_wired",
+      "file": "labs/C24-spec-faults/Common/LabSmokeTest.cs",
+      "line": 12,
+      "project": "labs/C24-spec-faults/C24-spec-faults.csproj",
+      "chapter": "C24",
+      "properties": {},
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "33a28584821e2f5be8b8f3219ae06d49fbbee098f1d6c582c410984a8e94b4fb",
+      "namespace": "CsCheckBook.Common",
+      "kind": "Common"
+    },
+    {
+      "fqn": "CsCheckBook.Common.LabSmokeTest.Lab_is_wired",
+      "file": "labs/C25-spec-conformance/Common/LabSmokeTest.cs",
+      "line": 12,
+      "project": "labs/C25-spec-conformance/C25-spec-conformance.csproj",
+      "chapter": "C25",
+      "properties": {},
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "33a28584821e2f5be8b8f3219ae06d49fbbee098f1d6c582c410984a8e94b4fb",
+      "namespace": "CsCheckBook.Common",
+      "kind": "Common"
+    },
+    {
+      "fqn": "CsCheckBook.Common.LabSmokeTest.Lab_is_wired",
+      "file": "labs/C26-spec-case-studies/Common/LabSmokeTest.cs",
+      "line": 12,
+      "project": "labs/C26-spec-case-studies/C26-spec-case-studies.csproj",
+      "chapter": "C26",
+      "properties": {},
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "33a28584821e2f5be8b8f3219ae06d49fbbee098f1d6c582c410984a8e94b4fb",
+      "namespace": "CsCheckBook.Common",
+      "kind": "Common"
+    },
+    {
+      "fqn": "CsCheckBook.Common.LabSmokeTest.Lab_is_wired",
+      "file": "labs/C27-practical-strategies/Common/LabSmokeTest.cs",
+      "line": 12,
+      "project": "labs/C27-practical-strategies/C27-practical-strategies.csproj",
+      "chapter": "C27",
+      "properties": {},
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "33a28584821e2f5be8b8f3219ae06d49fbbee098f1d6c582c410984a8e94b4fb",
+      "namespace": "CsCheckBook.Common",
+      "kind": "Common"
+    },
+    {
+      "fqn": "CsCheckBook.Common.LabSmokeTest.Lab_is_wired",
+      "file": "labs/C28-best-practices/Common/LabSmokeTest.cs",
+      "line": 12,
+      "project": "labs/C28-best-practices/C28-best-practices.csproj",
+      "chapter": "C28",
+      "properties": {},
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "33a28584821e2f5be8b8f3219ae06d49fbbee098f1d6c582c410984a8e94b4fb",
+      "namespace": "CsCheckBook.Common",
+      "kind": "Common"
+    },
+    {
+      "fqn": "CsCheckBook.Common.LabSmokeTest.Lab_is_wired",
+      "file": "labs/C29-ai-and-test-gaps/Common/LabSmokeTest.cs",
+      "line": 12,
+      "project": "labs/C29-ai-and-test-gaps/C29-ai-and-test-gaps.csproj",
+      "chapter": "C29",
+      "properties": {},
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "33a28584821e2f5be8b8f3219ae06d49fbbee098f1d6c582c410984a8e94b4fb",
+      "namespace": "CsCheckBook.Common",
+      "kind": "Common"
+    },
+    {
+      "fqn": "OrderFlow.Learning.Generated.C30ChapterSmokeTest.Chapter_is_wired",
+      "file": "capstone/OrderFlow/tests/OrderFlow.Learning/Generated/ChapterSmokeTests.cs",
+      "line": 8,
+      "project": "capstone/OrderFlow/tests/OrderFlow.Learning/OrderFlow.Learning.csproj",
+      "chapter": "C30",
+      "properties": {
+        "Chapter": [
+          "C30"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "8b19df290bbe163f0f059477aba31d729ac83a13eb7e6e065d2637f093de530b",
+      "namespace": "OrderFlow.Learning.Generated",
+      "kind": "Generated"
+    },
+    {
+      "fqn": "OrderFlow.Learning.Generated.C31ChapterSmokeTest.Chapter_is_wired",
+      "file": "capstone/OrderFlow/tests/OrderFlow.Learning/Generated/ChapterSmokeTests.cs",
+      "line": 15,
+      "project": "capstone/OrderFlow/tests/OrderFlow.Learning/OrderFlow.Learning.csproj",
+      "chapter": "C31",
+      "properties": {
+        "Chapter": [
+          "C31"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "8b19df290bbe163f0f059477aba31d729ac83a13eb7e6e065d2637f093de530b",
+      "namespace": "OrderFlow.Learning.Generated",
+      "kind": "Generated"
+    },
+    {
+      "fqn": "OrderFlow.Learning.Generated.C32ChapterSmokeTest.Chapter_is_wired",
+      "file": "capstone/OrderFlow/tests/OrderFlow.Learning/Generated/ChapterSmokeTests.cs",
+      "line": 22,
+      "project": "capstone/OrderFlow/tests/OrderFlow.Learning/OrderFlow.Learning.csproj",
+      "chapter": "C32",
+      "properties": {
+        "Chapter": [
+          "C32"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "8b19df290bbe163f0f059477aba31d729ac83a13eb7e6e065d2637f093de530b",
+      "namespace": "OrderFlow.Learning.Generated",
+      "kind": "Generated"
+    },
+    {
+      "fqn": "OrderFlow.Learning.Generated.C33ChapterSmokeTest.Chapter_is_wired",
+      "file": "capstone/OrderFlow/tests/OrderFlow.Learning/Generated/ChapterSmokeTests.cs",
+      "line": 29,
+      "project": "capstone/OrderFlow/tests/OrderFlow.Learning/OrderFlow.Learning.csproj",
+      "chapter": "C33",
+      "properties": {
+        "Chapter": [
+          "C33"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "8b19df290bbe163f0f059477aba31d729ac83a13eb7e6e065d2637f093de530b",
+      "namespace": "OrderFlow.Learning.Generated",
+      "kind": "Generated"
+    },
+    {
+      "fqn": "OrderFlow.Learning.Generated.C34ChapterSmokeTest.Chapter_is_wired",
+      "file": "capstone/OrderFlow/tests/OrderFlow.Learning/Generated/ChapterSmokeTests.cs",
+      "line": 36,
+      "project": "capstone/OrderFlow/tests/OrderFlow.Learning/OrderFlow.Learning.csproj",
+      "chapter": "C34",
+      "properties": {
+        "Chapter": [
+          "C34"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "8b19df290bbe163f0f059477aba31d729ac83a13eb7e6e065d2637f093de530b",
+      "namespace": "OrderFlow.Learning.Generated",
+      "kind": "Generated"
+    },
+    {
+      "fqn": "OrderFlow.Tests.Generated.C30ChapterSmokeTest.Chapter_is_wired",
+      "file": "capstone/OrderFlow/tests/OrderFlow.Tests/Generated/ChapterSmokeTests.cs",
+      "line": 8,
+      "project": "capstone/OrderFlow/tests/OrderFlow.Tests/OrderFlow.Tests.csproj",
+      "chapter": "C30",
+      "properties": {
+        "Chapter": [
+          "C30"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "8b19df290bbe163f0f059477aba31d729ac83a13eb7e6e065d2637f093de530b",
+      "namespace": "OrderFlow.Tests.Generated",
+      "kind": "Generated"
+    },
+    {
+      "fqn": "OrderFlow.Tests.Generated.C31ChapterSmokeTest.Chapter_is_wired",
+      "file": "capstone/OrderFlow/tests/OrderFlow.Tests/Generated/ChapterSmokeTests.cs",
+      "line": 15,
+      "project": "capstone/OrderFlow/tests/OrderFlow.Tests/OrderFlow.Tests.csproj",
+      "chapter": "C31",
+      "properties": {
+        "Chapter": [
+          "C31"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "8b19df290bbe163f0f059477aba31d729ac83a13eb7e6e065d2637f093de530b",
+      "namespace": "OrderFlow.Tests.Generated",
+      "kind": "Generated"
+    },
+    {
+      "fqn": "OrderFlow.Tests.Generated.C32ChapterSmokeTest.Chapter_is_wired",
+      "file": "capstone/OrderFlow/tests/OrderFlow.Tests/Generated/ChapterSmokeTests.cs",
+      "line": 22,
+      "project": "capstone/OrderFlow/tests/OrderFlow.Tests/OrderFlow.Tests.csproj",
+      "chapter": "C32",
+      "properties": {
+        "Chapter": [
+          "C32"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "8b19df290bbe163f0f059477aba31d729ac83a13eb7e6e065d2637f093de530b",
+      "namespace": "OrderFlow.Tests.Generated",
+      "kind": "Generated"
+    },
+    {
+      "fqn": "OrderFlow.Tests.Generated.C33ChapterSmokeTest.Chapter_is_wired",
+      "file": "capstone/OrderFlow/tests/OrderFlow.Tests/Generated/ChapterSmokeTests.cs",
+      "line": 29,
+      "project": "capstone/OrderFlow/tests/OrderFlow.Tests/OrderFlow.Tests.csproj",
+      "chapter": "C33",
+      "properties": {
+        "Chapter": [
+          "C33"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "8b19df290bbe163f0f059477aba31d729ac83a13eb7e6e065d2637f093de530b",
+      "namespace": "OrderFlow.Tests.Generated",
+      "kind": "Generated"
+    },
+    {
+      "fqn": "OrderFlow.Tests.Generated.C34ChapterSmokeTest.Chapter_is_wired",
+      "file": "capstone/OrderFlow/tests/OrderFlow.Tests/Generated/ChapterSmokeTests.cs",
+      "line": 36,
+      "project": "capstone/OrderFlow/tests/OrderFlow.Tests/OrderFlow.Tests.csproj",
+      "chapter": "C34",
+      "properties": {
+        "Chapter": [
+          "C34"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "8b19df290bbe163f0f059477aba31d729ac83a13eb7e6e065d2637f093de530b",
+      "namespace": "OrderFlow.Tests.Generated",
+      "kind": "Generated"
+    }
+  ]
+}

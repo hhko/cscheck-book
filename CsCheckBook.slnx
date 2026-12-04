@@ -1,0 +1,61 @@
+<Solution>
+  <Folder Name="/P0-getting-started/">
+    <Project Path="labs/C00-setup/C00-setup.csproj" />
+  </Folder>
+  <Folder Name="/P1-pbt-first-steps/">
+    <Project Path="labs/C01-why-pbt/C01-why-pbt.csproj" />
+    <Project Path="labs/C02-from-examples-to-rules/C02-from-examples-to-rules.csproj" />
+    <Project Path="labs/C03-failure-shrinking-seed/C03-failure-shrinking-seed.csproj" />
+    <Project Path="labs/C04-property-patterns/C04-property-patterns.csproj" />
+  </Folder>
+  <Folder Name="/P2-generators/">
+    <Project Path="labs/C05-primitive-generators/C05-primitive-generators.csproj" />
+    <Project Path="labs/C06-collection-generators/C06-collection-generators.csproj" />
+    <Project Path="labs/C07-combinators-1/C07-combinators-1.csproj" />
+    <Project Path="labs/C08-combinators-2/C08-combinators-2.csproj" />
+    <Project Path="labs/C09-domain-and-recursive/C09-domain-and-recursive.csproj" />
+    <Project Path="labs/C10-distribution/C10-distribution.csproj" />
+    <Project Path="labs/C11-custom-generators/C11-custom-generators.csproj" />
+  </Folder>
+  <Folder Name="/P3-engine-and-operations/">
+    <Project Path="labs/C12-shrinking/C12-shrinking.csproj" />
+    <Project Path="labs/C13-settings-ci-logging/C13-settings-ci-logging.csproj" />
+  </Folder>
+  <Folder Name="/P4-stateful-systems/">
+    <Project Path="labs/C14-model-based/C14-model-based.csproj" />
+    <Project Path="labs/C15-metamorphic/C15-metamorphic.csproj" />
+    <Project Path="labs/C16-parallel/C16-parallel.csproj" />
+    <Project Path="labs/C17-async/C17-async.csproj" />
+  </Folder>
+  <Folder Name="/P5-regression-equality-performance/">
+    <Project Path="labs/C18-regression/C18-regression.csproj" />
+    <Project Path="labs/C19-equality/C19-equality.csproj" />
+    <Project Path="labs/C20-performance/C20-performance.csproj" />
+    <Project Path="labs/C21-bigo-and-causal/C21-bigo-and-causal.csproj" />
+  </Folder>
+  <Folder Name="/P6-specification/">
+    <Project Path="labs/C22-spec-intro/C22-spec-intro.csproj" />
+    <Project Path="labs/C23-spec-requirements/C23-spec-requirements.csproj" />
+    <Project Path="labs/C24-spec-faults/C24-spec-faults.csproj" />
+    <Project Path="labs/C25-spec-conformance/C25-spec-conformance.csproj" />
+    <Project Path="labs/C26-spec-case-studies/C26-spec-case-studies.csproj" />
+  </Folder>
+  <Folder Name="/P7-practice/">
+    <Project Path="labs/C27-practical-strategies/C27-practical-strategies.csproj" />
+    <Project Path="labs/C28-best-practices/C28-best-practices.csproj" />
+    <Project Path="labs/C29-ai-and-test-gaps/C29-ai-and-test-gaps.csproj" />
+  </Folder>
+  <Folder Name="/P8-capstone/">
+    <Project Path="capstone/OrderFlow/src/OrderFlow.Api/OrderFlow.Api.csproj" />
+    <Project Path="capstone/OrderFlow/src/OrderFlow.Application/OrderFlow.Application.csproj" />
+    <Project Path="capstone/OrderFlow/src/OrderFlow.Domain/OrderFlow.Domain.csproj" />
+    <Project Path="capstone/OrderFlow/src/OrderFlow.Infrastructure/OrderFlow.Infrastructure.csproj" />
+    <Project Path="capstone/OrderFlow/tests/OrderFlow.Learning/OrderFlow.Learning.csproj" />
+    <Project Path="capstone/OrderFlow/tests/OrderFlow.Testing/OrderFlow.Testing.csproj" />
+    <Project Path="capstone/OrderFlow/tests/OrderFlow.Tests/OrderFlow.Tests.csproj" />
+  </Folder>
+  <Folder Name="/tools/">
+    <Project Path="tools/CsCheckBook.Tools/CsCheckBook.Tools.csproj" />
+    <Project Path="tools/CsCheckBook.Tools.Tests/CsCheckBook.Tools.Tests.csproj" />
+  </Folder>
+</Solution>
