@@ -177,6 +177,8 @@ exercises:
     summary: "순서를 유지하는 중복 제거의 속성을 작성합니다."
     objectives: [C06-O1]
     sut: "sut:dedupe"
+    stub: CsCheckBook.C06.Exercises.C06Exercises.Dedupe_keeps_first_occurrences_in_order
+    solution: CsCheckBook.C06.Solutions.C06Solutions.Dedupe_keeps_first_occurrences_in_order
   - id: C06-E2
     chapter: C06
     type: B
@@ -185,6 +187,9 @@ exercises:
     summary: "동점이 있는 컬렉션으로 버그를 찾습니다."
     objectives: [C06-O1, C06-O2]
     sut: "sut:top-k"
+    stub: CsCheckBook.C06.Exercises.C06Exercises.Ties_break_the_top_k_bug
+    solution: CsCheckBook.C06.Solutions.C06Solutions.Ties_break_the_top_k_bug
+    expected_counterexample: "같은 값이 두 번 있는 배열과 k = 2(예: ([0, 0], 2))"
   - id: C06-E3
     chapter: C06
     type: C
@@ -192,6 +197,8 @@ exercises:
     title: "유일 원소 생성기"
     summary: "ArrayUnique의 한계를 확인하고 대안을 만듭니다."
     objectives: [C06-O3]
+    stub: CsCheckBook.C06.Exercises.C06Exercises.Unique_values_generator_without_ArrayUnique_limits
+    solution: CsCheckBook.C06.Solutions.C06Solutions.Unique_values_generator_without_ArrayUnique_limits
   - id: C07-E1
     chapter: C07
     type: A

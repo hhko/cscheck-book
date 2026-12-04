@@ -649,7 +649,7 @@
       "part": "P2",
       "title": "컬렉션 생성기",
       "slug": "collection-generators",
-      "status": "planned",
+      "status": "verified",
       "kind": "lab",
       "dir": "labs/C06-collection-generators",
       "project": "labs/C06-collection-generators/C06-collection-generators.csproj",

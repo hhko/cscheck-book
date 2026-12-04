@@ -1,7 +1,7 @@
 <!-- GENERATED:head from ssot — 직접 수정 금지 -->
 # C06. 컬렉션 생성기
 
-> Part II. 생성기 완전 정복 · 상태 `planned` · 실습 [`labs/C06-collection-generators`](../../labs/C06-collection-generators/README.md) · 선수 장 [C05](C05-primitive-generators.md)
+> Part II. 생성기 완전 정복 · 상태 `verified` · 실습 [`labs/C06-collection-generators`](../../labs/C06-collection-generators/README.md) · 선수 장 [C05](C05-primitive-generators.md)
 
 ## 목적
 
@@ -44,6 +44,8 @@
 **C06-F1. Gen.Int.Array가 CS1061 오류를 냅니다.**
 
 CsCheck 5.0부터 Array·List 등은 확장 프로퍼티라 파일에 using CsCheck;가 있어야 합니다.
+
+<sub>확인 테스트: `CsCheckBook.C06.Facts.C06Facts.Array_is_an_extension_property_not_a_member_of_Gen`</sub>
 <!-- /GENERATED -->
 
 <!-- GENERATED:exercises from ssot — 직접 수정 금지 -->
@@ -60,18 +62,21 @@ CsCheck 5.0부터 Array·List 등은 확장 프로퍼티라 파일에 using CsCh
 순서를 유지하는 중복 제거의 속성을 작성합니다.
 
 - 목표: C06-O1
+- 스텁: `CsCheckBook.C06.Exercises.C06Exercises.Dedupe_keeps_first_occurrences_in_order`
 
 ### C06-E2. 상위 k개 버그
 
 동점이 있는 컬렉션으로 버그를 찾습니다.
 
 - 목표: C06-O1, C06-O2
+- 스텁: `CsCheckBook.C06.Exercises.C06Exercises.Ties_break_the_top_k_bug`
 
 ### C06-E3. 유일 원소 생성기
 
 ArrayUnique의 한계를 확인하고 대안을 만듭니다.
 
 - 목표: C06-O3
+- 스텁: `CsCheckBook.C06.Exercises.C06Exercises.Unique_values_generator_without_ArrayUnique_limits`
 <!-- /GENERATED -->
 
 ## 정답 해설

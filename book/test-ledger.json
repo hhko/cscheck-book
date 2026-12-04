@@ -1,5 +1,5 @@
 {
-  "gate": "G-0028",
+  "gate": "G-0030",
   "tests": [
     {
       "fqn": "CsCheckBook.C00.Examples.FirstSampleExamples.Adding_zero_does_not_change_an_integer",
@@ -2081,6 +2081,316 @@
       "skip": false,
       "bodySha256": "be82af6ad7d415773fa845205ca8f5bf349f9e13bf0d9043bdbe09207ff5eb5e",
       "namespace": "CsCheckBook.C05.Solutions",
+      "kind": "Solutions"
+    },
+    {
+      "fqn": "CsCheckBook.C06.Examples.CollectionGeneratorExamples.Collection_generators_and_length_indexers",
+      "file": "labs/C06-collection-generators/Examples/CollectionGeneratorExamples.cs",
+      "line": 12,
+      "project": "labs/C06-collection-generators/C06-collection-generators.csproj",
+      "chapter": "C06",
+      "properties": {
+        "Chapter": [
+          "C06"
+        ],
+        "Objective": [
+          "C06-O1"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "ac7bb9b77af02ad1e4763ba5ac3415923a70ddba1f0183e21240e90a02252083",
+      "namespace": "CsCheckBook.C06.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C06.Examples.CollectionGeneratorExamples.Generated_collections_feed_properties",
+      "file": "labs/C06-collection-generators/Examples/CollectionGeneratorExamples.cs",
+      "line": 26,
+      "project": "labs/C06-collection-generators/C06-collection-generators.csproj",
+      "chapter": "C06",
+      "properties": {
+        "Chapter": [
+          "C06"
+        ],
+        "Objective": [
+          "C06-O1"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "e3377f545888839178aca3e9afe120681b079e4651a83d1b4a828441431da313",
+      "namespace": "CsCheckBook.C06.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C06.Examples.CollectionGeneratorExamples.Small_value_range_creates_ties_that_find_the_top_k_bug",
+      "file": "labs/C06-collection-generators/Examples/CollectionGeneratorExamples.cs",
+      "line": 41,
+      "project": "labs/C06-collection-generators/C06-collection-generators.csproj",
+      "chapter": "C06",
+      "properties": {
+        "Chapter": [
+          "C06"
+        ],
+        "Objective": [
+          "C06-O1"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "32d8368d8ce172bbcb5f57605d06a43b5431e0f75c6a33a43685c0a473f5cfae",
+      "namespace": "CsCheckBook.C06.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C06.Examples.LengthAndShrinkExamples.Default_length_is_zero_to_127",
+      "file": "labs/C06-collection-generators/Examples/LengthAndShrinkExamples.cs",
+      "line": 23,
+      "project": "labs/C06-collection-generators/C06-collection-generators.csproj",
+      "chapter": "C06",
+      "properties": {
+        "Chapter": [
+          "C06"
+        ],
+        "Objective": [
+          "C06-O2"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "21255cfb50e3fdfbc78fed8623df09fb8dae48886aa1b9e83cecfa5f094f7865",
+      "namespace": "CsCheckBook.C06.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C06.Examples.LengthAndShrinkExamples.Nonempty_never_produces_an_empty_collection",
+      "file": "labs/C06-collection-generators/Examples/LengthAndShrinkExamples.cs",
+      "line": 11,
+      "project": "labs/C06-collection-generators/C06-collection-generators.csproj",
+      "chapter": "C06",
+      "properties": {
+        "Chapter": [
+          "C06"
+        ],
+        "Objective": [
+          "C06-O2"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "f814b4e6107b03de411265de0478a7b06026289fbfacbc42c7f31a9efecde3dc",
+      "namespace": "CsCheckBook.C06.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C06.Examples.LengthAndShrinkExamples.Shrinking_reduces_the_length_first",
+      "file": "labs/C06-collection-generators/Examples/LengthAndShrinkExamples.cs",
+      "line": 33,
+      "project": "labs/C06-collection-generators/C06-collection-generators.csproj",
+      "chapter": "C06",
+      "properties": {
+        "Chapter": [
+          "C06"
+        ],
+        "Objective": [
+          "C06-O2"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "8c1d7b16c98d8538353233ddff26bad6c392d390ed1d40ded951f07e842edb4f",
+      "namespace": "CsCheckBook.C06.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C06.Examples.UniqueCollectionExamples.ArrayUnique_fails_when_there_are_not_enough_distinct_values",
+      "file": "labs/C06-collection-generators/Examples/UniqueCollectionExamples.cs",
+      "line": 21,
+      "project": "labs/C06-collection-generators/C06-collection-generators.csproj",
+      "chapter": "C06",
+      "properties": {
+        "Chapter": [
+          "C06"
+        ],
+        "Objective": [
+          "C06-O3"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "068f364db9268b2b56e758547e0c6b7423972356b0317dcc14a87de11e03f15c",
+      "namespace": "CsCheckBook.C06.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C06.Examples.UniqueCollectionExamples.ArrayUnique_has_no_duplicates",
+      "file": "labs/C06-collection-generators/Examples/UniqueCollectionExamples.cs",
+      "line": 10,
+      "project": "labs/C06-collection-generators/C06-collection-generators.csproj",
+      "chapter": "C06",
+      "properties": {
+        "Chapter": [
+          "C06"
+        ],
+        "Objective": [
+          "C06-O3"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "6e1ecbc82b4bae6b542c2f2d52e5c66f32c0bf90f271231cef969110353444d6",
+      "namespace": "CsCheckBook.C06.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C06.Exercises.C06Exercises.Dedupe_keeps_first_occurrences_in_order",
+      "file": "labs/C06-collection-generators/Exercises/C06Exercises.cs",
+      "line": 10,
+      "project": "labs/C06-collection-generators/C06-collection-generators.csproj",
+      "chapter": "C06",
+      "properties": {
+        "Exercise": [
+          "C06-E1"
+        ]
+      },
+      "categories": [],
+      "explicit": true,
+      "skip": false,
+      "bodySha256": "9769f38162435e87faa6626c3be8185e08f2d7509a839842212c9475c0c883e2",
+      "namespace": "CsCheckBook.C06.Exercises",
+      "kind": "Exercises"
+    },
+    {
+      "fqn": "CsCheckBook.C06.Exercises.C06Exercises.Ties_break_the_top_k_bug",
+      "file": "labs/C06-collection-generators/Exercises/C06Exercises.cs",
+      "line": 21,
+      "project": "labs/C06-collection-generators/C06-collection-generators.csproj",
+      "chapter": "C06",
+      "properties": {
+        "Exercise": [
+          "C06-E2"
+        ]
+      },
+      "categories": [],
+      "explicit": true,
+      "skip": false,
+      "bodySha256": "d314e095a508dbe48743b61ea7fdf7f1a59c3adbcd7ee4125752c94135ea09a6",
+      "namespace": "CsCheckBook.C06.Exercises",
+      "kind": "Exercises"
+    },
+    {
+      "fqn": "CsCheckBook.C06.Exercises.C06Exercises.Unique_values_generator_without_ArrayUnique_limits",
+      "file": "labs/C06-collection-generators/Exercises/C06Exercises.cs",
+      "line": 32,
+      "project": "labs/C06-collection-generators/C06-collection-generators.csproj",
+      "chapter": "C06",
+      "properties": {
+        "Exercise": [
+          "C06-E3"
+        ]
+      },
+      "categories": [],
+      "explicit": true,
+      "skip": false,
+      "bodySha256": "8115857ed5aa89349890440e00ab3c501bfaa8dbc2cb838dd8068ab026e3ac51",
+      "namespace": "CsCheckBook.C06.Exercises",
+      "kind": "Exercises"
+    },
+    {
+      "fqn": "CsCheckBook.C06.Facts.C06Facts.Array_is_an_extension_property_not_a_member_of_Gen",
+      "file": "labs/C06-collection-generators/Facts/C06Facts.cs",
+      "line": 9,
+      "project": "labs/C06-collection-generators/C06-collection-generators.csproj",
+      "chapter": "C06",
+      "properties": {
+        "Chapter": [
+          "C06"
+        ],
+        "Qa": [
+          "C06-F1"
+        ],
+        "Objective": [
+          "C06-O4"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "eb673f9ff065fc5f3e787634e3d9497f28d470217fbab5c4c26851466981d463",
+      "namespace": "CsCheckBook.C06.Facts",
+      "kind": "Facts"
+    },
+    {
+      "fqn": "CsCheckBook.C06.Solutions.C06Solutions.Dedupe_keeps_first_occurrences_in_order",
+      "file": "labs/C06-collection-generators/Solutions/C06Solutions.cs",
+      "line": 9,
+      "project": "labs/C06-collection-generators/C06-collection-generators.csproj",
+      "chapter": "C06",
+      "properties": {
+        "Exercise": [
+          "C06-E1"
+        ],
+        "Objective": [
+          "C06-O1"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "37636e4e7c405c1628456de250ad4585cb0e7f758d331fb4f3427c540b3af685",
+      "namespace": "CsCheckBook.C06.Solutions",
+      "kind": "Solutions"
+    },
+    {
+      "fqn": "CsCheckBook.C06.Solutions.C06Solutions.Ties_break_the_top_k_bug",
+      "file": "labs/C06-collection-generators/Solutions/C06Solutions.cs",
+      "line": 21,
+      "project": "labs/C06-collection-generators/C06-collection-generators.csproj",
+      "chapter": "C06",
+      "properties": {
+        "Exercise": [
+          "C06-E2"
+        ],
+        "Objective": [
+          "C06-O1",
+          "C06-O2"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "0b62b977fa27dda68546c4f633e427a4d6bde24b553f80a1d8e066a3518a66e7",
+      "namespace": "CsCheckBook.C06.Solutions",
+      "kind": "Solutions"
+    },
+    {
+      "fqn": "CsCheckBook.C06.Solutions.C06Solutions.Unique_values_generator_without_ArrayUnique_limits",
+      "file": "labs/C06-collection-generators/Solutions/C06Solutions.cs",
+      "line": 32,
+      "project": "labs/C06-collection-generators/C06-collection-generators.csproj",
+      "chapter": "C06",
+      "properties": {
+        "Exercise": [
+          "C06-E3"
+        ],
+        "Objective": [
+          "C06-O3"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "f002a247740abc42fa77f282dabea8fbdab008169b5fdfa4b3dfe1b7a51acb8d",
+      "namespace": "CsCheckBook.C06.Solutions",
       "kind": "Solutions"
     },
     {

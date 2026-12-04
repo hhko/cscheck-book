@@ -107,7 +107,7 @@ suts:
     purpose: "상위 k개."
     variants:
       - { name: TopK, kind: correct }
-      - { name: TopKBug1, kind: bug, description: "동점 처리 오류" }
+      - { name: TopKBug1, kind: bug, description: "동점 처리 오류", caught_by: CsCheckBook.C06.Examples.CollectionGeneratorExamples.Small_value_range_creates_ties_that_find_the_top_k_bug }
   - id: "sut:shipping-fee"
     chapter: C07
     type: ShippingFee

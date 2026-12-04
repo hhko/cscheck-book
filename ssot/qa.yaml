@@ -77,6 +77,7 @@ items:
     question: "Gen.Int.Array가 CS1061 오류를 냅니다."
     answer: "CsCheck 5.0부터 Array·List 등은 확장 프로퍼티라 파일에 using CsCheck;가 있어야 합니다."
     claim: true
+    backed_by: CsCheckBook.C06.Facts.C06Facts.Array_is_an_extension_property_not_a_member_of_Gen
   - id: C07-F1
     chapter: C07
     kind: faq

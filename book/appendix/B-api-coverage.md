@@ -3,7 +3,7 @@
 
 CsCheck 5.0.2 (net10.0, net11.0) · 타입 73개 · 패밀리 458개 · 멤버 761개
 
-범위 안 패밀리 273개 · 계획 매핑 273개 · 코드 사용 87개 (31.9%)
+범위 안 패밀리 273개 · 계획 매핑 273개 · 코드 사용 106개 (38.8%)
 
 ## causal
 
@@ -128,7 +128,7 @@ CsCheck 5.0.2 (net10.0, net11.0) · 타입 73개 · 패밀리 458개 · 멤버 7
 | `Gen.DateTime` | field | 1 | C05 | ✓ | Generator for DateTime. |
 | `Gen.DateTimeOffset` | field | 1 | C05 | ✓ | Generator for DateTimeOffset. |
 | `Gen.Decimal` | field | 1 | C05 | ✓ | Generator for decimal. |
-| `Gen.Dictionary` | method | 1 | C06 | ✗ |  |
+| `Gen.Dictionary` | method | 1 | C06 | ✓ |  |
 | `Gen.Double` | field | 1 | C04, C05 | ✓ | Generator for double. |
 | `Gen.Enum` | method | 1 | C05 | ✓ | Create a generator for an enum. |
 | `Gen.Float` | field | 1 | C05 | ✓ | Generator for float. |
@@ -150,7 +150,7 @@ CsCheck 5.0.2 (net10.0, net11.0) · 타입 73개 · 패밀리 458개 · 멤버 7
 | `Gen.Shuffle` | method | 10 | C08 | ✗ | Create a generator by shuffling the generated elements. |
 | `Gen.ShuffleSelect` | method | 6 | C08 | ✗ | Create a generator by shuffling the generator elements and generating each. |
 | `Gen.Single` | field | 1 | C05, C10 | ✓ | Generator for float. |
-| `Gen.SortedDictionary` | method | 1 | C06 | ✗ |  |
+| `Gen.SortedDictionary` | method | 1 | C06 | ✓ |  |
 | `Gen.String` | field | 1 | C01, C02, C05 | ✓ | Generator for string. |
 | `Gen.TimeOnly` | field | 1 | C05 | ✓ | Generator for TimeOnly. |
 | `Gen.TimeSpan` | field | 1 | C05 | ✓ | Generator for TimeSpan. |
@@ -164,21 +164,21 @@ CsCheck 5.0.2 (net10.0, net11.0) · 타입 73개 · 패밀리 458개 · 멤버 7
 | `Gen<T>.Generate` | method | 1 | C11 | ✗ |  |
 | `Gen<T>.Metamorphic` | method | 2 | C15 | ✗ |  |
 | `Gen<T>.Operation` | method | 8 | C14 | ✗ |  |
-| `GenArray2D<T>` | type | 1 | 제외: mechanical: 타입 패밀리는 멤버 사용으로 다룹니다(타입 자체는 멤버가 쓰이면 사용된 것으로 봅니다). | — |  |
+| `GenArray2D<T>` | type | 1 | 제외: mechanical: 타입 패밀리는 멤버 사용으로 다룹니다(타입 자체는 멤버가 쓰이면 사용된 것으로 봅니다). | ✓ |  |
 | `GenArray2D<T>..ctor` | constructor | 1 | 제외: mechanical: Gen.* 프로퍼티가 돌려주는 생성기 타입의 생성자와 Generate 재정의입니다. 사용자는 Gen.Int 같은 진입점을 씁니다. | — |  |
 | `GenArray2D<T>.Generate` | method | 1 | 제외: mechanical: Gen.* 프로퍼티가 돌려주는 생성기 타입의 생성자와 Generate 재정의입니다. 사용자는 Gen.Int 같은 진입점을 씁니다. | — |  |
-| `GenArray2D<T>.Nonempty` | property | 1 | C06 | ✗ | Generate a non-empty 2d array of lengths in the range 1 to 128 inclusive. |
-| `GenArray2D<T>.this[]` | indexer | 2 | C06 | ✗ |  |
+| `GenArray2D<T>.Nonempty` | property | 1 | C06 | ✓ | Generate a non-empty 2d array of lengths in the range 1 to 128 inclusive. |
+| `GenArray2D<T>.this[]` | indexer | 2 | C06 | ✓ |  |
 | `GenArray<T>` | type | 1 | 제외: mechanical: 타입 패밀리는 멤버 사용으로 다룹니다(타입 자체는 멤버가 쓰이면 사용된 것으로 봅니다). | ✓ |  |
 | `GenArray<T>..ctor` | constructor | 1 | 제외: mechanical: Gen.* 프로퍼티가 돌려주는 생성기 타입의 생성자와 Generate 재정의입니다. 사용자는 Gen.Int 같은 진입점을 씁니다. | — |  |
 | `GenArray<T>.Generate` | method | 1 | 제외: mechanical: Gen.* 프로퍼티가 돌려주는 생성기 타입의 생성자와 Generate 재정의입니다. 사용자는 Gen.Int 같은 진입점을 씁니다. | — |  |
-| `GenArray<T>.Nonempty` | property | 1 | C06 | ✗ | Generate a non-empty array of length in the range 1 to 128 inclusive. |
+| `GenArray<T>.Nonempty` | property | 1 | C06 | ✓ | Generate a non-empty array of length in the range 1 to 128 inclusive. |
 | `GenArray<T>.this[]` | indexer | 3 | C06 | ✓ | Generate an array of fixed length. |
-| `GenArrayUnique<T>` | type | 1 | 제외: mechanical: 타입 패밀리는 멤버 사용으로 다룹니다(타입 자체는 멤버가 쓰이면 사용된 것으로 봅니다). | — |  |
+| `GenArrayUnique<T>` | type | 1 | 제외: mechanical: 타입 패밀리는 멤버 사용으로 다룹니다(타입 자체는 멤버가 쓰이면 사용된 것으로 봅니다). | ✓ |  |
 | `GenArrayUnique<T>..ctor` | constructor | 1 | 제외: mechanical: Gen.* 프로퍼티가 돌려주는 생성기 타입의 생성자와 Generate 재정의입니다. 사용자는 Gen.Int 같은 진입점을 씁니다. | — |  |
 | `GenArrayUnique<T>.Generate` | method | 1 | 제외: mechanical: Gen.* 프로퍼티가 돌려주는 생성기 타입의 생성자와 Generate 재정의입니다. 사용자는 Gen.Int 같은 진입점을 씁니다. | — |  |
-| `GenArrayUnique<T>.Nonempty` | property | 1 | C06 | ✗ | Generate a unique non-empty array of length in the range 1 to 128 inclusive. |
-| `GenArrayUnique<T>.this[]` | indexer | 3 | C06 | ✗ | Generate a unique array of fixed length. |
+| `GenArrayUnique<T>.Nonempty` | property | 1 | C06 | ✓ | Generate a unique non-empty array of length in the range 1 to 128 inclusive. |
+| `GenArrayUnique<T>.this[]` | indexer | 3 | C06 | ✓ | Generate a unique array of fixed length. |
 | `GenBool` | type | 1 | 제외: mechanical: 타입 패밀리는 멤버 사용으로 다룹니다(타입 자체는 멤버가 쓰이면 사용된 것으로 봅니다). | — |  |
 | `GenBool..ctor` | constructor | 1 | 제외: mechanical: Gen.* 프로퍼티가 돌려주는 생성기 타입의 생성자와 Generate 재정의입니다. 사용자는 Gen.Int 같은 진입점을 씁니다. | — |  |
 | `GenBool.Generate` | method | 1 | 제외: mechanical: Gen.* 프로퍼티가 돌려주는 생성기 타입의 생성자와 Generate 재정의입니다. 사용자는 Gen.Int 같은 진입점을 씁니다. | — |  |
@@ -221,11 +221,11 @@ CsCheck 5.0.2 (net10.0, net11.0) · 타입 73개 · 패밀리 458개 · 멤버 7
 | `GenDecimal.Generate` | method | 1 | 제외: mechanical: Gen.* 프로퍼티가 돌려주는 생성기 타입의 생성자와 Generate 재정의입니다. 사용자는 Gen.Int 같은 진입점을 씁니다. | — |  |
 | `GenDecimal.Unit` | field | 1 | C05 | ✓ |  |
 | `GenDecimal.this[]` | indexer | 1 | C05 | ✓ | Generate decimal in the range to . |
-| `GenDictionary<K, V>` | type | 1 | 제외: mechanical: 타입 패밀리는 멤버 사용으로 다룹니다(타입 자체는 멤버가 쓰이면 사용된 것으로 봅니다). | — |  |
+| `GenDictionary<K, V>` | type | 1 | 제외: mechanical: 타입 패밀리는 멤버 사용으로 다룹니다(타입 자체는 멤버가 쓰이면 사용된 것으로 봅니다). | ✓ |  |
 | `GenDictionary<K, V>..ctor` | constructor | 1 | 제외: mechanical: Gen.* 프로퍼티가 돌려주는 생성기 타입의 생성자와 Generate 재정의입니다. 사용자는 Gen.Int 같은 진입점을 씁니다. | — |  |
 | `GenDictionary<K, V>.Generate` | method | 1 | 제외: mechanical: Gen.* 프로퍼티가 돌려주는 생성기 타입의 생성자와 Generate 재정의입니다. 사용자는 Gen.Int 같은 진입점을 씁니다. | — |  |
-| `GenDictionary<K, V>.Nonempty` | property | 1 | C06 | ✗ | Generate a non-empty Dictionary of length in the range 1 to 128 inclusive. |
-| `GenDictionary<K, V>.this[]` | indexer | 3 | C06 | ✗ | Generate a Dictionary of fixed length. |
+| `GenDictionary<K, V>.Nonempty` | property | 1 | C06 | ✓ | Generate a non-empty Dictionary of length in the range 1 to 128 inclusive. |
+| `GenDictionary<K, V>.this[]` | indexer | 3 | C06 | ✓ | Generate a Dictionary of fixed length. |
 | `GenDouble` | type | 1 | 제외: mechanical: 타입 패밀리는 멤버 사용으로 다룹니다(타입 자체는 멤버가 쓰이면 사용된 것으로 봅니다). | ✓ |  |
 | `GenDouble..ctor` | constructor | 1 | 제외: mechanical: Gen.* 프로퍼티가 돌려주는 생성기 타입의 생성자와 Generate 재정의입니다. 사용자는 Gen.Int 같은 진입점을 씁니다. | — |  |
 | `GenDouble.Generate` | method | 1 | 제외: mechanical: Gen.* 프로퍼티가 돌려주는 생성기 타입의 생성자와 Generate 재정의입니다. 사용자는 Gen.Int 같은 진입점을 씁니다. | — |  |
@@ -235,10 +235,10 @@ CsCheck 5.0.2 (net10.0, net11.0) · 타입 73개 · 패밀리 458개 · 멤버 7
 | `GenDouble.this[]` | indexer | 1 | C05 | ✓ | Generate double in the range to . |
 | `GenExtensions` | type | 1 | 제외: mechanical: 타입 패밀리는 멤버 사용으로 다룹니다(타입 자체는 멤버가 쓰이면 사용된 것으로 봅니다). | ✓ |  |
 | `GenExtensions.Array` | property | 1 | C04, C06 | ✓ | Generator for an array of |
-| `GenExtensions.Array2D` | property | 1 | C06 | ✗ | Generator for a two dimensional array of |
-| `GenExtensions.ArrayUnique` | property | 1 | C06 | ✗ | Generator for a unique array of |
-| `GenExtensions.HashSet` | property | 1 | C06 | ✗ | Generator for a HashSet of |
-| `GenExtensions.List` | property | 1 | C06 | ✗ | Generator for a List of |
+| `GenExtensions.Array2D` | property | 1 | C06 | ✓ | Generator for a two dimensional array of |
+| `GenExtensions.ArrayUnique` | property | 1 | C06 | ✓ | Generator for a unique array of |
+| `GenExtensions.HashSet` | property | 1 | C06 | ✓ | Generator for a HashSet of |
+| `GenExtensions.List` | property | 1 | C06 | ✓ | Generator for a List of |
 | `GenFloat` | type | 1 | 제외: mechanical: 타입 패밀리는 멤버 사용으로 다룹니다(타입 자체는 멤버가 쓰이면 사용된 것으로 봅니다). | ✓ |  |
 | `GenFloat..ctor` | constructor | 1 | 제외: mechanical: Gen.* 프로퍼티가 돌려주는 생성기 타입의 생성자와 Generate 재정의입니다. 사용자는 Gen.Int 같은 진입점을 씁니다. | — |  |
 | `GenFloat.Generate` | method | 1 | 제외: mechanical: Gen.* 프로퍼티가 돌려주는 생성기 타입의 생성자와 Generate 재정의입니다. 사용자는 Gen.Int 같은 진입점을 씁니다. | — |  |
@@ -249,11 +249,11 @@ CsCheck 5.0.2 (net10.0, net11.0) · 타입 73개 · 패밀리 458개 · 멤버 7
 | `GenGuid` | type | 1 | 제외: mechanical: 타입 패밀리는 멤버 사용으로 다룹니다(타입 자체는 멤버가 쓰이면 사용된 것으로 봅니다). | — |  |
 | `GenGuid..ctor` | constructor | 1 | 제외: mechanical: Gen.* 프로퍼티가 돌려주는 생성기 타입의 생성자와 Generate 재정의입니다. 사용자는 Gen.Int 같은 진입점을 씁니다. | — |  |
 | `GenGuid.Generate` | method | 1 | 제외: mechanical: Gen.* 프로퍼티가 돌려주는 생성기 타입의 생성자와 Generate 재정의입니다. 사용자는 Gen.Int 같은 진입점을 씁니다. | — |  |
-| `GenHashSet<T>` | type | 1 | 제외: mechanical: 타입 패밀리는 멤버 사용으로 다룹니다(타입 자체는 멤버가 쓰이면 사용된 것으로 봅니다). | — |  |
+| `GenHashSet<T>` | type | 1 | 제외: mechanical: 타입 패밀리는 멤버 사용으로 다룹니다(타입 자체는 멤버가 쓰이면 사용된 것으로 봅니다). | ✓ |  |
 | `GenHashSet<T>..ctor` | constructor | 1 | 제외: mechanical: Gen.* 프로퍼티가 돌려주는 생성기 타입의 생성자와 Generate 재정의입니다. 사용자는 Gen.Int 같은 진입점을 씁니다. | — |  |
 | `GenHashSet<T>.Generate` | method | 1 | 제외: mechanical: Gen.* 프로퍼티가 돌려주는 생성기 타입의 생성자와 Generate 재정의입니다. 사용자는 Gen.Int 같은 진입점을 씁니다. | — |  |
-| `GenHashSet<T>.Nonempty` | property | 1 | C06 | ✗ | Generate a non-empty HashSet of length in the range 1 to 128 inclusive. |
-| `GenHashSet<T>.this[]` | indexer | 3 | C06 | ✗ | Generate a HashSet of fixed length. |
+| `GenHashSet<T>.Nonempty` | property | 1 | C06 | ✓ | Generate a non-empty HashSet of length in the range 1 to 128 inclusive. |
+| `GenHashSet<T>.this[]` | indexer | 3 | C06 | ✓ | Generate a HashSet of fixed length. |
 | `GenInt` | type | 1 | 제외: mechanical: 타입 패밀리는 멤버 사용으로 다룹니다(타입 자체는 멤버가 쓰이면 사용된 것으로 봅니다). | ✓ |  |
 | `GenInt..ctor` | constructor | 1 | 제외: mechanical: Gen.* 프로퍼티가 돌려주는 생성기 타입의 생성자와 Generate 재정의입니다. 사용자는 Gen.Int 같은 진입점을 씁니다. | — |  |
 | `GenInt.Generate` | method | 1 | 제외: mechanical: Gen.* 프로퍼티가 돌려주는 생성기 타입의 생성자와 Generate 재정의입니다. 사용자는 Gen.Int 같은 진입점을 씁니다. | — |  |
@@ -266,11 +266,11 @@ CsCheck 5.0.2 (net10.0, net11.0) · 타입 73개 · 패밀리 458개 · 멤버 7
 | `GenInt128.Generate` | method | 1 | 제외: mechanical: Gen.* 프로퍼티가 돌려주는 생성기 타입의 생성자와 Generate 재정의입니다. 사용자는 Gen.Int 같은 진입점을 씁니다. | — |  |
 | `GenInt128.Uniform` | field | 1 | C05 | ✓ | Generate an Int128 uniformly distributed with all values. |
 | `GenInt128.this[]` | indexer | 1 | C05 | ✓ | Generate Int128 uniformly distributed in the range to both inclusive. |
-| `GenList<T>` | type | 1 | 제외: mechanical: 타입 패밀리는 멤버 사용으로 다룹니다(타입 자체는 멤버가 쓰이면 사용된 것으로 봅니다). | — |  |
+| `GenList<T>` | type | 1 | 제외: mechanical: 타입 패밀리는 멤버 사용으로 다룹니다(타입 자체는 멤버가 쓰이면 사용된 것으로 봅니다). | ✓ |  |
 | `GenList<T>..ctor` | constructor | 1 | 제외: mechanical: Gen.* 프로퍼티가 돌려주는 생성기 타입의 생성자와 Generate 재정의입니다. 사용자는 Gen.Int 같은 진입점을 씁니다. | — |  |
 | `GenList<T>.Generate` | method | 1 | 제외: mechanical: Gen.* 프로퍼티가 돌려주는 생성기 타입의 생성자와 Generate 재정의입니다. 사용자는 Gen.Int 같은 진입점을 씁니다. | — |  |
-| `GenList<T>.Nonempty` | property | 1 | C06 | ✗ | Generate a non-empty List of length in the range 1 to 128 inclusive. |
-| `GenList<T>.this[]` | indexer | 3 | C06 | ✗ | Generate a List of fixed length. |
+| `GenList<T>.Nonempty` | property | 1 | C06 | ✓ | Generate a non-empty List of length in the range 1 to 128 inclusive. |
+| `GenList<T>.this[]` | indexer | 3 | C06 | ✓ | Generate a List of fixed length. |
 | `GenLong` | type | 1 | 제외: mechanical: 타입 패밀리는 멤버 사용으로 다룹니다(타입 자체는 멤버가 쓰이면 사용된 것으로 봅니다). | ✓ |  |
 | `GenLong..ctor` | constructor | 1 | 제외: mechanical: Gen.* 프로퍼티가 돌려주는 생성기 타입의 생성자와 Generate 재정의입니다. 사용자는 Gen.Int 같은 진입점을 씁니다. | — |  |
 | `GenLong.Generate` | method | 1 | 제외: mechanical: Gen.* 프로퍼티가 돌려주는 생성기 타입의 생성자와 Generate 재정의입니다. 사용자는 Gen.Int 같은 진입점을 씁니다. | — |  |
@@ -309,11 +309,11 @@ CsCheck 5.0.2 (net10.0, net11.0) · 타입 73개 · 패밀리 458개 · 멤버 7
 | `GenShort..ctor` | constructor | 1 | 제외: mechanical: Gen.* 프로퍼티가 돌려주는 생성기 타입의 생성자와 Generate 재정의입니다. 사용자는 Gen.Int 같은 진입점을 씁니다. | — |  |
 | `GenShort.Generate` | method | 1 | 제외: mechanical: Gen.* 프로퍼티가 돌려주는 생성기 타입의 생성자와 Generate 재정의입니다. 사용자는 Gen.Int 같은 진입점을 씁니다. | — |  |
 | `GenShort.this[]` | indexer | 1 | C05 | ✓ | Generate short uniformly distributed in the range to both inclusive. |
-| `GenSortedDictionary<K, V>` | type | 1 | 제외: mechanical: 타입 패밀리는 멤버 사용으로 다룹니다(타입 자체는 멤버가 쓰이면 사용된 것으로 봅니다). | — |  |
+| `GenSortedDictionary<K, V>` | type | 1 | 제외: mechanical: 타입 패밀리는 멤버 사용으로 다룹니다(타입 자체는 멤버가 쓰이면 사용된 것으로 봅니다). | ✓ |  |
 | `GenSortedDictionary<K, V>..ctor` | constructor | 1 | 제외: mechanical: Gen.* 프로퍼티가 돌려주는 생성기 타입의 생성자와 Generate 재정의입니다. 사용자는 Gen.Int 같은 진입점을 씁니다. | — |  |
 | `GenSortedDictionary<K, V>.Generate` | method | 1 | 제외: mechanical: Gen.* 프로퍼티가 돌려주는 생성기 타입의 생성자와 Generate 재정의입니다. 사용자는 Gen.Int 같은 진입점을 씁니다. | — |  |
-| `GenSortedDictionary<K, V>.Nonempty` | property | 1 | C06 | ✗ | Generate a non-empty SortedDictionary of length in the range 1 to 128 inclusive. |
-| `GenSortedDictionary<K, V>.this[]` | indexer | 3 | C06 | ✗ | Generate a SortedDictionary of fixed length. |
+| `GenSortedDictionary<K, V>.Nonempty` | property | 1 | C06 | ✓ | Generate a non-empty SortedDictionary of length in the range 1 to 128 inclusive. |
+| `GenSortedDictionary<K, V>.this[]` | indexer | 3 | C06 | ✓ | Generate a SortedDictionary of fixed length. |
 | `GenString` | type | 1 | 제외: mechanical: 타입 패밀리는 멤버 사용으로 다룹니다(타입 자체는 멤버가 쓰이면 사용된 것으로 봅니다). | ✓ |  |
 | `GenString..ctor` | constructor | 1 | 제외: mechanical: Gen.* 프로퍼티가 돌려주는 생성기 타입의 생성자와 Generate 재정의입니다. 사용자는 Gen.Int 같은 진입점을 씁니다. | — |  |
 | `GenString.AlphaNumeric` | field | 1 | C05 | ✓ |  |

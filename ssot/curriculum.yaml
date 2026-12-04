@@ -239,7 +239,7 @@ chapters:
     terms: [t:extension-property, t:nonempty]
     sources: [src:gentests-arrayunique-skips, src:gentests-dictionary]
     releases: ["rel:5.0.0#49"]
-    status: planned
+    status: verified
   - id: C07
     part: P2
     slug: combinators-1
