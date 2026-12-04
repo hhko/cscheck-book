@@ -3,7 +3,7 @@
 
 CsCheck 5.0.2 (net10.0, net11.0) · 타입 73개 · 패밀리 458개 · 멤버 761개
 
-범위 안 패밀리 273개 · 계획 매핑 273개 · 코드 사용 149개 (54.6%)
+범위 안 패밀리 273개 · 계획 매핑 273개 · 코드 사용 150개 (54.9%)
 
 ## causal
 
@@ -58,7 +58,7 @@ CsCheck 5.0.2 (net10.0, net11.0) · 타입 73개 · 패밀리 458개 · 멤버 7
 | `Check.Iter` | property | 1 | C13 | ✓ | The number of iterations to run in the sample (default 100). |
 | `Check.Mermaid` | method | 1 | C22, C33 | ✗ | The reachable state graph in Mermaid flowchart syntax, for a model small enough to look at. Terminal states, dead ends and truncated states are styled differently, so they are visible without reading a table. |
 | `Check.Print` | method | 4 | C03, C14 | ✓ | Small decimal string representation. |
-| `Check.Replay` | property | 1 | C16 | ✗ | The number of times to retry the seed to reproduce a SampleParallel fail (default 100). |
+| `Check.Replay` | property | 1 | C16 | ✓ | The number of times to retry the seed to reproduce a SampleParallel fail (default 100). |
 | `Check.Sample` | method | 25 | C00, C01, C02, C03, C10, C12, C15, C19, C28, C31 | ✓ | Sample the gen calling the assert each time across multiple threads. Shrink any exceptions if necessary. |
 | `Check.SampleAsync` | method | 24 | C17, C32, C34 | ✗ | Sample the gen calling the predicate each time across multiple threads. Shrink any exceptions if necessary. |
 | `Check.SampleFaults` | method | 1 | C24 | ✗ | Mutation testing for a specification whose state space is too large to close. Each declared CsCheck.Spec`1.Fault(System.String,System.Func{`0,`0,System.Boolean},System.Func{`0,`0,`0}) is injected in turn and the specification walked randomly, and the shallowest violation found is reported. CsCheck.Check.Faults``1(CsCheck.Spec{``0},System.Action{System.String},System.Int32,System.Int32,System.Int32,System.Boolean) is strictly better where it can run, it proves a fault is undetectable rather than failing to find it, so reach for this only when CsCheck.Check.Exhaustive``1(CsCheck.Spec{``0},System.Action{System.String},System.Int32,System.Int32,System.Int32,System.Boolean) gives up. |
@@ -290,7 +290,7 @@ CsCheck 5.0.2 (net10.0, net11.0) · 타입 73개 · 패밀리 458개 · 멤버 7
 | `GenOperation<Actual, Model>` | type | 1 | 제외: mechanical: 타입 패밀리는 멤버 사용으로 다룹니다(타입 자체는 멤버가 쓰이면 사용된 것으로 봅니다). | ✓ |  |
 | `GenOperation<Actual, Model>.AddOpNumber` | field | 1 | 제외: internal-detail: 연산 이름에 번호를 붙일지 정하는 내부 설정입니다. | — |  |
 | `GenOperation<Actual, Model>.Generate` | method | 1 | 제외: mechanical: Gen.* 프로퍼티가 돌려주는 생성기 타입의 생성자와 Generate 재정의입니다. 사용자는 Gen.Int 같은 진입점을 씁니다. | — |  |
-| `GenOperation<T>` | type | 1 | 제외: mechanical: 타입 패밀리는 멤버 사용으로 다룹니다(타입 자체는 멤버가 쓰이면 사용된 것으로 봅니다). | — |  |
+| `GenOperation<T>` | type | 1 | 제외: mechanical: 타입 패밀리는 멤버 사용으로 다룹니다(타입 자체는 멤버가 쓰이면 사용된 것으로 봅니다). | ✓ |  |
 | `GenOperation<T>.AddOpNumber` | field | 1 | 제외: internal-detail: 연산 이름에 번호를 붙일지 정하는 내부 설정입니다. | — |  |
 | `GenOperation<T>.Generate` | method | 1 | 제외: mechanical: Gen.* 프로퍼티가 돌려주는 생성기 타입의 생성자와 Generate 재정의입니다. 사용자는 Gen.Int 같은 진입점을 씁니다. | — |  |
 | `GenOperationAsync` | type | 1 | 제외: mechanical: 타입 패밀리는 멤버 사용으로 다룹니다(타입 자체는 멤버가 쓰이면 사용된 것으로 봅니다). | — |  |

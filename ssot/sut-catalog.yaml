@@ -185,14 +185,14 @@ suts:
     purpose: "동시 카운터."
     variants:
       - { name: AtomicCounter, kind: correct }
-      - { name: RacyCounter, kind: bug, description: "읽고-쓰기 경쟁 조건" }
+      - { name: RacyCounter, kind: bug, description: "읽고-쓰기 경쟁 조건", caught_by: CsCheckBook.C16.Examples.RaceFixExamples.Find_the_race_then_fix_it }
   - id: "sut:lock-free-stack"
     chapter: C16
     type: LockFreeStack
     purpose: "락 없는 스택."
     variants:
       - { name: LockFreeStack, kind: correct }
-      - { name: LockFreeStackBug1, kind: bug, description: "Pop의 CAS 경쟁" }
+      - { name: LockFreeStackBug1, kind: bug, description: "Pop의 CAS 경쟁", caught_by: CsCheckBook.C16.Examples.SampleParallelExamples.Model_version_finds_the_pop_race }
   - id: "sut:single-flight-cache"
     chapter: C17
     type: SingleFlightCache

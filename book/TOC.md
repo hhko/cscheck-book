@@ -3,9 +3,9 @@
 
 | 상태 | 장 수 |
 |---|---|
-| planned | 19 |
+| planned | 18 |
 | coded | 0 |
-| verified | 16 |
+| verified | 17 |
 | written | 0 |
 
 ## Part 0. 시작하기
@@ -58,7 +58,7 @@
 |---|---|---|---|---|---|
 | C14 | [모델 기반 테스트](chapters/C14-model-based.md) | 3 | 4 | verified | `labs/C14-model-based` |
 | C15 | [메타모픽 테스트](chapters/C15-metamorphic.md) | 3 | 3 | verified | `labs/C15-metamorphic` |
-| C16 | [병렬·동시성 테스트](chapters/C16-parallel.md) | 4 | 3 | planned | `labs/C16-parallel` |
+| C16 | [병렬·동시성 테스트](chapters/C16-parallel.md) | 4 | 3 | verified | `labs/C16-parallel` |
 | C17 | [비동기 코드 테스트](chapters/C17-async.md) | 3 | 2 | planned | `labs/C17-async` |
 
 ## Part V. 회귀·동등성·성능

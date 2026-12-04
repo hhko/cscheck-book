@@ -480,6 +480,9 @@ exercises:
     summary: "SampleParallel로 경쟁 조건을 찾습니다."
     objectives: [C16-O2, C16-O4]
     sut: "sut:counter"
+    stub: CsCheckBook.C16.Exercises.C16Exercises.Racy_counter_is_not_linearizable
+    solution: CsCheckBook.C16.Solutions.C16Solutions.Racy_counter_is_not_linearizable
+    expected_counterexample: "병렬 [Inc, Inc]가 같은 값을 읽어 최종 값이 1"
   - id: C16-E2
     chapter: C16
     type: B
@@ -488,6 +491,9 @@ exercises:
     summary: "락 없는 스택의 선형화 위반을 찾고 재생합니다."
     objectives: [C16-O3, C16-O4]
     sut: "sut:lock-free-stack"
+    stub: CsCheckBook.C16.Exercises.C16Exercises.Lock_free_stack_race_and_replay
+    solution: CsCheckBook.C16.Solutions.C16Solutions.Lock_free_stack_race_and_replay
+    expected_counterexample: "같은 머리를 읽은 병렬 TryPop 둘, 또는 TryPop과 겹친 Push의 값이 사라지는 병렬 순서"
   - id: C16-E3
     chapter: C16
     type: A
@@ -495,6 +501,8 @@ exercises:
     title: "모델 버전 병렬 테스트"
     summary: "모델을 둔 SampleParallel을 작성합니다."
     objectives: [C16-O1, C16-O2]
+    stub: CsCheckBook.C16.Exercises.C16Exercises.Model_version_parallel_test
+    solution: CsCheckBook.C16.Solutions.C16Solutions.Model_version_parallel_test
   - id: C17-E1
     chapter: C17
     type: A

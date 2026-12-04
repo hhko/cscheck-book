@@ -481,7 +481,7 @@ chapters:
     terms: [t:linearizability, t:race-condition, t:replay]
     sources: [src:checktests-sampleparallel-dictionary, src:checktests-sampleparallel-replay]
     releases: ["rel:5.0.0#13", "rel:5.0.0#22"]
-    status: planned
+    status: verified
   - id: C17
     part: P4
     slug: async

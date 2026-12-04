@@ -80,6 +80,7 @@ practices:
     why: "동시성 실패는 다시 돌리면 사라질 수 있습니다."
     sources: [src:checktests-sampleparallel-replay]
     terms: [t:replay]
+    demos: [CsCheckBook.C16.Examples.ReplayExamples.Replay_the_failure_with_the_thread_suffix, CsCheckBook.C16.Examples.ReplayExamples.Replay_count_defaults_to_Check_Replay]
   - id: BP-010
     area: "회귀·성능"
     chapter: C18

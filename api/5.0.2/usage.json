@@ -497,12 +497,12 @@
       ],
       "families": {
         "api:Check": 5,
+        "api:Check.equal": 4,
         "api:Check.Equal": 3,
+        "api:Check.iter": 3,
         "api:Check.Print": 2,
         "api:Check.Sample": 8,
         "api:Check.SampleMetamorphic": 4,
-        "api:Check.equal": 4,
-        "api:Check.iter": 3,
         "api:CsCheckException": 3,
         "api:Gen": 22,
         "api:Gen.Int": 3,
@@ -519,6 +519,35 @@
         "api:GenMetamorphic": 1,
         "api:GenMetamorphic.Create": 1,
         "api:GenMetamorphic<T>": 3
+      }
+    },
+    "C16": {
+      "projects": [
+        "labs/C16-parallel"
+      ],
+      "families": {
+        "api:Check": 10,
+        "api:Check.Equal": 4,
+        "api:Check.Print": 5,
+        "api:Check.Replay": 1,
+        "api:Check.SampleParallel": 12,
+        "api:Check.equal": 12,
+        "api:Check.iter": 9,
+        "api:Check.maxSequentialOperations": 2,
+        "api:Check.print": 7,
+        "api:Check.printActual": 2,
+        "api:Check.printModel": 2,
+        "api:Check.replay": 2,
+        "api:Check.seed": 2,
+        "api:CsCheckException": 8,
+        "api:Gen": 17,
+        "api:Gen.Const": 7,
+        "api:Gen.Int": 4,
+        "api:Gen.Operation": 6,
+        "api:Gen<T>": 3,
+        "api:Gen<T>.Operation": 4,
+        "api:GenInt.this[]": 4,
+        "api:GenOperation<T>": 4
       }
     }
   }

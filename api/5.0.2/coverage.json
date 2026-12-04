@@ -4,9 +4,9 @@
   "inScope": 273,
   "excluded": 185,
   "planned": 273,
-  "used": 149,
+  "used": 150,
   "plannedPercent": 100,
-  "usedPercent": 54.57875457875458,
+  "usedPercent": 54.94505494505494,
   "byCategory": {
     "causal": {
       "inScope": 16,
@@ -16,7 +16,7 @@
     "check": {
       "inScope": 37,
       "planned": 37,
-      "used": 20
+      "used": 21
     },
     "engine": {
       "inScope": 17,
@@ -151,20 +151,16 @@
       "missingClaims": []
     },
     "C15": {
-      "status": "coded",
+      "status": "verified",
       "claimed": 4,
       "used": 27,
       "missingClaims": []
     },
     "C16": {
-      "status": "planned",
+      "status": "coded",
       "claimed": 3,
-      "used": 0,
-      "missingClaims": [
-        "api:Check.SampleParallel",
-        "api:Gen.Operation",
-        "api:Check.Replay"
-      ]
+      "used": 23,
+      "missingClaims": []
     },
     "C17": {
       "status": "planned",
@@ -475,7 +471,6 @@
     "api:Check.FasterAsync",
     "api:Check.Faults",
     "api:Check.Mermaid",
-    "api:Check.Replay",
     "api:Check.SampleAsync",
     "api:Check.SampleFaults",
     "api:Check.SampleModelBasedAsync",
@@ -734,6 +729,8 @@
     "api:GenMetamorphic",
     "api:GenMetamorphic.Create",
     "api:GenMetamorphic<T>",
+    "api:Check.Replay",
+    "api:GenOperation<T>",
     "api:GenInt",
     "api:GenChar",
     "api:GenString",

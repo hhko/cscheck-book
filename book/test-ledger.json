@@ -1,5 +1,5 @@
 {
-  "gate": "G-0055",
+  "gate": "G-0057",
   "tests": [
     {
       "fqn": "CsCheckBook.C00.Examples.FirstSampleExamples.Adding_zero_does_not_change_an_integer",
@@ -4983,6 +4983,279 @@
       "skip": false,
       "bodySha256": "07130efb6595ed11dd63d498d12993eab3d44e6ffcfdc5b33ca062812cbb952f",
       "namespace": "CsCheckBook.C15.Solutions",
+      "kind": "Solutions"
+    },
+    {
+      "fqn": "CsCheckBook.C16.Examples.LinearizabilityExamples.Linearizable_means_some_sequential_order_explains_the_result",
+      "file": "labs/C16-parallel/Examples/LinearizabilityExamples.cs",
+      "line": 10,
+      "project": "labs/C16-parallel/C16-parallel.csproj",
+      "chapter": "C16",
+      "properties": {
+        "Chapter": [
+          "C16"
+        ],
+        "Objective": [
+          "C16-O1"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "38ed730e5a56d77e0c95ced04cb39363c7ff9eb10aac4bb417bcedbf15eca66c",
+      "namespace": "CsCheckBook.C16.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C16.Examples.RaceFixExamples.Find_the_race_then_fix_it",
+      "file": "labs/C16-parallel/Examples/RaceFixExamples.cs",
+      "line": 10,
+      "project": "labs/C16-parallel/C16-parallel.csproj",
+      "chapter": "C16",
+      "properties": {
+        "Chapter": [
+          "C16"
+        ],
+        "Objective": [
+          "C16-O4"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "b813bcdecad6a33ff74b60386b01c137e1bb201e0e2766cd954c0591e637e12e",
+      "namespace": "CsCheckBook.C16.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C16.Examples.ReplayExamples.Replay_count_defaults_to_Check_Replay",
+      "file": "labs/C16-parallel/Examples/ReplayExamples.cs",
+      "line": 27,
+      "project": "labs/C16-parallel/C16-parallel.csproj",
+      "chapter": "C16",
+      "properties": {
+        "Chapter": [
+          "C16"
+        ],
+        "Objective": [
+          "C16-O3"
+        ],
+        "Practice": [
+          "BP-009"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "eea43d4aab01ac884da3d4b4f9711416445e9459128f1a5af7e020e358607fac",
+      "namespace": "CsCheckBook.C16.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C16.Examples.ReplayExamples.Replay_the_failure_with_the_thread_suffix",
+      "file": "labs/C16-parallel/Examples/ReplayExamples.cs",
+      "line": 11,
+      "project": "labs/C16-parallel/C16-parallel.csproj",
+      "chapter": "C16",
+      "properties": {
+        "Chapter": [
+          "C16"
+        ],
+        "Objective": [
+          "C16-O3"
+        ],
+        "Practice": [
+          "BP-009"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "cd6da57b7ad548ca2a1ecb5f479499ed62dc700d3bb5afc1799322500ec6f217",
+      "namespace": "CsCheckBook.C16.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C16.Examples.SampleParallelExamples.Atomic_counter_is_linearizable",
+      "file": "labs/C16-parallel/Examples/SampleParallelExamples.cs",
+      "line": 11,
+      "project": "labs/C16-parallel/C16-parallel.csproj",
+      "chapter": "C16",
+      "properties": {
+        "Chapter": [
+          "C16"
+        ],
+        "Objective": [
+          "C16-O2"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "645c1c09caeb70bb01369ac0147ca3ad4204a253bc7ce25ba2a67e4d64ed5bbf",
+      "namespace": "CsCheckBook.C16.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C16.Examples.SampleParallelExamples.Lock_free_stack_matches_a_sequential_model",
+      "file": "labs/C16-parallel/Examples/SampleParallelExamples.cs",
+      "line": 22,
+      "project": "labs/C16-parallel/C16-parallel.csproj",
+      "chapter": "C16",
+      "properties": {
+        "Chapter": [
+          "C16"
+        ],
+        "Objective": [
+          "C16-O2"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "618d1e40245c53f73ce573b2d5015a1bd43fe5cc765d73eb5f5c53b1cc214707",
+      "namespace": "CsCheckBook.C16.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C16.Examples.SampleParallelExamples.Model_version_finds_the_pop_race",
+      "file": "labs/C16-parallel/Examples/SampleParallelExamples.cs",
+      "line": 35,
+      "project": "labs/C16-parallel/C16-parallel.csproj",
+      "chapter": "C16",
+      "properties": {
+        "Chapter": [
+          "C16"
+        ],
+        "Objective": [
+          "C16-O2"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "0bdf91d1b0a047ca6d9c6254732d926ce36288e3bc427736ca9b52516f65e2c6",
+      "namespace": "CsCheckBook.C16.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C16.Exercises.C16Exercises.Lock_free_stack_race_and_replay",
+      "file": "labs/C16-parallel/Exercises/C16Exercises.cs",
+      "line": 18,
+      "project": "labs/C16-parallel/C16-parallel.csproj",
+      "chapter": "C16",
+      "properties": {
+        "Exercise": [
+          "C16-E2"
+        ]
+      },
+      "categories": [],
+      "explicit": true,
+      "skip": false,
+      "bodySha256": "835bb0f6a7323b4c7568d86521e598e19d7f83c84c6ab4cf357457b1fc49140c",
+      "namespace": "CsCheckBook.C16.Exercises",
+      "kind": "Exercises"
+    },
+    {
+      "fqn": "CsCheckBook.C16.Exercises.C16Exercises.Model_version_parallel_test",
+      "file": "labs/C16-parallel/Exercises/C16Exercises.cs",
+      "line": 26,
+      "project": "labs/C16-parallel/C16-parallel.csproj",
+      "chapter": "C16",
+      "properties": {
+        "Exercise": [
+          "C16-E3"
+        ]
+      },
+      "categories": [],
+      "explicit": true,
+      "skip": false,
+      "bodySha256": "5a78367b72ea4829ef9f5ce4e2cf7a5166b919b191f28fe63b2addbed402dbe0",
+      "namespace": "CsCheckBook.C16.Exercises",
+      "kind": "Exercises"
+    },
+    {
+      "fqn": "CsCheckBook.C16.Exercises.C16Exercises.Racy_counter_is_not_linearizable",
+      "file": "labs/C16-parallel/Exercises/C16Exercises.cs",
+      "line": 10,
+      "project": "labs/C16-parallel/C16-parallel.csproj",
+      "chapter": "C16",
+      "properties": {
+        "Exercise": [
+          "C16-E1"
+        ]
+      },
+      "categories": [],
+      "explicit": true,
+      "skip": false,
+      "bodySha256": "7917dd9c09af39f2b94cfbd3a76bd9bda9cd47d6c1b84507446bdce4ef1dd594",
+      "namespace": "CsCheckBook.C16.Exercises",
+      "kind": "Exercises"
+    },
+    {
+      "fqn": "CsCheckBook.C16.Solutions.C16Solutions.Lock_free_stack_race_and_replay",
+      "file": "labs/C16-parallel/Solutions/C16Solutions.cs",
+      "line": 32,
+      "project": "labs/C16-parallel/C16-parallel.csproj",
+      "chapter": "C16",
+      "properties": {
+        "Exercise": [
+          "C16-E2"
+        ],
+        "Objective": [
+          "C16-O3",
+          "C16-O4"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "779c558dd26e5ec1ee98951b1b79f9256fdad10652f181ef5e7ede6c7599a89f",
+      "namespace": "CsCheckBook.C16.Solutions",
+      "kind": "Solutions"
+    },
+    {
+      "fqn": "CsCheckBook.C16.Solutions.C16Solutions.Model_version_parallel_test",
+      "file": "labs/C16-parallel/Solutions/C16Solutions.cs",
+      "line": 45,
+      "project": "labs/C16-parallel/C16-parallel.csproj",
+      "chapter": "C16",
+      "properties": {
+        "Exercise": [
+          "C16-E3"
+        ],
+        "Objective": [
+          "C16-O1",
+          "C16-O2"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "f1dd69370a18cb799b9d2d7c1415580112f2a5f9ed590a1cbf9c9b881ced201e",
+      "namespace": "CsCheckBook.C16.Solutions",
+      "kind": "Solutions"
+    },
+    {
+      "fqn": "CsCheckBook.C16.Solutions.C16Solutions.Racy_counter_is_not_linearizable",
+      "file": "labs/C16-parallel/Solutions/C16Solutions.cs",
+      "line": 13,
+      "project": "labs/C16-parallel/C16-parallel.csproj",
+      "chapter": "C16",
+      "properties": {
+        "Exercise": [
+          "C16-E1"
+        ],
+        "Objective": [
+          "C16-O2",
+          "C16-O4"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "86b16e32854c42c310e23f32afc113534455ad65fe709d9fb9d9db474dbbfd87",
+      "namespace": "CsCheckBook.C16.Solutions",
       "kind": "Solutions"
     },
     {

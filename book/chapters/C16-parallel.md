@@ -1,7 +1,7 @@
 <!-- GENERATED:head from ssot — 직접 수정 금지 -->
 # C16. 병렬·동시성 테스트
 
-> Part IV. 상태가 있는 시스템 · 상태 `planned` · 실습 [`labs/C16-parallel`](../../labs/C16-parallel/README.md) · 선수 장 [C15](C15-metamorphic.md)
+> Part IV. 상태가 있는 시스템 · 상태 `verified` · 실습 [`labs/C16-parallel`](../../labs/C16-parallel/README.md) · 선수 장 [C15](C15-metamorphic.md)
 
 ## 목적
 
@@ -61,18 +61,21 @@
 SampleParallel로 경쟁 조건을 찾습니다.
 
 - 목표: C16-O2, C16-O4
+- 스텁: `CsCheckBook.C16.Exercises.C16Exercises.Racy_counter_is_not_linearizable`
 
 ### C16-E2. 락 없는 스택
 
 락 없는 스택의 선형화 위반을 찾고 재생합니다.
 
 - 목표: C16-O3, C16-O4
+- 스텁: `CsCheckBook.C16.Exercises.C16Exercises.Lock_free_stack_race_and_replay`
 
 ### C16-E3. 모델 버전 병렬 테스트
 
 모델을 둔 SampleParallel을 작성합니다.
 
 - 목표: C16-O1, C16-O2
+- 스텁: `CsCheckBook.C16.Exercises.C16Exercises.Model_version_parallel_test`
 <!-- /GENERATED -->
 
 ## 정답 해설

@@ -1599,7 +1599,7 @@
       "part": "P4",
       "title": "병렬·동시성 테스트",
       "slug": "parallel",
-      "status": "planned",
+      "status": "verified",
       "kind": "lab",
       "dir": "labs/C16-parallel",
       "project": "labs/C16-parallel/C16-parallel.csproj",
