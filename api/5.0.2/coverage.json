@@ -127,7 +127,7 @@
       "missingClaims": []
     },
     "C11": {
-      "status": "coded",
+      "status": "verified",
       "claimed": 20,
       "used": 40,
       "missingClaims": []
