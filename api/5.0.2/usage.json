@@ -308,9 +308,9 @@
         "labs/C09-domain-and-recursive"
       ],
       "families": {
+        "api:Check.iter": 2,
         "api:Check.Sample": 14,
         "api:Check.Single": 1,
-        "api:Check.iter": 2,
         "api:CsCheckException": 3,
         "api:Gen": 39,
         "api:Gen.Const": 3,
@@ -328,6 +328,37 @@
         "api:GenInt.this[]": 16,
         "api:GenMap<T>": 1,
         "api:Size": 1
+      }
+    },
+    "C10": {
+      "projects": [
+        "labs/C10-distribution"
+      ],
+      "families": {
+        "api:Check": 10,
+        "api:Check.ChiSquared": 8,
+        "api:Check.Print": 2,
+        "api:Check.Sample": 11,
+        "api:Check.Single": 4,
+        "api:Check.classify": 3,
+        "api:Check.iter": 8,
+        "api:Check.print": 1,
+        "api:Check.writeLine": 3,
+        "api:CsCheckException": 5,
+        "api:Gen": 15,
+        "api:Gen.Bool": 1,
+        "api:Gen.Const": 1,
+        "api:Gen.Frequency": 1,
+        "api:Gen.Int": 10,
+        "api:Gen.Select": 7,
+        "api:Gen.Single": 1,
+        "api:Gen.String": 1,
+        "api:Gen<T>": 3,
+        "api:GenArray<T>.this[]": 8,
+        "api:GenExtensions.Array": 8,
+        "api:GenFloat.this[]": 1,
+        "api:GenInt.this[]": 8,
+        "api:GenString.this[]": 1
       }
     }
   }

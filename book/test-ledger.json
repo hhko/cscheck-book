@@ -1,5 +1,5 @@
 {
-  "gate": "G-0036",
+  "gate": "G-0038",
   "tests": [
     {
       "fqn": "CsCheckBook.C00.Examples.FirstSampleExamples.Adding_zero_does_not_change_an_integer",
@@ -3212,6 +3212,297 @@
       "skip": false,
       "bodySha256": "ec0fcf688832762076ee1d745b09003482cbef35f1977fdc6242f5f22bab2062",
       "namespace": "CsCheckBook.C09.Solutions",
+      "kind": "Solutions"
+    },
+    {
+      "fqn": "CsCheckBook.C10.Examples.ChiSquaredExamples.Chi_squared_accepts_a_uniform_generator",
+      "file": "labs/C10-distribution/Examples/ChiSquaredExamples.cs",
+      "line": 11,
+      "project": "labs/C10-distribution/C10-distribution.csproj",
+      "chapter": "C10",
+      "properties": {
+        "Chapter": [
+          "C10"
+        ],
+        "Objective": [
+          "C10-O2"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "ef3efc61be2837fa4334443f95c4cf8c44641afb38331d790d07d3460940b32d",
+      "namespace": "CsCheckBook.C10.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C10.Examples.ChiSquaredExamples.Chi_squared_finds_the_biased_sampler",
+      "file": "labs/C10-distribution/Examples/ChiSquaredExamples.cs",
+      "line": 41,
+      "project": "labs/C10-distribution/C10-distribution.csproj",
+      "chapter": "C10",
+      "properties": {
+        "Chapter": [
+          "C10"
+        ],
+        "Objective": [
+          "C10-O2"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "d471a76d141d3240fe0a0b7643f68cd36fe579c9a57a27212d229318abf7ffa9",
+      "namespace": "CsCheckBook.C10.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C10.Examples.ChiSquaredExamples.Chi_squared_rejects_a_skewed_generator",
+      "file": "labs/C10-distribution/Examples/ChiSquaredExamples.cs",
+      "line": 21,
+      "project": "labs/C10-distribution/C10-distribution.csproj",
+      "chapter": "C10",
+      "properties": {
+        "Chapter": [
+          "C10"
+        ],
+        "Objective": [
+          "C10-O2"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "9155043fc51a25262fdeb591f3f2d0fe260135eac9b51620a3a5bc1b2f9a064e",
+      "namespace": "CsCheckBook.C10.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C10.Examples.ChiSquaredExamples.Reservoir_sampler_picks_every_item_equally",
+      "file": "labs/C10-distribution/Examples/ChiSquaredExamples.cs",
+      "line": 32,
+      "project": "labs/C10-distribution/C10-distribution.csproj",
+      "chapter": "C10",
+      "properties": {
+        "Chapter": [
+          "C10"
+        ],
+        "Objective": [
+          "C10-O2"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "8231278657b1b5f178a6d84aa90bae9dac5c8adfa34827fbc08b1edb97928562",
+      "namespace": "CsCheckBook.C10.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C10.Examples.ClassifyExamples.Classify_prints_a_distribution_table",
+      "file": "labs/C10-distribution/Examples/ClassifyExamples.cs",
+      "line": 10,
+      "project": "labs/C10-distribution/C10-distribution.csproj",
+      "chapter": "C10",
+      "properties": {
+        "Chapter": [
+          "C10"
+        ],
+        "Objective": [
+          "C10-O1"
+        ],
+        "Practice": [
+          "BP-004"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "c1667b92509e77c14ed8a2bbc214bc7d06a5dd9bb1514e1e57a90ae46fa6084a",
+      "namespace": "CsCheckBook.C10.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C10.Examples.ClassifyExamples.Slash_nests_labels",
+      "file": "labs/C10-distribution/Examples/ClassifyExamples.cs",
+      "line": 26,
+      "project": "labs/C10-distribution/C10-distribution.csproj",
+      "chapter": "C10",
+      "properties": {
+        "Chapter": [
+          "C10"
+        ],
+        "Objective": [
+          "C10-O1"
+        ],
+        "Practice": [
+          "BP-004"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "22114c405b8735bc16926e18dd56c81b4afa4f702e82b7ab1f99b6bf70ab70a9",
+      "namespace": "CsCheckBook.C10.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C10.Examples.PreviewExamples.Single_previews_generated_values",
+      "file": "labs/C10-distribution/Examples/PreviewExamples.cs",
+      "line": 10,
+      "project": "labs/C10-distribution/C10-distribution.csproj",
+      "chapter": "C10",
+      "properties": {
+        "Chapter": [
+          "C10"
+        ],
+        "Objective": [
+          "C10-O3"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "e559472d2f74e63eb4d453ca84b64f972bb91bc004a2fb1e0995f4cb2864b603",
+      "namespace": "CsCheckBook.C10.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C10.Exercises.C10Exercises.Bool_generator_is_fair",
+      "file": "labs/C10-distribution/Exercises/C10Exercises.cs",
+      "line": 20,
+      "project": "labs/C10-distribution/C10-distribution.csproj",
+      "chapter": "C10",
+      "properties": {
+        "Exercise": [
+          "C10-E2"
+        ]
+      },
+      "categories": [],
+      "explicit": true,
+      "skip": false,
+      "bodySha256": "216aed18a33167eafc37efd0b909df3f0476f150523aeb3faaeac15538033a19",
+      "namespace": "CsCheckBook.C10.Exercises",
+      "kind": "Exercises"
+    },
+    {
+      "fqn": "CsCheckBook.C10.Exercises.C10Exercises.Chi_squared_finds_the_reservoir_bias",
+      "file": "labs/C10-distribution/Exercises/C10Exercises.cs",
+      "line": 30,
+      "project": "labs/C10-distribution/C10-distribution.csproj",
+      "chapter": "C10",
+      "properties": {
+        "Exercise": [
+          "C10-E3"
+        ]
+      },
+      "categories": [],
+      "explicit": true,
+      "skip": false,
+      "bodySha256": "fb086ec44c30e4347f6230c69e74a776be58cf2a91d7f2a90201b2c3ed1f8aa2",
+      "namespace": "CsCheckBook.C10.Exercises",
+      "kind": "Exercises"
+    },
+    {
+      "fqn": "CsCheckBook.C10.Exercises.C10Exercises.Classify_a_string_generator",
+      "file": "labs/C10-distribution/Exercises/C10Exercises.cs",
+      "line": 13,
+      "project": "labs/C10-distribution/C10-distribution.csproj",
+      "chapter": "C10",
+      "properties": {
+        "Exercise": [
+          "C10-E1"
+        ]
+      },
+      "categories": [],
+      "explicit": true,
+      "skip": false,
+      "bodySha256": "fc27c2212145bd9909de3dffa6984475c09cd3cbd887c16094a2ec46c76fb37f",
+      "namespace": "CsCheckBook.C10.Exercises",
+      "kind": "Exercises"
+    },
+    {
+      "fqn": "CsCheckBook.C10.Facts.C10Facts.One_percent_input_is_missed_by_100_iterations_about_37_percent_of_the_time",
+      "file": "labs/C10-distribution/Facts/C10Facts.cs",
+      "line": 10,
+      "project": "labs/C10-distribution/C10-distribution.csproj",
+      "chapter": "C10",
+      "properties": {
+        "Chapter": [
+          "C10"
+        ],
+        "Qa": [
+          "C10-F1"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "e1865adb951f3dc9db38ee7300a18db8cf17e2eb91370f76c4219194e02048e2",
+      "namespace": "CsCheckBook.C10.Facts",
+      "kind": "Facts"
+    },
+    {
+      "fqn": "CsCheckBook.C10.Solutions.C10Solutions.Bool_generator_is_fair",
+      "file": "labs/C10-distribution/Solutions/C10Solutions.cs",
+      "line": 29,
+      "project": "labs/C10-distribution/C10-distribution.csproj",
+      "chapter": "C10",
+      "properties": {
+        "Exercise": [
+          "C10-E2"
+        ],
+        "Objective": [
+          "C10-O2"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "9528c15837e8f7daea067cde8f357e8861d48ae2f546e6dea444df303513a77b",
+      "namespace": "CsCheckBook.C10.Solutions",
+      "kind": "Solutions"
+    },
+    {
+      "fqn": "CsCheckBook.C10.Solutions.C10Solutions.Chi_squared_finds_the_reservoir_bias",
+      "file": "labs/C10-distribution/Solutions/C10Solutions.cs",
+      "line": 38,
+      "project": "labs/C10-distribution/C10-distribution.csproj",
+      "chapter": "C10",
+      "properties": {
+        "Exercise": [
+          "C10-E3"
+        ],
+        "Objective": [
+          "C10-O2"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "4b3f6cdc45ecfc756d32e5d7513e817a8ef5be1c7e89c7bd4cc64a37fafe2225",
+      "namespace": "CsCheckBook.C10.Solutions",
+      "kind": "Solutions"
+    },
+    {
+      "fqn": "CsCheckBook.C10.Solutions.C10Solutions.Classify_a_string_generator",
+      "file": "labs/C10-distribution/Solutions/C10Solutions.cs",
+      "line": 16,
+      "project": "labs/C10-distribution/C10-distribution.csproj",
+      "chapter": "C10",
+      "properties": {
+        "Exercise": [
+          "C10-E1"
+        ],
+        "Objective": [
+          "C10-O1"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "5859614dc076c27146972cef5d3f838d65d4c8d71f144e18083a0a17d4d7121f",
+      "namespace": "CsCheckBook.C10.Solutions",
       "kind": "Solutions"
     },
     {

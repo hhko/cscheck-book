@@ -92,6 +92,7 @@ items:
     question: "1%로만 나오는 입력은 100회 반복에서 한 번이라도 나오나요?"
     answer: "약 63% 확률로 한 번 이상 나오고, 약 37% 확률로 한 번도 나오지 않습니다."
     claim: true
+    backed_by: CsCheckBook.C10.Facts.C10Facts.One_percent_input_is_missed_by_100_iterations_about_37_percent_of_the_time
   - id: C13-F1
     chapter: C13
     kind: faq

@@ -3,7 +3,7 @@
 
 CsCheck 5.0.2 (net10.0, net11.0) · 타입 73개 · 패밀리 458개 · 멤버 761개
 
-범위 안 패밀리 273개 · 계획 매핑 273개 · 코드 사용 118개 (43.2%)
+범위 안 패밀리 273개 · 계획 매핑 273개 · 코드 사용 119개 (43.6%)
 
 ## causal
 
@@ -43,7 +43,7 @@ CsCheck 5.0.2 (net10.0, net11.0) · 타입 73개 · 패밀리 458개 · 멤버 7
 | `Check.AllocAll` | property | 1 | C20 | ✗ | Measure Faster allocations across all threads rather than just the measuring thread (default false). |
 | `Check.AreClose` | method | 3 | C04 | ✓ | Check if two doubles are within the given absolute and relative tolerance. |
 | `Check.BigO` | method | 2 | C21, C34 | ✗ |  |
-| `Check.ChiSquared` | method | 1 | C10 | ✗ | Assert actual is in line with expected using a chi-squared test to sigma. |
+| `Check.ChiSquared` | method | 1 | C10 | ✓ | Assert actual is in line with expected using a chi-squared test to sigma. |
 | `Check.Conform` | method | 2 | C25 | ✗ | Check a real implementation conforms to the specification on sampled traces. The same random walk drives both; after every step performs the action on the implementation and returns whether what it did agrees with the model state the specification reached. Any disagreement shrinks to the shortest trace. This is testing, not refinement: compares whichever fields you choose, over the traces generated, so a clean run means no counterexample was found rather than none exists. |
 | `Check.ConformExhaustive` | method | 2 | C25, C33 | ✗ | Check a real implementation conforms to the specification on every transition of its reachable state space, rather than on sampled traces. The space is enumerated as CsCheck.Check.Exhaustive``1(CsCheck.Spec{``0},System.Action{System.String},System.Int32,System.Int32,System.Int32,System.Boolean) enumerates it, proving the requirements on the way, and then for every state in breadth first order a fresh implementation is driven down a shortest path to it and one step further on each action enabled there, with comparing it to the model after every step. So a clean run means the implementation took every transition the model has and agreed on each, and a divergence is reported on a shortest path to it, with no shrinking needed. |
 | `Check.Equal` | method | 1 | C14 | ✗ | Default equal implementation. Handles most collections ordered unless the type is well known Set or Dictionary or elements are KeyValuePairs. |

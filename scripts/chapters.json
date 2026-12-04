@@ -1029,7 +1029,7 @@
       "part": "P2",
       "title": "분포 확인",
       "slug": "distribution",
-      "status": "planned",
+      "status": "verified",
       "kind": "lab",
       "dir": "labs/C10-distribution",
       "project": "labs/C10-distribution/C10-distribution.csproj",

@@ -297,6 +297,8 @@ exercises:
     title: "분류 표 읽기"
     summary: "classify로 생성기 분포를 확인합니다."
     objectives: [C10-O1]
+    stub: CsCheckBook.C10.Exercises.C10Exercises.Classify_a_string_generator
+    solution: CsCheckBook.C10.Solutions.C10Solutions.Classify_a_string_generator
   - id: C10-E2
     chapter: C10
     type: C
@@ -304,6 +306,8 @@ exercises:
     title: "카이제곱 검정"
     summary: "ChiSquared로 생성기 분포를 검정합니다."
     objectives: [C10-O2]
+    stub: CsCheckBook.C10.Exercises.C10Exercises.Bool_generator_is_fair
+    solution: CsCheckBook.C10.Solutions.C10Solutions.Bool_generator_is_fair
   - id: C10-E3
     chapter: C10
     type: B
@@ -312,6 +316,9 @@ exercises:
     summary: "분포 검정으로 저수지 표본 추출의 편향을 찾습니다."
     objectives: [C10-O2]
     sut: "sut:reservoir-sampler"
+    stub: CsCheckBook.C10.Exercises.C10Exercises.Chi_squared_finds_the_reservoir_bias
+    solution: CsCheckBook.C10.Solutions.C10Solutions.Chi_squared_finds_the_reservoir_bias
+    expected_counterexample: "원소별 도수 배열: 처음 세 칸 약 667, 나머지 약 1,000(기대 900)"
   - id: C11-E1
     chapter: C11
     type: C

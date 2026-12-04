@@ -36,6 +36,7 @@ practices:
     why: "드물게 나오는 경우는 거의 검사되지 않습니다."
     sources: [src:checktests-chisquared]
     terms: [t:classify]
+    demos: [CsCheckBook.C10.Examples.ClassifyExamples.Classify_prints_a_distribution_table, CsCheckBook.C10.Examples.ClassifyExamples.Slash_nests_labels]
   - id: BP-005
     area: "생성기 설계"
     chapter: C09

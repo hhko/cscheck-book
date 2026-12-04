@@ -334,7 +334,7 @@ chapters:
     terms: [t:classify, t:chi-squared-test]
     sources: [src:checktests-chisquared, src:gentests-bool-distribution]
     releases: ["rel:5.0.0#17", "rel:5.0.0#24"]
-    status: planned
+    status: verified
   - id: C11
     part: P2
     slug: custom-generators

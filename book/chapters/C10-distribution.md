@@ -1,7 +1,7 @@
 <!-- GENERATED:head from ssot — 직접 수정 금지 -->
 # C10. 분포 확인
 
-> Part II. 생성기 완전 정복 · 상태 `planned` · 실습 [`labs/C10-distribution`](../../labs/C10-distribution/README.md) · 선수 장 [C09](C09-domain-and-recursive.md)
+> Part II. 생성기 완전 정복 · 상태 `verified` · 실습 [`labs/C10-distribution`](../../labs/C10-distribution/README.md) · 선수 장 [C09](C09-domain-and-recursive.md)
 
 ## 목적
 
@@ -43,6 +43,8 @@
 **C10-F1. 1%로만 나오는 입력은 100회 반복에서 한 번이라도 나오나요?**
 
 약 63% 확률로 한 번 이상 나오고, 약 37% 확률로 한 번도 나오지 않습니다.
+
+<sub>확인 테스트: `CsCheckBook.C10.Facts.C10Facts.One_percent_input_is_missed_by_100_iterations_about_37_percent_of_the_time`</sub>
 <!-- /GENERATED -->
 
 <!-- GENERATED:exercises from ssot — 직접 수정 금지 -->
@@ -59,18 +61,21 @@
 classify로 생성기 분포를 확인합니다.
 
 - 목표: C10-O1
+- 스텁: `CsCheckBook.C10.Exercises.C10Exercises.Classify_a_string_generator`
 
 ### C10-E2. 카이제곱 검정
 
 ChiSquared로 생성기 분포를 검정합니다.
 
 - 목표: C10-O2
+- 스텁: `CsCheckBook.C10.Exercises.C10Exercises.Bool_generator_is_fair`
 
 ### C10-E3. 편향된 표본 추출
 
 분포 검정으로 저수지 표본 추출의 편향을 찾습니다.
 
 - 목표: C10-O2
+- 스텁: `CsCheckBook.C10.Exercises.C10Exercises.Chi_squared_finds_the_reservoir_bias`
 <!-- /GENERATED -->
 
 ## 정답 해설

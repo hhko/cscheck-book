@@ -136,7 +136,7 @@ suts:
     purpose: "저수지 표본 추출."
     variants:
       - { name: ReservoirSampler, kind: correct }
-      - { name: ReservoirSamplerBug1, kind: bug, description: "확률 계산의 off-by-one으로 편향" }
+      - { name: ReservoirSamplerBug1, kind: bug, description: "확률 계산의 off-by-one으로 편향", caught_by: CsCheckBook.C10.Examples.ChiSquaredExamples.Chi_squared_finds_the_biased_sampler }
   - id: "sut:semver"
     chapter: C11
     type: SemVer
