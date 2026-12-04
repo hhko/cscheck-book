@@ -121,7 +121,7 @@ suts:
     purpose: "겹치는 구간 병합."
     variants:
       - { name: IntervalMerge, kind: correct }
-      - { name: IntervalMergeBug1, kind: bug, description: "맞닿은 구간을 병합하지 않음" }
+      - { name: IntervalMergeBug1, kind: bug, description: "맞닿은 구간을 병합하지 않음", caught_by: CsCheckBook.C08.Examples.SelectManyExamples.Merge_rules_find_the_touching_interval_bug }
       - { name: IntervalMergeMutants, kind: mutant, description: "비교 연산자 변형" }
   - id: "sut:expr-tree"
     chapter: C09

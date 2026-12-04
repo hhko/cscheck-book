@@ -1,5 +1,5 @@
 {
-  "gate": "G-0032",
+  "gate": "G-0034",
   "tests": [
     {
       "fqn": "CsCheckBook.C00.Examples.FirstSampleExamples.Adding_zero_does_not_change_an_integer",
@@ -2637,6 +2637,293 @@
       "skip": false,
       "bodySha256": "3b731b9613b4cbe045f82e69fd9bc05535d47176c8fd6e68851d60e472985d50",
       "namespace": "CsCheckBook.C07.Solutions",
+      "kind": "Solutions"
+    },
+    {
+      "fqn": "CsCheckBook.C08.Examples.QuerySyntaxExamples.Query_syntax_composes_generators",
+      "file": "labs/C08-combinators-2/Examples/QuerySyntaxExamples.cs",
+      "line": 17,
+      "project": "labs/C08-combinators-2/C08-combinators-2.csproj",
+      "chapter": "C08",
+      "properties": {
+        "Chapter": [
+          "C08"
+        ],
+        "Objective": [
+          "C08-O2"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "4b9bb5bb9f775fb458f0e1ba9eb51f1750423fca9d78c4d45d088d0d04296ec3",
+      "namespace": "CsCheckBook.C08.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C08.Examples.QuerySyntaxExamples.Shrinking_keeps_the_dependency_between_steps",
+      "file": "labs/C08-combinators-2/Examples/QuerySyntaxExamples.cs",
+      "line": 24,
+      "project": "labs/C08-combinators-2/C08-combinators-2.csproj",
+      "chapter": "C08",
+      "properties": {
+        "Chapter": [
+          "C08"
+        ],
+        "Objective": [
+          "C08-O2"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "ea0d44c5b8ac1bc05833f077e586fe0d5a5cad200f2d1fbf2385d090e49c1e0f",
+      "namespace": "CsCheckBook.C08.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C08.Examples.SelectManyExamples.Merge_rules_find_the_touching_interval_bug",
+      "file": "labs/C08-combinators-2/Examples/SelectManyExamples.cs",
+      "line": 36,
+      "project": "labs/C08-combinators-2/C08-combinators-2.csproj",
+      "chapter": "C08",
+      "properties": {
+        "Chapter": [
+          "C08"
+        ],
+        "Objective": [
+          "C08-O1"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "588b334bd06be146533d757852cc8e28671ce8eb17b34fb9560ab720bde28e55",
+      "namespace": "CsCheckBook.C08.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C08.Examples.SelectManyExamples.SelectMany_picks_the_next_generator_from_the_previous_value",
+      "file": "labs/C08-combinators-2/Examples/SelectManyExamples.cs",
+      "line": 11,
+      "project": "labs/C08-combinators-2/C08-combinators-2.csproj",
+      "chapter": "C08",
+      "properties": {
+        "Chapter": [
+          "C08"
+        ],
+        "Objective": [
+          "C08-O1"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "12d56c9c2561a2891a3d23f41f2a6c097f667472e8c1029f264aca9ab24b10e5",
+      "namespace": "CsCheckBook.C08.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C08.Examples.SelectManyExamples.SelectMany_selector_may_return_IGen",
+      "file": "labs/C08-combinators-2/Examples/SelectManyExamples.cs",
+      "line": 24,
+      "project": "labs/C08-combinators-2/C08-combinators-2.csproj",
+      "chapter": "C08",
+      "properties": {
+        "Chapter": [
+          "C08"
+        ],
+        "Objective": [
+          "C08-O1"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "8fe1f3a0527ea3f5d70cb06e76912ab113225eee748d0fee34a8b69a12120271",
+      "namespace": "CsCheckBook.C08.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C08.Examples.ShuffleCloneExamples.Clone_gives_two_equal_but_separate_values",
+      "file": "labs/C08-combinators-2/Examples/ShuffleCloneExamples.cs",
+      "line": 34,
+      "project": "labs/C08-combinators-2/C08-combinators-2.csproj",
+      "chapter": "C08",
+      "properties": {
+        "Chapter": [
+          "C08"
+        ],
+        "Objective": [
+          "C08-O3"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "d7ea4cad96ffb4773aa6b18b98efa8d3c4dedda243101e21edbcac2ec342f1b9",
+      "namespace": "CsCheckBook.C08.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C08.Examples.ShuffleCloneExamples.Merge_does_not_depend_on_input_order",
+      "file": "labs/C08-combinators-2/Examples/ShuffleCloneExamples.cs",
+      "line": 24,
+      "project": "labs/C08-combinators-2/C08-combinators-2.csproj",
+      "chapter": "C08",
+      "properties": {
+        "Chapter": [
+          "C08"
+        ],
+        "Objective": [
+          "C08-O3"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "1eac0bdc4e25454467de8374eb7b340a8e72ea70277e011e22052861241dcf35",
+      "namespace": "CsCheckBook.C08.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C08.Examples.ShuffleCloneExamples.Shuffle_permutes_and_ShuffleSelect_shuffles_generators",
+      "file": "labs/C08-combinators-2/Examples/ShuffleCloneExamples.cs",
+      "line": 10,
+      "project": "labs/C08-combinators-2/C08-combinators-2.csproj",
+      "chapter": "C08",
+      "properties": {
+        "Chapter": [
+          "C08"
+        ],
+        "Objective": [
+          "C08-O3"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "361650444e3986ecfaef0fe57b76df4ee41defe255f5d63c9e7db2a74c8e5a01",
+      "namespace": "CsCheckBook.C08.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C08.Exercises.C08Exercises.Merged_intervals_cover_the_same_points",
+      "file": "labs/C08-combinators-2/Exercises/C08Exercises.cs",
+      "line": 13,
+      "project": "labs/C08-combinators-2/C08-combinators-2.csproj",
+      "chapter": "C08",
+      "properties": {
+        "Exercise": [
+          "C08-E1"
+        ]
+      },
+      "categories": [],
+      "explicit": true,
+      "skip": false,
+      "bodySha256": "f30d182da654869d9131e67dbf7f3437c73067869fa450a244f5c1e3ba90856a",
+      "namespace": "CsCheckBook.C08.Exercises",
+      "kind": "Exercises"
+    },
+    {
+      "fqn": "CsCheckBook.C08.Exercises.C08Exercises.Properties_kill_all_merge_mutants",
+      "file": "labs/C08-combinators-2/Exercises/C08Exercises.cs",
+      "line": 29,
+      "project": "labs/C08-combinators-2/C08-combinators-2.csproj",
+      "chapter": "C08",
+      "properties": {
+        "Exercise": [
+          "C08-E3"
+        ]
+      },
+      "categories": [],
+      "explicit": true,
+      "skip": false,
+      "bodySha256": "60ce7f2d0cab9bd20152c48d4f31a756acdb23081cff368b1400852d78206b4a",
+      "namespace": "CsCheckBook.C08.Exercises",
+      "kind": "Exercises"
+    },
+    {
+      "fqn": "CsCheckBook.C08.Exercises.C08Exercises.Separation_rule_finds_the_merge_bug",
+      "file": "labs/C08-combinators-2/Exercises/C08Exercises.cs",
+      "line": 21,
+      "project": "labs/C08-combinators-2/C08-combinators-2.csproj",
+      "chapter": "C08",
+      "properties": {
+        "Exercise": [
+          "C08-E2"
+        ]
+      },
+      "categories": [],
+      "explicit": true,
+      "skip": false,
+      "bodySha256": "e2f669715ae88f82e0004ffee0a953c6135476ed6cdcefbc860b7acd109056c8",
+      "namespace": "CsCheckBook.C08.Exercises",
+      "kind": "Exercises"
+    },
+    {
+      "fqn": "CsCheckBook.C08.Solutions.C08Solutions.Merged_intervals_cover_the_same_points",
+      "file": "labs/C08-combinators-2/Solutions/C08Solutions.cs",
+      "line": 18,
+      "project": "labs/C08-combinators-2/C08-combinators-2.csproj",
+      "chapter": "C08",
+      "properties": {
+        "Exercise": [
+          "C08-E1"
+        ],
+        "Objective": [
+          "C08-O1",
+          "C08-O2"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "c45532213051d1c22f6b4947a7c7fc1cda259746129b718d686785802d730169",
+      "namespace": "CsCheckBook.C08.Solutions",
+      "kind": "Solutions"
+    },
+    {
+      "fqn": "CsCheckBook.C08.Solutions.C08Solutions.Properties_kill_all_merge_mutants",
+      "file": "labs/C08-combinators-2/Solutions/C08Solutions.cs",
+      "line": 36,
+      "project": "labs/C08-combinators-2/C08-combinators-2.csproj",
+      "chapter": "C08",
+      "properties": {
+        "Exercise": [
+          "C08-E3"
+        ],
+        "Objective": [
+          "C08-O2",
+          "C08-O3"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "ed015fcc5ea9dd9005b96853d0624d5295b87299a23a1664a11bf8d389bd618a",
+      "namespace": "CsCheckBook.C08.Solutions",
+      "kind": "Solutions"
+    },
+    {
+      "fqn": "CsCheckBook.C08.Solutions.C08Solutions.Separation_rule_finds_the_merge_bug",
+      "file": "labs/C08-combinators-2/Solutions/C08Solutions.cs",
+      "line": 24,
+      "project": "labs/C08-combinators-2/C08-combinators-2.csproj",
+      "chapter": "C08",
+      "properties": {
+        "Exercise": [
+          "C08-E2"
+        ],
+        "Objective": [
+          "C08-O1"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "fc34a41ac9365e62bbfc76e00fe3a6b033a7031241ba448fac0d63e01d644395",
+      "namespace": "CsCheckBook.C08.Solutions",
       "kind": "Solutions"
     },
     {

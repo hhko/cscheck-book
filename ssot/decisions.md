@@ -126,3 +126,10 @@
 - 맥락: `Args`가 값을 받는 옵션 목록에 `trx`와 `min`이 없어 `contract Cnn --trx <폴더>`와 `status --min verified`의 값이 버려졌습니다. `ssot/gates.yaml`의 장 게이트(contract)와 2단계 게이트(status)가 이 형식을 쓰므로, 두 게이트는 검사 내용과 무관하게 실패할 상태였습니다. 1단계 selftest는 이 두 단계를 거치지 않아 드러나지 않았습니다.
 - 결정: `tools/CsCheckBook.Tools/Infrastructure.cs`의 값 옵션 목록에 `trx`, `min`을 더합니다. 검사 기준은 바꾸지 않습니다(게이트 정의 해시 불변). `tools/CsCheckBook.Tools.Tests/ArgsTests.cs`에 회귀 테스트를 둡니다.
 - 결과: 도구가 `a.Get("…")`으로 읽는 옵션은 모두 값 옵션 목록에 있습니다.
+
+## D-020 C08에 MutantAssert 헬퍼 추가
+
+- 날짜: 2026-12-04
+- 맥락: C08-E3은 D 유형(속성 강도) 과제라 정답이 `MutantAssert`로 검증해야 하는데(장 계약), `curriculum.yaml`의 C08 `helpers`가 비어 있어 lab에 헬퍼가 생성되지 않았습니다.
+- 결정: C08의 `helpers`에 `MutantAssert`를 넣고 `tool scaffold`로 `Common/MutantAssert.cs`를 생성합니다. 헬퍼 원본(`ssot/templates/lab/Common/`)과 계약 규칙은 바꾸지 않습니다.
+- 결과: D 유형 과제가 있는 장은 `helpers`에 `MutantAssert`가 있어야 합니다. 이후 장도 시작할 때 확인합니다.

@@ -4,9 +4,9 @@
   "inScope": 273,
   "excluded": 185,
   "planned": 273,
-  "used": 112,
+  "used": 117,
   "plannedPercent": 100,
-  "usedPercent": 41.02564102564103,
+  "usedPercent": 42.857142857142854,
   "byCategory": {
     "causal": {
       "inScope": 16,
@@ -21,7 +21,7 @@
     "engine": {
       "inScope": 17,
       "planned": 17,
-      "used": 0
+      "used": 1
     },
     "equality": {
       "inScope": 4,
@@ -31,7 +31,7 @@
     "generators": {
       "inScope": 107,
       "planned": 107,
-      "used": 95
+      "used": 98
     },
     "logging": {
       "inScope": 2,
@@ -41,7 +41,7 @@
     "misc": {
       "inScope": 14,
       "planned": 14,
-      "used": 1
+      "used": 2
     },
     "performance": {
       "inScope": 7,
@@ -103,23 +103,16 @@
       "missingClaims": []
     },
     "C07": {
-      "status": "coded",
+      "status": "verified",
       "claimed": 8,
       "used": 26,
       "missingClaims": []
     },
     "C08": {
-      "status": "planned",
+      "status": "coded",
       "claimed": 6,
-      "used": 0,
-      "missingClaims": [
-        "api:Gen.SelectMany",
-        "api:IGen<T>.Generate",
-        "api:Gen.Select",
-        "api:Gen.Shuffle",
-        "api:Gen.ShuffleSelect",
-        "api:Gen.Clone"
-      ]
+      "used": 27,
+      "missingClaims": []
     },
     "C09": {
       "status": "planned",
@@ -555,12 +548,9 @@
     "api:FaultOutcome.Inconclusive",
     "api:FaultOutcome.NotDetected",
     "api:FaultOutcome.NotFound",
-    "api:Gen.Clone",
     "api:Gen.Operation",
     "api:Gen.Recursive",
     "api:Gen.Seed",
-    "api:Gen.Shuffle",
-    "api:Gen.ShuffleSelect",
     "api:Gen<T>.Generate",
     "api:Gen<T>.Metamorphic",
     "api:Gen<T>.Operation",
@@ -571,7 +561,6 @@
     "api:HashStream..ctor",
     "api:HashStream.GetHashCode",
     "api:HashStream.Write",
-    "api:IGen<T>.Generate",
     "api:IInvoke.Invoke",
     "api:IInvoke<T, R>.Invoke",
     "api:ISampleLogger.WrapAssert",
@@ -589,7 +578,6 @@
     "api:PCG.Seed",
     "api:PCG.State",
     "api:PCG.Stream",
-    "api:PCG.ThreadPCG",
     "api:PCG.ToString",
     "api:Size..ctor",
     "api:Size.Add",
@@ -782,6 +770,13 @@
     "api:Gen.Null",
     "api:Gen.Nullable",
     "api:Gen.OneOf",
+    "api:Gen.Clone",
+    "api:Gen.Shuffle",
+    "api:Gen.ShuffleSelect",
+    "api:IGen<T>",
+    "api:IGen<T>.Generate",
+    "api:PCG",
+    "api:PCG.ThreadPCG",
     "api:GenInt",
     "api:GenChar",
     "api:GenString",

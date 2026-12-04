@@ -271,7 +271,7 @@ chapters:
     slug: combinators-2
     title: "조합 II: SelectMany·쿼리 구문·섞기"
     project: labs/C08-combinators-2
-    helpers: []
+    helpers: [MutantAssert]
     purpose: "앞 값에 의존하는 생성과 LINQ 쿼리 구문, 섞기와 복제를 익힙니다."
     background: "SelectMany는 앞서 만든 값으로 다음 생성기를 고릅니다. 쿼리 구문은 이를 읽기 쉽게 하지만 축소 순서에 영향을 줍니다."
     prerequisites: [C07]
@@ -288,7 +288,7 @@ chapters:
     terms: [t:dependent-generation, t:query-syntax, t:shuffle]
     sources: [src:gentests-shuffle, src:gentests-selectmany-skips]
     releases: ["rel:5.0.0#15"]
-    status: planned
+    status: verified
   - id: C09
     part: P2
     slug: domain-and-recursive

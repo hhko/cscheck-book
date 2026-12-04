@@ -839,7 +839,7 @@
       "part": "P2",
       "title": "조합 II: SelectMany·쿼리 구문·섞기",
       "slug": "combinators-2",
-      "status": "planned",
+      "status": "verified",
       "kind": "lab",
       "dir": "labs/C08-combinators-2",
       "project": "labs/C08-combinators-2/C08-combinators-2.csproj",

@@ -237,6 +237,8 @@ exercises:
     summary: "SelectMany로 유효한 구간 목록을 만듭니다."
     objectives: [C08-O1, C08-O2]
     sut: "sut:interval-merge"
+    stub: CsCheckBook.C08.Exercises.C08Exercises.Merged_intervals_cover_the_same_points
+    solution: CsCheckBook.C08.Solutions.C08Solutions.Merged_intervals_cover_the_same_points
   - id: C08-E2
     chapter: C08
     type: B
@@ -245,6 +247,9 @@ exercises:
     summary: "구간 병합의 버그를 찾습니다."
     objectives: [C08-O1]
     sut: "sut:interval-merge"
+    stub: CsCheckBook.C08.Exercises.C08Exercises.Separation_rule_finds_the_merge_bug
+    solution: CsCheckBook.C08.Solutions.C08Solutions.Separation_rule_finds_the_merge_bug
+    expected_counterexample: "끝점을 공유하는 두 구간(예: [[0, 0], [0, 0]])"
   - id: C08-E3
     chapter: C08
     type: D
@@ -253,6 +258,9 @@ exercises:
     summary: "구간 병합의 뮤턴트를 모두 잡습니다."
     objectives: [C08-O2, C08-O3]
     sut: "sut:interval-merge"
+    stub: CsCheckBook.C08.Exercises.C08Exercises.Properties_kill_all_merge_mutants
+    solution: CsCheckBook.C08.Solutions.C08Solutions.Properties_kill_all_merge_mutants
+    mutants: ["겹침 비교 <= 를 < 로", "끝점 Max 대신 다음 구간 끝", "정렬 생략", "마지막 구간 누락"]
   - id: C09-E1
     chapter: C09
     type: A

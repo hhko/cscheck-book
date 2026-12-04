@@ -1,7 +1,7 @@
 <!-- GENERATED:head from ssot — 직접 수정 금지 -->
 # C08. 조합 II: SelectMany·쿼리 구문·섞기
 
-> Part II. 생성기 완전 정복 · 상태 `planned` · 실습 [`labs/C08-combinators-2`](../../labs/C08-combinators-2/README.md) · 선수 장 [C07](C07-combinators-1.md)
+> Part II. 생성기 완전 정복 · 상태 `verified` · 실습 [`labs/C08-combinators-2`](../../labs/C08-combinators-2/README.md) · 선수 장 [C07](C07-combinators-1.md)
 
 ## 목적
 
@@ -56,18 +56,21 @@ SelectMany는 앞서 만든 값으로 다음 생성기를 고릅니다. 쿼리 �
 SelectMany로 유효한 구간 목록을 만듭니다.
 
 - 목표: C08-O1, C08-O2
+- 스텁: `CsCheckBook.C08.Exercises.C08Exercises.Merged_intervals_cover_the_same_points`
 
 ### C08-E2. 구간 병합 버그
 
 구간 병합의 버그를 찾습니다.
 
 - 목표: C08-O1
+- 스텁: `CsCheckBook.C08.Exercises.C08Exercises.Separation_rule_finds_the_merge_bug`
 
 ### C08-E3. 구간 병합 뮤턴트
 
 구간 병합의 뮤턴트를 모두 잡습니다.
 
 - 목표: C08-O2, C08-O3
+- 스텁: `CsCheckBook.C08.Exercises.C08Exercises.Properties_kill_all_merge_mutants`
 <!-- /GENERATED -->
 
 ## 정답 해설

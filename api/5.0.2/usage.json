@@ -250,10 +250,10 @@
       ],
       "families": {
         "api:Check": 1,
+        "api:Check.iter": 3,
         "api:Check.Sample": 16,
         "api:Check.Single": 5,
         "api:Check.WhereLimit": 1,
-        "api:Check.iter": 3,
         "api:CsCheckException": 3,
         "api:Gen": 31,
         "api:Gen.Const": 2,
@@ -261,16 +261,46 @@
         "api:Gen.Int": 18,
         "api:Gen.Null": 1,
         "api:Gen.Nullable": 1,
+        "api:Gen.nullFraction": 1,
         "api:Gen.OneOf": 5,
         "api:Gen.Select": 11,
         "api:Gen.String": 1,
         "api:Gen.Where": 3,
-        "api:Gen.nullFraction": 1,
         "api:Gen<T>": 13,
         "api:GenArray<T>.this[]": 5,
         "api:GenExtensions.Array": 5,
         "api:GenInt.this[]": 16,
         "api:GenString.AlphaNumeric": 1
+      }
+    },
+    "C08": {
+      "projects": [
+        "labs/C08-combinators-2"
+      ],
+      "families": {
+        "api:Check": 2,
+        "api:Check.Print": 2,
+        "api:Check.Sample": 16,
+        "api:Check.iter": 1,
+        "api:Check.print": 2,
+        "api:CsCheckException": 1,
+        "api:Gen": 20,
+        "api:Gen.Clone": 1,
+        "api:Gen.Int": 16,
+        "api:Gen.Select": 4,
+        "api:Gen.SelectMany": 7,
+        "api:Gen.Shuffle": 5,
+        "api:Gen.ShuffleSelect": 1,
+        "api:Gen<T>": 6,
+        "api:GenArray<T>.this[]": 5,
+        "api:GenExtensions.Array": 5,
+        "api:GenExtensions.List": 1,
+        "api:GenInt.this[]": 14,
+        "api:GenList<T>.this[]": 1,
+        "api:IGen<T>": 2,
+        "api:IGen<T>.Generate": 1,
+        "api:PCG": 1,
+        "api:PCG.ThreadPCG": 1
       }
     }
   }

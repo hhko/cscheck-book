@@ -3,7 +3,7 @@
 
 CsCheck 5.0.2 (net10.0, net11.0) · 타입 73개 · 패밀리 458개 · 멤버 761개
 
-범위 안 패밀리 273개 · 계획 매핑 273개 · 코드 사용 112개 (41.0%)
+범위 안 패밀리 273개 · 계획 매핑 273개 · 코드 사용 117개 (42.9%)
 
 ## causal
 
@@ -82,7 +82,7 @@ CsCheck 5.0.2 (net10.0, net11.0) · 타입 73개 · 패밀리 458개 · 멤버 7
 
 | 패밀리 | 종류 | 오버로드 | 다루는 장 | 코드 사용 | 요약 |
 |---|---|---|---|---|---|
-| `PCG` | type | 1 | 제외: mechanical: 타입 패밀리는 멤버 사용으로 다룹니다(타입 자체는 멤버가 쓰이면 사용된 것으로 봅니다). | — | PCG is a family of simple fast space-efficient statistically good algorithms for random number generation. |
+| `PCG` | type | 1 | 제외: mechanical: 타입 패밀리는 멤버 사용으로 다룹니다(타입 자체는 멤버가 쓰이면 사용된 것으로 봅니다). | ✓ | PCG is a family of simple fast space-efficient statistically good algorithms for random number generation. |
 | `PCG..ctor` | constructor | 2 | C11 | ✗ |  |
 | `PCG.Next` | method | 2 | C11 | ✗ |  |
 | `PCG.Next128` | method | 2 | C11 | ✗ |  |
@@ -91,7 +91,7 @@ CsCheck 5.0.2 (net10.0, net11.0) · 타입 73개 · 패밀리 458개 · 멤버 7
 | `PCG.Seed` | property | 1 | C11 | ✗ |  |
 | `PCG.State` | field | 1 | C11 | ✗ |  |
 | `PCG.Stream` | property | 1 | C11 | ✗ |  |
-| `PCG.ThreadPCG` | property | 1 | C11 | ✗ |  |
+| `PCG.ThreadPCG` | property | 1 | C11 | ✓ |  |
 | `PCG.ToString` | method | 2 | C11 | ✗ |  |
 | `Size` | type | 1 | 제외: mechanical: 타입 패밀리는 멤버 사용으로 다룹니다(타입 자체는 멤버가 쓰이면 사용된 것으로 봅니다). | — | Size representation of Gen generated data. |
 | `Size..ctor` | constructor | 2 | C11 | ✗ |  |
@@ -121,7 +121,7 @@ CsCheck 5.0.2 (net10.0, net11.0) · 타입 73개 · 패밀리 458개 · 멤버 7
 | `Gen.Bool` | field | 1 | C05 | ✓ | Generator for bool. |
 | `Gen.Byte` | field | 1 | C04, C05 | ✓ | Generator for byte. |
 | `Gen.Char` | field | 1 | C02, C05 | ✓ | Generator for char. |
-| `Gen.Clone` | method | 1 | C08 | ✗ | Create a second exact clone by running the generator again with the same seed. |
+| `Gen.Clone` | method | 1 | C08 | ✓ | Create a second exact clone by running the generator again with the same seed. |
 | `Gen.Const` | method | 2 | C07 | ✓ | Create a constant generator. |
 | `Gen.Date` | field | 1 | C05 | ✓ | Generator for Date. |
 | `Gen.DateOnly` | field | 1 | C05 | ✓ | Generator for DateOnly. |
@@ -147,8 +147,8 @@ CsCheck 5.0.2 (net10.0, net11.0) · 타입 73개 · 패밀리 458개 · 멤버 7
 | `Gen.Select` | method | 30 | C04, C07, C08, C09, C30 | ✓ | Projects each element of a generator into a new form. |
 | `Gen.SelectMany` | method | 17 | C08 | ✓ | Projects each element of a generator to a new generator and flattens into one generator. |
 | `Gen.Short` | field | 1 | C05 | ✓ | Generator for short, with MinValue or MaxValue on about 1 draw in 64. |
-| `Gen.Shuffle` | method | 10 | C08 | ✗ | Create a generator by shuffling the generated elements. |
-| `Gen.ShuffleSelect` | method | 6 | C08 | ✗ | Create a generator by shuffling the generator elements and generating each. |
+| `Gen.Shuffle` | method | 10 | C08 | ✓ | Create a generator by shuffling the generated elements. |
+| `Gen.ShuffleSelect` | method | 6 | C08 | ✓ | Create a generator by shuffling the generator elements and generating each. |
 | `Gen.Single` | field | 1 | C05, C10 | ✓ | Generator for float. |
 | `Gen.SortedDictionary` | method | 1 | C06 | ✓ |  |
 | `Gen.String` | field | 1 | C01, C02, C05 | ✓ | Generator for string. |
@@ -371,8 +371,8 @@ CsCheck 5.0.2 (net10.0, net11.0) · 타입 73개 · 패밀리 458개 · 멤버 7
 | `BigO.Quartic` | field | 1 | C21 | ✗ |  |
 | `CsCheckException` | type | 1 | C01, C03 | ✓ |  |
 | `CsCheckException..ctor` | constructor | 2 | 제외: internal-detail: 라이브러리가 던지는 예외이며 사용자가 만들지 않습니다. | — |  |
-| `IGen<T>` | type | 1 | 제외: mechanical: 타입 패밀리는 멤버 사용으로 다룹니다(타입 자체는 멤버가 쓰이면 사용된 것으로 봅니다). | — |  |
-| `IGen<T>.Generate` | method | 1 | C08, C11 | ✗ |  |
+| `IGen<T>` | type | 1 | 제외: mechanical: 타입 패밀리는 멤버 사용으로 다룹니다(타입 자체는 멤버가 쓰이면 사용된 것으로 봅니다). | ✓ |  |
+| `IGen<T>.Generate` | method | 1 | C08, C11 | ✓ |  |
 | `UnionFields<T, TField>` | type | 1 | 제외: mechanical: 타입 패밀리는 멤버 사용으로 다룹니다(타입 자체는 멤버가 쓰이면 사용된 것으로 봅니다). | — | A builder returned by CsCheck.EqualityFields`1.Union``1(System.Func{`0,``0},System.Func{`0,``0,`0}) that declares the arms of a sum-typed field. Implicitly converts back to the parent CsCheck.EqualityFields`1. |
 | `UnionFields<T, TField>.Case` | method | 1 | C19 | ✗ | Declare an arm of the sum-typed field. must be a subtype of the field type. |
 | `UnionFields<T, TField>.op_Implicit` | operator | 1 | C19 | ✗ | Return the parent builder to continue declaring fields. |
