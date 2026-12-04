@@ -1,6 +1,6 @@
-# CsCheck Book for Property-Based Testing
+# CsCheck Book for Property-based Testing
 
-.NET용 속성 기반 테스트(Property-Based Testing, PBT) 라이브러리 [CsCheck](https://github.com/AnthonyLloyd/CsCheck)를 처음부터 실무 수준까지 익히는 저장소입니다. 장마다 실행할 수 있는 실습 프로젝트와 과제, 정답이 있고, 마지막에 실무 예제를 하나 완성합니다.
+.NET용 속성 기반 테스트(Property-based Testing, PBT) 라이브러리 [CsCheck](https://github.com/AnthonyLloyd/CsCheck)를 처음부터 실무 수준까지 익히는 저장소입니다. 장마다 실행할 수 있는 실습 프로젝트와 과제, 정답이 있고, 마지막에 실무 예제를 하나 완성합니다.
 
 - **대상 독자**: PBT를 처음 접하는 C# 실무자
 - **기준 환경**: .NET 11(`net11.0`), C# 15, CsCheck 5.0.2, TUnit(Microsoft Testing Platform)
