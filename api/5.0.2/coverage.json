@@ -4,9 +4,9 @@
   "inScope": 273,
   "excluded": 185,
   "planned": 273,
-  "used": 142,
+  "used": 147,
   "plannedPercent": 100,
-  "usedPercent": 52.014652014652015,
+  "usedPercent": 53.84615384615385,
   "byCategory": {
     "causal": {
       "inScope": 16,
@@ -16,7 +16,7 @@
     "check": {
       "inScope": 37,
       "planned": 37,
-      "used": 18
+      "used": 20
     },
     "engine": {
       "inScope": 17,
@@ -31,7 +31,7 @@
     "generators": {
       "inScope": 107,
       "planned": 107,
-      "used": 101
+      "used": 104
     },
     "logging": {
       "inScope": 2,
@@ -145,18 +145,10 @@
       "missingClaims": []
     },
     "C14": {
-      "status": "planned",
+      "status": "coded",
       "claimed": 7,
-      "used": 0,
-      "missingClaims": [
-        "api:Check.SampleModelBased",
-        "api:Gen.Operation",
-        "api:Gen<T>.Operation",
-        "api:GenOperation.Create",
-        "api:Check.Equal",
-        "api:Check.EqualUnordered",
-        "api:Check.Print"
-      ]
+      "used": 24,
+      "missingClaims": []
     },
     "C15": {
       "status": "planned",
@@ -483,9 +475,7 @@
     "api:Check.BigO",
     "api:Check.Conform",
     "api:Check.ConformExhaustive",
-    "api:Check.Equal",
     "api:Check.EqualSkip",
-    "api:Check.EqualUnordered",
     "api:Check.Exhaustive",
     "api:Check.FasterAsync",
     "api:Check.Faults",
@@ -506,11 +496,8 @@
     "api:FaultOutcome.Inconclusive",
     "api:FaultOutcome.NotDetected",
     "api:FaultOutcome.NotFound",
-    "api:Gen.Operation",
     "api:Gen<T>.Metamorphic",
-    "api:Gen<T>.Operation",
     "api:GenMetamorphic.Create",
-    "api:GenOperation.Create",
     "api:GenOperationAsync.Create",
     "api:Hash.Add",
     "api:HashStream..ctor",
@@ -743,6 +730,13 @@
     "api:ISampleLogger.WrapAssert",
     "api:Logging",
     "api:Logging.CreateTycheLogger",
+    "api:Check.Equal",
+    "api:Check.EqualUnordered",
+    "api:Gen.Operation",
+    "api:Gen<T>.Operation",
+    "api:GenOperation",
+    "api:GenOperation.Create",
+    "api:GenOperation<Actual, Model>",
     "api:GenInt",
     "api:GenChar",
     "api:GenString",

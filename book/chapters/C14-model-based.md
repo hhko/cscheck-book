@@ -1,7 +1,7 @@
 <!-- GENERATED:head from ssot — 직접 수정 금지 -->
 # C14. 모델 기반 테스트
 
-> Part IV. 상태가 있는 시스템 · 상태 `planned` · 실습 [`labs/C14-model-based`](../../labs/C14-model-based/README.md) · 선수 장 [C13](C13-settings-ci-logging.md)
+> Part IV. 상태가 있는 시스템 · 상태 `verified` · 실습 [`labs/C14-model-based`](../../labs/C14-model-based/README.md) · 선수 장 [C13](C13-settings-ci-logging.md)
 
 ## 목적
 
@@ -61,24 +61,28 @@
 원형 버퍼의 모델 기반 테스트를 작성합니다.
 
 - 목표: C14-O1
+- 스텁: `CsCheckBook.C14.Exercises.C14Exercises.Ring_buffer_model`
 
 ### C14-E2. 원형 버퍼 버그
 
 모델 기반 테스트로 버그의 최소 연산 순서를 찾습니다.
 
 - 목표: C14-O1, C14-O3
+- 스텁: `CsCheckBook.C14.Exercises.C14Exercises.Ring_buffer_bug_minimal_operations`
 
 ### C14-E3. SIEVE 캐시 버그
 
 SIEVE 캐시의 축출 버그를 찾습니다.
 
 - 목표: C14-O1, C14-O2
+- 스텁: `CsCheckBook.C14.Exercises.C14Exercises.Sieve_cache_bug`
 
 ### C14-E4. 원형 버퍼 뮤턴트
 
 원형 버퍼의 뮤턴트를 모두 잡습니다.
 
 - 목표: C14-O3
+- 스텁: `CsCheckBook.C14.Exercises.C14Exercises.Properties_kill_all_ring_buffer_mutants`
 <!-- /GENERATED -->
 
 ## 정답 해설

@@ -163,7 +163,7 @@ suts:
     purpose: "고정 크기 원형 버퍼."
     variants:
       - { name: RingBuffer, kind: correct }
-      - { name: RingBufferBug1, kind: bug, description: "가득 찬 뒤 덮어쓰기 위치 오류" }
+      - { name: RingBufferBug1, kind: bug, description: "가득 찬 뒤 덮어쓰기 위치 오류", caught_by: CsCheckBook.C14.Examples.ModelBasedExamples.Model_based_test_finds_the_overwrite_bug }
       - { name: RingBufferMutants, kind: mutant, description: "인덱스 계산 변형" }
   - id: "sut:sieve-lru-cache"
     chapter: C14
@@ -171,7 +171,7 @@ suts:
     purpose: "SIEVE 축출 캐시."
     variants:
       - { name: SieveLruCache, kind: correct }
-      - { name: SieveLruCacheBug1, kind: bug, description: "방문 비트를 지우지 않음" }
+      - { name: SieveLruCacheBug1, kind: bug, description: "방문 비트를 지우지 않음", caught_by: CsCheckBook.C14.Examples.ModelBasedExamples.Sieve_cache_finds_the_visited_bit_bug }
   - id: "sut:discount-allocator"
     chapter: C15
     type: DiscountAllocator

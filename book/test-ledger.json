@@ -1,5 +1,5 @@
 {
-  "gate": "G-0050",
+  "gate": "G-0053",
   "tests": [
     {
       "fqn": "CsCheckBook.C00.Examples.FirstSampleExamples.Adding_zero_does_not_change_an_integer",
@@ -4344,6 +4344,359 @@
       "skip": false,
       "bodySha256": "05d5d6d0fc20cab806b6de22957dd1cea9813a9f19c24f79c828a7f0dcc1f3ff",
       "namespace": "CsCheckBook.C13.Solutions",
+      "kind": "Solutions"
+    },
+    {
+      "fqn": "CsCheckBook.C14.Examples.CoverageExamples.Classify_and_print_show_operation_coverage",
+      "file": "labs/C14-model-based/Examples/CoverageExamples.cs",
+      "line": 37,
+      "project": "labs/C14-model-based/C14-model-based.csproj",
+      "chapter": "C14",
+      "properties": {
+        "Chapter": [
+          "C14"
+        ],
+        "Objective": [
+          "C14-O3"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "20139a3b335616356faf5852dcf98891cccd25a73243156bacdfcdf711bf9696",
+      "namespace": "CsCheckBook.C14.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C14.Examples.CoverageExamples.Return_check_reports_the_values",
+      "file": "labs/C14-model-based/Examples/CoverageExamples.cs",
+      "line": 26,
+      "project": "labs/C14-model-based/C14-model-based.csproj",
+      "chapter": "C14",
+      "properties": {
+        "Chapter": [
+          "C14"
+        ],
+        "Objective": [
+          "C14-O3"
+        ],
+        "Practice": [
+          "BP-008"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "3d27d282ac379b3e3d486ae5e6719bfec9f29d00d511b6eb4f57f49a65721ca7",
+      "namespace": "CsCheckBook.C14.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C14.Examples.CoverageExamples.Return_values_are_checked_inside_the_operation",
+      "file": "labs/C14-model-based/Examples/CoverageExamples.cs",
+      "line": 11,
+      "project": "labs/C14-model-based/C14-model-based.csproj",
+      "chapter": "C14",
+      "properties": {
+        "Chapter": [
+          "C14"
+        ],
+        "Objective": [
+          "C14-O3"
+        ],
+        "Practice": [
+          "BP-008"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "df0d2c596989047b7751080efaefc63b970a7f851e2067355611d8d895cc1e67",
+      "namespace": "CsCheckBook.C14.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C14.Examples.EqualityExamples.Equal_follows_the_collection_kind",
+      "file": "labs/C14-model-based/Examples/EqualityExamples.cs",
+      "line": 10,
+      "project": "labs/C14-model-based/C14-model-based.csproj",
+      "chapter": "C14",
+      "properties": {
+        "Chapter": [
+          "C14"
+        ],
+        "Objective": [
+          "C14-O2"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "7170a2012e069b0eaceb41a91295db09cc1dc5fe34bb2e1ae52d5667a2050c65",
+      "namespace": "CsCheckBook.C14.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C14.Examples.EqualityExamples.Equal_is_the_default_model_comparison",
+      "file": "labs/C14-model-based/Examples/EqualityExamples.cs",
+      "line": 26,
+      "project": "labs/C14-model-based/C14-model-based.csproj",
+      "chapter": "C14",
+      "properties": {
+        "Chapter": [
+          "C14"
+        ],
+        "Objective": [
+          "C14-O2"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "dc82b70f824e8df504de273c3c46d0e0e5a7e0d272af0b8f6db9b69674c64375",
+      "namespace": "CsCheckBook.C14.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C14.Examples.ModelBasedExamples.GenOperation_Create_is_the_same_as_Operation",
+      "file": "labs/C14-model-based/Examples/ModelBasedExamples.cs",
+      "line": 37,
+      "project": "labs/C14-model-based/C14-model-based.csproj",
+      "chapter": "C14",
+      "properties": {
+        "Chapter": [
+          "C14"
+        ],
+        "Objective": [
+          "C14-O1"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "918de11c081b6507d982457af87cbb119e79d6a1544d1f1315462d3c2fb18091",
+      "namespace": "CsCheckBook.C14.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C14.Examples.ModelBasedExamples.Model_based_test_finds_the_overwrite_bug",
+      "file": "labs/C14-model-based/Examples/ModelBasedExamples.cs",
+      "line": 46,
+      "project": "labs/C14-model-based/C14-model-based.csproj",
+      "chapter": "C14",
+      "properties": {
+        "Chapter": [
+          "C14"
+        ],
+        "Objective": [
+          "C14-O1"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "8039062ba2d016969f24c8a6349b552be237b0abc30452e43d2b32f014dfc555",
+      "namespace": "CsCheckBook.C14.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C14.Examples.ModelBasedExamples.Ring_buffer_behaves_like_its_model",
+      "file": "labs/C14-model-based/Examples/ModelBasedExamples.cs",
+      "line": 29,
+      "project": "labs/C14-model-based/C14-model-based.csproj",
+      "chapter": "C14",
+      "properties": {
+        "Chapter": [
+          "C14"
+        ],
+        "Objective": [
+          "C14-O1"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "5ef6c47fdb47c7e13b15bd13742f8a206ff6fddb640d3fb235a4ca9ef4710af4",
+      "namespace": "CsCheckBook.C14.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C14.Examples.ModelBasedExamples.Sieve_cache_finds_the_visited_bit_bug",
+      "file": "labs/C14-model-based/Examples/ModelBasedExamples.cs",
+      "line": 53,
+      "project": "labs/C14-model-based/C14-model-based.csproj",
+      "chapter": "C14",
+      "properties": {
+        "Chapter": [
+          "C14"
+        ],
+        "Objective": [
+          "C14-O1"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "32a947dd173d96ba20be28bbb6820b9c66aeb870aae4e2d19e4de9f681306bca",
+      "namespace": "CsCheckBook.C14.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C14.Exercises.C14Exercises.Properties_kill_all_ring_buffer_mutants",
+      "file": "labs/C14-model-based/Exercises/C14Exercises.cs",
+      "line": 37,
+      "project": "labs/C14-model-based/C14-model-based.csproj",
+      "chapter": "C14",
+      "properties": {
+        "Exercise": [
+          "C14-E4"
+        ]
+      },
+      "categories": [],
+      "explicit": true,
+      "skip": false,
+      "bodySha256": "208daf290d1656c3fb6592d614dcd7ad64fd6f00cb3d96b790053eda2b3e6621",
+      "namespace": "CsCheckBook.C14.Exercises",
+      "kind": "Exercises"
+    },
+    {
+      "fqn": "CsCheckBook.C14.Exercises.C14Exercises.Ring_buffer_bug_minimal_operations",
+      "file": "labs/C14-model-based/Exercises/C14Exercises.cs",
+      "line": 21,
+      "project": "labs/C14-model-based/C14-model-based.csproj",
+      "chapter": "C14",
+      "properties": {
+        "Exercise": [
+          "C14-E2"
+        ]
+      },
+      "categories": [],
+      "explicit": true,
+      "skip": false,
+      "bodySha256": "225935c1954ca2a2a47b677e1aa6bb000b534f40646590609c4eb9ec42898209",
+      "namespace": "CsCheckBook.C14.Exercises",
+      "kind": "Exercises"
+    },
+    {
+      "fqn": "CsCheckBook.C14.Exercises.C14Exercises.Ring_buffer_model",
+      "file": "labs/C14-model-based/Exercises/C14Exercises.cs",
+      "line": 13,
+      "project": "labs/C14-model-based/C14-model-based.csproj",
+      "chapter": "C14",
+      "properties": {
+        "Exercise": [
+          "C14-E1"
+        ]
+      },
+      "categories": [],
+      "explicit": true,
+      "skip": false,
+      "bodySha256": "663cfe98b8a50a9a0a17d839a286423fe0e97c67fef97a5c053de667e37703cf",
+      "namespace": "CsCheckBook.C14.Exercises",
+      "kind": "Exercises"
+    },
+    {
+      "fqn": "CsCheckBook.C14.Exercises.C14Exercises.Sieve_cache_bug",
+      "file": "labs/C14-model-based/Exercises/C14Exercises.cs",
+      "line": 29,
+      "project": "labs/C14-model-based/C14-model-based.csproj",
+      "chapter": "C14",
+      "properties": {
+        "Exercise": [
+          "C14-E3"
+        ]
+      },
+      "categories": [],
+      "explicit": true,
+      "skip": false,
+      "bodySha256": "dd5845290df2a23b6306866a8b7c7d369cb01d0a1b7604f48875fa972ced1062",
+      "namespace": "CsCheckBook.C14.Exercises",
+      "kind": "Exercises"
+    },
+    {
+      "fqn": "CsCheckBook.C14.Solutions.C14Solutions.Properties_kill_all_ring_buffer_mutants",
+      "file": "labs/C14-model-based/Solutions/C14Solutions.cs",
+      "line": 59,
+      "project": "labs/C14-model-based/C14-model-based.csproj",
+      "chapter": "C14",
+      "properties": {
+        "Exercise": [
+          "C14-E4"
+        ],
+        "Objective": [
+          "C14-O3"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "b666279e002777ca7f161c99efc3050afb9484d3e399300aa1d97669b5571397",
+      "namespace": "CsCheckBook.C14.Solutions",
+      "kind": "Solutions"
+    },
+    {
+      "fqn": "CsCheckBook.C14.Solutions.C14Solutions.Ring_buffer_bug_minimal_operations",
+      "file": "labs/C14-model-based/Solutions/C14Solutions.cs",
+      "line": 30,
+      "project": "labs/C14-model-based/C14-model-based.csproj",
+      "chapter": "C14",
+      "properties": {
+        "Exercise": [
+          "C14-E2"
+        ],
+        "Objective": [
+          "C14-O1",
+          "C14-O3"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "b0223e7c9a1754e50e3ef9d9b403222ceb5332ef73b1f6527833356c330b9dd9",
+      "namespace": "CsCheckBook.C14.Solutions",
+      "kind": "Solutions"
+    },
+    {
+      "fqn": "CsCheckBook.C14.Solutions.C14Solutions.Ring_buffer_model",
+      "file": "labs/C14-model-based/Solutions/C14Solutions.cs",
+      "line": 24,
+      "project": "labs/C14-model-based/C14-model-based.csproj",
+      "chapter": "C14",
+      "properties": {
+        "Exercise": [
+          "C14-E1"
+        ],
+        "Objective": [
+          "C14-O1"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "949e3f343a19ffc62b65c1f9823a554dd3933bebf52cc7faf8b677f9bf8f92b2",
+      "namespace": "CsCheckBook.C14.Solutions",
+      "kind": "Solutions"
+    },
+    {
+      "fqn": "CsCheckBook.C14.Solutions.C14Solutions.Sieve_cache_bug",
+      "file": "labs/C14-model-based/Solutions/C14Solutions.cs",
+      "line": 41,
+      "project": "labs/C14-model-based/C14-model-based.csproj",
+      "chapter": "C14",
+      "properties": {
+        "Exercise": [
+          "C14-E3"
+        ],
+        "Objective": [
+          "C14-O1",
+          "C14-O2"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "4d9ac3f026cc2c36e3678b814b1743c2611434ed9461834af96d314377769bf9",
+      "namespace": "CsCheckBook.C14.Solutions",
       "kind": "Solutions"
     },
     {

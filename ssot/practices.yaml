@@ -71,6 +71,7 @@ practices:
     why: "최종 상태만 비교하면 반환값 버그를 놓칩니다."
     sources: [src:sievelru-modelbased]
     terms: [t:operation]
+    demos: [CsCheckBook.C14.Examples.CoverageExamples.Return_values_are_checked_inside_the_operation, CsCheckBook.C14.Examples.CoverageExamples.Return_check_reports_the_values]
   - id: BP-009
     area: "상태·동시성"
     chapter: C16

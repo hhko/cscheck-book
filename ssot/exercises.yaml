@@ -407,6 +407,8 @@ exercises:
     summary: "원형 버퍼의 모델 기반 테스트를 작성합니다."
     objectives: [C14-O1]
     sut: "sut:ring-buffer"
+    stub: CsCheckBook.C14.Exercises.C14Exercises.Ring_buffer_model
+    solution: CsCheckBook.C14.Solutions.C14Solutions.Ring_buffer_model
   - id: C14-E2
     chapter: C14
     type: B
@@ -415,6 +417,9 @@ exercises:
     summary: "모델 기반 테스트로 버그의 최소 연산 순서를 찾습니다."
     objectives: [C14-O1, C14-O3]
     sut: "sut:ring-buffer"
+    stub: CsCheckBook.C14.Exercises.C14Exercises.Ring_buffer_bug_minimal_operations
+    solution: CsCheckBook.C14.Solutions.C14Solutions.Ring_buffer_bug_minimal_operations
+    expected_counterexample: "용량 2에 서로 다른 값을 섞은 Put 세 번(예: [Put 0, Put 1, Put 0])"
   - id: C14-E3
     chapter: C14
     type: B
@@ -423,6 +428,9 @@ exercises:
     summary: "SIEVE 캐시의 축출 버그를 찾습니다."
     objectives: [C14-O1, C14-O2]
     sut: "sut:sieve-lru-cache"
+    stub: CsCheckBook.C14.Exercises.C14Exercises.Sieve_cache_bug
+    solution: CsCheckBook.C14.Solutions.C14Solutions.Sieve_cache_bug
+    expected_counterexample: "방문 비트가 남은 키 때문에 다른 키가 축출되는 Get 9개 이상(예: [Get 1, Get 1, Get 2, Get 2, Get 3, Get 3, Get 4, Get 5, Get 4])"
   - id: C14-E4
     chapter: C14
     type: D
@@ -431,6 +439,9 @@ exercises:
     summary: "원형 버퍼의 뮤턴트를 모두 잡습니다."
     objectives: [C14-O3]
     sut: "sut:ring-buffer"
+    stub: CsCheckBook.C14.Exercises.C14Exercises.Properties_kill_all_ring_buffer_mutants
+    solution: CsCheckBook.C14.Solutions.C14Solutions.Properties_kill_all_ring_buffer_mutants
+    mutants: ["읽기 위치를 head+1로", "쓰기 위치에서 % capacity 누락", "가득 참을 한 칸 일찍 판정", "꺼낸 뒤 head를 옮기지 않음"]
   - id: C15-E1
     chapter: C15
     type: A

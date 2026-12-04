@@ -1394,7 +1394,7 @@
       "part": "P4",
       "title": "모델 기반 테스트",
       "slug": "model-based",
-      "status": "planned",
+      "status": "verified",
       "kind": "lab",
       "dir": "labs/C14-model-based",
       "project": "labs/C14-model-based/C14-model-based.csproj",

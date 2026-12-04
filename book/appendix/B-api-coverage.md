@@ -3,7 +3,7 @@
 
 CsCheck 5.0.2 (net10.0, net11.0) · 타입 73개 · 패밀리 458개 · 멤버 761개
 
-범위 안 패밀리 273개 · 계획 매핑 273개 · 코드 사용 142개 (52.0%)
+범위 안 패밀리 273개 · 계획 매핑 273개 · 코드 사용 147개 (53.8%)
 
 ## causal
 
@@ -46,9 +46,9 @@ CsCheck 5.0.2 (net10.0, net11.0) · 타입 73개 · 패밀리 458개 · 멤버 7
 | `Check.ChiSquared` | method | 1 | C10 | ✓ | Assert actual is in line with expected using a chi-squared test to sigma. |
 | `Check.Conform` | method | 2 | C25 | ✗ | Check a real implementation conforms to the specification on sampled traces. The same random walk drives both; after every step performs the action on the implementation and returns whether what it did agrees with the model state the specification reached. Any disagreement shrinks to the shortest trace. This is testing, not refinement: compares whichever fields you choose, over the traces generated, so a clean run means no counterexample was found rather than none exists. |
 | `Check.ConformExhaustive` | method | 2 | C25, C33 | ✗ | Check a real implementation conforms to the specification on every transition of its reachable state space, rather than on sampled traces. The space is enumerated as CsCheck.Check.Exhaustive``1(CsCheck.Spec{``0},System.Action{System.String},System.Int32,System.Int32,System.Int32,System.Boolean) enumerates it, proving the requirements on the way, and then for every state in breadth first order a fresh implementation is driven down a shortest path to it and one step further on each action enabled there, with comparing it to the model after every step. So a clean run means the implementation took every transition the model has and agreed on each, and a divergence is reported on a shortest path to it, with no shrinking needed. |
-| `Check.Equal` | method | 1 | C14 | ✗ | Default equal implementation. Handles most collections ordered unless the type is well known Set or Dictionary or elements are KeyValuePairs. |
+| `Check.Equal` | method | 1 | C14 | ✓ | Default equal implementation. Handles most collections ordered unless the type is well known Set or Dictionary or elements are KeyValuePairs. |
 | `Check.EqualSkip` | method | 1 | C20 | ✗ | Don't check equality just return true. |
-| `Check.EqualUnordered` | method | 1 | C14 | ✗ | Equal check unordered. |
+| `Check.EqualUnordered` | method | 1 | C14 | ✓ | Equal check unordered. |
 | `Check.Equality` | method | 3 | C19, C31 | ✓ | Check an System.Collections.Generic.IEqualityComparer`1 Equals and GetHashCode are consistent. |
 | `Check.Exhaustive` | method | 2 | C22, C26, C33 | ✗ | Enumerate the whole reachable state space breadth first, returning any violation with a shortest path to it instead of throwing. Use this to assert that a requirement is genuinely falsifiable. |
 | `Check.Faster` | method | 20 | C20, C27, C34 | ✓ | Assert the first function is faster than the second to a given sigma. |
@@ -140,7 +140,7 @@ CsCheck 5.0.2 (net10.0, net11.0) · 타입 73개 · 패밀리 458개 · 멤버 7
 | `Gen.Null` | method | 1 | C07 | ✓ | Create a generator making the class element nullable. |
 | `Gen.Nullable` | method | 1 | C07 | ✓ | Create a generator making the struct element nullable. |
 | `Gen.OneOf` | method | 2 | C07, C09 | ✓ | Create a generator where the element is generated from one of the generators. |
-| `Gen.Operation` | method | 8 | C14, C16 | ✗ |  |
+| `Gen.Operation` | method | 8 | C14, C16 | ✓ |  |
 | `Gen.Recursive` | method | 4 | C09 | ✓ | Recursively generate a type. |
 | `Gen.SByte` | field | 1 | C05 | ✓ | Generator for sbyte. |
 | `Gen.Seed` | field | 1 | C11 | ✓ | Generator for a PCG seed. |
@@ -163,7 +163,7 @@ CsCheck 5.0.2 (net10.0, net11.0) · 타입 73개 · 패밀리 458개 · 멤버 7
 | `Gen<T>..ctor` | constructor | 1 | 제외: mechanical: 추상 클래스의 생성자이며 상속할 때 암묵적으로 호출됩니다. | — |  |
 | `Gen<T>.Generate` | method | 1 | C11 | ✓ |  |
 | `Gen<T>.Metamorphic` | method | 2 | C15 | ✗ |  |
-| `Gen<T>.Operation` | method | 8 | C14 | ✗ |  |
+| `Gen<T>.Operation` | method | 8 | C14 | ✓ |  |
 | `GenArray2D<T>` | type | 1 | 제외: mechanical: 타입 패밀리는 멤버 사용으로 다룹니다(타입 자체는 멤버가 쓰이면 사용된 것으로 봅니다). | ✓ |  |
 | `GenArray2D<T>..ctor` | constructor | 1 | 제외: mechanical: Gen.* 프로퍼티가 돌려주는 생성기 타입의 생성자와 Generate 재정의입니다. 사용자는 Gen.Int 같은 진입점을 씁니다. | — |  |
 | `GenArray2D<T>.Generate` | method | 1 | 제외: mechanical: Gen.* 프로퍼티가 돌려주는 생성기 타입의 생성자와 Generate 재정의입니다. 사용자는 Gen.Int 같은 진입점을 씁니다. | — |  |
@@ -285,9 +285,9 @@ CsCheck 5.0.2 (net10.0, net11.0) · 타입 73개 · 패밀리 458개 · 멤버 7
 | `GenMetamorphic.Create` | method | 1 | C15 | ✗ |  |
 | `GenMetamorphic<T>` | type | 1 | 제외: mechanical: 타입 패밀리는 멤버 사용으로 다룹니다(타입 자체는 멤버가 쓰이면 사용된 것으로 봅니다). | — |  |
 | `GenMetamorphic<T>.Generate` | method | 1 | 제외: mechanical: Gen.* 프로퍼티가 돌려주는 생성기 타입의 생성자와 Generate 재정의입니다. 사용자는 Gen.Int 같은 진입점을 씁니다. | — |  |
-| `GenOperation` | type | 1 | 제외: mechanical: 타입 패밀리는 멤버 사용으로 다룹니다(타입 자체는 멤버가 쓰이면 사용된 것으로 봅니다). | — |  |
-| `GenOperation.Create` | method | 8 | C14 | ✗ |  |
-| `GenOperation<Actual, Model>` | type | 1 | 제외: mechanical: 타입 패밀리는 멤버 사용으로 다룹니다(타입 자체는 멤버가 쓰이면 사용된 것으로 봅니다). | — |  |
+| `GenOperation` | type | 1 | 제외: mechanical: 타입 패밀리는 멤버 사용으로 다룹니다(타입 자체는 멤버가 쓰이면 사용된 것으로 봅니다). | ✓ |  |
+| `GenOperation.Create` | method | 8 | C14 | ✓ |  |
+| `GenOperation<Actual, Model>` | type | 1 | 제외: mechanical: 타입 패밀리는 멤버 사용으로 다룹니다(타입 자체는 멤버가 쓰이면 사용된 것으로 봅니다). | ✓ |  |
 | `GenOperation<Actual, Model>.AddOpNumber` | field | 1 | 제외: internal-detail: 연산 이름에 번호를 붙일지 정하는 내부 설정입니다. | — |  |
 | `GenOperation<Actual, Model>.Generate` | method | 1 | 제외: mechanical: Gen.* 프로퍼티가 돌려주는 생성기 타입의 생성자와 Generate 재정의입니다. 사용자는 Gen.Int 같은 진입점을 씁니다. | — |  |
 | `GenOperation<T>` | type | 1 | 제외: mechanical: 타입 패밀리는 멤버 사용으로 다룹니다(타입 자체는 멤버가 쓰이면 사용된 것으로 봅니다). | — |  |

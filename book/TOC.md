@@ -3,9 +3,9 @@
 
 | 상태 | 장 수 |
 |---|---|
-| planned | 21 |
+| planned | 20 |
 | coded | 0 |
-| verified | 14 |
+| verified | 15 |
 | written | 0 |
 
 ## Part 0. 시작하기
@@ -56,7 +56,7 @@
 
 | 장 | 제목 | 목표 | 과제 | 상태 | 실습 |
 |---|---|---|---|---|---|
-| C14 | [모델 기반 테스트](chapters/C14-model-based.md) | 3 | 4 | planned | `labs/C14-model-based` |
+| C14 | [모델 기반 테스트](chapters/C14-model-based.md) | 3 | 4 | verified | `labs/C14-model-based` |
 | C15 | [메타모픽 테스트](chapters/C15-metamorphic.md) | 3 | 3 | planned | `labs/C15-metamorphic` |
 | C16 | [병렬·동시성 테스트](chapters/C16-parallel.md) | 4 | 3 | planned | `labs/C16-parallel` |
 | C17 | [비동기 코드 테스트](chapters/C17-async.md) | 3 | 2 | planned | `labs/C17-async` |

@@ -415,7 +415,7 @@ chapters:
     slug: model-based
     title: "모델 기반 테스트"
     project: labs/C14-model-based
-    helpers: []
+    helpers: [MutantAssert]
     purpose: "실제 구현과 단순한 모델에 같은 연산을 적용해 비교하는 테스트를 익힙니다."
     background: "상태가 있는 객체는 연산 순서에 따라 버그가 드러납니다. 모델 기반 테스트는 연산 순서를 생성하고 축소해 버그를 일으키는 최소 순서를 찾습니다."
     prerequisites: [C13]
@@ -432,7 +432,7 @@ chapters:
     terms: [t:model-based-testing, t:model, t:operation]
     sources: [src:sievelru-modelbased, src:checktests-modelbased-classify, src:checktests-equal-bag]
     releases: ["rel:5.0.0#11", "rel:5.0.0#12", "rel:5.0.0#20", "rel:5.0.0#23", "rel:5.0.0#24", "rel:5.0.0#40", "rel:5.0.2#1"]
-    status: planned
+    status: verified
   - id: C15
     part: P4
     slug: metamorphic
