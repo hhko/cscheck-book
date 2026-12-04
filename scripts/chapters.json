@@ -2029,7 +2029,7 @@
       "part": "P5",
       "title": "복잡도·인과 프로파일링",
       "slug": "bigo-and-causal",
-      "status": "planned",
+      "status": "verified",
       "kind": "lab",
       "dir": "labs/C21-bigo-and-causal",
       "project": "labs/C21-bigo-and-causal/C21-bigo-and-causal.csproj",

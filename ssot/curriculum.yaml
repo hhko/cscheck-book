@@ -602,7 +602,7 @@ chapters:
     terms: [t:big-o, t:causal-profiling, t:median-estimate]
     sources: [src:utilstests-bigo, src:causal-cs]
     releases: ["rel:5.0.0#30", "rel:5.0.0#51"]
-    status: planned
+    status: verified
   - id: C22
     part: P6
     slug: spec-intro

@@ -1,7 +1,7 @@
 <!-- GENERATED:head from ssot — 직접 수정 금지 -->
 # C21. 복잡도·인과 프로파일링
 
-> Part V. 회귀·동등성·성능 · 상태 `planned` · 실습 [`labs/C21-bigo-and-causal`](../../labs/C21-bigo-and-causal/README.md) · 선수 장 [C20](C20-performance.md)
+> Part V. 회귀·동등성·성능 · 상태 `verified` · 실습 [`labs/C21-bigo-and-causal`](../../labs/C21-bigo-and-causal/README.md) · 선수 장 [C20](C20-performance.md)
 
 ## 목적
 
@@ -55,12 +55,14 @@ BigO로 복잡도를 추정하고 Causal.Profile로 개선 효과가 큰 영역�
 BigO로 두 중복 제거 구현의 복잡도를 추정합니다.
 
 - 목표: C21-O1
+- 스텁: `CsCheckBook.C21.Exercises.C21Exercises.Estimate_complexity`
 
 ### C21-E2. 인과 프로파일링
 
 Causal.Profile로 개선 효과가 큰 영역을 찾습니다.
 
 - 목표: C21-O2, C21-O3
+- 스텁: `CsCheckBook.C21.Exercises.C21Exercises.Causal_profile`
 <!-- /GENERATED -->
 
 ## 정답 해설

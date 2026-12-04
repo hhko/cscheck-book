@@ -3,7 +3,7 @@
 
 CsCheck 5.0.2 (net10.0, net11.0) · 타입 73개 · 패밀리 458개 · 멤버 761개
 
-범위 안 패밀리 273개 · 계획 매핑 273개 · 코드 사용 174개 (63.7%)
+범위 안 패밀리 273개 · 계획 매핑 273개 · 코드 사용 203개 (74.4%)
 
 ## causal
 
@@ -11,29 +11,29 @@ CsCheck 5.0.2 (net10.0, net11.0) · 타입 73개 · 패밀리 458개 · 멤버 7
 |---|---|---|---|---|---|
 | `Causal` | type | 1 | 제외: mechanical: 타입 패밀리는 멤버 사용으로 다룹니다(타입 자체는 멤버가 쓰이면 사용된 것으로 봅니다). | ✓ | Causal profiling functionality. |
 | `Causal.Profile` | method | 2 | C21 | ✓ | Run causal profiling on a the code in action for a number of iterations or time. |
-| `Causal.Region` | type | 1 | 제외: mechanical: 타입 패밀리는 멤버 사용으로 다룹니다(타입 자체는 멤버가 쓰이면 사용된 것으로 봅니다). | — |  |
-| `Causal.Region.Name` | field | 1 | C21 | ✗ |  |
+| `Causal.Region` | type | 1 | 제외: mechanical: 타입 패밀리는 멤버 사용으로 다룹니다(타입 자체는 멤버가 쓰이면 사용된 것으로 봅니다). | ✓ |  |
+| `Causal.Region.Name` | field | 1 | C21 | ✓ |  |
 | `Causal.Region.OnSince` | field | 1 | 제외: internal-detail: Causal 영역 구현용 멤버입니다. | — |  |
 | `Causal.Region.Start` | field | 1 | 제외: internal-detail: Causal 영역 구현용 멤버입니다. | — |  |
 | `Causal.Region.TotalDelay` | field | 1 | 제외: internal-detail: Causal 영역 구현용 멤버입니다. | — |  |
-| `Causal.RegionEnd` | method | 1 | C21 | ✗ | Marks the end of causal profiling region. |
-| `Causal.RegionStart` | method | 1 | C21 | ✗ | Marks the start of causal profiling region. |
-| `Causal.Result` | type | 1 | 제외: mechanical: 타입 패밀리는 멤버 사용으로 다룹니다(타입 자체는 멤버가 쓰이면 사용된 것으로 봅니다). | — |  |
+| `Causal.RegionEnd` | method | 1 | C21 | ✓ | Marks the end of causal profiling region. |
+| `Causal.RegionStart` | method | 1 | C21 | ✓ | Marks the start of causal profiling region. |
+| `Causal.Result` | type | 1 | 제외: mechanical: 타입 패밀리는 멤버 사용으로 다룹니다(타입 자체는 멤버가 쓰이면 사용된 것으로 봅니다). | ✓ |  |
 | `Causal.Result..ctor` | constructor | 1 | 제외: compiler-generated: Profile이 만들어 돌려주는 결과 타입입니다. | — |  |
-| `Causal.Result.Output` | method | 1 | C21 | ✗ |  |
-| `Causal.Result.Row` | type | 1 | 제외: mechanical: 타입 패밀리는 멤버 사용으로 다룹니다(타입 자체는 멤버가 쓰이면 사용된 것으로 봅니다). | — |  |
+| `Causal.Result.Output` | method | 1 | C21 | ✓ |  |
+| `Causal.Result.Row` | type | 1 | 제외: mechanical: 타입 패밀리는 멤버 사용으로 다룹니다(타입 자체는 멤버가 쓰이면 사용된 것으로 봅니다). | ✓ |  |
 | `Causal.Result.Row..ctor` | constructor | 1 | 제외: compiler-generated: Profile이 만들어 돌려주는 결과 타입입니다. | — |  |
-| `Causal.Result.Row.Count` | field | 1 | C21 | ✗ |  |
-| `Causal.Result.Row.N10` | field | 1 | C21 | ✗ |  |
-| `Causal.Result.Row.N15` | field | 1 | C21 | ✗ |  |
-| `Causal.Result.Row.N20` | field | 1 | C21 | ✗ |  |
-| `Causal.Result.Row.N5` | field | 1 | C21 | ✗ |  |
-| `Causal.Result.Row.P10` | field | 1 | C21 | ✗ |  |
-| `Causal.Result.Row.P5` | field | 1 | C21 | ✗ |  |
-| `Causal.Result.Row.Region` | field | 1 | C21 | ✗ |  |
-| `Causal.Result.Row.Time` | field | 1 | C21 | ✗ |  |
-| `Causal.Result.Rows` | field | 1 | C21 | ✗ |  |
-| `Causal.Result.ToString` | method | 1 | C21 | ✗ |  |
+| `Causal.Result.Row.Count` | field | 1 | C21 | ✓ |  |
+| `Causal.Result.Row.N10` | field | 1 | C21 | ✓ |  |
+| `Causal.Result.Row.N15` | field | 1 | C21 | ✓ |  |
+| `Causal.Result.Row.N20` | field | 1 | C21 | ✓ |  |
+| `Causal.Result.Row.N5` | field | 1 | C21 | ✓ |  |
+| `Causal.Result.Row.P10` | field | 1 | C21 | ✓ |  |
+| `Causal.Result.Row.P5` | field | 1 | C21 | ✓ |  |
+| `Causal.Result.Row.Region` | field | 1 | C21 | ✓ |  |
+| `Causal.Result.Row.Time` | field | 1 | C21 | ✓ |  |
+| `Causal.Result.Rows` | field | 1 | C21 | ✓ |  |
+| `Causal.Result.ToString` | method | 1 | C21 | ✓ |  |
 
 ## check
 
@@ -42,7 +42,7 @@ CsCheck 5.0.2 (net10.0, net11.0) · 타입 73개 · 패밀리 458개 · 멤버 7
 | `Check` | type | 1 | 제외: mechanical: 타입 패밀리는 멤버 사용으로 다룹니다(타입 자체는 멤버가 쓰이면 사용된 것으로 봅니다). | ✓ | Main random testing Check functions. |
 | `Check.AllocAll` | property | 1 | C20 | ✓ | Measure Faster allocations across all threads rather than just the measuring thread (default false). |
 | `Check.AreClose` | method | 3 | C04 | ✓ | Check if two doubles are within the given absolute and relative tolerance. |
-| `Check.BigO` | method | 2 | C21, C34 | ✗ |  |
+| `Check.BigO` | method | 2 | C21, C34 | ✓ |  |
 | `Check.ChiSquared` | method | 1 | C10 | ✓ | Assert actual is in line with expected using a chi-squared test to sigma. |
 | `Check.Conform` | method | 2 | C25 | ✗ | Check a real implementation conforms to the specification on sampled traces. The same random walk drives both; after every step performs the action on the implementation and returns whether what it did agrees with the model state the specification reached. Any disagreement shrinks to the shortest trace. This is testing, not refinement: compares whichever fields you choose, over the traces generated, so a clean run means no counterexample was found rather than none exists. |
 | `Check.ConformExhaustive` | method | 2 | C25, C33 | ✗ | Check a real implementation conforms to the specification on every transition of its reachable state space, rather than on sampled traces. The space is enumerated as CsCheck.Check.Exhaustive``1(CsCheck.Spec{``0},System.Action{System.String},System.Int32,System.Int32,System.Int32,System.Boolean) enumerates it, proving the requirements on the way, and then for every state in breadth first order a fresh implementation is driven down a shortest path to it and one step further on each action enabled there, with comparing it to the model after every step. So a clean run means the implementation took every transition the model has and agreed on each, and a divergence is reported on a shortest path to it, with no shrinking needed. |
@@ -360,15 +360,15 @@ CsCheck 5.0.2 (net10.0, net11.0) · 타입 73개 · 패밀리 458개 · 멤버 7
 
 | 패밀리 | 종류 | 오버로드 | 다루는 장 | 코드 사용 | 요약 |
 |---|---|---|---|---|---|
-| `BigO` | type | 1 | 제외: mechanical: 타입 패밀리는 멤버 사용으로 다룹니다(타입 자체는 멤버가 쓰이면 사용된 것으로 봅니다). | — |  |
-| `BigO.Constant` | field | 1 | C21 | ✗ |  |
-| `BigO.Cubic` | field | 1 | C21 | ✗ |  |
-| `BigO.Exponential` | field | 1 | C21 | ✗ |  |
-| `BigO.Linear` | field | 1 | C21 | ✗ |  |
-| `BigO.Linearithmic` | field | 1 | C21 | ✗ |  |
-| `BigO.Logarithmic` | field | 1 | C21 | ✗ |  |
-| `BigO.Quadratic` | field | 1 | C21 | ✗ |  |
-| `BigO.Quartic` | field | 1 | C21 | ✗ |  |
+| `BigO` | type | 1 | 제외: mechanical: 타입 패밀리는 멤버 사용으로 다룹니다(타입 자체는 멤버가 쓰이면 사용된 것으로 봅니다). | ✓ |  |
+| `BigO.Constant` | field | 1 | C21 | ✓ |  |
+| `BigO.Cubic` | field | 1 | C21 | ✓ |  |
+| `BigO.Exponential` | field | 1 | C21 | ✓ |  |
+| `BigO.Linear` | field | 1 | C21 | ✓ |  |
+| `BigO.Linearithmic` | field | 1 | C21 | ✓ |  |
+| `BigO.Logarithmic` | field | 1 | C21 | ✓ |  |
+| `BigO.Quadratic` | field | 1 | C21 | ✓ |  |
+| `BigO.Quartic` | field | 1 | C21 | ✓ |  |
 | `CsCheckException` | type | 1 | C01, C03 | ✓ |  |
 | `CsCheckException..ctor` | constructor | 2 | 제외: internal-detail: 라이브러리가 던지는 예외이며 사용자가 만들지 않습니다. | — |  |
 | `IGen<T>` | type | 1 | 제외: mechanical: 타입 패밀리는 멤버 사용으로 다룹니다(타입 자체는 멤버가 쓰이면 사용된 것으로 봅니다). | ✓ |  |
@@ -388,13 +388,13 @@ CsCheck 5.0.2 (net10.0, net11.0) · 타입 73개 · 패밀리 458개 · 멤버 7
 | `IInvoke.Invoke` | method | 1 | C20 | ✓ |  |
 | `IInvoke<T, R>` | type | 1 | 제외: mechanical: 타입 패밀리는 멤버 사용으로 다룹니다(타입 자체는 멤버가 쓰이면 사용된 것으로 봅니다). | ✓ |  |
 | `IInvoke<T, R>.Invoke` | method | 1 | C20 | ✓ |  |
-| `MedianEstimate` | type | 1 | 제외: mechanical: 타입 패밀리는 멤버 사용으로 다룹니다(타입 자체는 멤버가 쓰이면 사용된 것으로 봅니다). | — | Median estimate with error. Supports mathematical operators. |
-| `MedianEstimate.Error` | field | 1 | C21 | ✗ |  |
-| `MedianEstimate.Median` | field | 1 | C21 | ✗ |  |
+| `MedianEstimate` | type | 1 | 제외: mechanical: 타입 패밀리는 멤버 사용으로 다룹니다(타입 자체는 멤버가 쓰이면 사용된 것으로 봅니다). | ✓ | Median estimate with error. Supports mathematical operators. |
+| `MedianEstimate.Error` | field | 1 | C21 | ✓ |  |
+| `MedianEstimate.Median` | field | 1 | C21 | ✓ |  |
 | `MedianEstimate.ToString` | method | 1 | 제외: object-member: object·record가 자동으로 갖는 멤버입니다. | — |  |
-| `MedianEstimate.op_Division` | operator | 1 | C21 | ✗ |  |
-| `MedianEstimate.op_Multiply` | operator | 1 | C21 | ✗ |  |
-| `MedianEstimate.op_Subtraction` | operator | 1 | C21 | ✗ |  |
+| `MedianEstimate.op_Division` | operator | 1 | C21 | ✓ |  |
+| `MedianEstimate.op_Multiply` | operator | 1 | C21 | ✓ |  |
+| `MedianEstimate.op_Subtraction` | operator | 1 | C21 | ✓ |  |
 
 ## regression
 

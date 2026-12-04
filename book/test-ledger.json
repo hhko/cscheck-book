@@ -1,5 +1,5 @@
 {
-  "gate": "G-0068",
+  "gate": "G-0070",
   "tests": [
     {
       "fqn": "CsCheckBook.C00.Examples.FirstSampleExamples.Adding_zero_does_not_change_an_integer",
@@ -6502,6 +6502,211 @@
       "skip": false,
       "bodySha256": "ed83c2875b88803608cdf1ac445d8c86cc93c0ff21ea2332a0fc312a2f07adc1",
       "namespace": "CsCheckBook.C20.Solutions",
+      "kind": "Solutions"
+    },
+    {
+      "fqn": "CsCheckBook.C21.Examples.BigOExamples.BigO_fits_times_to_a_complexity_class",
+      "file": "labs/C21-bigo-and-causal/Examples/BigOExamples.cs",
+      "line": 11,
+      "project": "labs/C21-bigo-and-causal/C21-bigo-and-causal.csproj",
+      "chapter": "C21",
+      "properties": {
+        "Chapter": [
+          "C21"
+        ],
+        "Objective": [
+          "C21-O1"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "47d04cb272fc389b524ee009f79b9c1a41510378eaa43e4dc0f2cfd5f03f5cb5",
+      "namespace": "CsCheckBook.C21.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C21.Examples.BigOExamples.BigO_measures_the_dedupe_implementations",
+      "file": "labs/C21-bigo-and-causal/Examples/BigOExamples.cs",
+      "line": 31,
+      "project": "labs/C21-bigo-and-causal/C21-bigo-and-causal.csproj",
+      "chapter": "C21",
+      "properties": {
+        "Chapter": [
+          "C21"
+        ],
+        "Objective": [
+          "C21-O1"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "7932db0bfe4b52acda7275c2dbae80b0f50417c242cb6305c396818e65ff3b82",
+      "namespace": "CsCheckBook.C21.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C21.Examples.BigOExamples.Both_implementations_agree",
+      "file": "labs/C21-bigo-and-causal/Examples/BigOExamples.cs",
+      "line": 46,
+      "project": "labs/C21-bigo-and-causal/C21-bigo-and-causal.csproj",
+      "chapter": "C21",
+      "properties": {
+        "Chapter": [
+          "C21"
+        ],
+        "Objective": [
+          "C21-O1"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "ff206a10c110fc382976cf5a87762c4c4aff5c322b982959f0dabe742c46f2a6",
+      "namespace": "CsCheckBook.C21.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C21.Examples.CausalExamples.Reading_the_result",
+      "file": "labs/C21-bigo-and-causal/Examples/CausalExamples.cs",
+      "line": 52,
+      "project": "labs/C21-bigo-and-causal/C21-bigo-and-causal.csproj",
+      "chapter": "C21",
+      "properties": {
+        "Chapter": [
+          "C21"
+        ],
+        "Objective": [
+          "C21-O3"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "9beff5183b43767324a1dcb0648d820e1aaacb1b68482ff68d9f531ff4565bf4",
+      "namespace": "CsCheckBook.C21.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C21.Examples.CausalExamples.Regions_do_nothing_outside_a_profile",
+      "file": "labs/C21-bigo-and-causal/Examples/CausalExamples.cs",
+      "line": 38,
+      "project": "labs/C21-bigo-and-causal/C21-bigo-and-causal.csproj",
+      "chapter": "C21",
+      "properties": {
+        "Chapter": [
+          "C21"
+        ],
+        "Objective": [
+          "C21-O2"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "69d75b7da0b5ec4e93b905d7d130276caf03430855bc6fddc8c3c942322789da",
+      "namespace": "CsCheckBook.C21.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C21.Examples.CausalExamples.Speeding_up_the_short_stage_does_not_help",
+      "file": "labs/C21-bigo-and-causal/Examples/CausalExamples.cs",
+      "line": 24,
+      "project": "labs/C21-bigo-and-causal/C21-bigo-and-causal.csproj",
+      "chapter": "C21",
+      "properties": {
+        "Chapter": [
+          "C21"
+        ],
+        "Objective": [
+          "C21-O2"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "07b08cb3eb5e0487bc3153d37cbf3338bcb238305ef880a9b7575f1178326d3e",
+      "namespace": "CsCheckBook.C21.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C21.Exercises.C21Exercises.Causal_profile",
+      "file": "labs/C21-bigo-and-causal/Exercises/C21Exercises.cs",
+      "line": 18,
+      "project": "labs/C21-bigo-and-causal/C21-bigo-and-causal.csproj",
+      "chapter": "C21",
+      "properties": {
+        "Exercise": [
+          "C21-E2"
+        ]
+      },
+      "categories": [],
+      "explicit": true,
+      "skip": false,
+      "bodySha256": "0e454c4ae11d1d41127238c9158a219bbf25fc50bd8ba865b1725f59ad658254",
+      "namespace": "CsCheckBook.C21.Exercises",
+      "kind": "Exercises"
+    },
+    {
+      "fqn": "CsCheckBook.C21.Exercises.C21Exercises.Estimate_complexity",
+      "file": "labs/C21-bigo-and-causal/Exercises/C21Exercises.cs",
+      "line": 10,
+      "project": "labs/C21-bigo-and-causal/C21-bigo-and-causal.csproj",
+      "chapter": "C21",
+      "properties": {
+        "Exercise": [
+          "C21-E1"
+        ]
+      },
+      "categories": [],
+      "explicit": true,
+      "skip": false,
+      "bodySha256": "4ce94eaf0f77b2e90173534e6f237c59ace409304414f53e828c52d1e9da0b87",
+      "namespace": "CsCheckBook.C21.Exercises",
+      "kind": "Exercises"
+    },
+    {
+      "fqn": "CsCheckBook.C21.Solutions.C21Solutions.Causal_profile",
+      "file": "labs/C21-bigo-and-causal/Solutions/C21Solutions.cs",
+      "line": 18,
+      "project": "labs/C21-bigo-and-causal/C21-bigo-and-causal.csproj",
+      "chapter": "C21",
+      "properties": {
+        "Exercise": [
+          "C21-E2"
+        ],
+        "Objective": [
+          "C21-O2",
+          "C21-O3"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "b4d3c341abf41268ab87abf27a0f38cbf25b5ed4b3ee01b0483d8a396948b7ce",
+      "namespace": "CsCheckBook.C21.Solutions",
+      "kind": "Solutions"
+    },
+    {
+      "fqn": "CsCheckBook.C21.Solutions.C21Solutions.Estimate_complexity",
+      "file": "labs/C21-bigo-and-causal/Solutions/C21Solutions.cs",
+      "line": 9,
+      "project": "labs/C21-bigo-and-causal/C21-bigo-and-causal.csproj",
+      "chapter": "C21",
+      "properties": {
+        "Exercise": [
+          "C21-E1"
+        ],
+        "Objective": [
+          "C21-O1"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "f00d42ed3a2e3796f34c582dfa94b2af4e2ba122632a9a77db2f0736e4dde2d7",
+      "namespace": "CsCheckBook.C21.Solutions",
       "kind": "Solutions"
     },
     {

@@ -603,6 +603,8 @@ exercises:
     summary: "BigO로 두 중복 제거 구현의 복잡도를 추정합니다."
     objectives: [C21-O1]
     sut: "sut:dedupe-complexity"
+    stub: CsCheckBook.C21.Exercises.C21Exercises.Estimate_complexity
+    solution: CsCheckBook.C21.Solutions.C21Solutions.Estimate_complexity
   - id: C21-E2
     chapter: C21
     type: A
@@ -610,6 +612,8 @@ exercises:
     title: "인과 프로파일링"
     summary: "Causal.Profile로 개선 효과가 큰 영역을 찾습니다."
     objectives: [C21-O2, C21-O3]
+    stub: CsCheckBook.C21.Exercises.C21Exercises.Causal_profile
+    solution: CsCheckBook.C21.Solutions.C21Solutions.Causal_profile
   - id: C22-E1
     chapter: C22
     type: E
