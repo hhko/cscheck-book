@@ -6,12 +6,12 @@
 <!-- GENERATED:status from ssot/curriculum.yaml + book/gate-log.jsonl — 직접 수정 금지 -->
 - 현재 단계: **2단계**
 - 장 상태: planned 17 · coded 0 · verified 18 · written 0 (전체 35)
-- 마지막 게이트: G-0059 turn  **PASS** (2026-12-04 23:58:41)
+- 마지막 게이트: G-0061 turn  **PASS** (2026-12-05 00:00:23)
 <!-- /GENERATED -->
 
 ## 현재 초점
 
-- 2단계 진행 중. Part 0(C00) 완료(G-0011 장, G-0012 Part). Part I(C01~C04) 완료(G-0016·G-0020·G-0022·G-0024 장, G-0025 Part). Part II(C05~C11) 완료(G-0027·G-0029·G-0031·G-0033·G-0035·G-0037·G-0040 장, G-0042 Part). Part III(C12~C13) 완료(G-0044·G-0047 장, G-0049 Part). Part IV: C14 verified(G-0052, G-0051은 SSOT 연결 누락·using·new List로 FAIL), C15 verified(G-0054), C16 verified(G-0056), C17 verified(G-0058), 다음은 Part IV 게이트.
+- 2단계 진행 중. Part 0(C00) 완료(G-0011 장, G-0012 Part). Part I(C01~C04) 완료(G-0016·G-0020·G-0022·G-0024 장, G-0025 Part). Part II(C05~C11) 완료(G-0027·G-0029·G-0031·G-0033·G-0035·G-0037·G-0040 장, G-0042 Part). Part III(C12~C13) 완료(G-0044·G-0047 장, G-0049 Part). Part IV(C14~C17) 완료(G-0052·G-0054·G-0056·G-0058 장, G-0060 Part). Part V: 다음은 C18.
 - 장을 시작할 때 curriculum 상태를 planned → coded로 손으로 바꿉니다(D-009). 게이트는 planned에서 verified로 건너뛰지 못합니다(G-0015).
 - verified 장에만 걸리는 validate 규칙(D 유형 mutants 목록 등)은 장 게이트가 승격 전에 검사하지 못합니다. 장 게이트 전에 exercises·qa 항목을 모두 채웁니다(G-0017).
 - Bash heredoc은 C# 문자열의 백슬래시 시퀀스를 바꿀 수 있습니다. 백슬래시가 있는 C# 파일은 Write 도구로 씁니다.
@@ -49,7 +49,7 @@
 - [x] S2-P1 Part I(C01~C04) 장 게이트 verified와 Part 게이트 (G-0024, G-0025)
 - [x] S2-P2 Part II(C05~C11) (G-0027~G-0040, Part G-0042)
 - [x] S2-P3 Part III(C12~C13) (G-0044·G-0047, Part G-0049)
-- [ ] S2-P4 Part IV(C14~C17)
+- [x] S2-P4 Part IV(C14~C17) (G-0052·G-0054·G-0056·G-0058, Part G-0060)
 - [ ] S2-P5 Part V(C18~C21)
 - [ ] S2-P6 Part VI(C22~C26)
 - [ ] S2-P7 Part VII(C27~C29)
@@ -74,12 +74,14 @@
 
 ## 다음 할 일
 
-1. S2-P4 Part IV 게이트(gate.ps1 -Part P4)
-2. S2-P5 C18부터
+1. S2-P5 C18: SUT·예제·Fact·과제·정답
+2. C19 이후 Part V
 
 <!-- GENERATED:gates from book/gate-log.jsonl — 직접 수정 금지 -->
 | 게이트 | 수준 | 대상 | 결과 | 시각 | 커밋 | 상태 변경 |
 |---|---|---|---|---|---|---|
+| G-0061 | turn |  | PASS | 2026-12-05 00:00:23 | dd7c673bd7+ |  |
+| G-0060 | part | P4 | PASS | 2026-12-05 00:00:04 | dd7c673bd7+ |  |
 | G-0059 | turn |  | PASS | 2026-12-04 23:58:41 | 89a39d04c6+ |  |
 | G-0058 | chapter | C17 | PASS | 2026-12-04 23:58:23 | 89a39d04c6+ | C17 coded→verified |
 | G-0057 | turn |  | PASS | 2026-12-04 23:54:18 | aa541b105f+ |  |
@@ -88,23 +90,21 @@
 | G-0054 | chapter | C15 | PASS | 2026-12-04 23:48:51 | 5cee60d5e8+ | C15 coded→verified |
 | G-0053 | turn |  | PASS | 2026-12-04 23:45:15 | 1dc96b09be+ |  |
 | G-0052 | chapter | C14 | PASS | 2026-12-04 23:44:58 | 1dc96b09be+ | C14 coded→verified |
-| G-0051 | chapter | C14 | FAIL | 2026-12-04 23:43:16 | 1dc96b09be+ |  |
-| G-0050 | turn |  | PASS | 2026-12-04 23:36:37 | 9df736c644+ |  |
 <!-- /GENERATED -->
 
 <!-- GENERATED:last-check from tool gate record — 직접 수정 금지 -->
-G-0059 turn  **PASS** (2026-12-04 23:58:41)
+G-0061 turn  **PASS** (2026-12-05 00:00:23)
 
 | 단계 | 결과 | 시간(초) |
 |---|---|---|
 | validate | PASS | 0.6 |
-| render | PASS | 1.5 |
+| render | PASS | 1.4 |
 | scaffold | PASS | 1.4 |
-| csharp | PASS | 1.3 |
+| csharp | PASS | 1.4 |
 | encoding | PASS | 0.3 |
 | terms | PASS | 0.6 |
 | sources | PASS | 0.4 |
-| ledger | PASS | 1.3 |
+| ledger | PASS | 1.1 |
 | reference | PASS | 0.2 |
 | gates | PASS | 0.4 |
 | progress | PASS | 0.2 |
