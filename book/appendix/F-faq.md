@@ -117,4 +117,4 @@ CsCheck 5.0부터 잘못된 설정은 예외를 던집니다.
 
 **Check.Hash의 기대값은 어디에 저장되나요?** <sub>(C18-F1, [C18](../chapters/C18-regression.md))</sub>
 
-처음 실행하면 로컬 캐시에 해시 결과가 저장되고, 테스트 코드에는 기대 해시값을 적어 고정합니다.
+기대 해시는 테스트 코드의 expected 인자에 적습니다. expected 없이 실행하면 'Hash is …'로 값을 알려 줍니다. expected를 준 올바른 실행은 더한 값들을 로컬 캐시(%LOCALAPPDATA%/CsCheck)에 저장하고, 나중에 해시가 달라지면 이 캐시와 비교해 처음 달라진 값을 보고합니다.

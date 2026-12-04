@@ -1,7 +1,7 @@
 <!-- GENERATED:head from ssot — 직접 수정 금지 -->
 # C18. 회귀 테스트
 
-> Part V. 회귀·동등성·성능 · 상태 `planned` · 실습 [`labs/C18-regression`](../../labs/C18-regression/README.md) · 선수 장 [C17](C17-async.md)
+> Part V. 회귀·동등성·성능 · 상태 `verified` · 실습 [`labs/C18-regression`](../../labs/C18-regression/README.md) · 선수 장 [C17](C17-async.md)
 
 ## 목적
 
@@ -42,7 +42,7 @@ Single과 Check.Hash로 결과를 고정해 회귀를 잡는 법을 익힙니다
 
 **C18-F1. Check.Hash의 기대값은 어디에 저장되나요?**
 
-처음 실행하면 로컬 캐시에 해시 결과가 저장되고, 테스트 코드에는 기대 해시값을 적어 고정합니다.
+기대 해시는 테스트 코드의 expected 인자에 적습니다. expected 없이 실행하면 'Hash is …'로 값을 알려 줍니다. expected를 준 올바른 실행은 더한 값들을 로컬 캐시(%LOCALAPPDATA%/CsCheck)에 저장하고, 나중에 해시가 달라지면 이 캐시와 비교해 처음 달라진 값을 보고합니다.
 <!-- /GENERATED -->
 
 <!-- GENERATED:exercises from ssot — 직접 수정 금지 -->
@@ -58,12 +58,14 @@ Single과 Check.Hash로 결과를 고정해 회귀를 잡는 법을 익힙니다
 Check.Hash로 가격 엔진 결과를 고정합니다.
 
 - 목표: C18-O1, C18-O2
+- 스텁: `CsCheckBook.C18.Exercises.C18Exercises.Pin_pricing_engine`
 
 ### C18-E2. 리팩터링 회귀
 
 해시 회귀 검사로 리팩터링 버그를 찾습니다.
 
 - 목표: C18-O2, C18-O3
+- 스텁: `CsCheckBook.C18.Exercises.C18Exercises.Refactoring_regression`
 <!-- /GENERATED -->
 
 ## 정답 해설

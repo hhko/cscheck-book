@@ -1774,7 +1774,7 @@
       "part": "P5",
       "title": "회귀 테스트",
       "slug": "regression",
-      "status": "planned",
+      "status": "verified",
       "kind": "lab",
       "dir": "labs/C18-regression",
       "project": "labs/C18-regression/C18-regression.csproj",

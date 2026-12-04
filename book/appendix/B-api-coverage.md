@@ -3,7 +3,7 @@
 
 CsCheck 5.0.2 (net10.0, net11.0) · 타입 73개 · 패밀리 458개 · 멤버 761개
 
-범위 안 패밀리 273개 · 계획 매핑 273개 · 코드 사용 153개 (56.0%)
+범위 안 패밀리 273개 · 계획 매핑 273개 · 코드 사용 158개 (57.9%)
 
 ## causal
 
@@ -69,7 +69,7 @@ CsCheck 5.0.2 (net10.0, net11.0) · 타입 73개 · 패밀리 458개 · 멤버 7
 | `Check.Seed` | property | 1 | C03, C12 | ✓ | The initial seed to use for the first iteration. |
 | `Check.Sigma` | property | 1 | C20 | ✗ | The sigma to use for Faster (default 6). |
 | `Check.Single` | method | 3 | C18, C31 | ✓ | Generate a single random example. |
-| `Check.SingleLimit` | property | 1 | C18 | ✗ | The number of Single Gen iterations before throwing an exception. |
+| `Check.SingleLimit` | property | 1 | C18 | ✓ | The number of Single Gen iterations before throwing an exception. |
 | `Check.Threads` | property | 1 | C13 | ✓ | The number of threads to run the sample on (default number logical CPUs). |
 | `Check.Time` | property | 1 | C13 | ✓ | The number of seconds to run the sample, or -1 to run Iter iterations (default -1). |
 | `Check.Timeout` | property | 1 | C20 | ✗ | The timeout in seconds to use for Faster (default 60 seconds). |
@@ -400,23 +400,23 @@ CsCheck 5.0.2 (net10.0, net11.0) · 타입 73개 · 패밀리 458개 · 멤버 7
 
 | 패밀리 | 종류 | 오버로드 | 다루는 장 | 코드 사용 | 요약 |
 |---|---|---|---|---|---|
-| `Hash` | type | 1 | 제외: mechanical: 타입 패밀리는 멤버 사용으로 다룹니다(타입 자체는 멤버가 쓰이면 사용된 것으로 봅니다). | — | Functionality for hash testing data with detailed information of any changes. |
-| `Hash.Add` | method | 36 | C18 | ✗ |  |
+| `Hash` | type | 1 | 제외: mechanical: 타입 패밀리는 멤버 사용으로 다룹니다(타입 자체는 멤버가 쓰이면 사용된 것으로 봅니다). | ✓ | Functionality for hash testing data with detailed information of any changes. |
+| `Hash.Add` | method | 36 | C18 | ✓ |  |
 | `Hash.GetHashCode` | method | 1 | 제외: object-member: object·record가 자동으로 갖는 멤버입니다. | — |  |
 | `Hash.OFFSET_SIZE` | field | 1 | 제외: internal-detail: Hash 파일 형식의 내부 상수입니다. | — |  |
-| `HashStream` | type | 1 | 제외: mechanical: 타입 패밀리는 멤버 사용으로 다룹니다(타입 자체는 멤버가 쓰이면 사용된 것으로 봅니다). | — | A stream for hash testing. |
-| `HashStream..ctor` | constructor | 1 | C18 | ✗ |  |
+| `HashStream` | type | 1 | 제외: mechanical: 타입 패밀리는 멤버 사용으로 다룹니다(타입 자체는 멤버가 쓰이면 사용된 것으로 봅니다). | ✓ | A stream for hash testing. |
+| `HashStream..ctor` | constructor | 1 | C18 | ✓ |  |
 | `HashStream.CanRead` | property | 1 | 제외: mechanical: Stream 추상 멤버의 필수 재정의입니다(쓰기 전용 스트림). | — |  |
 | `HashStream.CanSeek` | property | 1 | 제외: mechanical: Stream 추상 멤버의 필수 재정의입니다(쓰기 전용 스트림). | — |  |
 | `HashStream.CanWrite` | property | 1 | 제외: mechanical: Stream 추상 멤버의 필수 재정의입니다(쓰기 전용 스트림). | — |  |
 | `HashStream.Flush` | method | 1 | 제외: mechanical: Stream 추상 멤버의 필수 재정의입니다(쓰기 전용 스트림). | — |  |
-| `HashStream.GetHashCode` | method | 1 | C18 | ✗ |  |
+| `HashStream.GetHashCode` | method | 1 | C18 | ✓ |  |
 | `HashStream.Length` | property | 1 | 제외: mechanical: Stream 추상 멤버의 필수 재정의입니다(쓰기 전용 스트림). | — |  |
 | `HashStream.Position` | property | 1 | 제외: mechanical: Stream 추상 멤버의 필수 재정의입니다(쓰기 전용 스트림). | — |  |
 | `HashStream.Read` | method | 1 | 제외: mechanical: Stream 추상 멤버의 필수 재정의입니다(쓰기 전용 스트림). | — |  |
 | `HashStream.Seek` | method | 1 | 제외: mechanical: Stream 추상 멤버의 필수 재정의입니다(쓰기 전용 스트림). | — |  |
 | `HashStream.SetLength` | method | 1 | 제외: mechanical: Stream 추상 멤버의 필수 재정의입니다(쓰기 전용 스트림). | — |  |
-| `HashStream.Write` | method | 1 | C18 | ✗ |  |
+| `HashStream.Write` | method | 1 | C18 | ✓ |  |
 
 ## spec
 

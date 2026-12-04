@@ -5,13 +5,13 @@
 
 <!-- GENERATED:status from ssot/curriculum.yaml + book/gate-log.jsonl — 직접 수정 금지 -->
 - 현재 단계: **2단계**
-- 장 상태: planned 17 · coded 0 · verified 18 · written 0 (전체 35)
-- 마지막 게이트: G-0061 turn  **PASS** (2026-12-05 00:00:23)
+- 장 상태: planned 16 · coded 0 · verified 19 · written 0 (전체 35)
+- 마지막 게이트: G-0064 turn  **PASS** (2026-12-05 00:06:20)
 <!-- /GENERATED -->
 
 ## 현재 초점
 
-- 2단계 진행 중. Part 0(C00) 완료(G-0011 장, G-0012 Part). Part I(C01~C04) 완료(G-0016·G-0020·G-0022·G-0024 장, G-0025 Part). Part II(C05~C11) 완료(G-0027·G-0029·G-0031·G-0033·G-0035·G-0037·G-0040 장, G-0042 Part). Part III(C12~C13) 완료(G-0044·G-0047 장, G-0049 Part). Part IV(C14~C17) 완료(G-0052·G-0054·G-0056·G-0058 장, G-0060 Part). Part V: 다음은 C18.
+- 2단계 진행 중. Part 0(C00) 완료(G-0011 장, G-0012 Part). Part I(C01~C04) 완료(G-0016·G-0020·G-0022·G-0024 장, G-0025 Part). Part II(C05~C11) 완료(G-0027·G-0029·G-0031·G-0033·G-0035·G-0037·G-0040 장, G-0042 Part). Part III(C12~C13) 완료(G-0044·G-0047 장, G-0049 Part). Part IV(C14~C17) 완료(G-0052·G-0054·G-0056·G-0058 장, G-0060 Part). Part V: C18 verified(G-0063, G-0062는 B 유형 정답의 ShouldFail 누락으로 FAIL), 다음은 C19.
 - 장을 시작할 때 curriculum 상태를 planned → coded로 손으로 바꿉니다(D-009). 게이트는 planned에서 verified로 건너뛰지 못합니다(G-0015).
 - verified 장에만 걸리는 validate 규칙(D 유형 mutants 목록 등)은 장 게이트가 승격 전에 검사하지 못합니다. 장 게이트 전에 exercises·qa 항목을 모두 채웁니다(G-0017).
 - Bash heredoc은 C# 문자열의 백슬래시 시퀀스를 바꿀 수 있습니다. 백슬래시가 있는 C# 파일은 Write 도구로 씁니다.
@@ -23,6 +23,7 @@
 - SampleModelBased의 classify 표는 연산을 넘긴 순서대로 Op0, Op1…로 부릅니다(연산 이름이 아님). 연산 반환값은 실제 쪽에 기록하고 모델 연산에서 비교합니다(C14 RingProbe).
 - 장 게이트 전에 `tool.ps1 csharp`와 `scaffold --verify`를 먼저 돌립니다(G-0051).
 - SampleParallel 실패 메시지의 시드에는 스레드 배치가 없습니다. "On Threads: [0, 1]"을 "[0,1]"로 바꿔 시드 뒤에 붙이고 replay로 되풀이합니다. 경쟁 SUT는 Thread.Yield로 경쟁 창을 넓혀 검출을 안정시킵니다(C16).
+- Check.Hash 기대값은 expected 없이 한 번 돌려 'Hash is N'으로 얻고 상수로 적습니다. 첫 차이 보고는 같은 memberName의 캐시 파일이 있을 때만 나옵니다(C18).
 - 축소는 더 작은 크기의 값을 무작위로 찾습니다. 반례가 최솟값까지 줄어든다고 단언하려면 그 값이 나올 확률로 iter를 정합니다(C11).
 - 난수 시드를 Gen.Int 배열로 여러 개 만들면 특수값(0, -1 등)이 겹쳐 분포 검정이 깨집니다. 시드 하나로 Random을 만들어 이어 씁니다(C10).
 - `gen.Single(조건)`은 값을 돌려주지 않고 찾은 시드를 예외로 알립니다. `Single(조건, 시드)`로 재생합니다.
@@ -74,12 +75,15 @@
 
 ## 다음 할 일
 
-1. S2-P5 C18: SUT·예제·Fact·과제·정답
-2. C19 이후 Part V
+1. S2-P5 C19: SUT·예제·Fact·과제·정답
+2. C20~C21, Part V 게이트
 
 <!-- GENERATED:gates from book/gate-log.jsonl — 직접 수정 금지 -->
 | 게이트 | 수준 | 대상 | 결과 | 시각 | 커밋 | 상태 변경 |
 |---|---|---|---|---|---|---|
+| G-0064 | turn |  | PASS | 2026-12-05 00:06:20 | a0601ed130+ |  |
+| G-0063 | chapter | C18 | PASS | 2026-12-05 00:05:59 | a0601ed130+ | C18 coded→verified |
+| G-0062 | chapter | C18 | FAIL | 2026-12-05 00:05:17 | a0601ed130+ |  |
 | G-0061 | turn |  | PASS | 2026-12-05 00:00:23 | dd7c673bd7+ |  |
 | G-0060 | part | P4 | PASS | 2026-12-05 00:00:04 | dd7c673bd7+ |  |
 | G-0059 | turn |  | PASS | 2026-12-04 23:58:41 | 89a39d04c6+ |  |
@@ -87,24 +91,21 @@
 | G-0057 | turn |  | PASS | 2026-12-04 23:54:18 | aa541b105f+ |  |
 | G-0056 | chapter | C16 | PASS | 2026-12-04 23:54:01 | aa541b105f+ | C16 coded→verified |
 | G-0055 | turn |  | PASS | 2026-12-04 23:49:09 | 5cee60d5e8+ |  |
-| G-0054 | chapter | C15 | PASS | 2026-12-04 23:48:51 | 5cee60d5e8+ | C15 coded→verified |
-| G-0053 | turn |  | PASS | 2026-12-04 23:45:15 | 1dc96b09be+ |  |
-| G-0052 | chapter | C14 | PASS | 2026-12-04 23:44:58 | 1dc96b09be+ | C14 coded→verified |
 <!-- /GENERATED -->
 
 <!-- GENERATED:last-check from tool gate record — 직접 수정 금지 -->
-G-0061 turn  **PASS** (2026-12-05 00:00:23)
+G-0064 turn  **PASS** (2026-12-05 00:06:20)
 
 | 단계 | 결과 | 시간(초) |
 |---|---|---|
-| validate | PASS | 0.6 |
-| render | PASS | 1.4 |
-| scaffold | PASS | 1.4 |
-| csharp | PASS | 1.4 |
+| validate | PASS | 0.5 |
+| render | PASS | 2.1 |
+| scaffold | PASS | 1.5 |
+| csharp | PASS | 1.5 |
 | encoding | PASS | 0.3 |
 | terms | PASS | 0.6 |
 | sources | PASS | 0.4 |
-| ledger | PASS | 1.1 |
+| ledger | PASS | 1.2 |
 | reference | PASS | 0.2 |
 | gates | PASS | 0.4 |
 | progress | PASS | 0.2 |

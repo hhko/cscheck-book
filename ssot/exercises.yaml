@@ -531,6 +531,8 @@ exercises:
     summary: "Check.Hash로 가격 엔진 결과를 고정합니다."
     objectives: [C18-O1, C18-O2]
     sut: "sut:pricing-engine"
+    stub: CsCheckBook.C18.Exercises.C18Exercises.Pin_pricing_engine
+    solution: CsCheckBook.C18.Solutions.C18Solutions.Pin_pricing_engine
   - id: C18-E2
     chapter: C18
     type: B
@@ -539,6 +541,9 @@ exercises:
     summary: "해시 회귀 검사로 리팩터링 버그를 찾습니다."
     objectives: [C18-O2, C18-O3]
     sut: "sut:pricing-engine"
+    stub: CsCheckBook.C18.Exercises.C18Exercises.Refactoring_regression
+    solution: CsCheckBook.C18.Solutions.C18Solutions.Refactoring_regression
+    expected_counterexample: "할인 뒤 반올림이 빠져 1센트 달라진 첫 가격(Actual '…' but Expected '…')"
   - id: C19-E1
     chapter: C19
     type: B

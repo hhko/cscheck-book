@@ -527,7 +527,7 @@ chapters:
     terms: [t:regression-test, t:hash-check]
     sources: [src:hashtests-example, src:hashtests-hashstream-parts]
     releases: ["rel:5.0.0#9", "rel:5.0.0#26", "rel:5.0.0#41", "rel:5.0.0#53"]
-    status: planned
+    status: verified
   - id: C19
     part: P5
     slug: equality

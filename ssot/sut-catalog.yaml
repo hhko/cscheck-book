@@ -207,7 +207,7 @@ suts:
     variants:
       - { name: PricingEngine, kind: correct }
       - { name: PricingEngineRefactored, kind: correct }
-      - { name: PricingEngineBug1, kind: bug, description: "리팩터링 중 반올림 순서 변경" }
+      - { name: PricingEngineBug1, kind: bug, description: "리팩터링 중 반올림 순서 변경", caught_by: CsCheckBook.C18.Examples.HashExamples.Cached_values_report_the_first_difference }
   - id: "sut:money"
     chapter: C19
     type: Money

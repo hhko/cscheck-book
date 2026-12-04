@@ -4,9 +4,9 @@
   "inScope": 273,
   "excluded": 185,
   "planned": 273,
-  "used": 153,
+  "used": 158,
   "plannedPercent": 100,
-  "usedPercent": 56.043956043956044,
+  "usedPercent": 57.875457875457876,
   "byCategory": {
     "causal": {
       "inScope": 16,
@@ -16,7 +16,7 @@
     "check": {
       "inScope": 37,
       "planned": 37,
-      "used": 23
+      "used": 24
     },
     "engine": {
       "inScope": 17,
@@ -51,7 +51,7 @@
     "regression": {
       "inScope": 4,
       "planned": 4,
-      "used": 0
+      "used": 4
     },
     "spec": {
       "inScope": 65,
@@ -169,18 +169,10 @@
       "missingClaims": []
     },
     "C18": {
-      "status": "planned",
+      "status": "coded",
       "claimed": 7,
-      "used": 0,
-      "missingClaims": [
-        "api:Check.Single",
-        "api:Check.SingleLimit",
-        "api:Check.Hash",
-        "api:Hash.Add",
-        "api:HashStream..ctor",
-        "api:HashStream.Write",
-        "api:HashStream.GetHashCode"
-      ]
+      "used": 31,
+      "missingClaims": []
     },
     "C19": {
       "status": "planned",
@@ -469,7 +461,6 @@
     "api:Check.Mermaid",
     "api:Check.SampleFaults",
     "api:Check.Sigma",
-    "api:Check.SingleLimit",
     "api:Check.Timeout",
     "api:Check.WarmUp",
     "api:EqualityFields<T>.Case",
@@ -480,10 +471,6 @@
     "api:FaultOutcome.Inconclusive",
     "api:FaultOutcome.NotDetected",
     "api:FaultOutcome.NotFound",
-    "api:Hash.Add",
-    "api:HashStream..ctor",
-    "api:HashStream.GetHashCode",
-    "api:HashStream.Write",
     "api:IInvoke.Invoke",
     "api:IInvoke<T, R>.Invoke",
     "api:MedianEstimate.Error",
@@ -729,6 +716,13 @@
     "api:GenOperationAsync",
     "api:GenOperationAsync.Create",
     "api:GenOperationAsync<Actual, Model>",
+    "api:Check.SingleLimit",
+    "api:Hash",
+    "api:Hash.Add",
+    "api:HashStream",
+    "api:HashStream..ctor",
+    "api:HashStream.GetHashCode",
+    "api:HashStream.Write",
     "api:GenInt",
     "api:GenChar",
     "api:GenString",

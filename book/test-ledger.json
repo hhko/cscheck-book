@@ -1,5 +1,5 @@
 {
-  "gate": "G-0061",
+  "gate": "G-0064",
   "tests": [
     {
       "fqn": "CsCheckBook.C00.Examples.FirstSampleExamples.Adding_zero_does_not_change_an_integer",
@@ -5503,6 +5503,302 @@
       "skip": false,
       "bodySha256": "7f5efa54c3db0d0d47ba1dc3682f1e61007e7b81d41621943d941a051e680699",
       "namespace": "CsCheckBook.C17.Solutions",
+      "kind": "Solutions"
+    },
+    {
+      "fqn": "CsCheckBook.C18.Examples.HashExamples.Cached_values_report_the_first_difference",
+      "file": "labs/C18-regression/Examples/HashExamples.cs",
+      "line": 42,
+      "project": "labs/C18-regression/C18-regression.csproj",
+      "chapter": "C18",
+      "properties": {
+        "Chapter": [
+          "C18"
+        ],
+        "Objective": [
+          "C18-O2"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "2773c87bfbeb1214caa64830d423a3c0a94c136fe48f9c3d1611fc4364a29f5a",
+      "namespace": "CsCheckBook.C18.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C18.Examples.HashExamples.Pin_the_engine_output_with_a_hash",
+      "file": "labs/C18-regression/Examples/HashExamples.cs",
+      "line": 19,
+      "project": "labs/C18-regression/C18-regression.csproj",
+      "chapter": "C18",
+      "properties": {
+        "Chapter": [
+          "C18"
+        ],
+        "Objective": [
+          "C18-O2"
+        ],
+        "Practice": [
+          "BP-010"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "7287097cf0346612a482f4946a85a55f12ce3fc3f18a22dec17a42188800031c",
+      "namespace": "CsCheckBook.C18.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C18.Examples.HashExamples.Refactored_engine_keeps_the_same_hash",
+      "file": "labs/C18-regression/Examples/HashExamples.cs",
+      "line": 26,
+      "project": "labs/C18-regression/C18-regression.csproj",
+      "chapter": "C18",
+      "properties": {
+        "Chapter": [
+          "C18"
+        ],
+        "Objective": [
+          "C18-O2"
+        ],
+        "Practice": [
+          "BP-010"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "77c553d01c556a02d3130fd61807c2c51a9fd812408e872b553e58c48e2ddfe7",
+      "namespace": "CsCheckBook.C18.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C18.Examples.HashExamples.Rounding_ignores_floating_point_noise",
+      "file": "labs/C18-regression/Examples/HashExamples.cs",
+      "line": 80,
+      "project": "labs/C18-regression/C18-regression.csproj",
+      "chapter": "C18",
+      "properties": {
+        "Chapter": [
+          "C18"
+        ],
+        "Objective": [
+          "C18-O2"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "9d2b1664c6a3b4f13385510533abfb989ce3c8ba701d73cdfb6052d61c19c6a2",
+      "namespace": "CsCheckBook.C18.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C18.Examples.HashExamples.Without_a_cache_it_reports_both_hashes",
+      "file": "labs/C18-regression/Examples/HashExamples.cs",
+      "line": 56,
+      "project": "labs/C18-regression/C18-regression.csproj",
+      "chapter": "C18",
+      "properties": {
+        "Chapter": [
+          "C18"
+        ],
+        "Objective": [
+          "C18-O2"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "79914fbe26df5afd07d29847dc1005b5254e379175913c93fec03a8c7fd87851",
+      "namespace": "CsCheckBook.C18.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C18.Examples.HashExamples.Without_expected_it_reports_the_hash_to_pin",
+      "file": "labs/C18-regression/Examples/HashExamples.cs",
+      "line": 33,
+      "project": "labs/C18-regression/C18-regression.csproj",
+      "chapter": "C18",
+      "properties": {
+        "Chapter": [
+          "C18"
+        ],
+        "Objective": [
+          "C18-O2"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "43245613fa84907d8c6a76039ff4f45ff8270cee9600805194321236ec21689d",
+      "namespace": "CsCheckBook.C18.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C18.Examples.HashStreamExamples.Chunks_do_not_change_the_hash",
+      "file": "labs/C18-regression/Examples/HashStreamExamples.cs",
+      "line": 37,
+      "project": "labs/C18-regression/C18-regression.csproj",
+      "chapter": "C18",
+      "properties": {
+        "Chapter": [
+          "C18"
+        ],
+        "Objective": [
+          "C18-O3"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "12e6add7747cb6d0f8ac7269abab43b2a22bd8d426bf1ba7927b735abfb6b3f7",
+      "namespace": "CsCheckBook.C18.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C18.Examples.HashStreamExamples.Hash_the_serialized_output",
+      "file": "labs/C18-regression/Examples/HashStreamExamples.cs",
+      "line": 20,
+      "project": "labs/C18-regression/C18-regression.csproj",
+      "chapter": "C18",
+      "properties": {
+        "Chapter": [
+          "C18"
+        ],
+        "Objective": [
+          "C18-O3"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "3e9987898bf1e62ef9cac9fc13138d474ce9d10c92e57cb006953a685d6fda3b",
+      "namespace": "CsCheckBook.C18.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C18.Examples.SingleExamples.Find_an_example_then_pin_it_with_the_seed",
+      "file": "labs/C18-regression/Examples/SingleExamples.cs",
+      "line": 17,
+      "project": "labs/C18-regression/C18-regression.csproj",
+      "chapter": "C18",
+      "properties": {
+        "Chapter": [
+          "C18"
+        ],
+        "Objective": [
+          "C18-O1"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "0476ed2ac02e5f355bdcd5e4ccd50c32470550b95b00b6bc2114a384d32b178d",
+      "namespace": "CsCheckBook.C18.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C18.Examples.SingleExamples.Single_gives_up_after_SingleLimit_tries",
+      "file": "labs/C18-regression/Examples/SingleExamples.cs",
+      "line": 31,
+      "project": "labs/C18-regression/C18-regression.csproj",
+      "chapter": "C18",
+      "properties": {
+        "Chapter": [
+          "C18"
+        ],
+        "Objective": [
+          "C18-O1"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "1604a0841d56ceb2bdf23a78f2f6f6d6a2f849dea3cff30f34c83f2cfadd9603",
+      "namespace": "CsCheckBook.C18.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C18.Exercises.C18Exercises.Pin_pricing_engine",
+      "file": "labs/C18-regression/Exercises/C18Exercises.cs",
+      "line": 13,
+      "project": "labs/C18-regression/C18-regression.csproj",
+      "chapter": "C18",
+      "properties": {
+        "Exercise": [
+          "C18-E1"
+        ]
+      },
+      "categories": [],
+      "explicit": true,
+      "skip": false,
+      "bodySha256": "392376d77d900d396cae91e2eb6c7733b50da1f7c8e91a3fad7ee06377af1f34",
+      "namespace": "CsCheckBook.C18.Exercises",
+      "kind": "Exercises"
+    },
+    {
+      "fqn": "CsCheckBook.C18.Exercises.C18Exercises.Refactoring_regression",
+      "file": "labs/C18-regression/Exercises/C18Exercises.cs",
+      "line": 21,
+      "project": "labs/C18-regression/C18-regression.csproj",
+      "chapter": "C18",
+      "properties": {
+        "Exercise": [
+          "C18-E2"
+        ]
+      },
+      "categories": [],
+      "explicit": true,
+      "skip": false,
+      "bodySha256": "d4040072afde66a22eb7b4b5797e32ad842b999a5e9d3d69b3437ec14d0d82fe",
+      "namespace": "CsCheckBook.C18.Exercises",
+      "kind": "Exercises"
+    },
+    {
+      "fqn": "CsCheckBook.C18.Solutions.C18Solutions.Pin_pricing_engine",
+      "file": "labs/C18-regression/Solutions/C18Solutions.cs",
+      "line": 17,
+      "project": "labs/C18-regression/C18-regression.csproj",
+      "chapter": "C18",
+      "properties": {
+        "Exercise": [
+          "C18-E1"
+        ],
+        "Objective": [
+          "C18-O1",
+          "C18-O2"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "001dd88fbe0be937c7bd352d249228bc04acc64a8ff88a44ffd0fa890b1ae96b",
+      "namespace": "CsCheckBook.C18.Solutions",
+      "kind": "Solutions"
+    },
+    {
+      "fqn": "CsCheckBook.C18.Solutions.C18Solutions.Refactoring_regression",
+      "file": "labs/C18-regression/Solutions/C18Solutions.cs",
+      "line": 28,
+      "project": "labs/C18-regression/C18-regression.csproj",
+      "chapter": "C18",
+      "properties": {
+        "Exercise": [
+          "C18-E2"
+        ],
+        "Objective": [
+          "C18-O2",
+          "C18-O3"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "58a4d99c6132098192d51406a3e8c49cc146fe03d6917d2d5a070732263e7e30",
+      "namespace": "CsCheckBook.C18.Solutions",
       "kind": "Solutions"
     },
     {

@@ -89,6 +89,7 @@ practices:
     why: "작은 결과 변화도 잡을 수 있습니다."
     sources: [src:hashtests-example]
     terms: [t:hash-check]
+    demos: [CsCheckBook.C18.Examples.HashExamples.Pin_the_engine_output_with_a_hash, CsCheckBook.C18.Examples.HashExamples.Refactored_engine_keeps_the_same_hash]
   - id: BP-011
     area: "회귀·성능"
     chapter: C20
