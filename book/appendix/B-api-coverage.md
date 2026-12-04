@@ -3,14 +3,14 @@
 
 CsCheck 5.0.2 (net10.0, net11.0) · 타입 73개 · 패밀리 458개 · 멤버 761개
 
-범위 안 패밀리 273개 · 계획 매핑 273개 · 코드 사용 3개 (1.1%)
+범위 안 패밀리 273개 · 계획 매핑 273개 · 코드 사용 17개 (6.2%)
 
 ## causal
 
 | 패밀리 | 종류 | 오버로드 | 다루는 장 | 코드 사용 | 요약 |
 |---|---|---|---|---|---|
-| `Causal` | type | 1 | 제외: mechanical: 타입 패밀리는 멤버 사용으로 다룹니다(타입 자체는 멤버가 쓰이면 사용된 것으로 봅니다). | — | Causal profiling functionality. |
-| `Causal.Profile` | method | 2 | C21 | ✗ | Run causal profiling on a the code in action for a number of iterations or time. |
+| `Causal` | type | 1 | 제외: mechanical: 타입 패밀리는 멤버 사용으로 다룹니다(타입 자체는 멤버가 쓰이면 사용된 것으로 봅니다). | ✓ | Causal profiling functionality. |
+| `Causal.Profile` | method | 2 | C21 | ✓ | Run causal profiling on a the code in action for a number of iterations or time. |
 | `Causal.Region` | type | 1 | 제외: mechanical: 타입 패밀리는 멤버 사용으로 다룹니다(타입 자체는 멤버가 쓰이면 사용된 것으로 봅니다). | — |  |
 | `Causal.Region.Name` | field | 1 | C21 | ✗ |  |
 | `Causal.Region.OnSince` | field | 1 | 제외: internal-detail: Causal 영역 구현용 멤버입니다. | — |  |
@@ -49,12 +49,12 @@ CsCheck 5.0.2 (net10.0, net11.0) · 타입 73개 · 패밀리 458개 · 멤버 7
 | `Check.Equal` | method | 1 | C14 | ✗ | Default equal implementation. Handles most collections ordered unless the type is well known Set or Dictionary or elements are KeyValuePairs. |
 | `Check.EqualSkip` | method | 1 | C20 | ✗ | Don't check equality just return true. |
 | `Check.EqualUnordered` | method | 1 | C14 | ✗ | Equal check unordered. |
-| `Check.Equality` | method | 3 | C19, C31 | ✗ | Check an System.Collections.Generic.IEqualityComparer`1 Equals and GetHashCode are consistent. |
+| `Check.Equality` | method | 3 | C19, C31 | ✓ | Check an System.Collections.Generic.IEqualityComparer`1 Equals and GetHashCode are consistent. |
 | `Check.Exhaustive` | method | 2 | C22, C26, C33 | ✗ | Enumerate the whole reachable state space breadth first, returning any violation with a shortest path to it instead of throwing. Use this to assert that a requirement is genuinely falsifiable. |
-| `Check.Faster` | method | 20 | C20, C27, C34 | ✗ | Assert the first function is faster than the second to a given sigma. |
+| `Check.Faster` | method | 20 | C20, C27, C34 | ✓ | Assert the first function is faster than the second to a given sigma. |
 | `Check.FasterAsync` | method | 18 | C20 | ✗ | Assert the first function is faster than the second to a given sigma. |
 | `Check.Faults` | method | 1 | C24, C33 | ✗ | Mutation testing for the specification itself. Each declared CsCheck.Spec`1.Fault(System.String,System.Func{`0,`0,System.Boolean},System.Func{`0,`0,`0}) is injected in turn and the state space re-explored. A fault that no requirement catches means a requirement is missing; a requirement that catches no fault is a candidate for being too weak. |
-| `Check.Hash` | method | 1 | C18, C31 | ✗ | Check a hash of a series of values. Cache values on a correct run and fail with stack trace at first difference. |
+| `Check.Hash` | method | 1 | C18, C31 | ✓ | Check a hash of a series of values. Cache values on a correct run and fail with stack trace at first difference. |
 | `Check.Iter` | property | 1 | C13 | ✗ | The number of iterations to run in the sample (default 100). |
 | `Check.Mermaid` | method | 1 | C22, C33 | ✗ | The reachable state graph in Mermaid flowchart syntax, for a model small enough to look at. Terminal states, dead ends and truncated states are styled differently, so they are visible without reading a table. |
 | `Check.Print` | method | 4 | C03, C14 | ✗ | Small decimal string representation. |
@@ -62,10 +62,10 @@ CsCheck 5.0.2 (net10.0, net11.0) · 타입 73개 · 패밀리 458개 · 멤버 7
 | `Check.Sample` | method | 25 | C00, C01, C02, C03, C10, C12, C15, C19, C28, C31 | ✓ | Sample the gen calling the assert each time across multiple threads. Shrink any exceptions if necessary. |
 | `Check.SampleAsync` | method | 24 | C17, C32, C34 | ✗ | Sample the gen calling the predicate each time across multiple threads. Shrink any exceptions if necessary. |
 | `Check.SampleFaults` | method | 1 | C24 | ✗ | Mutation testing for a specification whose state space is too large to close. Each declared CsCheck.Spec`1.Fault(System.String,System.Func{`0,`0,System.Boolean},System.Func{`0,`0,`0}) is injected in turn and the specification walked randomly, and the shallowest violation found is reported. CsCheck.Check.Faults``1(CsCheck.Spec{``0},System.Action{System.String},System.Int32,System.Int32,System.Int32,System.Boolean) is strictly better where it can run, it proves a fault is undetectable rather than failing to find it, so reach for this only when CsCheck.Check.Exhaustive``1(CsCheck.Spec{``0},System.Action{System.String},System.Int32,System.Int32,System.Int32,System.Boolean) gives up. |
-| `Check.SampleMetamorphic` | method | 1 | C15 | ✗ | Sample metamorphic (two path) operations on a random initial state checking that both paths are equal. If not the failing initial state and sequence will be shrunk down to the shortest and simplest. |
-| `Check.SampleModelBased` | method | 7 | C14, C32 | ✗ | Sample model-based operations on a random initial state checking that actual and model are equal. If not the failing initial state and sequence will be shrunk down to the shortest and simplest. |
+| `Check.SampleMetamorphic` | method | 1 | C15 | ✓ | Sample metamorphic (two path) operations on a random initial state checking that both paths are equal. If not the failing initial state and sequence will be shrunk down to the shortest and simplest. |
+| `Check.SampleModelBased` | method | 7 | C14, C32 | ✓ | Sample model-based operations on a random initial state checking that actual and model are equal. If not the failing initial state and sequence will be shrunk down to the shortest and simplest. |
 | `Check.SampleModelBasedAsync` | method | 7 | C17 | ✗ | Sample model-based operations on a random initial state checking that actual and model are equal. If not the failing initial state and sequence will be shrunk down to the shortest and simplest. |
-| `Check.SampleParallel` | method | 14 | C16, C32 | ✗ | Sample operations on a random initial state in parallel. The result is compared against the result of the possible sequential permutations. At least one of these permutations result must be equal for the parallel execution to have been linearized successfully. If not the failing initial state and sequence will be shrunk down to the shortest and simplest. |
+| `Check.SampleParallel` | method | 14 | C16, C32 | ✓ | Sample operations on a random initial state in parallel. The result is compared against the result of the possible sequential permutations. At least one of these permutations result must be equal for the parallel execution to have been linearized successfully. If not the failing initial state and sequence will be shrunk down to the shortest and simplest. |
 | `Check.Seed` | property | 1 | C03, C12 | ✗ | The initial seed to use for the first iteration. |
 | `Check.Sigma` | property | 1 | C20 | ✗ | The sigma to use for Faster (default 6). |
 | `Check.Single` | method | 3 | C18, C31 | ✗ | Generate a single random example. |
@@ -120,7 +120,7 @@ CsCheck 5.0.2 (net10.0, net11.0) · 타입 73개 · 패밀리 458개 · 멤버 7
 | `Gen` | type | 1 | 제외: mechanical: 타입 패밀리는 멤버 사용으로 다룹니다(타입 자체는 멤버가 쓰이면 사용된 것으로 봅니다). | ✓ | Provides a set of static methods for composing generators. |
 | `Gen.Bool` | field | 1 | C05 | ✗ | Generator for bool. |
 | `Gen.Byte` | field | 1 | C04, C05 | ✗ | Generator for byte. |
-| `Gen.Char` | field | 1 | C02, C05 | ✗ | Generator for char. |
+| `Gen.Char` | field | 1 | C02, C05 | ✓ | Generator for char. |
 | `Gen.Clone` | method | 1 | C08 | ✗ | Create a second exact clone by running the generator again with the same seed. |
 | `Gen.Const` | method | 2 | C07 | ✗ | Create a constant generator. |
 | `Gen.Date` | field | 1 | C05 | ✗ | Generator for Date. |
@@ -144,14 +144,14 @@ CsCheck 5.0.2 (net10.0, net11.0) · 타입 73개 · 패밀리 458개 · 멤버 7
 | `Gen.Recursive` | method | 4 | C09 | ✗ | Recursively generate a type. |
 | `Gen.SByte` | field | 1 | C05 | ✗ | Generator for sbyte. |
 | `Gen.Seed` | field | 1 | C11 | ✗ | Generator for a PCG seed. |
-| `Gen.Select` | method | 30 | C04, C07, C08, C09, C30 | ✗ | Projects each element of a generator into a new form. |
+| `Gen.Select` | method | 30 | C04, C07, C08, C09, C30 | ✓ | Projects each element of a generator into a new form. |
 | `Gen.SelectMany` | method | 17 | C08 | ✗ | Projects each element of a generator to a new generator and flattens into one generator. |
 | `Gen.Short` | field | 1 | C05 | ✗ | Generator for short, with MinValue or MaxValue on about 1 draw in 64. |
 | `Gen.Shuffle` | method | 10 | C08 | ✗ | Create a generator by shuffling the generated elements. |
 | `Gen.ShuffleSelect` | method | 6 | C08 | ✗ | Create a generator by shuffling the generator elements and generating each. |
 | `Gen.Single` | field | 1 | C05, C10 | ✗ | Generator for float. |
 | `Gen.SortedDictionary` | method | 1 | C06 | ✗ |  |
-| `Gen.String` | field | 1 | C01, C02, C05 | ✗ | Generator for string. |
+| `Gen.String` | field | 1 | C01, C02, C05 | ✓ | Generator for string. |
 | `Gen.TimeOnly` | field | 1 | C05 | ✗ | Generator for TimeOnly. |
 | `Gen.TimeSpan` | field | 1 | C05 | ✗ | Generator for TimeSpan. |
 | `Gen.UInt` | field | 1 | C05 | ✗ | Generator for uint, with MaxValue on about 1 draw in 64. |
@@ -159,7 +159,7 @@ CsCheck 5.0.2 (net10.0, net11.0) · 타입 73개 · 패밀리 458개 · 멤버 7
 | `Gen.ULong` | field | 1 | C05 | ✗ | Generator for ulong, with MaxValue on about 1 draw in 64. |
 | `Gen.UShort` | field | 1 | C05 | ✗ | Generator for ushort. |
 | `Gen.Where` | method | 8 | C03, C07 | ✗ | Filters the elements of a generator based on a predicate. |
-| `Gen<T>` | type | 1 | 제외: mechanical: 타입 패밀리는 멤버 사용으로 다룹니다(타입 자체는 멤버가 쓰이면 사용된 것으로 봅니다). | — | Data and Size generator from a PCG random number generator. |
+| `Gen<T>` | type | 1 | 제외: mechanical: 타입 패밀리는 멤버 사용으로 다룹니다(타입 자체는 멤버가 쓰이면 사용된 것으로 봅니다). | ✓ | Data and Size generator from a PCG random number generator. |
 | `Gen<T>..ctor` | constructor | 1 | 제외: mechanical: 추상 클래스의 생성자이며 상속할 때 암묵적으로 호출됩니다. | — |  |
 | `Gen<T>.Generate` | method | 1 | C11 | ✗ |  |
 | `Gen<T>.Metamorphic` | method | 2 | C15 | ✗ |  |
@@ -186,11 +186,11 @@ CsCheck 5.0.2 (net10.0, net11.0) · 타입 73개 · 패밀리 458개 · 멤버 7
 | `GenByte..ctor` | constructor | 1 | 제외: mechanical: Gen.* 프로퍼티가 돌려주는 생성기 타입의 생성자와 Generate 재정의입니다. 사용자는 Gen.Int 같은 진입점을 씁니다. | — |  |
 | `GenByte.Generate` | method | 1 | 제외: mechanical: Gen.* 프로퍼티가 돌려주는 생성기 타입의 생성자와 Generate 재정의입니다. 사용자는 Gen.Int 같은 진입점을 씁니다. | — |  |
 | `GenByte.this[]` | indexer | 1 | C05 | ✗ | Generate byte uniformly distributed in the range to both inclusive. |
-| `GenChar` | type | 1 | 제외: mechanical: 타입 패밀리는 멤버 사용으로 다룹니다(타입 자체는 멤버가 쓰이면 사용된 것으로 봅니다). | — |  |
+| `GenChar` | type | 1 | 제외: mechanical: 타입 패밀리는 멤버 사용으로 다룹니다(타입 자체는 멤버가 쓰이면 사용된 것으로 봅니다). | ✓ |  |
 | `GenChar..ctor` | constructor | 1 | 제외: mechanical: Gen.* 프로퍼티가 돌려주는 생성기 타입의 생성자와 Generate 재정의입니다. 사용자는 Gen.Int 같은 진입점을 씁니다. | — |  |
 | `GenChar.AlphaNumeric` | field | 1 | C05 | ✗ |  |
 | `GenChar.Generate` | method | 1 | 제외: mechanical: Gen.* 프로퍼티가 돌려주는 생성기 타입의 생성자와 Generate 재정의입니다. 사용자는 Gen.Int 같은 진입점을 씁니다. | — |  |
-| `GenChar.this[]` | indexer | 2 | C05 | ✗ | Generate char uniformly distributed in the range to both inclusive. |
+| `GenChar.this[]` | indexer | 2 | C05 | ✓ | Generate char uniformly distributed in the range to both inclusive. |
 | `GenDate` | type | 1 | 제외: mechanical: 타입 패밀리는 멤버 사용으로 다룹니다(타입 자체는 멤버가 쓰이면 사용된 것으로 봅니다). | — |  |
 | `GenDate..ctor` | constructor | 1 | 제외: mechanical: Gen.* 프로퍼티가 돌려주는 생성기 타입의 생성자와 Generate 재정의입니다. 사용자는 Gen.Int 같은 진입점을 씁니다. | — |  |
 | `GenDate.Generate` | method | 1 | 제외: mechanical: Gen.* 프로퍼티가 돌려주는 생성기 타입의 생성자와 Generate 재정의입니다. 사용자는 Gen.Int 같은 진입점을 씁니다. | — |  |
@@ -314,11 +314,11 @@ CsCheck 5.0.2 (net10.0, net11.0) · 타입 73개 · 패밀리 458개 · 멤버 7
 | `GenSortedDictionary<K, V>.Generate` | method | 1 | 제외: mechanical: Gen.* 프로퍼티가 돌려주는 생성기 타입의 생성자와 Generate 재정의입니다. 사용자는 Gen.Int 같은 진입점을 씁니다. | — |  |
 | `GenSortedDictionary<K, V>.Nonempty` | property | 1 | C06 | ✗ | Generate a non-empty SortedDictionary of length in the range 1 to 128 inclusive. |
 | `GenSortedDictionary<K, V>.this[]` | indexer | 3 | C06 | ✗ | Generate a SortedDictionary of fixed length. |
-| `GenString` | type | 1 | 제외: mechanical: 타입 패밀리는 멤버 사용으로 다룹니다(타입 자체는 멤버가 쓰이면 사용된 것으로 봅니다). | — |  |
+| `GenString` | type | 1 | 제외: mechanical: 타입 패밀리는 멤버 사용으로 다룹니다(타입 자체는 멤버가 쓰이면 사용된 것으로 봅니다). | ✓ |  |
 | `GenString..ctor` | constructor | 1 | 제외: mechanical: Gen.* 프로퍼티가 돌려주는 생성기 타입의 생성자와 Generate 재정의입니다. 사용자는 Gen.Int 같은 진입점을 씁니다. | — |  |
 | `GenString.AlphaNumeric` | field | 1 | C05 | ✗ |  |
 | `GenString.Generate` | method | 1 | 제외: mechanical: Gen.* 프로퍼티가 돌려주는 생성기 타입의 생성자와 Generate 재정의입니다. 사용자는 Gen.Int 같은 진입점을 씁니다. | — |  |
-| `GenString.this[]` | indexer | 4 | C02, C05 | ✗ | Generate string with length in the range to both inclusive. |
+| `GenString.this[]` | indexer | 4 | C02, C05 | ✓ | Generate string with length in the range to both inclusive. |
 | `GenTimeOnly` | type | 1 | 제외: mechanical: 타입 패밀리는 멤버 사용으로 다룹니다(타입 자체는 멤버가 쓰이면 사용된 것으로 봅니다). | — |  |
 | `GenTimeOnly..ctor` | constructor | 1 | 제외: mechanical: Gen.* 프로퍼티가 돌려주는 생성기 타입의 생성자와 Generate 재정의입니다. 사용자는 Gen.Int 같은 진입점을 씁니다. | — |  |
 | `GenTimeOnly.Generate` | method | 1 | 제외: mechanical: Gen.* 프로퍼티가 돌려주는 생성기 타입의 생성자와 Generate 재정의입니다. 사용자는 Gen.Int 같은 진입점을 씁니다. | — |  |
@@ -369,7 +369,7 @@ CsCheck 5.0.2 (net10.0, net11.0) · 타입 73개 · 패밀리 458개 · 멤버 7
 | `BigO.Logarithmic` | field | 1 | C21 | ✗ |  |
 | `BigO.Quadratic` | field | 1 | C21 | ✗ |  |
 | `BigO.Quartic` | field | 1 | C21 | ✗ |  |
-| `CsCheckException` | type | 1 | C01, C03 | ✗ |  |
+| `CsCheckException` | type | 1 | C01, C03 | ✓ |  |
 | `CsCheckException..ctor` | constructor | 2 | 제외: internal-detail: 라이브러리가 던지는 예외이며 사용자가 만들지 않습니다. | — |  |
 | `IGen<T>` | type | 1 | 제외: mechanical: 타입 패밀리는 멤버 사용으로 다룹니다(타입 자체는 멤버가 쓰이면 사용된 것으로 봅니다). | — |  |
 | `IGen<T>.Generate` | method | 1 | C08, C11 | ✗ |  |
@@ -427,8 +427,8 @@ CsCheck 5.0.2 (net10.0, net11.0) · 타입 73개 · 패밀리 458개 · 멤버 7
 | `FaultOutcome.Inconclusive` | field | 1 | C24 | ✗ | The exhaustive search gave up before closing the state space, so it is unknown whether the fault is detectable. The fault appears in CsCheck.SpecFaultsReport.Inconclusive. Declare a CsCheck.Spec`1.Boundary(System.Func{`0,System.Boolean}) or reduce the model to make the search conclusive. |
 | `FaultOutcome.NotDetected` | field | 1 | C24 | ✗ | The exhaustive search closed without finding a violation: the fault is proved undetectable in the model. CsCheck.SpecFaultResult.CaughtBy is null. |
 | `FaultOutcome.NotFound` | field | 1 | C24 | ✗ | The walks CsCheck.Check.SampleFaults``1(CsCheck.Spec{``0},System.Action{System.String},System.Int32,System.Int32,System.String,System.Int64,System.Int32,System.Int32,System.Boolean) sampled found no violation. Unlike CsCheck.FaultOutcome.NotDetected this proves nothing: a requirement may still detect the fault on a walk that was not sampled. CsCheck.SpecFaultResult.CaughtBy is null. |
-| `Spec` | type | 1 | 제외: mechanical: 타입 패밀리는 멤버 사용으로 다룹니다(타입 자체는 멤버가 쓰이면 사용된 것으로 봅니다). | — | Entry point for building a CsCheck.Spec`1. |
-| `Spec.From` | method | 1 | C22 | ✗ | Start a specification from an initial model state. |
+| `Spec` | type | 1 | 제외: mechanical: 타입 패밀리는 멤버 사용으로 다룹니다(타입 자체는 멤버가 쓰이면 사용된 것으로 봅니다). | ✓ | Entry point for building a CsCheck.Spec`1. |
+| `Spec.From` | method | 1 | C22 | ✓ | Start a specification from an initial model state. |
 | `Spec<S>` | type | 1 | 제외: mechanical: 타입 패밀리는 멤버 사용으로 다룹니다(타입 자체는 멤버가 쓰이면 사용된 것으로 봅니다). | — | An executable specification: a pure transition system plus named requirements quoted from a document. The same spec can be explored exhaustively (CsCheck.Check.Exhaustive``1(CsCheck.Spec{``0},System.Action{System.String},System.Int32,System.Int32,System.Int32,System.Boolean)) or randomly (CsCheck.Check.Sample``1(CsCheck.Spec{``0},System.Action{System.String},System.Int32,System.Int32,System.String,System.Int64,System.Int32,System.Int32)), mutated (CsCheck.Check.Faults``1(CsCheck.Spec{``0},System.Action{System.String},System.Int32,System.Int32,System.Int32,System.Boolean)), or run against a real implementation on sampled traces (CsCheck.Check.Conform``2(CsCheck.Spec{``0},System.Func{``1},System.Func{``1,CsCheck.Transition{``0},System.Boolean},System.Action{System.String},System.Int32,System.Int32,System.String,System.Int64,System.Int32,System.Int32)) or on every transition (CsCheck.Check.ConformExhaustive``2(CsCheck.Spec{``0},System.Func{``1},System.Func{``1,CsCheck.Transition{``0},System.Boolean},System.Action{System.String},System.Int32,System.Int32,System.Int32,System.Func{``1,``1})). |
 | `Spec<S>..ctor` | constructor | 1 | 제외: mechanical: Spec.From으로 만듭니다. | — | An executable specification: a pure transition system plus named requirements quoted from a document. The same spec can be explored exhaustively (CsCheck.Check.Exhaustive``1(CsCheck.Spec{``0},System.Action{System.String},System.Int32,System.Int32,System.Int32,System.Boolean)) or randomly (CsCheck.Check.Sample``1(CsCheck.Spec{``0},System.Action{System.String},System.Int32,System.Int32,System.String,System.Int64,System.Int32,System.Int32)), mutated (CsCheck.Check.Faults``1(CsCheck.Spec{``0},System.Action{System.String},System.Int32,System.Int32,System.Int32,System.Boolean)), or run against a real implementation on sampled traces (CsCheck.Check.Conform``2(CsCheck.Spec{``0},System.Func{``1},System.Func{``1,CsCheck.Transition{``0},System.Boolean},System.Action{System.String},System.Int32,System.Int32,System.String,System.Int64,System.Int32,System.Int32)) or on every transition (CsCheck.Check.ConformExhaustive``2(CsCheck.Spec{``0},System.Func{``1},System.Func{``1,CsCheck.Transition{``0},System.Boolean},System.Action{System.String},System.Int32,System.Int32,System.Int32,System.Func{``1,``1})). |
 | `Spec<S>.Action` | method | 4 | C22 | ✗ | An action with no argument, enabled only when holds. is the relative probability of being picked by CsCheck.Check.Sample``1(CsCheck.Spec{``0},System.Action{System.String},System.Int32,System.Int32,System.String,System.Int64,System.Int32,System.Int32) among the enabled actions; CsCheck.Check.Exhaustive``1(CsCheck.Spec{``0},System.Action{System.String},System.Int32,System.Int32,System.Int32,System.Boolean) ignores it. Raise it for actions that open up the state space and lower it for ones that end a trace, or a cheap always-enabled terminator will eat most of the sampling budget. |

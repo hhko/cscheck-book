@@ -1,5 +1,5 @@
 {
-  "gate": "G-0014",
+  "gate": "G-0019",
   "tests": [
     {
       "fqn": "CsCheckBook.C00.Examples.FirstSampleExamples.Adding_zero_does_not_change_an_integer",
@@ -146,6 +146,234 @@
       "skip": false,
       "bodySha256": "e2a7c43e341b3297a886c9b4f3a7b116bae8c804e0fd23423d18a3992804b2d3",
       "namespace": "CsCheckBook.C00.Solutions",
+      "kind": "Solutions"
+    },
+    {
+      "fqn": "CsCheckBook.C01.Examples.MidpointExamples.Failure_reports_a_seed_that_reproduces_it",
+      "file": "labs/C01-why-pbt/Examples/MidpointExamples.cs",
+      "line": 42,
+      "project": "labs/C01-why-pbt/C01-why-pbt.csproj",
+      "chapter": "C01",
+      "properties": {
+        "Chapter": [
+          "C01"
+        ],
+        "Objective": [
+          "C01-O4"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "224c2d6ac53aecda9e6ee5042dfdffb35a894ef34c0d2aff5c6a491fe1764459",
+      "namespace": "CsCheckBook.C01.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C01.Examples.MidpointExamples.Hand_picked_examples_pass_on_the_buggy_midpoint",
+      "file": "labs/C01-why-pbt/Examples/MidpointExamples.cs",
+      "line": 13,
+      "project": "labs/C01-why-pbt/C01-why-pbt.csproj",
+      "chapter": "C01",
+      "properties": {
+        "Chapter": [
+          "C01"
+        ],
+        "Objective": [
+          "C01-O1"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "458129b26e4015428bab55d442fe5f50913546b8ba61d37d6ba931748497a5bb",
+      "namespace": "CsCheckBook.C01.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C01.Examples.MidpointExamples.Property_finds_the_overflow_that_examples_miss",
+      "file": "labs/C01-why-pbt/Examples/MidpointExamples.cs",
+      "line": 27,
+      "project": "labs/C01-why-pbt/C01-why-pbt.csproj",
+      "chapter": "C01",
+      "properties": {
+        "Chapter": [
+          "C01"
+        ],
+        "Objective": [
+          "C01-O2"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "fcc2aca22703450fd693aadb4d82d628170d4f5dbf7daf453de4c71906c9e83b",
+      "namespace": "CsCheckBook.C01.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C01.Examples.TestStyleExamples.Each_test_style_has_a_public_entry_point",
+      "file": "labs/C01-why-pbt/Examples/TestStyleExamples.cs",
+      "line": 24,
+      "project": "labs/C01-why-pbt/C01-why-pbt.csproj",
+      "chapter": "C01",
+      "properties": {
+        "Chapter": [
+          "C01"
+        ],
+        "Objective": [
+          "C01-O5"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "30d77d0125de5678c4421bc5d6442d250bc37fa1f8cc063c6e2848ac822290dd",
+      "namespace": "CsCheckBook.C01.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C01.Examples.TruncateExamples.Property_finds_the_split_surrogate_pair",
+      "file": "labs/C01-why-pbt/Examples/TruncateExamples.cs",
+      "line": 42,
+      "project": "labs/C01-why-pbt/C01-why-pbt.csproj",
+      "chapter": "C01",
+      "properties": {
+        "Chapter": [
+          "C01"
+        ],
+        "Objective": [
+          "C01-O2"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "7e7de5896f8581f8d91cdf26e06fc0ae8f5ad308199b56a6c913b7316847dba6",
+      "namespace": "CsCheckBook.C01.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C01.Examples.TruncateExamples.Property_kills_more_mutants_than_examples",
+      "file": "labs/C01-why-pbt/Examples/TruncateExamples.cs",
+      "line": 51,
+      "project": "labs/C01-why-pbt/C01-why-pbt.csproj",
+      "chapter": "C01",
+      "properties": {
+        "Chapter": [
+          "C01"
+        ],
+        "Objective": [
+          "C01-O3"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "fb0fff5a93cefafbafd67aa8d71491f05a79bb8ee5ee1cdc982e80238e3aa67f",
+      "namespace": "CsCheckBook.C01.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C01.Exercises.C01E1_MidpointPropertyExercise.Midpoint_lies_between_its_inputs",
+      "file": "labs/C01-why-pbt/Exercises/C01E1_MidpointPropertyExercise.cs",
+      "line": 13,
+      "project": "labs/C01-why-pbt/C01-why-pbt.csproj",
+      "chapter": "C01",
+      "properties": {
+        "Exercise": [
+          "C01-E1"
+        ]
+      },
+      "categories": [],
+      "explicit": true,
+      "skip": false,
+      "bodySha256": "c2bfbd7760a8b9e21e8648dba9fffb65f5a8021e7fcae1114aaab5510a277b79",
+      "namespace": "CsCheckBook.C01.Exercises",
+      "kind": "Exercises"
+    },
+    {
+      "fqn": "CsCheckBook.C01.Exercises.C01E2_StrongerThanExamplesExercise.Property_kills_all_truncate_mutants",
+      "file": "labs/C01-why-pbt/Exercises/C01E2_StrongerThanExamplesExercise.cs",
+      "line": 13,
+      "project": "labs/C01-why-pbt/C01-why-pbt.csproj",
+      "chapter": "C01",
+      "properties": {
+        "Exercise": [
+          "C01-E2"
+        ]
+      },
+      "categories": [],
+      "explicit": true,
+      "skip": false,
+      "bodySha256": "1ed58d56523265a68d451775ef0e4088e642eea30803ccc7e5acd6e953bd8a4a",
+      "namespace": "CsCheckBook.C01.Exercises",
+      "kind": "Exercises"
+    },
+    {
+      "fqn": "CsCheckBook.C01.Facts.C01Facts.Full_line_coverage_examples_leave_mutants_alive",
+      "file": "labs/C01-why-pbt/Facts/C01Facts.cs",
+      "line": 11,
+      "project": "labs/C01-why-pbt/C01-why-pbt.csproj",
+      "chapter": "C01",
+      "properties": {
+        "Chapter": [
+          "C01"
+        ],
+        "Qa": [
+          "C01-F2"
+        ],
+        "Objective": [
+          "C01-O3"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "f41c304e389bd48653f2a119bd31872bc1cc1b98dfafd12fa87a71291e7f2d90",
+      "namespace": "CsCheckBook.C01.Facts",
+      "kind": "Facts"
+    },
+    {
+      "fqn": "CsCheckBook.C01.Solutions.C01E1_MidpointPropertySolution.Midpoint_lies_between_its_inputs",
+      "file": "labs/C01-why-pbt/Solutions/C01E1_MidpointPropertySolution.cs",
+      "line": 11,
+      "project": "labs/C01-why-pbt/C01-why-pbt.csproj",
+      "chapter": "C01",
+      "properties": {
+        "Exercise": [
+          "C01-E1"
+        ],
+        "Objective": [
+          "C01-O2"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "0e1490e712562bb6206efdfc4f7defa0238b4955f8ae0491c2c6b6534b8c6b3a",
+      "namespace": "CsCheckBook.C01.Solutions",
+      "kind": "Solutions"
+    },
+    {
+      "fqn": "CsCheckBook.C01.Solutions.C01E2_StrongerThanExamplesSolution.Property_kills_all_truncate_mutants",
+      "file": "labs/C01-why-pbt/Solutions/C01E2_StrongerThanExamplesSolution.cs",
+      "line": 19,
+      "project": "labs/C01-why-pbt/C01-why-pbt.csproj",
+      "chapter": "C01",
+      "properties": {
+        "Exercise": [
+          "C01-E2"
+        ],
+        "Objective": [
+          "C01-O3"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "8daf2c754939ad9f5d6e5acd2683350d8154876d5f9d669f9085bccc33a445bb",
+      "namespace": "CsCheckBook.C01.Solutions",
       "kind": "Solutions"
     },
     {

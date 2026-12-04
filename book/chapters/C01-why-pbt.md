@@ -1,7 +1,7 @@
 <!-- GENERATED:head from ssot — 직접 수정 금지 -->
 # C01. 기존 테스트의 한계와 PBT가 필요한 이유
 
-> Part I. 속성 기반 테스트 첫걸음 · 상태 `planned` · 실습 [`labs/C01-why-pbt`](../../labs/C01-why-pbt/README.md) · 선수 장 [C00](C00-setup.md)
+> Part I. 속성 기반 테스트 첫걸음 · 상태 `verified` · 실습 [`labs/C01-why-pbt`](../../labs/C01-why-pbt/README.md) · 선수 장 [C00](C00-setup.md)
 
 ## 목적
 
@@ -58,6 +58,8 @@
 **C01-F2. 라인 커버리지가 100%면 충분하지 않나요?**
 
 커버리지는 코드가 실행되었다는 사실만 알려 줍니다. 결과를 제대로 검사했는지는 뮤턴트 검출 수로 확인해야 합니다.
+
+<sub>확인 테스트: `CsCheckBook.C01.Facts.C01Facts.Full_line_coverage_examples_leave_mutants_alive`</sub>
 <!-- /GENERATED -->
 
 <!-- GENERATED:exercises from ssot — 직접 수정 금지 -->
@@ -73,12 +75,14 @@
 중간값이 두 값 사이에 있다는 속성으로 예제 테스트가 놓친 버그를 찾습니다.
 
 - 목표: C01-O2
+- 스텁: `CsCheckBook.C01.Exercises.C01E1_MidpointPropertyExercise.Midpoint_lies_between_its_inputs`
 
 ### C01-E2. 예제 테스트보다 강한 속성
 
 문자열 자르기의 뮤턴트를 모두 잡는 속성을 작성합니다.
 
 - 목표: C01-O3
+- 스텁: `CsCheckBook.C01.Exercises.C01E2_StrongerThanExamplesExercise.Property_kills_all_truncate_mutants`
 <!-- /GENERATED -->
 
 ## 정답 해설

@@ -19,6 +19,8 @@ exercises:
     summary: "중간값이 두 값 사이에 있다는 속성으로 예제 테스트가 놓친 버그를 찾습니다."
     objectives: [C01-O2]
     sut: "sut:midpoint"
+    stub: CsCheckBook.C01.Exercises.C01E1_MidpointPropertyExercise.Midpoint_lies_between_its_inputs
+    solution: CsCheckBook.C01.Solutions.C01E1_MidpointPropertySolution.Midpoint_lies_between_its_inputs
   - id: C01-E2
     chapter: C01
     type: D
@@ -27,6 +29,9 @@ exercises:
     summary: "문자열 자르기의 뮤턴트를 모두 잡는 속성을 작성합니다."
     objectives: [C01-O3]
     sut: "sut:text-truncate"
+    stub: CsCheckBook.C01.Exercises.C01E2_StrongerThanExamplesExercise.Property_kills_all_truncate_mutants
+    solution: CsCheckBook.C01.Solutions.C01E2_StrongerThanExamplesSolution.Property_kills_all_truncate_mutants
+    mutants: ["길이 비교 <= 를 < 로", "cut > 0 을 cut >= 0 으로", "서로게이트 보정 삭제", "cut-- 를 cut++ 로", "자르는 위치 하나 앞으로"]
   - id: C02-E1
     chapter: C02
     type: A

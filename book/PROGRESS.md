@@ -5,13 +5,16 @@
 
 <!-- GENERATED:status from ssot/curriculum.yaml + book/gate-log.jsonl — 직접 수정 금지 -->
 - 현재 단계: **2단계**
-- 장 상태: planned 34 · coded 0 · verified 1 · written 0 (전체 35)
-- 마지막 게이트: G-0014 turn  **PASS** (2026-12-04 22:18:28)
+- 장 상태: planned 33 · coded 0 · verified 2 · written 0 (전체 35)
+- 마지막 게이트: G-0019 turn  **PASS** (2026-12-04 22:27:27)
 <!-- /GENERATED -->
 
 ## 현재 초점
 
-- 2단계 진행 중. Part 0(C00) 완료(G-0011 장, G-0012 Part). 다음은 Part I(C01~C04).
+- 2단계 진행 중. Part 0(C00) 완료(G-0011 장, G-0012 Part). Part I: C01 verified(G-0016), 다음은 C02.
+- 장을 시작할 때 curriculum 상태를 planned → coded로 손으로 바꿉니다(D-009). 게이트는 planned에서 verified로 건너뛰지 못합니다(G-0015).
+- verified 장에만 걸리는 validate 규칙(D 유형 mutants 목록 등)은 장 게이트가 승격 전에 검사하지 못합니다. 장 게이트 전에 exercises·qa 항목을 모두 채웁니다(G-0017).
+- C01 교훈: Gen.Int의 극값은 약 64번에 1번이라 극값에서만 드러나는 버그는 기본 100회로 놓칠 수 있습니다. iter를 늘려 결정적으로 만듭니다.
 - 도구 인자 해석 수정(D-019): contract --trx, status --min 값이 버려지던 문제. 장·2단계 게이트가 이제 실제로 돕니다.
 
 ## 단계별 체크리스트
@@ -59,38 +62,38 @@
 
 ## 다음 할 일
 
-1. S2-P1 C01 기존 테스트의 한계와 PBT가 필요한 이유: SUT·예제·Fact·과제·정답
-2. C02~C04, Part I 게이트
+1. S2-P1 C02 예제에서 규칙으로(첫 속성): SUT·예제·Fact·과제·정답
+2. C03~C04, Part I 게이트
 
 <!-- GENERATED:gates from book/gate-log.jsonl — 직접 수정 금지 -->
 | 게이트 | 수준 | 대상 | 결과 | 시각 | 커밋 | 상태 변경 |
 |---|---|---|---|---|---|---|
+| G-0019 | turn |  | PASS | 2026-12-04 22:27:27 | 2ab3516898+ |  |
+| G-0018 | turn |  | PASS | 2026-12-04 22:27:03 | 2ab3516898+ |  |
+| G-0017 | turn |  | FAIL | 2026-12-04 22:26:22 | 2ab3516898+ |  |
+| G-0016 | chapter | C01 | PASS | 2026-12-04 22:25:37 | 2ab3516898+ | C01 coded→verified |
+| G-0015 | chapter | C01 | FAIL | 2026-12-04 22:24:41 | 2ab3516898+ |  |
 | G-0014 | turn |  | PASS | 2026-12-04 22:18:28 | 7345416726+ |  |
 | G-0013 | turn |  | PASS | 2026-12-04 22:16:59 | c01a024422+ |  |
 | G-0012 | part | P0 | PASS | 2026-12-04 22:16:32 | c01a024422+ |  |
 | G-0011 | chapter | C00 | PASS | 2026-12-04 22:15:45 | c01a024422+ | C00 coded→verified |
 | G-0010 | chapter | C00 | FAIL | 2026-12-04 22:14:58 | c01a024422+ |  |
-| G-0009 | turn |  | PASS | 2026-12-04 21:20:20 | 9648ba4f1c+ |  |
-| G-0008 | turn |  | PASS | 2026-12-04 21:16:51 | ac899cdc33+ |  |
-| G-0007 | turn |  | PASS | 2026-12-04 21:07:55 | 720f94ed5c+ |  |
-| G-0006 | turn |  | PASS | 2026-12-04 20:16:36 | 720f94ed5c+ |  |
-| G-0005 | turn |  | PASS | 2026-12-04 17:59:34 | 24d2cf78ae |  |
 <!-- /GENERATED -->
 
 <!-- GENERATED:last-check from tool gate record — 직접 수정 금지 -->
-G-0014 turn  **PASS** (2026-12-04 22:18:28)
+G-0019 turn  **PASS** (2026-12-04 22:27:27)
 
 | 단계 | 결과 | 시간(초) |
 |---|---|---|
-| validate | PASS | 0.7 |
-| render | PASS | 1.2 |
+| validate | PASS | 0.5 |
+| render | PASS | 1.1 |
 | scaffold | PASS | 1.0 |
 | csharp | PASS | 1.0 |
 | encoding | PASS | 0.3 |
-| terms | PASS | 0.5 |
-| sources | PASS | 0.3 |
-| ledger | PASS | 0.8 |
+| terms | PASS | 0.6 |
+| sources | PASS | 0.4 |
+| ledger | PASS | 0.9 |
 | reference | PASS | 0.2 |
 | gates | PASS | 0.4 |
-| progress | PASS | 0.2 |
+| progress | PASS | 0.1 |
 <!-- /GENERATED -->

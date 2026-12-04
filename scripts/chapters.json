@@ -174,7 +174,7 @@
       "part": "P1",
       "title": "기존 테스트의 한계와 PBT가 필요한 이유",
       "slug": "why-pbt",
-      "status": "planned",
+      "status": "verified",
       "kind": "lab",
       "dir": "labs/C01-why-pbt",
       "project": "labs/C01-why-pbt/C01-why-pbt.csproj",

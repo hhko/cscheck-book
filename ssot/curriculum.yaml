@@ -106,7 +106,7 @@ chapters:
     terms: [t:example-based-testing, t:property-based-testing, t:sut, t:selection-bias, t:boundary-value, t:combinatorial-explosion, t:line-coverage, t:mutant, t:mutation-testing, t:test-oracle, t:random-testing]
     sources: [src:gettingstarted-why, src:gettingstarted-when, src:why-md, src:comparison-md, src:readme-intro]
     releases: []
-    status: planned
+    status: verified
   - id: C02
     part: P1
     slug: from-examples-to-rules

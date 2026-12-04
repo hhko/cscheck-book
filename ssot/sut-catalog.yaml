@@ -7,14 +7,14 @@ suts:
     purpose: "두 정수의 중간값. 예제 테스트는 통과하지만 큰 값에서 오버플로가 납니다."
     variants:
       - { name: Midpoint, kind: correct }
-      - { name: MidpointBug1, kind: bug, description: "(a + b) / 2로 계산해 큰 값에서 오버플로" }
+      - { name: MidpointBug1, kind: bug, description: "(a + b) / 2로 계산해 큰 값에서 오버플로", caught_by: CsCheckBook.C01.Examples.MidpointExamples.Property_finds_the_overflow_that_examples_miss }
   - id: "sut:text-truncate"
     chapter: C01
     type: TextTruncate
     purpose: "문자열을 최대 길이로 자릅니다."
     variants:
       - { name: TextTruncate, kind: correct }
-      - { name: TextTruncateBug1, kind: bug, description: "서로게이트 쌍 중간에서 자름" }
+      - { name: TextTruncateBug1, kind: bug, description: "서로게이트 쌍 중간에서 자름", caught_by: CsCheckBook.C01.Examples.TruncateExamples.Property_finds_the_split_surrogate_pair }
       - { name: TextTruncateMutants, kind: mutant, description: "경계 비교 연산자 변형" }
   - id: "sut:string-codec"
     chapter: C02

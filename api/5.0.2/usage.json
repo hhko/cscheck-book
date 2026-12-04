@@ -6,12 +6,43 @@
         "labs/C00-setup"
       ],
       "families": {
-        "api:Check.Sample": 3,
         "api:Check.iter": 1,
+        "api:Check.Sample": 3,
         "api:Check.writeLine": 1,
         "api:Gen": 3,
         "api:Gen.Int": 3,
         "api:GenInt.this[]": 1
+      }
+    },
+    "C01": {
+      "projects": [
+        "labs/C01-why-pbt"
+      ],
+      "families": {
+        "api:Causal": 2,
+        "api:Causal.Profile": 1,
+        "api:Check": 14,
+        "api:Check.Equality": 1,
+        "api:Check.Faster": 1,
+        "api:Check.Hash": 1,
+        "api:Check.Sample": 9,
+        "api:Check.SampleMetamorphic": 1,
+        "api:Check.SampleModelBased": 1,
+        "api:Check.SampleParallel": 1,
+        "api:Check.iter": 8,
+        "api:Check.seed": 1,
+        "api:CsCheckException": 4,
+        "api:Gen": 12,
+        "api:Gen.Char": 2,
+        "api:Gen.Int": 8,
+        "api:Gen.Select": 5,
+        "api:Gen.String": 2,
+        "api:Gen<T>": 6,
+        "api:GenChar.this[]": 2,
+        "api:GenInt.this[]": 2,
+        "api:GenString.this[]": 2,
+        "api:Spec": 2,
+        "api:Spec.From": 1
       }
     }
   }

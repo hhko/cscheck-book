@@ -30,6 +30,7 @@ items:
     question: "라인 커버리지가 100%면 충분하지 않나요?"
     answer: "커버리지는 코드가 실행되었다는 사실만 알려 줍니다. 결과를 제대로 검사했는지는 뮤턴트 검출 수로 확인해야 합니다."
     claim: true
+    backed_by: CsCheckBook.C01.Facts.C01Facts.Full_line_coverage_examples_leave_mutants_alive
   - id: C02-F1
     chapter: C02
     kind: faq

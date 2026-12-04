@@ -4,19 +4,19 @@
   "inScope": 273,
   "excluded": 185,
   "planned": 273,
-  "used": 3,
+  "used": 17,
   "plannedPercent": 100,
-  "usedPercent": 1.098901098901099,
+  "usedPercent": 6.227106227106227,
   "byCategory": {
     "causal": {
       "inScope": 16,
       "planned": 16,
-      "used": 0
+      "used": 1
     },
     "check": {
       "inScope": 37,
       "planned": 37,
-      "used": 1
+      "used": 7
     },
     "engine": {
       "inScope": 17,
@@ -31,7 +31,7 @@
     "generators": {
       "inScope": 107,
       "planned": 107,
-      "used": 2
+      "used": 7
     },
     "logging": {
       "inScope": 2,
@@ -41,7 +41,7 @@
     "misc": {
       "inScope": 14,
       "planned": 14,
-      "used": 0
+      "used": 1
     },
     "performance": {
       "inScope": 7,
@@ -56,7 +56,7 @@
     "spec": {
       "inScope": 65,
       "planned": 65,
-      "used": 0
+      "used": 1
     }
   },
   "byChapter": {
@@ -69,13 +69,8 @@
     "C01": {
       "status": "planned",
       "claimed": 4,
-      "used": 0,
-      "missingClaims": [
-        "api:Check.Sample",
-        "api:Gen.Int",
-        "api:Gen.String",
-        "api:CsCheckException"
-      ]
+      "used": 27,
+      "missingClaims": []
     },
     "C02": {
       "status": "planned",
@@ -633,7 +628,6 @@
     "api:BigO.Logarithmic",
     "api:BigO.Quadratic",
     "api:BigO.Quartic",
-    "api:Causal.Profile",
     "api:Causal.Region.Name",
     "api:Causal.RegionEnd",
     "api:Causal.RegionStart",
@@ -658,22 +652,16 @@
     "api:Check.Equal",
     "api:Check.EqualSkip",
     "api:Check.EqualUnordered",
-    "api:Check.Equality",
     "api:Check.Exhaustive",
-    "api:Check.Faster",
     "api:Check.FasterAsync",
     "api:Check.Faults",
-    "api:Check.Hash",
     "api:Check.Iter",
     "api:Check.Mermaid",
     "api:Check.Print",
     "api:Check.Replay",
     "api:Check.SampleAsync",
     "api:Check.SampleFaults",
-    "api:Check.SampleMetamorphic",
-    "api:Check.SampleModelBased",
     "api:Check.SampleModelBasedAsync",
-    "api:Check.SampleParallel",
     "api:Check.Seed",
     "api:Check.Sigma",
     "api:Check.Single",
@@ -685,7 +673,6 @@
     "api:Check.UlpsBetween",
     "api:Check.WarmUp",
     "api:Check.WhereLimit",
-    "api:CsCheckException",
     "api:EqualityFields<T>.Case",
     "api:EqualityFields<T>.Compared",
     "api:EqualityFields<T>.Ignored",
@@ -696,7 +683,6 @@
     "api:FaultOutcome.NotFound",
     "api:Gen.Bool",
     "api:Gen.Byte",
-    "api:Gen.Char",
     "api:Gen.Clone",
     "api:Gen.Const",
     "api:Gen.Date",
@@ -719,14 +705,12 @@
     "api:Gen.Recursive",
     "api:Gen.SByte",
     "api:Gen.Seed",
-    "api:Gen.Select",
     "api:Gen.SelectMany",
     "api:Gen.Short",
     "api:Gen.Shuffle",
     "api:Gen.ShuffleSelect",
     "api:Gen.Single",
     "api:Gen.SortedDictionary",
-    "api:Gen.String",
     "api:Gen.TimeOnly",
     "api:Gen.TimeSpan",
     "api:Gen.UInt",
@@ -745,7 +729,6 @@
     "api:GenArrayUnique<T>.this[]",
     "api:GenByte.this[]",
     "api:GenChar.AlphaNumeric",
-    "api:GenChar.this[]",
     "api:GenDate.this[]",
     "api:GenDateOnly.this[]",
     "api:GenDateTime.Local",
@@ -789,7 +772,6 @@
     "api:GenSortedDictionary<K, V>.Nonempty",
     "api:GenSortedDictionary<K, V>.this[]",
     "api:GenString.AlphaNumeric",
-    "api:GenString.this[]",
     "api:GenTimeOnly.this[]",
     "api:GenTimeSpan.this[]",
     "api:GenUInt.Uniform",
@@ -830,7 +812,6 @@
     "api:Size.I",
     "api:Size.IsLessThan",
     "api:Size.Next",
-    "api:Spec.From",
     "api:Spec<S>.Action",
     "api:Spec<S>.AtMost",
     "api:Spec<S>.Boundary",
@@ -901,7 +882,26 @@
     "api:Gen",
     "api:Gen.Int",
     "api:GenInt.this[]",
+    "api:Causal",
+    "api:Causal.Profile",
     "api:Check",
-    "api:GenInt"
+    "api:Check.Equality",
+    "api:Check.Faster",
+    "api:Check.Hash",
+    "api:Check.SampleMetamorphic",
+    "api:Check.SampleModelBased",
+    "api:Check.SampleParallel",
+    "api:CsCheckException",
+    "api:Gen.Char",
+    "api:Gen.Select",
+    "api:Gen.String",
+    "api:Gen<T>",
+    "api:GenChar.this[]",
+    "api:GenString.this[]",
+    "api:Spec",
+    "api:Spec.From",
+    "api:GenInt",
+    "api:GenChar",
+    "api:GenString"
   ]
 }
