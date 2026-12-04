@@ -1,6 +1,6 @@
 # CsCheck Book for Property-Based Testing
 
-.NET용 속성 기반 테스트(Property-Based Testing, PBT) 라이브러리 [CsCheck](https://github.com/AnthonyLloyd/CsCheck)를 처음부터 실무 수준까지 익히는 교재입니다. 장마다 실행할 수 있는 실습 프로젝트와 과제·정답이 있고, 마지막에 실무 예제를 하나 완성합니다.
+.NET용 속성 기반 테스트(Property-Based Testing, PBT) 라이브러리 [CsCheck](https://github.com/AnthonyLloyd/CsCheck)를 처음부터 실무 수준까지 익히는 저장소입니다. 장마다 실행할 수 있는 실습 프로젝트와 과제·정답이 있고, 마지막에 실무 예제를 하나 완성합니다.
 
 - **대상 독자**: PBT를 처음 접하는 C# 실무자
 - **기준 환경**: .NET 11(`net11.0`) · C# 15 · CsCheck 5.0.2 · TUnit(Microsoft Testing Platform)
@@ -9,7 +9,7 @@
 
 ## 왜 지금 속성 기반 테스트인가
 
-AI가 코드를 쓰는 비용은 내려갔고, 그 코드가 맞는지 판단하는 비용이 남았습니다. Claude Code 팀은 코드의 약 90%를 Claude에게 맡기며, 검증 루프가 있어야 에이전트를 여럿 돌릴 수 있다고 말합니다([출처](https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/)). 그 팀이 투자하라고 꼽은 테스트 중 둘이 이 교재의 주제인 속성 테스트와 차등 테스트입니다.
+AI가 코드를 쓰는 비용은 내려갔고, 그 코드가 맞는지 판단하는 비용이 남았습니다. Claude Code 팀은 코드의 약 90%를 Claude에게 맡기며, 검증 루프가 있어야 에이전트를 여럿 돌릴 수 있다고 말합니다([출처](https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/)). 그 팀이 투자하라고 꼽은 테스트 중 둘이 여기서 다루는 속성 테스트와 차등 테스트입니다.
 
 - **같은 맹점을 피합니다.** 에이전트가 구현과 함께 쓴 예제 테스트는 같은 편향을 갖기 쉽지만, 생성기가 만든 입력은 그 편향을 따르지 않습니다.
 - **diff 대신 규칙을 검토합니다.** "디코딩하면 원래 값", "잔액은 음수가 아님" 같은 한 줄 속성이 사람이 정하는 완료 기준입니다.
@@ -20,7 +20,7 @@ AI가 코드를 쓰는 비용은 내려갔고, 그 코드가 맞는지 판단하
 
 | 문서 | 내용 |
 |---|---|
-| [book/README.md](book/README.md) | 교재 표지, Part별 목차, 학습 경로(입문·실무 빠른 경로·Spec 심화) |
+| [book/README.md](book/README.md) | 표지, Part별 목차, 학습 경로(입문·실무 빠른 경로·Spec 심화) |
 | [book/TOC.md](book/TOC.md) | 장별 목표·과제 수·상태·실습 폴더 표 |
 | [book/chapters/](book/chapters/) | 본문 C00~C34 |
 | [book/appendix/](book/appendix/) | 부록 A~H: 버전 역사, API 커버리지, 치트시트, 라이브러리 비교, 용어집, FAQ, 출처 색인, 모범 사례 체크리스트 |
@@ -85,7 +85,7 @@ powershell -ExecutionPolicy Bypass -File .\scripts\build.ps1
 
 ```
 cscheck-book/
-├─ book/            교재: 장 본문, 부록, 목차, 계획(PLAN), 진행(PROGRESS), 게이트 기록
+├─ book/            장 본문, 부록, 목차, 계획(PLAN), 진행(PROGRESS), 게이트 기록
 ├─ labs/            장마다 하나인 실습 프로젝트 C00~C29 (서로 파일을 공유하지 않음)
 ├─ capstone/
 │  └─ OrderFlow/    최종 실무 예제(C30~C34): src 4계층 + tests 3프로젝트, 규칙서와 테스트 전략
