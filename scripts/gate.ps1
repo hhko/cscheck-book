@@ -70,10 +70,19 @@ foreach ($st in $steps) {
     }
     else {
         $script = Join-Path $PSScriptRoot $argv[0]
-        $rest = @()
-        if ($argv.Count -gt 1) { $rest = $argv[1..($argv.Count - 1)] }
-        if ($DryRun) { $rest += '-DryRun' }
-        & $script @rest *>&1 | ForEach-Object { $t = [string]$_; Write-Host $t; $lines += $t }
+        # 문자열 배열을 그대로 splat하면 '-Tools'가 위치 인자로 바인딩되므로 이름 있는 해시 테이블로 바꿉니다.
+        $named = @{}
+        $j = 1
+        while ($j -lt $argv.Count) {
+            if ($argv[$j] -notmatch '^-[A-Za-z]') { throw "gates.json 스크립트 인자 형식 오류: $($argv[$j])" }
+            $key = $argv[$j].Substring(1)
+            if ($j + 1 -lt $argv.Count -and $argv[$j + 1] -notmatch '^-[A-Za-z]') { $named[$key] = $argv[$j + 1]; $j += 2 }
+            else { $named[$key] = $true; $j += 1 }
+        }
+        if ($DryRun) { $named['DryRun'] = $true }
+        Write-Host ('> ' + (Format-Command ('.\scripts\' + $argv[0]) @($named.Keys | ForEach-Object { '-' + $_; if (-not ($named[$_] -is [bool])) { [string]$named[$_] } })))
+        $global:LASTEXITCODE = 0
+        & $script @named *>&1 | ForEach-Object { $t = [string]$_; Write-Host $t; $lines += $t }
         $code = $LASTEXITCODE
     }
     $ErrorActionPreference = $eap

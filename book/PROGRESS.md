@@ -4,28 +4,29 @@
 완료 표시 `[x]`에는 PASS인 게이트 ID(`G-####`)가 있어야 합니다(D-011).
 
 <!-- GENERATED:status from ssot/curriculum.yaml + book/gate-log.jsonl — 직접 수정 금지 -->
-- 현재 단계: **1단계**
+- 현재 단계: **2단계**
 - 장 상태: planned 34 · coded 1 · verified 0 · written 0 (전체 35)
-- 마지막 게이트: G-0002 turn  **PASS** (2026-12-04 17:26:36)
+- 마지막 게이트: G-0004 turn  **PASS** (2026-12-04 17:45:35)
 <!-- /GENERATED -->
 
 ## 현재 초점
 
-- 1단계: SSOT 초기 작성과 실행 스크립트
+- 1단계 완료(G-0003). 2단계는 사용자가 book/GOAL-PROMPTS.md의 /goal 문장으로 시작합니다.
 
 ## 단계별 체크리스트
 
 ### 1단계 (사용자 승인)
 
-- [ ] S1-01 작업 공간: git, PLAN.md, PROGRESS.md, decisions.md, CLAUDE.md, gates.yaml
-- [ ] S1-02 빌드 기반: global.json, Directory.*.props/targets, .editorconfig, labs 공통 설정, lab 템플릿
-- [ ] S1-03 도구 v1: snapshot·release-notes·usage·coverage·ssot·scaffold·render·terms·sources·gate·ledger·reference·check·selftest
-- [ ] S1-04 SSOT 초기 작성: curriculum·glossary·sources·release-map·api-scope·exercises·qa·sut-catalog·practices·STYLE-GUIDE·README·business-rules
-- [ ] S1-05 scaffold와 render: labs C00~C29, C19 Net11, capstone 뼈대, 장 md, 부록, slnx, chapters.json
-- [ ] S1-06 실행 스크립트 9종과 _common.ps1
-- [ ] S1-07 스크립트 시나리오(PS 5.1·7)와 실수 주입 검증
-- [ ] S1-08 계획 커버리지 100%
-- [ ] S1-09 1단계 게이트(기준선 기록)
+- [x] S1-01 작업 공간: git, PLAN.md, PROGRESS.md, decisions.md, CLAUDE.md, gates.yaml (cd139f5, G-0003)
+- [x] S1-02 빌드 기반: global.json, Directory.*.props/targets, .editorconfig, labs 공통 설정, lab 템플릿 (cd139f5, G-0003)
+- [x] S1-03 도구 v1: snapshot·release-notes·usage·coverage·ssot·scaffold·render·terms·sources·gate·ledger·reference·check·selftest (cd139f5, G-0003)
+- [x] S1-04 SSOT 초기 작성: curriculum·glossary·sources·release-map·api-scope·exercises·qa·sut-catalog·practices·STYLE-GUIDE·README·business-rules (cd139f5, G-0003)
+- [x] S1-05 scaffold와 render: labs C00~C29, capstone 뼈대, 장 md, 부록, slnx, chapters.json (cd139f5, G-0003)
+- [x] S1-06 실행 스크립트 9종과 _common.ps1, 인코딩 정책(D-018) (cd139f5, G-0003)
+- [x] S1-07 스크립트 시나리오(PS 5.1·7)와 실수 주입 검증 (cd139f5, G-0003)
+- [x] S1-08 계획 커버리지 100% (cd139f5, G-0003)
+- [x] S1-09 1단계 게이트(기준선 기록) (G-0003)
+- [x] S1-10 2~4단계 시작 안내: book/GOAL-PROMPTS.md(/goal 문장과 실행 방법) (G-0003)
 
 ### 2단계 (코드 우선 구현)
 
@@ -57,30 +58,32 @@
 
 ## 다음 할 일
 
-1. 실행 스크립트 작성
-2. 스크립트 시나리오 검증
+1. (사용자) 1단계 결과 검토와 승인
+2. (사용자) book/GOAL-PROMPTS.md 2절의 /goal 문장 입력 → S2-P0 C00 verified부터 시작
 
 <!-- GENERATED:gates from book/gate-log.jsonl — 직접 수정 금지 -->
 | 게이트 | 수준 | 대상 | 결과 | 시각 | 커밋 | 상태 변경 |
 |---|---|---|---|---|---|---|
+| G-0004 | turn |  | PASS | 2026-12-04 17:45:35 | cd139f54ba+ |  |
+| G-0003 | stage | 1 | PASS | 2026-12-04 17:43:45 | cd139f54ba+ |  |
 | G-0002 | turn |  | PASS | 2026-12-04 17:26:36 | + |  |
 | G-0001 | turn |  | FAIL | 2026-12-04 17:24:15 | + |  |
 <!-- /GENERATED -->
 
 <!-- GENERATED:last-check from tool gate record — 직접 수정 금지 -->
-G-0002 turn  **PASS** (2026-12-04 17:26:36)
+G-0004 turn  **PASS** (2026-12-04 17:45:35)
 
 | 단계 | 결과 | 시간(초) |
 |---|---|---|
-| validate | PASS | 2.8 |
-| render | PASS | 12.1 |
-| scaffold | PASS | 18.8 |
-| csharp | PASS | 8.4 |
-| encoding | PASS | 8.4 |
-| terms | PASS | 11.6 |
-| sources | PASS | 2.0 |
-| ledger | PASS | 7.2 |
-| reference | PASS | 1.9 |
-| gates | PASS | 2.2 |
-| progress | PASS | 1.9 |
+| validate | PASS | 1.3 |
+| render | PASS | 3.4 |
+| scaffold | PASS | 6.1 |
+| csharp | PASS | 4.0 |
+| encoding | PASS | 2.0 |
+| terms | PASS | 3.2 |
+| sources | PASS | 0.8 |
+| ledger | PASS | 3.9 |
+| reference | PASS | 0.5 |
+| gates | PASS | 0.7 |
+| progress | PASS | 0.4 |
 <!-- /GENERATED -->

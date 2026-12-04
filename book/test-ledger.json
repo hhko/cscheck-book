@@ -1,5 +1,5 @@
 {
-  "gate": "G-0002",
+  "gate": "G-0004",
   "tests": [
     {
       "fqn": "CsCheckBook.C00.Examples.FirstSampleExamples.Adding_zero_does_not_change_an_integer",

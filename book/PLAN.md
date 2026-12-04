@@ -845,6 +845,8 @@ capstone\OrderFlow\
 - 7번 시나리오가 PS 5.1과 PS 7에서 모두 기대대로 동작한다.
 
 ### 2~4단계: 사용자가 `/goal`로 자동 수행
+> 실제로 입력할 단계별 `/goal` 문장(.NET 11·C# 15 기준)과 시작·재개 방법은 `book/GOAL-PROMPTS.md`에 있습니다. 아래 문장은 승인 당시의 원문입니다.
+
 `/goal`은 사용자만 입력할 수 있는 명령이다. 무인 실행을 하려면 입력하기 전에 auto 모드로 바꾸는 것을 권장한다.
 ```
 /goal E:\2026\GitHub\cscheck-book\book\PLAN.md 의 2~4단계(코드 우선 구현 → 코드로 검증된 목차 확정 → MD 본문 작성 → 최종 검증)를 끝까지 수행한다. 운영 규칙은 CLAUDE.md, 사실의 원천은 ssot/ 와 book/PROGRESS.md 이다. 빌드·실행·검증은 scripts\*.ps1 로만 한다.
