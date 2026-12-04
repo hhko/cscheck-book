@@ -1,7 +1,7 @@
 <!-- GENERATED:head from ssot — 직접 수정 금지 -->
 # C04. 좋은 속성 찾기: 패턴 카탈로그
 
-> Part I. 속성 기반 테스트 첫걸음 · 상태 `planned` · 실습 [`labs/C04-property-patterns`](../../labs/C04-property-patterns/README.md) · 선수 장 [C03](C03-failure-shrinking-seed.md)
+> Part I. 속성 기반 테스트 첫걸음 · 상태 `verified` · 실습 [`labs/C04-property-patterns`](../../labs/C04-property-patterns/README.md) · 선수 장 [C03](C03-failure-shrinking-seed.md)
 
 ## 목적
 
@@ -63,24 +63,28 @@
 Varint 왕복과 Slug 멱등 속성을 작성합니다.
 
 - 목표: C04-O1
+- 스텁: `CsCheckBook.C04.Exercises.C04Exercises.Varint_round_trips_and_slug_is_idempotent`
 
 ### C04-E2. 오라클과 근사 비교
 
 이차 방정식 근을 오라클과 AreClose로 검사합니다.
 
 - 목표: C04-O2
+- 스텁: `CsCheckBook.C04.Exercises.C04Exercises.Solver_roots_are_close_to_generated_roots`
 
 ### C04-E3. 런 렝스 버그
 
 왕복 속성으로 런 렝스 인코딩 버그를 찾습니다.
 
 - 목표: C04-O1
+- 스텁: `CsCheckBook.C04.Exercises.C04Exercises.Round_trip_finds_the_run_length_bug`
 
 ### C04-E4. 정렬 뮤턴트 잡기
 
 정렬의 모든 뮤턴트를 잡는 속성 조합을 작성합니다.
 
 - 목표: C04-O1, C04-O4
+- 스텁: `CsCheckBook.C04.Exercises.C04Exercises.Properties_kill_all_sorting_mutants`
 <!-- /GENERATED -->
 
 ## 정답 해설

@@ -184,7 +184,7 @@ chapters:
     terms: [t:invariant, t:idempotence, t:tautological-property, t:algebraic-law, t:commutativity, t:associativity, t:induction-property, t:ulp]
     sources: [src:arrayserializer-varint, src:checktests-commutative, src:mathx-fsum, src:solveroot-quadratic, src:allocator-total, src:fizzbuzz-induction]
     releases: []
-    status: planned
+    status: verified
   - id: C05
     part: P2
     slug: primitive-generators

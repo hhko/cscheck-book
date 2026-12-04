@@ -55,7 +55,7 @@ suts:
     purpose: "런 렝스 인코딩."
     variants:
       - { name: RunLength, kind: correct }
-      - { name: RunLengthBug1, kind: bug, description: "255개를 넘는 반복을 잘못 인코딩" }
+      - { name: RunLengthBug1, kind: bug, description: "255개를 넘는 반복을 잘못 인코딩", caught_by: CsCheckBook.C04.Examples.RoundTripInvariantExamples.Round_trip_finds_the_long_run_bug }
   - id: "sut:slug"
     chapter: C04
     type: Slug

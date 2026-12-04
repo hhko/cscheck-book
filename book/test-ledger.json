@@ -1,5 +1,5 @@
 {
-  "gate": "G-0023",
+  "gate": "G-0026",
   "tests": [
     {
       "fqn": "CsCheckBook.C00.Examples.FirstSampleExamples.Adding_zero_does_not_change_an_integer",
@@ -1084,6 +1084,523 @@
       "skip": false,
       "bodySha256": "39db676e3c38bc691c8efdcb5ad61c80e4638d3d36b9785d12040b2a18c7b80f",
       "namespace": "CsCheckBook.C03.Solutions",
+      "kind": "Solutions"
+    },
+    {
+      "fqn": "CsCheckBook.C04.Examples.AnswerFirstExamples.Quadratic_solver_recovers_generated_roots",
+      "file": "labs/C04-property-patterns/Examples/AnswerFirstExamples.cs",
+      "line": 13,
+      "project": "labs/C04-property-patterns/C04-property-patterns.csproj",
+      "chapter": "C04",
+      "properties": {
+        "Chapter": [
+          "C04"
+        ],
+        "Objective": [
+          "C04-O3"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "b2c8d154a9a1bcc36979e4d0f7f1e1ecb26d0dbed995fc6a052895455b1e829d",
+      "namespace": "CsCheckBook.C04.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C04.Examples.AnswerFirstExamples.Slug_never_throws_and_returns_url_safe_text",
+      "file": "labs/C04-property-patterns/Examples/AnswerFirstExamples.cs",
+      "line": 36,
+      "project": "labs/C04-property-patterns/C04-property-patterns.csproj",
+      "chapter": "C04",
+      "properties": {
+        "Chapter": [
+          "C04"
+        ],
+        "Objective": [
+          "C04-O3"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "cb87a0fddf870f0402eb4135bfc7a7fe96851547a3f4f9c97d7407fdd59f2025",
+      "namespace": "CsCheckBook.C04.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C04.Examples.AnswerFirstExamples.Sorted_input_is_built_first",
+      "file": "labs/C04-property-patterns/Examples/AnswerFirstExamples.cs",
+      "line": 26,
+      "project": "labs/C04-property-patterns/C04-property-patterns.csproj",
+      "chapter": "C04",
+      "properties": {
+        "Chapter": [
+          "C04"
+        ],
+        "Objective": [
+          "C04-O3"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "11b4308bba30619cb4d131ddf69ffa098e0aa95b9c2367d6ea7459144cb12cd3",
+      "namespace": "CsCheckBook.C04.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C04.Examples.OracleLawExamples.Double_addition_is_only_approximately_associative",
+      "file": "labs/C04-property-patterns/Examples/OracleLawExamples.cs",
+      "line": 36,
+      "project": "labs/C04-property-patterns/C04-property-patterns.csproj",
+      "chapter": "C04",
+      "properties": {
+        "Chapter": [
+          "C04"
+        ],
+        "Objective": [
+          "C04-O2"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "a91d6b5a145f987a4a1728ddf10a74b91b388a6b846204ffc65b85e4e1e513af",
+      "namespace": "CsCheckBook.C04.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C04.Examples.OracleLawExamples.Insertion_sort_matches_the_framework_sort",
+      "file": "labs/C04-property-patterns/Examples/OracleLawExamples.cs",
+      "line": 11,
+      "project": "labs/C04-property-patterns/C04-property-patterns.csproj",
+      "chapter": "C04",
+      "properties": {
+        "Chapter": [
+          "C04"
+        ],
+        "Objective": [
+          "C04-O2"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "d96bb9e05b857748243812571260c6b2e7d57940ffd427d78b5237b8f648057e",
+      "namespace": "CsCheckBook.C04.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C04.Examples.OracleLawExamples.Integer_addition_is_commutative_and_associative",
+      "file": "labs/C04-property-patterns/Examples/OracleLawExamples.cs",
+      "line": 28,
+      "project": "labs/C04-property-patterns/C04-property-patterns.csproj",
+      "chapter": "C04",
+      "properties": {
+        "Chapter": [
+          "C04"
+        ],
+        "Objective": [
+          "C04-O2"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "3413438fd61a36f819a8510b632a36e2def3d3b5cf87b42f6b498005333c1bc2",
+      "namespace": "CsCheckBook.C04.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C04.Examples.OracleLawExamples.Ulps_count_representable_doubles_between_two_values",
+      "file": "labs/C04-property-patterns/Examples/OracleLawExamples.cs",
+      "line": 47,
+      "project": "labs/C04-property-patterns/C04-property-patterns.csproj",
+      "chapter": "C04",
+      "properties": {
+        "Chapter": [
+          "C04"
+        ],
+        "Objective": [
+          "C04-O2"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "f266102b7a6f48540539a3ab8c6c53f409f5d4041d88228e79bb26f885f3424a",
+      "namespace": "CsCheckBook.C04.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C04.Examples.OracleLawExamples.Varint_grows_one_byte_per_seven_bits",
+      "file": "labs/C04-property-patterns/Examples/OracleLawExamples.cs",
+      "line": 19,
+      "project": "labs/C04-property-patterns/C04-property-patterns.csproj",
+      "chapter": "C04",
+      "properties": {
+        "Chapter": [
+          "C04"
+        ],
+        "Objective": [
+          "C04-O2"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "8f26fc28807a1f4006522861536760ea184583bc2f8dc7b016573c0c248f31cf",
+      "namespace": "CsCheckBook.C04.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C04.Examples.PitfallExamples.Sortedness_alone_misses_mutants_that_lose_elements",
+      "file": "labs/C04-property-patterns/Examples/PitfallExamples.cs",
+      "line": 30,
+      "project": "labs/C04-property-patterns/C04-property-patterns.csproj",
+      "chapter": "C04",
+      "properties": {
+        "Chapter": [
+          "C04"
+        ],
+        "Objective": [
+          "C04-O4"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "d6bfd49004b09cd3deb69ce9ce1dc9d1645eca804569dd2471e6a4da83eca65a",
+      "namespace": "CsCheckBook.C04.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C04.Examples.PitfallExamples.Tautological_property_shares_the_bug_independent_rule_does_not",
+      "file": "labs/C04-property-patterns/Examples/PitfallExamples.cs",
+      "line": 17,
+      "project": "labs/C04-property-patterns/C04-property-patterns.csproj",
+      "chapter": "C04",
+      "properties": {
+        "Chapter": [
+          "C04"
+        ],
+        "Objective": [
+          "C04-O4"
+        ],
+        "Practice": [
+          "BP-001"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "255494da8d1945d806820b9b27665eb01bf9f1b1ef16bd40d6d516f3980fb353",
+      "namespace": "CsCheckBook.C04.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C04.Examples.PitfallExamples.The_oracle_itself_is_checked",
+      "file": "labs/C04-property-patterns/Examples/PitfallExamples.cs",
+      "line": 45,
+      "project": "labs/C04-property-patterns/C04-property-patterns.csproj",
+      "chapter": "C04",
+      "properties": {
+        "Chapter": [
+          "C04"
+        ],
+        "Objective": [
+          "C04-O4"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "36b5eb3b7f5b26dac7327f30d8351a0bb7c4bd116161c46457e1a3ed087dbda9",
+      "namespace": "CsCheckBook.C04.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C04.Examples.RoundTripInvariantExamples.Allocation_keeps_the_total_and_stays_near_the_exact_share",
+      "file": "labs/C04-property-patterns/Examples/RoundTripInvariantExamples.cs",
+      "line": 49,
+      "project": "labs/C04-property-patterns/C04-property-patterns.csproj",
+      "chapter": "C04",
+      "properties": {
+        "Chapter": [
+          "C04"
+        ],
+        "Objective": [
+          "C04-O1"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "76e6e8b320331a29bd56b2660c6ba04bf5605e9246415e1516142c11d975afb3",
+      "namespace": "CsCheckBook.C04.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C04.Examples.RoundTripInvariantExamples.Round_trip_finds_the_long_run_bug",
+      "file": "labs/C04-property-patterns/Examples/RoundTripInvariantExamples.cs",
+      "line": 71,
+      "project": "labs/C04-property-patterns/C04-property-patterns.csproj",
+      "chapter": "C04",
+      "properties": {
+        "Chapter": [
+          "C04"
+        ],
+        "Objective": [
+          "C04-O1"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "bf2d999c1e363686624fe53fab07e2b9e3c165d501a436496ee15909d20ec20a",
+      "namespace": "CsCheckBook.C04.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C04.Examples.RoundTripInvariantExamples.Run_length_output_keeps_its_shape",
+      "file": "labs/C04-property-patterns/Examples/RoundTripInvariantExamples.cs",
+      "line": 37,
+      "project": "labs/C04-property-patterns/C04-property-patterns.csproj",
+      "chapter": "C04",
+      "properties": {
+        "Chapter": [
+          "C04"
+        ],
+        "Objective": [
+          "C04-O1"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "391d3896789e2c3dabf2836aab980454e27e20d5af31b0ac066951795336391f",
+      "namespace": "CsCheckBook.C04.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C04.Examples.RoundTripInvariantExamples.Run_length_round_trip_holds_for_random_and_long_runs",
+      "file": "labs/C04-property-patterns/Examples/RoundTripInvariantExamples.cs",
+      "line": 29,
+      "project": "labs/C04-property-patterns/C04-property-patterns.csproj",
+      "chapter": "C04",
+      "properties": {
+        "Chapter": [
+          "C04"
+        ],
+        "Objective": [
+          "C04-O1"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "f9d092411478ad246158907e809cefce5aab88d4e176902c909f9c12f8972c86",
+      "namespace": "CsCheckBook.C04.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C04.Examples.RoundTripInvariantExamples.Slug_is_idempotent",
+      "file": "labs/C04-property-patterns/Examples/RoundTripInvariantExamples.cs",
+      "line": 63,
+      "project": "labs/C04-property-patterns/C04-property-patterns.csproj",
+      "chapter": "C04",
+      "properties": {
+        "Chapter": [
+          "C04"
+        ],
+        "Objective": [
+          "C04-O1"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "f69ad91d58283dfb4ff74be3ac16604b7b7db6e70885af05eb350b92a40ae46c",
+      "namespace": "CsCheckBook.C04.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C04.Examples.RoundTripInvariantExamples.Varint_decode_after_encode_returns_the_value",
+      "file": "labs/C04-property-patterns/Examples/RoundTripInvariantExamples.cs",
+      "line": 17,
+      "project": "labs/C04-property-patterns/C04-property-patterns.csproj",
+      "chapter": "C04",
+      "properties": {
+        "Chapter": [
+          "C04"
+        ],
+        "Objective": [
+          "C04-O1"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "d786a0d6d1ae117b5f7226efb4802d7fd1d5c63a7dee6a593acf280931d20a3c",
+      "namespace": "CsCheckBook.C04.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C04.Exercises.C04Exercises.Properties_kill_all_sorting_mutants",
+      "file": "labs/C04-property-patterns/Exercises/C04Exercises.cs",
+      "line": 37,
+      "project": "labs/C04-property-patterns/C04-property-patterns.csproj",
+      "chapter": "C04",
+      "properties": {
+        "Exercise": [
+          "C04-E4"
+        ]
+      },
+      "categories": [],
+      "explicit": true,
+      "skip": false,
+      "bodySha256": "b11418fb39902f4901e04c2c4365421d933839c64d6dc9f8860dbcbf2cf77f99",
+      "namespace": "CsCheckBook.C04.Exercises",
+      "kind": "Exercises"
+    },
+    {
+      "fqn": "CsCheckBook.C04.Exercises.C04Exercises.Round_trip_finds_the_run_length_bug",
+      "file": "labs/C04-property-patterns/Exercises/C04Exercises.cs",
+      "line": 29,
+      "project": "labs/C04-property-patterns/C04-property-patterns.csproj",
+      "chapter": "C04",
+      "properties": {
+        "Exercise": [
+          "C04-E3"
+        ]
+      },
+      "categories": [],
+      "explicit": true,
+      "skip": false,
+      "bodySha256": "d44bab5df023a46c65b95c8a54b23df96fadc11a60deccd8af596fcebd3a0232",
+      "namespace": "CsCheckBook.C04.Exercises",
+      "kind": "Exercises"
+    },
+    {
+      "fqn": "CsCheckBook.C04.Exercises.C04Exercises.Solver_roots_are_close_to_generated_roots",
+      "file": "labs/C04-property-patterns/Exercises/C04Exercises.cs",
+      "line": 21,
+      "project": "labs/C04-property-patterns/C04-property-patterns.csproj",
+      "chapter": "C04",
+      "properties": {
+        "Exercise": [
+          "C04-E2"
+        ]
+      },
+      "categories": [],
+      "explicit": true,
+      "skip": false,
+      "bodySha256": "c5ad8529492734cebb2cf33136ca1db8c1dfc879f2db52ea83860fe1ebb0edbe",
+      "namespace": "CsCheckBook.C04.Exercises",
+      "kind": "Exercises"
+    },
+    {
+      "fqn": "CsCheckBook.C04.Exercises.C04Exercises.Varint_round_trips_and_slug_is_idempotent",
+      "file": "labs/C04-property-patterns/Exercises/C04Exercises.cs",
+      "line": 10,
+      "project": "labs/C04-property-patterns/C04-property-patterns.csproj",
+      "chapter": "C04",
+      "properties": {
+        "Exercise": [
+          "C04-E1"
+        ]
+      },
+      "categories": [],
+      "explicit": true,
+      "skip": false,
+      "bodySha256": "577b5aa88072160c7f89d6e048fc14563d278b4235598d4b4668b6f32b5c487e",
+      "namespace": "CsCheckBook.C04.Exercises",
+      "kind": "Exercises"
+    },
+    {
+      "fqn": "CsCheckBook.C04.Solutions.C04Solutions.Properties_kill_all_sorting_mutants",
+      "file": "labs/C04-property-patterns/Solutions/C04Solutions.cs",
+      "line": 55,
+      "project": "labs/C04-property-patterns/C04-property-patterns.csproj",
+      "chapter": "C04",
+      "properties": {
+        "Exercise": [
+          "C04-E4"
+        ],
+        "Objective": [
+          "C04-O1",
+          "C04-O4"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "4fd657c7dfefc76672a082a8dc98dcfbd6534cb6b708ca296ac9ab79943e18ef",
+      "namespace": "CsCheckBook.C04.Solutions",
+      "kind": "Solutions"
+    },
+    {
+      "fqn": "CsCheckBook.C04.Solutions.C04Solutions.Round_trip_finds_the_run_length_bug",
+      "file": "labs/C04-property-patterns/Solutions/C04Solutions.cs",
+      "line": 28,
+      "project": "labs/C04-property-patterns/C04-property-patterns.csproj",
+      "chapter": "C04",
+      "properties": {
+        "Exercise": [
+          "C04-E3"
+        ],
+        "Objective": [
+          "C04-O1"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "8ac0233c5be82bb8dd6891f5a9c44451d4ce2b91df4088f44b27e1245e7f12ba",
+      "namespace": "CsCheckBook.C04.Solutions",
+      "kind": "Solutions"
+    },
+    {
+      "fqn": "CsCheckBook.C04.Solutions.C04Solutions.Solver_roots_are_close_to_generated_roots",
+      "file": "labs/C04-property-patterns/Solutions/C04Solutions.cs",
+      "line": 16,
+      "project": "labs/C04-property-patterns/C04-property-patterns.csproj",
+      "chapter": "C04",
+      "properties": {
+        "Exercise": [
+          "C04-E2"
+        ],
+        "Objective": [
+          "C04-O2"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "420fea9716909147930d66997b56b88a896945013d971ec6e7c676281f606f33",
+      "namespace": "CsCheckBook.C04.Solutions",
+      "kind": "Solutions"
+    },
+    {
+      "fqn": "CsCheckBook.C04.Solutions.C04Solutions.Varint_round_trips_and_slug_is_idempotent",
+      "file": "labs/C04-property-patterns/Solutions/C04Solutions.cs",
+      "line": 9,
+      "project": "labs/C04-property-patterns/C04-property-patterns.csproj",
+      "chapter": "C04",
+      "properties": {
+        "Exercise": [
+          "C04-E1"
+        ],
+        "Objective": [
+          "C04-O1"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "ee9939f58595d6326648d8b9f306637f3b8b9a23703d03a04beebd823296e9b2",
+      "namespace": "CsCheckBook.C04.Solutions",
       "kind": "Solutions"
     },
     {

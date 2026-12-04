@@ -103,6 +103,8 @@ exercises:
     summary: "Varint 왕복과 Slug 멱등 속성을 작성합니다."
     objectives: [C04-O1]
     sut: "sut:varint"
+    stub: CsCheckBook.C04.Exercises.C04Exercises.Varint_round_trips_and_slug_is_idempotent
+    solution: CsCheckBook.C04.Solutions.C04Solutions.Varint_round_trips_and_slug_is_idempotent
   - id: C04-E2
     chapter: C04
     type: A
@@ -111,6 +113,8 @@ exercises:
     summary: "이차 방정식 근을 오라클과 AreClose로 검사합니다."
     objectives: [C04-O2]
     sut: "sut:quadratic-solver"
+    stub: CsCheckBook.C04.Exercises.C04Exercises.Solver_roots_are_close_to_generated_roots
+    solution: CsCheckBook.C04.Solutions.C04Solutions.Solver_roots_are_close_to_generated_roots
   - id: C04-E3
     chapter: C04
     type: B
@@ -119,6 +123,9 @@ exercises:
     summary: "왕복 속성으로 런 렝스 인코딩 버그를 찾습니다."
     objectives: [C04-O1]
     sut: "sut:run-length"
+    stub: CsCheckBook.C04.Exercises.C04Exercises.Round_trip_finds_the_run_length_bug
+    solution: CsCheckBook.C04.Solutions.C04Solutions.Round_trip_finds_the_run_length_bug
+    expected_counterexample: "같은 바이트가 256개 이상 이어지는 배열(축소하면 보통 0이 256개)"
   - id: C04-E4
     chapter: C04
     type: D
@@ -127,6 +134,9 @@ exercises:
     summary: "정렬의 모든 뮤턴트를 잡는 속성 조합을 작성합니다."
     objectives: [C04-O1, C04-O4]
     sut: "sut:sorting"
+    stub: CsCheckBook.C04.Exercises.C04Exercises.Properties_kill_all_sorting_mutants
+    solution: CsCheckBook.C04.Solutions.C04Solutions.Properties_kill_all_sorting_mutants
+    mutants: ["비교 > 를 < 로(내림차순)", "시작 인덱스 1을 2로", "마지막 원소를 건너뜀", "밀기 대신 덮어쓰기", "빈 배열 반환"]
   - id: C05-E1
     chapter: C05
     type: C

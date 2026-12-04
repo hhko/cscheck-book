@@ -6,8 +6,8 @@
         "labs/C00-setup"
       ],
       "families": {
-        "api:Check.iter": 1,
         "api:Check.Sample": 3,
+        "api:Check.iter": 1,
         "api:Check.writeLine": 1,
         "api:Gen": 3,
         "api:Gen.Int": 3,
@@ -25,11 +25,11 @@
         "api:Check.Equality": 1,
         "api:Check.Faster": 1,
         "api:Check.Hash": 1,
-        "api:Check.iter": 8,
         "api:Check.Sample": 9,
         "api:Check.SampleMetamorphic": 1,
         "api:Check.SampleModelBased": 1,
         "api:Check.SampleParallel": 1,
+        "api:Check.iter": 8,
         "api:Check.seed": 1,
         "api:CsCheckException": 4,
         "api:Gen": 12,
@@ -50,8 +50,8 @@
         "labs/C02-from-examples-to-rules"
       ],
       "families": {
-        "api:Check.iter": 3,
         "api:Check.Sample": 18,
+        "api:Check.iter": 3,
         "api:CsCheckException": 4,
         "api:Gen": 16,
         "api:Gen.Char": 3,
@@ -84,6 +84,37 @@
         "api:Gen.Where": 1,
         "api:Gen<T>": 9,
         "api:GenInt.this[]": 8
+      }
+    },
+    "C04": {
+      "projects": [
+        "labs/C04-property-patterns"
+      ],
+      "families": {
+        "api:Check": 9,
+        "api:Check.AreClose": 5,
+        "api:Check.Print": 1,
+        "api:Check.Sample": 25,
+        "api:Check.Ulps": 2,
+        "api:Check.UlpsBetween": 1,
+        "api:Check.print": 1,
+        "api:CsCheckException": 3,
+        "api:Gen": 37,
+        "api:Gen.Byte": 3,
+        "api:Gen.Char": 1,
+        "api:Gen.Double": 5,
+        "api:Gen.Int": 11,
+        "api:Gen.Long": 7,
+        "api:Gen.Select": 11,
+        "api:Gen.String": 3,
+        "api:Gen<T>": 5,
+        "api:GenArray<T>.this[]": 3,
+        "api:GenByte.this[]": 2,
+        "api:GenDouble.this[]": 5,
+        "api:GenExtensions.Array": 12,
+        "api:GenInt.this[]": 2,
+        "api:GenLong.this[]": 2,
+        "api:GenString.this[]": 1
       }
     }
   }

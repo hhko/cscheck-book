@@ -9,6 +9,7 @@ practices:
     why: "구현을 복제한 속성은 구현과 같은 버그를 공유합니다."
     sources: [src:agents-md]
     terms: [t:tautological-property]
+    demos: [CsCheckBook.C04.Examples.PitfallExamples.Tautological_property_shares_the_bug_independent_rule_does_not]
   - id: BP-002
     area: "속성 설계"
     chapter: C02
