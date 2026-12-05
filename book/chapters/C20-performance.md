@@ -78,7 +78,8 @@ warmUp과 allocAll로 측정을 정확하게 합니다.
 <!-- GENERATED:practices from ssot — 직접 수정 금지 -->
 ## 모범 사례, 함정
 
-- **BP-011** 성능 비교는 Release 빌드와 warmUp으로 하고 수치는 예시로만 인용합니다. — 측정 환경에 따라 결과가 달라집니다.
+- **BP-011** 성능 비교는 Release 빌드와 warmUp으로 하고 수치는 예시로만 인용합니다.
+  - 이유: 측정 환경에 따라 결과가 달라집니다.
 <!-- /GENERATED -->
 
 <!-- GENERATED:releases from ssot — 직접 수정 금지 -->
@@ -97,7 +98,7 @@ warmUp과 allocAll로 측정을 정확하게 합니다.
 <!-- GENERATED:sources from ssot — 직접 수정 금지 -->
 ## 출처, 더 읽을거리
 
-- <a id="src-checktests-faster-matrix"></a>`src:checktests-faster-matrix` — `Tests/CheckTests.cs:138-148` Faster 기본 예
-- <a id="src-checktests-faster-warmup"></a>`src:checktests-faster-warmup` — `Tests/CheckTests.cs:626-638` Faster warmUp
-- <a id="src-perf-md"></a>`src:perf-md` — `plugins/cscheck/skills/writing-cscheck-tests/references/performance.md` 성능 테스트 권고
+- <a id="src-checktests-faster-matrix"></a>`src:checktests-faster-matrix`: `Tests/CheckTests.cs:138-148` Faster 기본 예
+- <a id="src-checktests-faster-warmup"></a>`src:checktests-faster-warmup`: `Tests/CheckTests.cs:626-638` Faster warmUp
+- <a id="src-perf-md"></a>`src:perf-md`: `plugins/cscheck/skills/writing-cscheck-tests/references/performance.md` 성능 테스트 권고
 <!-- /GENERATED -->

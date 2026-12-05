@@ -85,7 +85,8 @@ Where로 거르던 생성기를 Select로 다시 만듭니다.
 <!-- GENERATED:practices from ssot — 직접 수정 금지 -->
 ## 모범 사례, 함정
 
-- **BP-003** 조건은 Where로 거르기보다 Select로 만족하는 값을 직접 만듭니다. — 필터는 느리고 분포를 왜곡합니다.
+- **BP-003** 조건은 Where로 거르기보다 Select로 만족하는 값을 직접 만듭니다.
+  - 이유: 필터는 느리고 분포를 왜곡합니다.
 <!-- /GENERATED -->
 
 <!-- GENERATED:releases from ssot — 직접 수정 금지 -->
@@ -101,7 +102,7 @@ Where로 거르던 생성기를 Select로 다시 만듭니다.
 <!-- GENERATED:sources from ssot — 직접 수정 금지 -->
 ## 출처, 더 읽을거리
 
-- <a id="src-gentests-frequency"></a>`src:gentests-frequency` — `Tests/GenTests.cs:1144-1155` Frequency 생성기
-- <a id="src-gentests-oneof-const"></a>`src:gentests-oneof-const` — `Tests/GenTests.cs:1132-1136` OneOf 상수 오버로드(5.0에서 OneOfConst 통합)
-- <a id="src-gentests-select-9-16"></a>`src:gentests-select-9-16` — `Tests/GenTests.cs:1020-1033` Select 9~16 오버로드
+- <a id="src-gentests-frequency"></a>`src:gentests-frequency`: `Tests/GenTests.cs:1144-1155` Frequency 생성기
+- <a id="src-gentests-oneof-const"></a>`src:gentests-oneof-const`: `Tests/GenTests.cs:1132-1136` OneOf 상수 오버로드(5.0에서 OneOfConst 통합)
+- <a id="src-gentests-select-9-16"></a>`src:gentests-select-9-16`: `Tests/GenTests.cs:1020-1033` Select 9~16 오버로드
 <!-- /GENERATED -->

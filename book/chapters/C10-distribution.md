@@ -85,7 +85,8 @@ ChiSquared로 생성기 분포를 검정합니다.
 <!-- GENERATED:practices from ssot — 직접 수정 금지 -->
 ## 모범 사례, 함정
 
-- **BP-004** 새 생성기는 classify로 분포를 확인합니다. — 드물게 나오는 경우는 거의 검사되지 않습니다.
+- **BP-004** 새 생성기는 classify로 분포를 확인합니다.
+  - 이유: 드물게 나오는 경우는 거의 검사되지 않습니다.
 <!-- /GENERATED -->
 
 <!-- GENERATED:releases from ssot — 직접 수정 금지 -->
@@ -100,6 +101,6 @@ ChiSquared로 생성기 분포를 검정합니다.
 <!-- GENERATED:sources from ssot — 직접 수정 금지 -->
 ## 출처, 더 읽을거리
 
-- <a id="src-checktests-chisquared"></a>`src:checktests-chisquared` — `Tests/CheckTests.cs:933-938` 카이제곱 검정
-- <a id="src-gentests-bool-distribution"></a>`src:gentests-bool-distribution` — `Tests/GenTests.cs:25-33` Bool 분포 검정
+- <a id="src-checktests-chisquared"></a>`src:checktests-chisquared`: `Tests/CheckTests.cs:933-938` 카이제곱 검정
+- <a id="src-gentests-bool-distribution"></a>`src:gentests-bool-distribution`: `Tests/GenTests.cs:25-33` Bool 분포 검정
 <!-- /GENERATED -->

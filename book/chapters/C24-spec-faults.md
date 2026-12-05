@@ -76,7 +76,8 @@
 <!-- GENERATED:practices from ssot — 직접 수정 금지 -->
 ## 모범 사례, 함정
 
-- **BP-013** 요구사항마다 그것을 잡는 결함을 하나 이상 둡니다. — 결함을 잡지 못하는 요구사항은 아무것도 검사하지 않을 수 있습니다.
+- **BP-013** 요구사항마다 그것을 잡는 결함을 하나 이상 둡니다.
+  - 이유: 결함을 잡지 못하는 요구사항은 아무것도 검사하지 않을 수 있습니다.
 <!-- /GENERATED -->
 
 <!-- GENERATED:releases from ssot — 직접 수정 금지 -->
@@ -91,5 +92,5 @@
 <!-- GENERATED:sources from ssot — 직접 수정 금지 -->
 ## 출처, 더 읽을거리
 
-- <a id="src-specintro-faults"></a>`src:specintro-faults` — `Tests/Specs/SpecIntroTests.cs:120-124` Spec 입문: 결함이 모두 잡힘
+- <a id="src-specintro-faults"></a>`src:specintro-faults`: `Tests/Specs/SpecIntroTests.cs:120-124` Spec 입문: 결함이 모두 잡힘
 <!-- /GENERATED -->

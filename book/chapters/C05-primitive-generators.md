@@ -115,7 +115,7 @@ Special 생성기로 백분율 버그를 찾습니다.
 <!-- GENERATED:sources from ssot — 직접 수정 금지 -->
 ## 출처, 더 읽을거리
 
-- <a id="src-gentests-int-extremes"></a>`src:gentests-int-extremes` — `Tests/GenTests.cs:460-487` 5.0 정수 생성기의 극값 빈도
-- <a id="src-gentests-double-distribution"></a>`src:gentests-double-distribution` — `Tests/GenTests.cs:700-712` 실수 생성기 분포
-- <a id="src-gentests-datetime-utc-local"></a>`src:gentests-datetime-utc-local` — `Tests/GenTests.cs:872-884` DateTime Utc, Local 범위 인덱서
+- <a id="src-gentests-int-extremes"></a>`src:gentests-int-extremes`: `Tests/GenTests.cs:460-487` 5.0 정수 생성기의 극값 빈도
+- <a id="src-gentests-double-distribution"></a>`src:gentests-double-distribution`: `Tests/GenTests.cs:700-712` 실수 생성기 분포
+- <a id="src-gentests-datetime-utc-local"></a>`src:gentests-datetime-utc-local`: `Tests/GenTests.cs:872-884` DateTime Utc, Local 범위 인덱서
 <!-- /GENERATED -->

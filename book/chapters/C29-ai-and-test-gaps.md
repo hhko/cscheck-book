@@ -68,13 +68,13 @@ CsCheck는 llms.txt, AGENTS.md, 에이전트 스킬을 제공합니다. 갭 측�
 <!-- GENERATED:releases from ssot — 직접 수정 금지 -->
 ## 관련 릴리스
 
-이 장과 직접 관련된 릴리스 항목은 없습니다.
+이 장과 관련된 릴리스 항목은 없습니다.
 <!-- /GENERATED -->
 
 <!-- GENERATED:sources from ssot — 직접 수정 금지 -->
 ## 출처, 더 읽을거리
 
-- <a id="src-llms-txt"></a>`src:llms-txt` — `llms.txt` 언어 모델용 CsCheck 요약
-- <a id="src-skill-finding-gaps"></a>`src:skill-finding-gaps` — `plugins/cscheck/skills/finding-test-gaps/SKILL.md` 테스트 갭 찾기 스킬
-- <a id="src-skill-closing-gaps"></a>`src:skill-closing-gaps` — `plugins/cscheck/skills/closing-test-gaps/SKILL.md` 테스트 갭 메우기 스킬
+- <a id="src-llms-txt"></a>`src:llms-txt`: `llms.txt` 언어 모델용 CsCheck 요약
+- <a id="src-skill-finding-gaps"></a>`src:skill-finding-gaps`: `plugins/cscheck/skills/finding-test-gaps/SKILL.md` 테스트 갭 찾기 스킬
+- <a id="src-skill-closing-gaps"></a>`src:skill-closing-gaps`: `plugins/cscheck/skills/closing-test-gaps/SKILL.md` 테스트 갭 메우기 스킬
 <!-- /GENERATED -->

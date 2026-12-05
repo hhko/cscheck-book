@@ -29,69 +29,69 @@ NuGet 패키지의 nuspec releaseNotes에서 수집했습니다. 매핑된 항�
 
 ### 5.0.2 (2026-11-29)
 
-- Fixed Check.Equal to compare FrozenSet, FrozenDictionary and subclasses of the known set and dictionary types as unordered collections. — C14
-- Fixed Check.Equality to still run when time is set below three. — C19
+- Fixed Check.Equal to compare FrozenSet, FrozenDictionary and subclasses of the known set and dictionary types as unordered collections. (다루는 장: C14)
+- Fixed Check.Equality to still run when time is set below three. (다루는 장: C19)
 
 ### 5.0.1 (2026-11-03)
 
 - Fixed type initializers for WebAssembly.
-- Improved Spec.ConformExhaustive now fully parallel. — C25
+- Improved Spec.ConformExhaustive now fully parallel. (다루는 장: C25)
 
 ### 5.0.0 (2026-10-24)
 
-- Added Native AOT support. — C00
-- Added Spec.ConformExhaustive: checks an implementation on every transition of the proof. — C25
-- Added a Self-loops column and SpecReport.Deadlock to Spec reports. — C22
-- Added Faster warmUp, Check.WarmUp and CsCheck_WarmUp: wait for tiered compilation to finish before measuring. — C20
-- Added net11 FrameworkTarget and Check.Equality support for C# union types. — C19
-- Added Gen.Select overloads for 9 to 16 generators. — C07
-- Added Gen.Int128, Gen.UInt128 and PCG.Next128. — C05, C11
-- Added range indexers to Gen.DateTime.Utc and Gen.DateTime.Local. — C05
-- Added Check.SingleLimit: Single stops after 1,000,000 tries instead of hanging. — C18
-- Improved Spec Sample, Conform and parallel Exhaustive speed. — C23, C25
-- Improved SampleModelBased speed: its classify table is counts only. — C14
-- Improved Check.Equal and Check.EqualUnordered speed for sets and bags. — C14
-- Improved SampleParallel speed with a model: replaying the model no longer starts a thread each time. — C16
-- Improved CsCheckException: InnerException is set, and the stack trace points at the test. — C03
-- Improved SelectMany: selectors can return IGen<R>. — C08
-- Improved Faster output: it shows the JIT mode, and warns when the code may be unoptimised tier 0. — C20
-- Improved Check.ChiSquared with Wilson-Hilferty correction. — C10
-- Improved settings validation. — C13
-- Fixed Gen.Decimal, Gen.Double and Gen.Float returning NaN or infinity, and varying by OS or .NET. — C05
-- Fixed Check.Equal for dictionaries, ImmutableArray, rank 3+ arrays, ReadOnlySet and strings. — C14
-- Fixed Sample hiding failures and printing the wrong value when the generator throws. — C03
-- Fixed SampleParallel false failures and seed replay. — C16
-- Fixed SampleModelBased writing timed operation tables when only writeLine is set. — C14
-- Fixed classify tables: Op1 counting Op10, a throwing writeLine, and overflow on long runs. — C10, C14
-- Fixed Gen.Frequency with negative weights or totals over int.MaxValue. — C07
-- Fixed Check.Hash with null strings, repeated HashStream.GetHashCode, and parallel test hosts. — C18
-- Fixed Check.Equality accepting an assignment setter that binds as a functional one. — C19
-- Fixed an action-scoped Spec.Fault applying to every action in sampled traces. — C24
-- Fixed Sample, Faster and Single threads losing AsyncLocal values and culture. — C13
-- Fixed Causal.Profile errors being far too small, and overflow on long runs. — C21
-- Fixed threads: 0 hanging; below 1 now means the default. — C13
-- Fixed Gen Faster favouring slower on large inputs: each function now gets its own freshly generated copy. — C20
-- Fixed FasterAsync for 8-tuple Gens having no writeLine. — C20
-- Fixed Faster returning before its threads stopped, and holding thread-pool threads for the whole run. — C20
-- Fixed Faster with a seed replaying the same inputs on every thread. — C20
+- Added Native AOT support. (다루는 장: C00)
+- Added Spec.ConformExhaustive: checks an implementation on every transition of the proof. (다루는 장: C25)
+- Added a Self-loops column and SpecReport.Deadlock to Spec reports. (다루는 장: C22)
+- Added Faster warmUp, Check.WarmUp and CsCheck_WarmUp: wait for tiered compilation to finish before measuring. (다루는 장: C20)
+- Added net11 FrameworkTarget and Check.Equality support for C# union types. (다루는 장: C19)
+- Added Gen.Select overloads for 9 to 16 generators. (다루는 장: C07)
+- Added Gen.Int128, Gen.UInt128 and PCG.Next128. (다루는 장: C05, C11)
+- Added range indexers to Gen.DateTime.Utc and Gen.DateTime.Local. (다루는 장: C05)
+- Added Check.SingleLimit: Single stops after 1,000,000 tries instead of hanging. (다루는 장: C18)
+- Improved Spec Sample, Conform and parallel Exhaustive speed. (다루는 장: C23, C25)
+- Improved SampleModelBased speed: its classify table is counts only. (다루는 장: C14)
+- Improved Check.Equal and Check.EqualUnordered speed for sets and bags. (다루는 장: C14)
+- Improved SampleParallel speed with a model: replaying the model no longer starts a thread each time. (다루는 장: C16)
+- Improved CsCheckException: InnerException is set, and the stack trace points at the test. (다루는 장: C03)
+- Improved SelectMany: selectors can return IGen<R>. (다루는 장: C08)
+- Improved Faster output: it shows the JIT mode, and warns when the code may be unoptimised tier 0. (다루는 장: C20)
+- Improved Check.ChiSquared with Wilson-Hilferty correction. (다루는 장: C10)
+- Improved settings validation. (다루는 장: C13)
+- Fixed Gen.Decimal, Gen.Double and Gen.Float returning NaN or infinity, and varying by OS or .NET. (다루는 장: C05)
+- Fixed Check.Equal for dictionaries, ImmutableArray, rank 3+ arrays, ReadOnlySet and strings. (다루는 장: C14)
+- Fixed Sample hiding failures and printing the wrong value when the generator throws. (다루는 장: C03)
+- Fixed SampleParallel false failures and seed replay. (다루는 장: C16)
+- Fixed SampleModelBased writing timed operation tables when only writeLine is set. (다루는 장: C14)
+- Fixed classify tables: Op1 counting Op10, a throwing writeLine, and overflow on long runs. (다루는 장: C10, C14)
+- Fixed Gen.Frequency with negative weights or totals over int.MaxValue. (다루는 장: C07)
+- Fixed Check.Hash with null strings, repeated HashStream.GetHashCode, and parallel test hosts. (다루는 장: C18)
+- Fixed Check.Equality accepting an assignment setter that binds as a functional one. (다루는 장: C19)
+- Fixed an action-scoped Spec.Fault applying to every action in sampled traces. (다루는 장: C24)
+- Fixed Sample, Faster and Single threads losing AsyncLocal values and culture. (다루는 장: C13)
+- Fixed Causal.Profile errors being far too small, and overflow on long runs. (다루는 장: C21)
+- Fixed threads: 0 hanging; below 1 now means the default. (다루는 장: C13)
+- Fixed Gen Faster favouring slower on large inputs: each function now gets its own freshly generated copy. (다루는 장: C20)
+- Fixed FasterAsync for 8-tuple Gens having no writeLine. (다루는 장: C20)
+- Fixed Faster returning before its threads stopped, and holding thread-pool threads for the whole run. (다루는 장: C20)
+- Fixed Faster with a seed replaying the same inputs on every thread. (다루는 장: C20)
 - BREAKING CHANGES:
-- Now targets net10.0 and net11.0, version 4.9.1 was the last to target net8.0. — C00
-- Removed Gen.UInt4 to Gen.UInt2048, Gen.UInt[0, N-1] gives the same values. Gen.UInt128 now generates UInt128. — C05
-- OneOfConst and FrequencyConst are now OneOf and Frequency overloads. — C07
-- Removed Check.ModelEqual; models default to Check.Equal, so bags count duplicates. — C14
-- Removed Dbg, IRegression and RegressionExtensions; Hash.Add takes collections. — C18
-- Removed GenOperationAsync<T>. Gen.Operation with an async lambda is a compile error. — C17
-- Removed Logging.LogProcessor and Logging.CreateLogger. — C13
-- Renamed ILogger to ISampleLogger. — C13
-- Spec checks return SpecReport<S>, Exhaustive takes writeLine first, and AtMost<T> takes times after over. — C22, C23
-- SampleFaults reports FaultOutcome.NotFound, not NotDetected, for a fault it misses. — C24
-- Generator fields such as Gen.Int.Uniform are readonly. — C05
-- Gen.Short, .Int, .UInt, .Long, .ULong, .Int128, .UInt128, .Int.Positive and .Int.NonNegative range. — C05
-- Array, Array2D, List, HashSet and ArrayUnique are extension properties for AOT. — C06
-- Invalid Check settings and CsCheck_ environment variables throw, where they used to be clamped or ignored. — C13
-- Now internal: Classifier, MedianEstimator, ThrowHelper, HashHelper, Timer types, Zigzag, Hash, MedianEstimate. — C21
-- CsCheckException.Message no longer includes the inner exception's message. — C03
-- Seeds and Check.Hash expected values change for Gen.Decimal, Gen.Double, Gen.Float. — C03, C18
+- Now targets net10.0 and net11.0, version 4.9.1 was the last to target net8.0. (다루는 장: C00)
+- Removed Gen.UInt4 to Gen.UInt2048, Gen.UInt[0, N-1] gives the same values. Gen.UInt128 now generates UInt128. (다루는 장: C05)
+- OneOfConst and FrequencyConst are now OneOf and Frequency overloads. (다루는 장: C07)
+- Removed Check.ModelEqual; models default to Check.Equal, so bags count duplicates. (다루는 장: C14)
+- Removed Dbg, IRegression and RegressionExtensions; Hash.Add takes collections. (다루는 장: C18)
+- Removed GenOperationAsync<T>. Gen.Operation with an async lambda is a compile error. (다루는 장: C17)
+- Removed Logging.LogProcessor and Logging.CreateLogger. (다루는 장: C13)
+- Renamed ILogger to ISampleLogger. (다루는 장: C13)
+- Spec checks return SpecReport<S>, Exhaustive takes writeLine first, and AtMost<T> takes times after over. (다루는 장: C22, C23)
+- SampleFaults reports FaultOutcome.NotFound, not NotDetected, for a fault it misses. (다루는 장: C24)
+- Generator fields such as Gen.Int.Uniform are readonly. (다루는 장: C05)
+- Gen.Short, .Int, .UInt, .Long, .ULong, .Int128, .UInt128, .Int.Positive and .Int.NonNegative range. (다루는 장: C05)
+- Array, Array2D, List, HashSet and ArrayUnique are extension properties for AOT. (다루는 장: C06)
+- Invalid Check settings and CsCheck_ environment variables throw, where they used to be clamped or ignored. (다루는 장: C13)
+- Now internal: Classifier, MedianEstimator, ThrowHelper, HashHelper, Timer types, Zigzag, Hash, MedianEstimate. (다루는 장: C21)
+- CsCheckException.Message no longer includes the inner exception's message. (다루는 장: C03)
+- Seeds and Check.Hash expected values change for Gen.Decimal, Gen.Double, Gen.Float. (다루는 장: C03, C18)
 
 ### 5.0.0-rc2 (2026-10-14)
 

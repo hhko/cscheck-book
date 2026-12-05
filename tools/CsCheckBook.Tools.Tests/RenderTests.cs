@@ -1,3 +1,5 @@
+using System.Text.RegularExpressions;
+
 namespace CsCheckBook.Tools.Tests;
 
 /// <summary>render의 순수 부분: 생성 블록 치환, 현재 단계, PROGRESS 표, 규칙서 파싱과 테스트 전략 표.</summary>
@@ -127,5 +129,23 @@ public sealed class RenderTests
         var rows = text.TrimEnd('\n').Split('\n');
         await Assert.That(rows[^2]).IsEqualTo("| BR-001 | C30 | a \\| b | `PricingTests.Total_is_sum`<br>`ApiTests.Post` |");
         await Assert.That(rows[^1]).IsEqualTo("| BR-002 | C31 | 없음 | (없음) |");
+    }
+
+    [Test]
+    public async Task Excluded_cell_puts_the_reason_in_parentheses()
+    {
+        await Assert.That(RenderCommand.ExcludedCell("mechanical: 타입은 따로 계획하지 않습니다.")).IsEqualTo("제외(mechanical): 타입은 따로 계획하지 않습니다.");
+        await Assert.That(RenderCommand.ExcludedCell("사유만")).IsEqualTo("제외: 사유만");
+    }
+
+    [Test]
+    public async Task Rendered_markdown_shows_no_em_dash_outside_comments()
+    {
+        var (outputs, _) = RenderCommand.Build(Ssot.Load());
+        var hits = outputs.Where(o => o.Key.EndsWith(".md", StringComparison.Ordinal))
+            .SelectMany(o => Regex.Replace(o.Value, "<!--.*?-->", "", RegexOptions.Singleline).Split('\n')
+                .Where(l => l.Contains('—')).Select(l => $"{o.Key}: {l}"))
+            .ToList();
+        await Assert.That(hits).IsEmpty();
     }
 }

@@ -94,6 +94,6 @@ SelectMany로 유효한 구간 목록을 만듭니다.
 <!-- GENERATED:sources from ssot — 직접 수정 금지 -->
 ## 출처, 더 읽을거리
 
-- <a id="src-gentests-shuffle"></a>`src:gentests-shuffle` — `Tests/GenTests.cs:1209-1219` Shuffle 생성기
-- <a id="src-gentests-selectmany-skips"></a>`src:gentests-selectmany-skips` — `Tests/GenTests.cs:1060-1069` SelectMany 축소
+- <a id="src-gentests-shuffle"></a>`src:gentests-shuffle`: `Tests/GenTests.cs:1209-1219` Shuffle 생성기
+- <a id="src-gentests-selectmany-skips"></a>`src:gentests-selectmany-skips`: `Tests/GenTests.cs:1060-1069` SelectMany 축소
 <!-- /GENERATED -->

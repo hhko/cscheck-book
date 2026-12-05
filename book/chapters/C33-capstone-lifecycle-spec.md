@@ -58,7 +58,7 @@
 <!-- GENERATED:releases from ssot — 직접 수정 금지 -->
 ## 관련 릴리스
 
-이 장과 직접 관련된 릴리스 항목은 없습니다.
+이 장과 관련된 릴리스 항목은 없습니다.
 <!-- /GENERATED -->
 
 <!-- GENERATED:sources from ssot — 직접 수정 금지 -->

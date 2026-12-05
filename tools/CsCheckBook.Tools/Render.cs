@@ -64,6 +64,9 @@ internal static partial class RenderCommand
     static string Esc(string s) => s.Replace("|", "\\|", StringComparison.Ordinal).Replace("\n", " ", StringComparison.Ordinal).Trim();
     static string Anchor(string termId) => termId.Replace(':', '-');
 
+    /// <summary>부록 B의 제외 칸입니다. 커버리지 범위가 준 "사유: 설명"을 "제외(사유): 설명"으로 씁니다.</summary>
+    internal static string ExcludedCell(string why) => why.Split(": ", 2) is [var reason, var note] ? $"제외({reason}): {note}" : "제외: " + why;
+
     public static (Dictionary<string, string> Outputs, Diagnostics Diag) Build(Ssot s)
     {
         var d = new Diagnostics();
@@ -230,7 +233,7 @@ internal static partial class RenderCommand
         var sb = new StringBuilder("## 모범 사례, 함정\n\n");
         if (list.Count == 0) return sb.Append("이 장에서 새로 도입하는 모범 사례는 없습니다. 전체 목록은 [부록 H](../appendix/H-practices.md)에 있습니다.\n").ToString();
         foreach (var p in list)
-            sb.Append($"- **{p.Id}** {p.Rule.Trim()} — {p.Why.Trim()}\n");
+            sb.Append($"- **{p.Id}** {p.Rule.Trim()}\n  - 이유: {p.Why.Trim()}\n");
         return sb.ToString();
     }
 
@@ -238,7 +241,7 @@ internal static partial class RenderCommand
     {
         var items = s.ReleaseMap.Items.Where(x => x.Chapters.Contains(c.Id)).ToList();
         var sb = new StringBuilder("## 관련 릴리스\n\n");
-        if (items.Count == 0) return sb.Append("이 장과 직접 관련된 릴리스 항목은 없습니다.\n").ToString();
+        if (items.Count == 0) return sb.Append("이 장과 관련된 릴리스 항목은 없습니다.\n").ToString();
         var text = notes?.Versions.SelectMany(v => v.Items).ToDictionary(i => i.Id, i => i.Text) ?? [];
         sb.Append("| 항목 | 종류 | 내용 |\n|---|---|---|\n");
         foreach (var x in items) sb.Append($"| {x.Rel} | {x.Kind} | {Esc(text.GetValueOrDefault(x.Rel, ""))} |\n");
@@ -251,7 +254,7 @@ internal static partial class RenderCommand
         var list = c.Sources.Select(id => s.Sources.Sources.FirstOrDefault(x => x.Id == id)).OfType<SourceDef>().ToList();
         if (list.Count == 0) return sb.Append("이 장에 등록된 출처는 아직 없습니다.\n").ToString();
         foreach (var x in list)
-            sb.Append($"- <a id=\"{x.Id.Replace(':', '-')}\"></a>`{x.Id}` — `{x.Path}{(x.Lines is null ? "" : ":" + x.Lines)}` {x.Description.Trim()}\n");
+            sb.Append($"- <a id=\"{x.Id.Replace(':', '-')}\"></a>`{x.Id}`: `{x.Path}{(x.Lines is null ? "" : ":" + x.Lines)}` {x.Description.Trim()}\n");
         return sb.ToString();
     }
 
@@ -292,7 +295,7 @@ internal static partial class RenderCommand
             sb.Append('\n');
         }
         sb.Append("## 학습 경로\n\n");
-        foreach (var path in s.Curriculum.Paths) sb.Append($"- **{path.Title}**: {path.Description.Trim()} — {string.Join(" → ", path.Chapters)}\n");
+        foreach (var path in s.Curriculum.Paths) sb.Append($"- **{path.Title}**: {path.Description.Trim()}\n  - {string.Join(" → ", path.Chapters)}\n");
         return sb.ToString();
     }
 
@@ -361,8 +364,8 @@ internal static partial class RenderCommand
                 var roll = rollForward switch
                 {
                     null => "rollForward를 정하지 않아 SDK 기본 규칙을 따릅니다",
-                    "latestFeature" => "같은 메이저, 마이너 안에서 더 높은 기능 대역과 패치도 받아들입니다",
-                    "latestPatch" or "patch" => "같은 기능 대역의 더 높은 패치까지 받아들입니다",
+                    "latestFeature" => "같은 메이저, 마이너 버전에서 기능 대역이나 패치가 더 높은 SDK가 설치돼 있으면 그 SDK를 씁니다",
+                    "latestPatch" or "patch" => "같은 기능 대역에서 패치가 더 높은 SDK가 설치돼 있으면 그 SDK를 씁니다",
                     _ => $"rollForward는 `{rollForward}`입니다",
                 };
                 var pre = sdk.TryGetProperty("allowPrerelease", out var ap) ? ap.ValueKind switch
@@ -478,7 +481,7 @@ internal static partial class RenderCommand
             foreach (var i in v.Items)
             {
                 sb.Append("- ").Append(i.Text.Trim());
-                if (map.TryGetValue(i.Id, out var m) && m.Chapters.Count > 0) sb.Append(" — ").Append(string.Join(", ", m.Chapters));
+                if (map.TryGetValue(i.Id, out var m) && m.Chapters.Count > 0) sb.Append(" (다루는 장: ").Append(string.Join(", ", m.Chapters)).Append(')');
                 sb.Append('\n');
             }
         }
@@ -503,8 +506,8 @@ internal static partial class RenderCommand
             sb.Append($"## {cat.Key}\n\n| 패밀리 | 종류 | 오버로드 | 다루는 장 | 코드 사용 | 요약 |\n|---|---|---|---|---|---|\n");
             foreach (var f in cat.OrderBy(f => f.Key, StringComparer.Ordinal))
             {
-                var chapters = planned.TryGetValue(f.Key, out var cs) ? string.Join(", ", cs) : scope.Excluded.TryGetValue(f.Key, out var why) ? "제외: " + why : "";
-                var used = coverage is null ? "" : coverage.UsedFamilies.Contains(f.Key) ? "✓" : scope.Excluded.ContainsKey(f.Key) ? "—" : "✗";
+                var chapters = planned.TryGetValue(f.Key, out var cs) ? string.Join(", ", cs) : scope.Excluded.TryGetValue(f.Key, out var why) ? ExcludedCell(why) : "";
+                var used = coverage is null ? "" : coverage.UsedFamilies.Contains(f.Key) ? "✓" : scope.Excluded.ContainsKey(f.Key) ? "" : "✗";
                 sb.Append($"| `{f.Key[4..]}` | {f.Kind} | {f.Overloads} | {chapters} | {used} | {Esc(f.Summary ?? "")} |\n");
             }
             sb.Append('\n');
@@ -516,7 +519,7 @@ internal static partial class RenderCommand
     {
         var sb = new StringBuilder("<!-- GENERATED from ssot/glossary.yaml — 직접 수정 금지 -->\n# 부록 E. 용어집\n\n");
         var terms = s.Glossary.Terms.OrderBy(t => t.Ko, StringComparer.Ordinal).ToList();
-        sb.Append($"용어 {terms.Count}개. 본문은 이 표기를 따르고, 금지 표기는 검사 도구(terms)가 잡습니다.\n\n## 가나다순\n");
+        sb.Append($"용어 {terms.Count}개입니다. 본문은 이 표기를 쓰고, 금지 표기는 `tool terms`가 오류로 잡습니다.\n\n## 가나다순\n");
         foreach (var t in terms)
         {
             sb.Append($"\n### <a id=\"{Anchor(t.Id)}\"></a>{t.Ko} ({t.En})\n\n{t.Definition.Trim()}\n");
@@ -553,8 +556,8 @@ internal static partial class RenderCommand
     {
         var sb = new StringBuilder("<!-- GENERATED from ssot/sources.yaml — 직접 수정 금지 -->\n# 부록 G. 출처, upstream 예제 색인\n\n");
         sb.Append(s.Sources.Upstream is { } u
-            ? $"출처는 모두 {UpstreamLink(u)}({u.Date[..Math.Min(10, u.Date.Length)]}, CsCheck {u.Release} 릴리스) 기준이고, 경로는 그 소스를 받아 둔 `reference/CsCheck/` 기준입니다.\n\n"
-            : "경로는 `reference/CsCheck/` 기준입니다.\n\n");
+            ? $"출처는 모두 {UpstreamLink(u)}({u.Date[..Math.Min(10, u.Date.Length)]}, CsCheck {u.Release} 릴리스)에서 가져왔습니다. 위치는 그 소스를 받아 둔 `reference/CsCheck/` 안의 경로입니다.\n\n"
+            : "위치는 `reference/CsCheck/` 안의 경로입니다.\n\n");
         sb.Append("| 출처 | 위치 | 설명 | 인용한 장 |\n|---|---|---|---|\n");
         foreach (var x in s.Sources.Sources.OrderBy(x => x.Path, StringComparer.Ordinal).ThenBy(x => x.Id, StringComparer.Ordinal))
         {

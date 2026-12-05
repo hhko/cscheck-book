@@ -73,14 +73,14 @@ BlockingQueue, Fencing, RefreshCache, AlternatingBit, FIX, Disruptor, Terminatio
 <!-- GENERATED:releases from ssot — 직접 수정 금지 -->
 ## 관련 릴리스
 
-이 장과 직접 관련된 릴리스 항목은 없습니다.
+이 장과 관련된 릴리스 항목은 없습니다.
 <!-- /GENERATED -->
 
 <!-- GENERATED:sources from ssot — 직접 수정 금지 -->
 ## 출처, 더 읽을거리
 
-- <a id="src-blockingqueue-spec"></a>`src:blockingqueue-spec` — `Tests/Specs/BlockingQueueSpec.cs` BlockingQueue 명세
-- <a id="src-fencing-spec"></a>`src:fencing-spec` — `Tests/Specs/FencingSpec.cs` Fencing 토큰 명세
-- <a id="src-refreshcache-spec"></a>`src:refreshcache-spec` — `Tests/Specs/RefreshCacheSpec.cs` RefreshCache 명세
-- <a id="src-spec-md"></a>`src:spec-md` — `docs/Spec.md` Spec 사용 설명서
+- <a id="src-blockingqueue-spec"></a>`src:blockingqueue-spec`: `Tests/Specs/BlockingQueueSpec.cs` BlockingQueue 명세
+- <a id="src-fencing-spec"></a>`src:fencing-spec`: `Tests/Specs/FencingSpec.cs` Fencing 토큰 명세
+- <a id="src-refreshcache-spec"></a>`src:refreshcache-spec`: `Tests/Specs/RefreshCacheSpec.cs` RefreshCache 명세
+- <a id="src-spec-md"></a>`src:spec-md`: `docs/Spec.md` Spec 사용 설명서
 <!-- /GENERATED -->

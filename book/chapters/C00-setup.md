@@ -94,6 +94,6 @@
 <!-- GENERATED:sources from ssot — 직접 수정 금지 -->
 ## 출처, 더 읽을거리
 
-- <a id="src-tunitx-writeline"></a>`src:tunitx-writeline` — `Tests/TUnitX.cs:9-9` CsCheck 출력을 TUnit 테스트 출력으로 보내는 헬퍼
-- <a id="src-agents-md"></a>`src:agents-md` — `AGENTS.md` upstream 에이전트, 기여 지침(테스트 작성 권고 포함)
+- <a id="src-tunitx-writeline"></a>`src:tunitx-writeline`: `Tests/TUnitX.cs:9-9` CsCheck 출력을 TUnit 테스트 출력으로 보내는 헬퍼
+- <a id="src-agents-md"></a>`src:agents-md`: `AGENTS.md` upstream 에이전트, 기여 지침(테스트 작성 권고 포함)
 <!-- /GENERATED -->

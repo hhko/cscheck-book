@@ -100,6 +100,6 @@ ArrayUnique의 한계를 확인하고 대안을 만듭니다.
 <!-- GENERATED:sources from ssot — 직접 수정 금지 -->
 ## 출처, 더 읽을거리
 
-- <a id="src-gentests-arrayunique-skips"></a>`src:gentests-arrayunique-skips` — `Tests/GenTests.cs:1080-1087` ArrayUnique가 축소 중에는 건너뛰고 루트에서는 예외를 던짐
-- <a id="src-gentests-dictionary"></a>`src:gentests-dictionary` — `Tests/GenTests.cs:1098-1104` Dictionary 생성기
+- <a id="src-gentests-arrayunique-skips"></a>`src:gentests-arrayunique-skips`: `Tests/GenTests.cs:1080-1087` ArrayUnique가 축소 중에는 건너뛰고 루트에서는 예외를 던짐
+- <a id="src-gentests-dictionary"></a>`src:gentests-dictionary`: `Tests/GenTests.cs:1098-1104` Dictionary 생성기
 <!-- /GENERATED -->

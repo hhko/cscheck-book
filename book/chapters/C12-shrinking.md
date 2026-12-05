@@ -86,12 +86,12 @@ Shrinking Challenge 문제의 최소 반례를 단언합니다.
 <!-- GENERATED:releases from ssot — 직접 수정 금지 -->
 ## 관련 릴리스
 
-이 장과 직접 관련된 릴리스 항목은 없습니다.
+이 장과 관련된 릴리스 항목은 없습니다.
 <!-- /GENERATED -->
 
 <!-- GENERATED:sources from ssot — 직접 수정 금지 -->
 ## 출처, 더 읽을거리
 
-- <a id="src-shrinking-challenge"></a>`src:shrinking-challenge` — `Tests/ShrinkingChallengeTests.cs` Shrinking Challenge 문제 모음
-- <a id="src-comparison-md"></a>`src:comparison-md` — `docs/Comparison.md` 다른 PBT 라이브러리와 비교(축소 방식, 버전 간 시드 호환)
+- <a id="src-shrinking-challenge"></a>`src:shrinking-challenge`: `Tests/ShrinkingChallengeTests.cs` Shrinking Challenge 문제 모음
+- <a id="src-comparison-md"></a>`src:comparison-md`: `docs/Comparison.md` 다른 PBT 라이브러리와 비교(축소 방식, 버전 간 시드 호환)
 <!-- /GENERATED -->

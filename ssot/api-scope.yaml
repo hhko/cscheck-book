@@ -5,7 +5,7 @@ rules:
     pattern: '^api:'
     kinds: [type]
     reason: mechanical
-    note: "타입 패밀리는 멤버 사용으로 다룹니다(타입 자체는 멤버가 쓰이면 사용된 것으로 봅니다)."
+    note: "타입은 따로 계획하지 않고, 멤버가 쓰이면 사용한 것으로 봅니다."
     except: ["api:CsCheckException"]
   - id: object-members
     pattern: '\.(Equals|GetHashCode|ToString|op_Equality|op_Inequality|Deconstruct|PrintMembers|EqualityContract|<Clone>\$)$'

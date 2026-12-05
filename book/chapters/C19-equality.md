@@ -97,6 +97,6 @@ Case로 공용체 타입의 동등성을 검사합니다.
 <!-- GENERATED:sources from ssot — 직접 수정 금지 -->
 ## 출처, 더 읽을거리
 
-- <a id="src-checktests-equality-fields"></a>`src:checktests-equality-fields` — `Tests/CheckTests.cs:997-1003` Check.Equality 필드 선언
-- <a id="src-checktests-equality-either"></a>`src:checktests-equality-either` — `Tests/CheckTests.cs:1135-1139` Check.Equality 공용체(Either)
+- <a id="src-checktests-equality-fields"></a>`src:checktests-equality-fields`: `Tests/CheckTests.cs:997-1003` Check.Equality 필드 선언
+- <a id="src-checktests-equality-either"></a>`src:checktests-equality-either`: `Tests/CheckTests.cs:1135-1139` Check.Equality 공용체(Either)
 <!-- /GENERATED -->

@@ -91,19 +91,21 @@ FizzBuzz 예제 테스트를 속성으로 바꿉니다.
 <!-- GENERATED:practices from ssot — 직접 수정 금지 -->
 ## 모범 사례, 함정
 
-- **BP-002** 찾은 반례는 이름 있는 예제 테스트로 남깁니다. — 시드는 CsCheck 버전이 바뀌면 다른 값을 만들 수 있습니다.
-- **BP-014** 테스트 이름은 규칙을 문장으로 적습니다. — 실패한 테스트 이름만 보고 어떤 규칙이 깨졌는지 압니다.
+- **BP-002** 찾은 반례는 이름 있는 예제 테스트로 남깁니다.
+  - 이유: 시드는 CsCheck 버전이 바뀌면 다른 값을 만들 수 있습니다.
+- **BP-014** 테스트 이름은 규칙을 문장으로 적습니다.
+  - 이유: 실패한 테스트 이름만 보고 어떤 규칙이 깨졌는지 압니다.
 <!-- /GENERATED -->
 
 <!-- GENERATED:releases from ssot — 직접 수정 금지 -->
 ## 관련 릴리스
 
-이 장과 직접 관련된 릴리스 항목은 없습니다.
+이 장과 관련된 릴리스 항목은 없습니다.
 <!-- /GENERATED -->
 
 <!-- GENERATED:sources from ssot — 직접 수정 금지 -->
 ## 출처, 더 읽을거리
 
-- <a id="src-fizzbuzz-induction"></a>`src:fizzbuzz-induction` — `Tests/FizzBuzzTests.cs:24-34` FizzBuzz 귀납 속성
-- <a id="src-gettingstarted-first"></a>`src:gettingstarted-first` — `docs/GettingStarted.md` 입문 문서 전체
+- <a id="src-fizzbuzz-induction"></a>`src:fizzbuzz-induction`: `Tests/FizzBuzzTests.cs:24-34` FizzBuzz 귀납 속성
+- <a id="src-gettingstarted-first"></a>`src:gettingstarted-first`: `docs/GettingStarted.md` 입문 문서 전체
 <!-- /GENERATED -->

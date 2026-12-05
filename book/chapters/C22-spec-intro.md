@@ -82,7 +82,8 @@ Boundary로 탐색 경계를 정하거나 Check.Sample로 표본 탐색을 합�
 <!-- GENERATED:practices from ssot — 직접 수정 금지 -->
 ## 모범 사례, 함정
 
-- **BP-012** 전수 탐색 결과의 상태, 전이 수를 테스트에 고정합니다. — 명세가 조용히 작아지거나 커지는 것을 잡습니다.
+- **BP-012** 전수 탐색 결과의 상태, 전이 수를 테스트에 고정합니다.
+  - 이유: 명세가 조용히 작아지거나 커지는 것을 잡습니다.
 <!-- /GENERATED -->
 
 <!-- GENERATED:releases from ssot — 직접 수정 금지 -->
@@ -97,7 +98,7 @@ Boundary로 탐색 경계를 정하거나 Check.Sample로 표본 탐색을 합�
 <!-- GENERATED:sources from ssot — 직접 수정 금지 -->
 ## 출처, 더 읽을거리
 
-- <a id="src-specintro-exhaustive"></a>`src:specintro-exhaustive` — `Tests/Specs/SpecIntroTests.cs:101-114` Spec 입문: 전수 탐색 증명
-- <a id="src-specintro-mermaid"></a>`src:specintro-mermaid` — `Tests/Specs/SpecIntroTests.cs:155-172` Spec 입문: Mermaid 상태도
-- <a id="src-spec-md"></a>`src:spec-md` — `docs/Spec.md` Spec 사용 설명서
+- <a id="src-specintro-exhaustive"></a>`src:specintro-exhaustive`: `Tests/Specs/SpecIntroTests.cs:101-114` Spec 입문: 전수 탐색 증명
+- <a id="src-specintro-mermaid"></a>`src:specintro-mermaid`: `Tests/Specs/SpecIntroTests.cs:155-172` Spec 입문: Mermaid 상태도
+- <a id="src-spec-md"></a>`src:spec-md`: `docs/Spec.md` Spec 사용 설명서
 <!-- /GENERATED -->

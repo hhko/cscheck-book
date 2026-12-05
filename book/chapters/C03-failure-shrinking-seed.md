@@ -93,7 +93,8 @@
 <!-- GENERATED:practices from ssot — 직접 수정 금지 -->
 ## 모범 사례, 함정
 
-- **BP-006** 실패 메시지의 시드로 재현한 뒤 원인을 고칩니다. — 재현 없이 고치면 고쳐졌는지 확인할 수 없습니다.
+- **BP-006** 실패 메시지의 시드로 재현한 뒤 원인을 고칩니다.
+  - 이유: 재현 없이 고치면 고쳐졌는지 확인할 수 없습니다.
 <!-- /GENERATED -->
 
 <!-- GENERATED:releases from ssot — 직접 수정 금지 -->
@@ -110,7 +111,7 @@
 <!-- GENERATED:sources from ssot — 직접 수정 금지 -->
 ## 출처, 더 읽을거리
 
-- <a id="src-gentests-abs-minvalue"></a>`src:gentests-abs-minvalue` — `Tests/GenTests.cs:489-494` Math.Abs(int.MinValue) 반례를 찾는 테스트
-- <a id="src-checktests-throwing-generator-seed"></a>`src:checktests-throwing-generator-seed` — `Tests/CheckTests.cs:332-346` 생성기 예외도 시드로 재현
-- <a id="src-comparison-md"></a>`src:comparison-md` — `docs/Comparison.md` 다른 PBT 라이브러리와 비교(축소 방식, 버전 간 시드 호환)
+- <a id="src-gentests-abs-minvalue"></a>`src:gentests-abs-minvalue`: `Tests/GenTests.cs:489-494` Math.Abs(int.MinValue) 반례를 찾는 테스트
+- <a id="src-checktests-throwing-generator-seed"></a>`src:checktests-throwing-generator-seed`: `Tests/CheckTests.cs:332-346` 생성기 예외도 시드로 재현
+- <a id="src-comparison-md"></a>`src:comparison-md`: `docs/Comparison.md` 다른 PBT 라이브러리와 비교(축소 방식, 버전 간 시드 호환)
 <!-- /GENERATED -->

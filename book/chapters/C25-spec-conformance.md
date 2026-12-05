@@ -89,6 +89,6 @@ ConformExhaustive로 구현 버그를 찾습니다.
 <!-- GENERATED:sources from ssot — 직접 수정 금지 -->
 ## 출처, 더 읽을거리
 
-- <a id="src-blockingqueue-tests"></a>`src:blockingqueue-tests` — `Tests/Specs/BlockingQueueTests.cs` BlockingQueue 명세 테스트와 적합성
-- <a id="src-spec-md"></a>`src:spec-md` — `docs/Spec.md` Spec 사용 설명서
+- <a id="src-blockingqueue-tests"></a>`src:blockingqueue-tests`: `Tests/Specs/BlockingQueueTests.cs` BlockingQueue 명세 테스트와 적합성
+- <a id="src-spec-md"></a>`src:spec-md`: `docs/Spec.md` Spec 사용 설명서
 <!-- /GENERATED -->

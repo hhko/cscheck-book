@@ -85,7 +85,8 @@ CsCheck 5.0부터 잘못된 설정은 예외를 던집니다.
 <!-- GENERATED:practices from ssot — 직접 수정 금지 -->
 ## 모범 사례, 함정
 
-- **BP-007** 평소에는 기본 반복 수로 빠르게 돌리고, 야간 CI에서 CsCheck_Time으로 오래 돌립니다. — 빠른 피드백과 깊은 탐색을 함께 얻습니다.
+- **BP-007** 평소에는 기본 반복 수로 빠르게 돌리고, 야간 CI에서 CsCheck_Time으로 오래 돌립니다.
+  - 이유: 빠른 피드백과 깊은 탐색을 함께 얻습니다.
 <!-- /GENERATED -->
 
 <!-- GENERATED:releases from ssot — 직접 수정 금지 -->
@@ -104,7 +105,7 @@ CsCheck 5.0부터 잘못된 설정은 예외를 던집니다.
 <!-- GENERATED:sources from ssot — 직접 수정 금지 -->
 ## 출처, 더 읽을거리
 
-- <a id="src-utilstests-settings-reject"></a>`src:utilstests-settings-reject` — `Tests/UtilsTests.cs:106-122` 5.0 설정 검증
-- <a id="src-utilstests-env-invariant"></a>`src:utilstests-env-invariant` — `Tests/UtilsTests.cs:124-161` 환경변수 해석
-- <a id="src-loggingtests-tyche"></a>`src:loggingtests-tyche` — `Tests/LoggingTests.cs:15-63` Tyche 로거
+- <a id="src-utilstests-settings-reject"></a>`src:utilstests-settings-reject`: `Tests/UtilsTests.cs:106-122` 5.0 설정 검증
+- <a id="src-utilstests-env-invariant"></a>`src:utilstests-env-invariant`: `Tests/UtilsTests.cs:124-161` 환경변수 해석
+- <a id="src-loggingtests-tyche"></a>`src:loggingtests-tyche`: `Tests/LoggingTests.cs:15-63` Tyche 로거
 <!-- /GENERATED -->

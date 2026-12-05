@@ -85,7 +85,8 @@ SampleParallel로 경쟁 조건을 찾습니다.
 <!-- GENERATED:practices from ssot — 직접 수정 금지 -->
 ## 모범 사례, 함정
 
-- **BP-009** 병렬 테스트 실패는 replay로 재생해 확인합니다. — 동시성 실패는 다시 돌리면 사라질 수 있습니다.
+- **BP-009** 병렬 테스트 실패는 replay로 재생해 확인합니다.
+  - 이유: 동시성 실패는 다시 돌리면 사라질 수 있습니다.
 <!-- /GENERATED -->
 
 <!-- GENERATED:releases from ssot — 직접 수정 금지 -->
@@ -100,6 +101,6 @@ SampleParallel로 경쟁 조건을 찾습니다.
 <!-- GENERATED:sources from ssot — 직접 수정 금지 -->
 ## 출처, 더 읽을거리
 
-- <a id="src-checktests-sampleparallel-dictionary"></a>`src:checktests-sampleparallel-dictionary` — `Tests/CheckTests.cs:589-600` SampleParallel 기본
-- <a id="src-checktests-sampleparallel-replay"></a>`src:checktests-sampleparallel-replay` — `Tests/CheckTests.cs:846-853` 병렬 실패 재생
+- <a id="src-checktests-sampleparallel-dictionary"></a>`src:checktests-sampleparallel-dictionary`: `Tests/CheckTests.cs:589-600` SampleParallel 기본
+- <a id="src-checktests-sampleparallel-replay"></a>`src:checktests-sampleparallel-replay`: `Tests/CheckTests.cs:846-853` 병렬 실패 재생
 <!-- /GENERATED -->

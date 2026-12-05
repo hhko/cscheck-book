@@ -75,7 +75,7 @@ Gen.Int
 <!-- /GENERATED -->
 
 <!-- GENERATED:versions from global.json + Directory.Packages.props — 직접 수정 금지 -->
-- **.NET SDK `11.0.100`**: [global.json](global.json)이 정합니다. 같은 메이저, 마이너 안에서 더 높은 기능 대역과 패치도 받아들입니다. 프리릴리스는 쓰지 않습니다.
+- **.NET SDK `11.0.100`**: [global.json](global.json)이 정합니다. 같은 메이저, 마이너 버전에서 기능 대역이나 패치가 더 높은 SDK가 설치돼 있으면 그 SDK를 씁니다. 프리릴리스는 쓰지 않습니다.
 - **NuGet 패키지**: [Directory.Packages.props](Directory.Packages.props)에서 버전을 한꺼번에 관리합니다.
 
 | 패키지 | 버전 | 참조하는 곳 |

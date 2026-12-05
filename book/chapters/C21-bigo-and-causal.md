@@ -87,6 +87,6 @@ Causal.Profile로 개선 효과가 큰 영역을 찾습니다.
 <!-- GENERATED:sources from ssot — 직접 수정 금지 -->
 ## 출처, 더 읽을거리
 
-- <a id="src-utilstests-bigo"></a>`src:utilstests-bigo` — `Tests/UtilsTests.cs:308-318` BigO 예
-- <a id="src-causal-cs"></a>`src:causal-cs` — `CsCheck/Causal.cs:102-183` Causal.Profile 구현
+- <a id="src-utilstests-bigo"></a>`src:utilstests-bigo`: `Tests/UtilsTests.cs:308-318` BigO 예
+- <a id="src-causal-cs"></a>`src:causal-cs`: `CsCheck/Causal.cs:102-183` Causal.Profile 구현
 <!-- /GENERATED -->

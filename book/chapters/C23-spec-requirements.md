@@ -96,6 +96,6 @@ Exhaustive(out violation)로 위반 트레이스를 분석합니다.
 <!-- GENERATED:sources from ssot — 직접 수정 금지 -->
 ## 출처, 더 읽을거리
 
-- <a id="src-spec-md"></a>`src:spec-md` — `docs/Spec.md` Spec 사용 설명서
-- <a id="src-specdesign-md"></a>`src:specdesign-md` — `docs/SpecDesign.md` Spec 설계 문서
+- <a id="src-spec-md"></a>`src:spec-md`: `docs/Spec.md` Spec 사용 설명서
+- <a id="src-specdesign-md"></a>`src:specdesign-md`: `docs/SpecDesign.md` Spec 설계 문서
 <!-- /GENERATED -->

@@ -77,12 +77,12 @@
 <!-- GENERATED:releases from ssot — 직접 수정 금지 -->
 ## 관련 릴리스
 
-이 장과 직접 관련된 릴리스 항목은 없습니다.
+이 장과 관련된 릴리스 항목은 없습니다.
 <!-- /GENERATED -->
 
 <!-- GENERATED:sources from ssot — 직접 수정 금지 -->
 ## 출처, 더 읽을거리
 
-- <a id="src-gettingstarted-when"></a>`src:gettingstarted-when` — `docs/GettingStarted.md:113-117` CsCheck를 쓸 상황
-- <a id="src-readme-intro"></a>`src:readme-intro` — `README.md` README 머리말과 기능 개요
+- <a id="src-gettingstarted-when"></a>`src:gettingstarted-when`: `docs/GettingStarted.md:113-117` CsCheck를 쓸 상황
+- <a id="src-readme-intro"></a>`src:readme-intro`: `README.md` README 머리말과 기능 개요
 <!-- /GENERATED -->

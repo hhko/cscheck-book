@@ -95,6 +95,6 @@ PCG로 결정적인 값을 뽑고 시드를 왕복합니다.
 <!-- GENERATED:sources from ssot — 직접 수정 금지 -->
 ## 출처, 더 읽을거리
 
-- <a id="src-pcgtests-demo"></a>`src:pcgtests-demo` — `Tests/PCGTests.cs:12-36` PCG 사용 예
-- <a id="src-pcgtests-tostring-roundtrip"></a>`src:pcgtests-tostring-roundtrip` — `Tests/PCGTests.cs:201-210` PCG 시드 문자열 왕복
+- <a id="src-pcgtests-demo"></a>`src:pcgtests-demo`: `Tests/PCGTests.cs:12-36` PCG 사용 예
+- <a id="src-pcgtests-tostring-roundtrip"></a>`src:pcgtests-tostring-roundtrip`: `Tests/PCGTests.cs:201-210` PCG 시드 문자열 왕복
 <!-- /GENERATED -->

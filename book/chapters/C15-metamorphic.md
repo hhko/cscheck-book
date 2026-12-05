@@ -85,12 +85,12 @@
 <!-- GENERATED:releases from ssot — 직접 수정 금지 -->
 ## 관련 릴리스
 
-이 장과 직접 관련된 릴리스 항목은 없습니다.
+이 장과 관련된 릴리스 항목은 없습니다.
 <!-- /GENERATED -->
 
 <!-- GENERATED:sources from ssot — 직접 수정 금지 -->
 ## 출처, 더 읽을거리
 
-- <a id="src-slimcollections-metamorphic"></a>`src:slimcollections-metamorphic` — `Tests/SlimCollectionsTests.cs:105-115` MapSlim 메타모픽 테스트
-- <a id="src-allocator-alabama"></a>`src:allocator-alabama` — `Tests/Allocator_Tests.cs:348-352` Alabama paradox 없음
+- <a id="src-slimcollections-metamorphic"></a>`src:slimcollections-metamorphic`: `Tests/SlimCollectionsTests.cs:105-115` MapSlim 메타모픽 테스트
+- <a id="src-allocator-alabama"></a>`src:allocator-alabama`: `Tests/Allocator_Tests.cs:348-352` Alabama paradox 없음
 <!-- /GENERATED -->

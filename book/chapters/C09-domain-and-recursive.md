@@ -79,19 +79,20 @@
 <!-- GENERATED:practices from ssot — 직접 수정 금지 -->
 ## 모범 사례, 함정
 
-- **BP-005** 도메인 생성기는 테스트 유틸리티로 모아 재사용합니다. — 테스트마다 생성기를 새로 쓰면 분포와 제약이 어긋납니다.
+- **BP-005** 도메인 생성기는 테스트 유틸리티로 모아 재사용합니다.
+  - 이유: 테스트마다 생성기를 새로 쓰면 분포와 제약이 어긋납니다.
 <!-- /GENERATED -->
 
 <!-- GENERATED:releases from ssot — 직접 수정 금지 -->
 ## 관련 릴리스
 
-이 장과 직접 관련된 릴리스 항목은 없습니다.
+이 장과 관련된 릴리스 항목은 없습니다.
 <!-- /GENERATED -->
 
 <!-- GENERATED:sources from ssot — 직접 수정 금지 -->
 ## 출처, 더 읽을거리
 
-- <a id="src-modeltests-portfolio"></a>`src:modeltests-portfolio` — `Tests/ModelTests.cs:66-85` 도메인 모델 생성기
-- <a id="src-gentests-recursive"></a>`src:gentests-recursive` — `Tests/GenTests.cs:1260-1272` Recursive 깊이 제한
-- <a id="src-shrinking-binheap"></a>`src:shrinking-binheap` — `Tests/ShrinkingChallengeTests.cs:126-186` 재귀 구조(BinHeap) 축소
+- <a id="src-modeltests-portfolio"></a>`src:modeltests-portfolio`: `Tests/ModelTests.cs:66-85` 도메인 모델 생성기
+- <a id="src-gentests-recursive"></a>`src:gentests-recursive`: `Tests/GenTests.cs:1260-1272` Recursive 깊이 제한
+- <a id="src-shrinking-binheap"></a>`src:shrinking-binheap`: `Tests/ShrinkingChallengeTests.cs:126-186` 재귀 구조(BinHeap) 축소
 <!-- /GENERATED -->

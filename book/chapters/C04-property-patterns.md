@@ -94,22 +94,23 @@ Varint 왕복과 Slug 멱등 속성을 작성합니다.
 <!-- GENERATED:practices from ssot — 직접 수정 금지 -->
 ## 모범 사례, 함정
 
-- **BP-001** 구현을 다시 계산하지 말고 구현과 독립적인 규칙(왕복, 불변식, 오라클)을 검사합니다. — 구현을 복제한 속성은 구현과 같은 버그를 공유합니다.
+- **BP-001** 구현을 다시 계산하지 말고 구현과 독립적인 규칙(왕복, 불변식, 오라클)을 검사합니다.
+  - 이유: 구현을 복제한 속성은 구현과 같은 버그를 공유합니다.
 <!-- /GENERATED -->
 
 <!-- GENERATED:releases from ssot — 직접 수정 금지 -->
 ## 관련 릴리스
 
-이 장과 직접 관련된 릴리스 항목은 없습니다.
+이 장과 관련된 릴리스 항목은 없습니다.
 <!-- /GENERATED -->
 
 <!-- GENERATED:sources from ssot — 직접 수정 금지 -->
 ## 출처, 더 읽을거리
 
-- <a id="src-arrayserializer-varint"></a>`src:arrayserializer-varint` — `Tests/ArraySerializerTests.cs:9-20` Varint 왕복
-- <a id="src-checktests-commutative"></a>`src:checktests-commutative` — `Tests/CheckTests.cs:24-37` 덧셈 교환 법칙
-- <a id="src-mathx-fsum"></a>`src:mathx-fsum` — `Tests/MathXTests.cs:118-129` 순서를 섞어도 같은 합(메타모픽)
-- <a id="src-solveroot-quadratic"></a>`src:solveroot-quadratic` — `Tests/SolveRootTests.cs:168-184` 이차 방정식 근
-- <a id="src-allocator-total"></a>`src:allocator-total` — `Tests/Allocator_Tests.cs:26-30` 배분 합계 보존
-- <a id="src-fizzbuzz-induction"></a>`src:fizzbuzz-induction` — `Tests/FizzBuzzTests.cs:24-34` FizzBuzz 귀납 속성
+- <a id="src-arrayserializer-varint"></a>`src:arrayserializer-varint`: `Tests/ArraySerializerTests.cs:9-20` Varint 왕복
+- <a id="src-checktests-commutative"></a>`src:checktests-commutative`: `Tests/CheckTests.cs:24-37` 덧셈 교환 법칙
+- <a id="src-mathx-fsum"></a>`src:mathx-fsum`: `Tests/MathXTests.cs:118-129` 순서를 섞어도 같은 합(메타모픽)
+- <a id="src-solveroot-quadratic"></a>`src:solveroot-quadratic`: `Tests/SolveRootTests.cs:168-184` 이차 방정식 근
+- <a id="src-allocator-total"></a>`src:allocator-total`: `Tests/Allocator_Tests.cs:26-30` 배분 합계 보존
+- <a id="src-fizzbuzz-induction"></a>`src:fizzbuzz-induction`: `Tests/FizzBuzzTests.cs:24-34` FizzBuzz 귀납 속성
 <!-- /GENERATED -->

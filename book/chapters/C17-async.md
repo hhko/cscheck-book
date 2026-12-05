@@ -91,6 +91,6 @@ SampleAsync로 비동기 저장소를 검사합니다.
 <!-- GENERATED:sources from ssot — 직접 수정 금지 -->
 ## 출처, 더 읽을거리
 
-- <a id="src-cachetests-stampede"></a>`src:cachetests-stampede` — `Tests/CacheTests.cs:30-54` 캐시 쇄도 없음 검증
-- <a id="src-checktests-modelbasedasync"></a>`src:checktests-modelbasedasync` — `Tests/CheckTests.cs:396-405` 비동기 모델 기반 테스트
+- <a id="src-cachetests-stampede"></a>`src:cachetests-stampede`: `Tests/CacheTests.cs:30-54` 캐시 쇄도 없음 검증
+- <a id="src-checktests-modelbasedasync"></a>`src:checktests-modelbasedasync`: `Tests/CheckTests.cs:396-405` 비동기 모델 기반 테스트
 <!-- /GENERATED -->

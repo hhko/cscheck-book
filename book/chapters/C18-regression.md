@@ -75,7 +75,8 @@ Check.Hash로 가격 엔진 결과를 고정합니다.
 <!-- GENERATED:practices from ssot — 직접 수정 금지 -->
 ## 모범 사례, 함정
 
-- **BP-010** 리팩터링 전에 Check.Hash로 결과를 고정합니다. — 작은 결과 변화도 잡을 수 있습니다.
+- **BP-010** 리팩터링 전에 Check.Hash로 결과를 고정합니다.
+  - 이유: 작은 결과 변화도 잡을 수 있습니다.
 <!-- /GENERATED -->
 
 <!-- GENERATED:releases from ssot — 직접 수정 금지 -->
@@ -92,6 +93,6 @@ Check.Hash로 가격 엔진 결과를 고정합니다.
 <!-- GENERATED:sources from ssot — 직접 수정 금지 -->
 ## 출처, 더 읽을거리
 
-- <a id="src-hashtests-example"></a>`src:hashtests-example` — `Tests/HashTests.cs:130-158` Check.Hash 예
-- <a id="src-hashtests-hashstream-parts"></a>`src:hashtests-hashstream-parts` — `Tests/HashTests.cs:160-174` HashStream 사용
+- <a id="src-hashtests-example"></a>`src:hashtests-example`: `Tests/HashTests.cs:130-158` Check.Hash 예
+- <a id="src-hashtests-hashstream-parts"></a>`src:hashtests-hashstream-parts`: `Tests/HashTests.cs:160-174` HashStream 사용
 <!-- /GENERATED -->
