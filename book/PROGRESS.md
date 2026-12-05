@@ -6,7 +6,7 @@
 <!-- GENERATED:status from ssot/curriculum.yaml + book/gate-log.jsonl — 직접 수정 금지 -->
 - 현재 단계: **2단계**
 - 장 상태: planned 2, coded 0, verified 33, written 0 (전체 35)
-- 마지막 게이트: G-0106 turn  **PASS** (2026-12-05 11:42:47)
+- 마지막 게이트: G-0108 turn  **PASS** (2026-12-05 12:00:09)
 <!-- /GENERATED -->
 
 ## 현재 초점
@@ -41,6 +41,7 @@
 - capstone 장은 과제가 없고, 목표 태그 테스트와 규칙 태그([Property("Rule", "BR-###")]) 통과 테스트, 목표가 주장한 API 사용이 장 계약입니다. 테스트 클래스마다 [Property("Chapter", "C3x")]를 답니다(C30).
 - 문자열을 정규화한 뒤 검사하면 'ı', 'ſ'처럼 ToUpperInvariant로 ASCII가 되는 문자가 통과합니다. 검사를 먼저 하고 정규화합니다(C31 Sku). Check.Hash에 decimal을 넣으면 1.0과 1.00의 비트가 달라 해시가 달라지므로 센트(long)로 바꿔 넣습니다.
 - double은 유효 숫자 15자리까지만 되돌려 주므로, 금액을 double로 저장하는 실수는 16자리 이상 금액을 생성해야 드러납니다(C32 OrderGen.WideAmount).
+- upstream 스크립트를 흉내 내지 말고 먼저 실제로 실행합니다. C29는 처음에 실행하지 않고 흉내 내 갭 셋을 놓쳤습니다(D-026). reference/ 안의 .cs 앱은 저장소 빌드 설정을 물려받으므로 밖으로 복사해 실행합니다.
 - 시간을 재는 테스트는 `Category("Timing")`을 붙입니다. test.ps1 전체 실행이 따로 하나씩 돌립니다(D-023).
 - 도구 인자 해석 수정(D-019): contract --trx, status --min 값이 버려지던 문제. 장, 2단계 게이트가 이제 실제로 돕니다.
 
@@ -95,6 +96,8 @@
 <!-- GENERATED:gates from book/gate-log.jsonl — 직접 수정 금지 -->
 | 게이트 | 수준 | 대상 | 결과 | 시각 | 커밋 | 상태 변경 |
 |---|---|---|---|---|---|---|
+| G-0108 | turn |  | PASS | 2026-12-05 12:00:09 | 7915b9dd7d+ |  |
+| G-0107 | chapter | C29 | PASS | 2026-12-05 11:59:43 | 7915b9dd7d+ |  |
 | G-0106 | turn |  | PASS | 2026-12-05 11:42:47 | 3fc0ab165b+ |  |
 | G-0105 | chapter | C32 | PASS | 2026-12-05 11:42:20 | 3fc0ab165b+ | C32 coded→verified |
 | G-0104 | turn |  | PASS | 2026-12-05 11:35:31 | 7653a42ef3+ |  |
@@ -103,23 +106,21 @@
 | G-0101 | chapter | C30 | PASS | 2026-12-05 11:26:46 | f03f058cd5+ | C30 coded→verified |
 | G-0100 | turn |  | PASS | 2026-12-05 11:17:27 | 1627951da7+ |  |
 | G-0099 | part | P7 | PASS | 2026-12-05 11:16:59 | 1627951da7+ |  |
-| G-0098 | turn |  | PASS | 2026-12-05 11:15:22 | ad1bc4e451+ |  |
-| G-0097 | chapter | C29 | PASS | 2026-12-05 11:14:15 | ad1bc4e451+ | C29 coded→verified |
 <!-- /GENERATED -->
 
 <!-- GENERATED:last-check from tool gate record — 직접 수정 금지 -->
-G-0106 turn  **PASS** (2026-12-05 11:42:47)
+G-0108 turn  **PASS** (2026-12-05 12:00:09)
 
 | 단계 | 결과 | 시간(초) |
 |---|---|---|
 | validate | PASS | 0.6 |
-| render | PASS | 2.4 |
-| scaffold | PASS | 1.8 |
-| csharp | PASS | 1.7 |
-| encoding | PASS | 0.5 |
+| render | PASS | 2.1 |
+| scaffold | PASS | 2.0 |
+| csharp | PASS | 1.8 |
+| encoding | PASS | 0.4 |
 | terms | PASS | 0.7 |
 | sources | PASS | 0.4 |
-| ledger | PASS | 1.5 |
+| ledger | PASS | 1.4 |
 | reference | PASS | 0.2 |
 | gates | PASS | 0.4 |
 | progress | PASS | 0.6 |

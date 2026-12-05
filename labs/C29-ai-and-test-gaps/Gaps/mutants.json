@@ -1,0 +1,116 @@
+{
+  "testProject": "GapLib.Tests",
+  "filter": "{{filter}}",
+  "candidates": "gap.candidates.json",
+  "mutants": [
+    {
+      "id": "IsWeekend.bool1"
+    },
+    {
+      "id": "IsWeekend.bool2"
+    },
+    {
+      "id": "IsWeekend.operand1"
+    },
+    {
+      "id": "IsWeekend.operand2"
+    },
+    {
+      "id": "GapTarget.AddBusinessDays.block1"
+    },
+    {
+      "id": "GapTarget.AddBusinessDays.cond1"
+    },
+    {
+      "id": "GapTarget.AddBusinessDays.boundary1"
+    },
+    {
+      "id": "GapTarget.AddBusinessDays.statement1"
+    },
+    {
+      "id": "GapTarget.AddBusinessDays.sibling1"
+    },
+    {
+      "id": "GapTarget.AddBusinessDays.cond2"
+    },
+    {
+      "id": "GapTarget.AddBusinessDays.cond3"
+    },
+    {
+      "id": "GapTarget.AddBusinessDays.statement2"
+    },
+    {
+      "id": "GapTarget.AddBusinessDays.update1"
+    },
+    {
+      "id": "GapTarget.CountBusinessDays.block1"
+    },
+    {
+      "id": "GapTarget.CountBusinessDays.cond1"
+    },
+    {
+      "id": "GapTarget.CountBusinessDays.cond2"
+    },
+    {
+      "id": "GapTarget.CountBusinessDays.boundary1"
+    },
+    {
+      "id": "GapTarget.CountBusinessDays.unary1"
+    },
+    {
+      "id": "GapTarget.CountBusinessDays.swap1"
+    },
+    {
+      "id": "GapTarget.CountBusinessDays.cond3"
+    },
+    {
+      "id": "GapTarget.CountBusinessDays.sibling1"
+    },
+    {
+      "id": "GapTarget.CountBusinessDays.boundary2"
+    },
+    {
+      "id": "GapTarget.CountBusinessDays.sibling2"
+    },
+    {
+      "id": "GapTarget.CountBusinessDays.cond4"
+    },
+    {
+      "id": "GapTarget.CountBusinessDays.cond5"
+    },
+    {
+      "id": "GapTarget.CountBusinessDays.statement1"
+    },
+    {
+      "id": "GapTarget.CountBusinessDays.update1"
+    },
+    {
+      "id": "hand.M2-always-forward",
+      "bug": "AddBusinessDays가 음수 days에도 앞으로 갑니다",
+      "file": "GapLib/GapTarget.cs",
+      "find": "var step = Math.Sign(days);\n        var d",
+      "replace": "var step = 1;\n        var d"
+    },
+    {
+      "id": "hand.M3-count-excludes-end",
+      "bug": "CountBusinessDays가 시작일을 넣고 끝 날을 뺍니다",
+      "file": "GapLib/GapTarget.cs",
+      "find": "for (var d = from.AddDays(1); d <= to; d = d.AddDays(1))",
+      "replace": "for (var d = from; d < to; d = d.AddDays(1))"
+    },
+    {
+      "id": "hand.M5-zero-moves-off-weekend",
+      "bug": "주말에서 0일 옮기면 다음 영업일로 갑니다",
+      "file": "GapLib/GapTarget.cs",
+      "find": "        return d;\n    }\n\n    /// <summary>from 다음 날부터",
+      "replace": "        return days == 0 && IsWeekend(start) ? AddBusinessDays(start, 1) : d;\n    }\n\n    /// <summary>from 다음 날부터"
+    },
+    {
+      "id": "hand.M6-one-step-too-many",
+      "bug": "AddBusinessDays가 한 칸 더 갑니다",
+      "file": "GapLib/GapTarget.cs",
+      "find": "var d = start;\n        for (var left = Math.Abs(days); left > 0;)",
+      "replace": "var d = start;\n        for (var left = Math.Abs(days); left >= 0 && days != 0;)"
+    }
+  ]
+}

@@ -177,3 +177,10 @@
 - 맥락: 규칙서 BR-053은 "가격 계산 시간은 선형 이하로 늘어난다"였습니다. 할인 배분(BR-012, BR-013)은 남은 센트를 나머지가 큰 라인부터 주려고 라인을 정렬하므로 n log n입니다. CsCheck의 `Check.BigO`는 Linear와 Linearithmic을 구분하므로, 원래 문장대로 단언하면 측정 잡음에 따라 실패하거나 사실과 다른 규칙을 검증하게 됩니다.
 - 결정: BR-053 문장을 "주문 라인 수에 대한 가격 계산 시간은 선형 로그(n log n) 이하로 늘어난다."로 고칩니다. 테스트는 BigO 결과가 Quadratic, Cubic이 아님을 단언하고, 이전 O(n²) 배분과 Faster로 비교합니다.
 - 결과: 규칙서와 테스트가 같은 보장을 말합니다. 실무에서도 규칙이 구현할 수 없는 약속이면 구현을 억지로 맞추지 않고 규칙을 고치고 근거를 남깁니다.
+
+## D-026 C29 갭 측정은 upstream 스크립트를 실제로 실행해 기록한다
+
+- 날짜: 2026-12-05
+- 맥락: C29-O2는 "uncovered, candidates, mutants 스크립트로 테스트 갭을 측정하고 결과를 기록합니다"인데, 처음 구현(G-0097)은 스크립트를 실행하지 않고 하위 클래스 뮤턴트로 흉내만 냈습니다. 실제로 돌려 보니 장애가 셋 있었습니다. (1) `reference/` 안의 스크립트는 저장소의 Directory.Build.props(C# 15 고정 검사)를 물려받아 빌드되지 않습니다. (2) lab은 SUT와 테스트가 한 어셈블리인데 커버리지 엔진은 기본값으로 테스트 어셈블리를 빼서 0줄로 잽니다. (3) mutants.cs는 "mutant is in the test project"로 거부하고, 테스트가 참조하는 라이브러리만 바꿉니다. lab에 프로젝트 참조를 두는 것은 scaffold --verify가 금지합니다(CLAUDE.md 6.2).
+- 결정: 검사 도구를 완화하지 않고, `labs/C29-ai-and-test-gaps/Gaps/sweep.ps1`이 저장소 밖 작업 폴더에 SUT 라이브러리(GapLib)와 테스트 프로젝트(GapLib.Tests)를 만들어 Sut/GapTarget.cs, Examples/GapSuites.cs를 복사하고 upstream 스크립트 세 개를 실제로 실행합니다. 스펙(`Gaps/mutants.json`)은 candidates.cs 후보 27개와 손으로 쓴 find/replace 뮤턴트 4개이고, 기존 예제 묶음과 속성 묶음을 따로 스윕해 `Gaps/results.json`에 기록합니다. 스윕은 NuGet 접근과 몇 분이 필요해 게이트에서 돌리지 않고, `RecordedSweepExamples`가 기록과 하위 클래스 뮤턴트의 판정이 같은지 확인합니다.
+- 결과: 실제 스윕은 흉내 낸 표보다 갭을 셋 더 찾았습니다(주말까지 세기, 거꾸로 된 구간과 같은 날의 무한 재귀). 속성 묶음에서는 31개 모두 잡힙니다. 하위 클래스 뮤턴트는 실제 스윕의 일부를 빠르게 재현하는 용도로 남깁니다.

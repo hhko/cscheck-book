@@ -1012,8 +1012,8 @@
         "labs/C29-ai-and-test-gaps"
       ],
       "families": {
-        "api:Check.iter": 10,
         "api:Check.Sample": 10,
+        "api:Check.iter": 10,
         "api:Check.seed": 1,
         "api:CsCheckException": 3,
         "api:Gen": 8,
@@ -1093,13 +1093,13 @@
         "capstone/OrderFlow/tests/OrderFlow.Tests"
       ],
       "families": {
+        "api:Check.equal": 4,
+        "api:Check.iter": 3,
+        "api:Check.print": 2,
         "api:Check.Sample": 2,
         "api:Check.SampleAsync": 6,
         "api:Check.SampleModelBased": 2,
         "api:Check.SampleParallel": 2,
-        "api:Check.equal": 4,
-        "api:Check.iter": 3,
-        "api:Check.print": 2,
         "api:CsCheckException": 5,
         "api:Gen": 13,
         "api:Gen.Const": 1,

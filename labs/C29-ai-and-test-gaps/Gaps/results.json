@@ -1,0 +1,23 @@
+{
+  "examples": {
+    "filter": "/*/*/ExampleSuite/*",
+    "mutants": 31,
+    "detected": 23,
+    "survivors": [
+      "GapTarget.CountBusinessDays.boundary1",
+      "GapTarget.CountBusinessDays.cond2",
+      "GapTarget.CountBusinessDays.cond4",
+      "GapTarget.CountBusinessDays.swap1",
+      "GapTarget.CountBusinessDays.unary1",
+      "hand.M2-always-forward",
+      "hand.M3-count-excludes-end",
+      "hand.M5-zero-moves-off-weekend"
+    ]
+  },
+  "properties": {
+    "filter": "/*/*/PropertySuite/*",
+    "mutants": 31,
+    "detected": 31,
+    "survivors": []
+  }
+}

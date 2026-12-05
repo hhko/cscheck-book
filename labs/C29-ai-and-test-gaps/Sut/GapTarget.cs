@@ -29,7 +29,10 @@ public class GapTarget
     }
 }
 
-/// <summary>갭 측정용 손으로 쓴 뮤턴트입니다. finding-test-gaps 스킬의 mutants.cs가 소스를 바꿔 다시 컴파일하는 것을 하위 클래스로 흉내 냅니다.</summary>
+/// <summary>
+/// 실제 스윕(Gaps/sweep.ps1이 upstream mutants.cs로 소스를 바꿔 다시 컴파일한 결과, Gaps/results.json)의 뮤턴트 일부를 하위 클래스로 옮긴 것입니다.
+/// 테스트 안에서 빠르게 재현하려고 두며, 살아남는지가 실제 기록과 같은지는 RecordedSweepExamples가 확인합니다.
+/// </summary>
 public static class GapTargetMutants
 {
     sealed class SaturdayOnly : GapTarget

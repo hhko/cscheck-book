@@ -1,5 +1,5 @@
 {
-  "gate": "G-0106",
+  "gate": "G-0108",
   "tests": [
     {
       "fqn": "CsCheckBook.C00.Examples.FirstSampleExamples.Adding_zero_does_not_change_an_integer",
@@ -8410,6 +8410,42 @@
       "bodySha256": "b78c660237af71d7e683440e0f9b1f82770fb64f02bc3ea7280ca90f9d6cd500",
       "namespace": "CsCheckBook.C28.Solutions",
       "kind": "Solutions"
+    },
+    {
+      "fqn": "CsCheckBook.C29.Examples.RecordedSweepExamples.Real_sweep_finds_what_the_examples_miss",
+      "file": "labs/C29-ai-and-test-gaps/Examples/RecordedSweepExamples.cs",
+      "line": 28,
+      "project": "labs/C29-ai-and-test-gaps/C29-ai-and-test-gaps.csproj",
+      "chapter": "C29",
+      "properties": {
+        "Objective": [
+          "C29-O2"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "9d2d94b267d0eb682e425c24960648fa914fef83b375d00c29057c6bcf26296a",
+      "namespace": "CsCheckBook.C29.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C29.Examples.RecordedSweepExamples.Subclass_mutants_agree_with_the_real_sweep",
+      "file": "labs/C29-ai-and-test-gaps/Examples/RecordedSweepExamples.cs",
+      "line": 51,
+      "project": "labs/C29-ai-and-test-gaps/C29-ai-and-test-gaps.csproj",
+      "chapter": "C29",
+      "properties": {
+        "Objective": [
+          "C29-O2"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "0dd71f8983007972d30a2dd04a8e28dfcdfadc716f115843a5780b9ef74e0f7e",
+      "namespace": "CsCheckBook.C29.Examples",
+      "kind": "Examples"
     },
     {
       "fqn": "CsCheckBook.C29.Examples.TestGapExamples.Correct_implementation_passes_both_suites",
