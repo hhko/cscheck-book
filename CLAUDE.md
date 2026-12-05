@@ -33,7 +33,7 @@ CsCheck 5.0.2 학습 프로그램(교재 + 실습 솔루션)입니다. 계획은
 | 명령 | 용도 |
 |---|---|
 | `.\scripts\build.ps1 [-Chapter C14 \| -Part P4 \| -Capstone \| -Tools]` | 빌드(기본 전체, Release) |
-| `.\scripts\test.ps1 [-Chapter C14] [-Kind Examples] [-Slow]` | 테스트(과제, Slow 제외가 기본) |
+| `.\scripts\test.ps1 [-Chapter C14 \| -Part P4 \| -Capstone \| -Tools] [-Kind Examples] [-Slow]` | 테스트(과제, Slow 제외가 기본) |
 | `.\scripts\exercise.ps1 C14-E1 [-Solution]` | 과제 하나 실행 |
 | `.\scripts\list.ps1` | 장, 과제, 상태 목록 |
 | `.\scripts\check.ps1 [-Summary]` | 수시 점검(기록 없음) |

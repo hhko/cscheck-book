@@ -50,17 +50,20 @@ internal static partial class ScaffoldCommand
 
     public static List<string> Apply(Ssot s, bool write)
     {
-        List<string> changed = [];
-        foreach (var (path, content, overwrite) in Plan(s))
-        {
-            var full = Repo.P(path);
-            if (!overwrite && File.Exists(full)) continue;
-            if (TextFile.Same(full, content)) continue;
-            changed.Add(path);
-            if (write) TextFile.Write(full, content);
-        }
+        List<(string Path, string Content, bool Overwrite)> plan = [.. Plan(s)];
+        var changed = Changed(plan, path => File.Exists(Repo.P(path)) ? File.ReadAllText(Repo.P(path)) : null);
+        if (write)
+            foreach (var (path, content, _) in plan.Where(x => changed.Contains(x.Path)))
+                TextFile.Write(Repo.P(path), content);
         return changed;
     }
+
+    /// <summary>
+    /// 써야 할 생성물입니다. overwrite가 false(작성형 파일의 첫 뼈대)면 없을 때만, true(Common 헬퍼, 생성 테스트)면 내용이 다를 때(줄바꿈 차이는 무시) 씁니다.
+    /// current는 지금 파일 내용(없으면 null)입니다. 파일과 떼어 테스트합니다.
+    /// </summary>
+    internal static List<string> Changed(IEnumerable<(string Path, string Content, bool Overwrite)> plan, Func<string, string?> current) =>
+        [.. plan.Where(x => current(x.Path) is not { } now ? true : x.Overwrite && TextFile.Normalize(now) != TextFile.Normalize(x.Content)).Select(x => x.Path)];
 
     public static Diagnostics Verify(Ssot s)
     {
@@ -79,31 +82,45 @@ internal static partial class ScaffoldCommand
             {
                 var rel = Repo.Rel(csproj);
                 if (rel.Contains("/bin/", StringComparison.Ordinal) || rel.Contains("/obj/", StringComparison.Ordinal)) continue;
-                var text = File.ReadAllText(csproj);
-                if (text.Contains("<ProjectReference", StringComparison.Ordinal)) d.Error(rel, "lab은 다른 프로젝트를 참조하지 않습니다(파일 공유 금지)");
-                if (CompileItem().IsMatch(text)) d.Error(rel, "lab은 폴더 밖 파일을 Compile/None/Content 항목으로 끌어오지 않습니다");
+                ProjectRules(d, rel, File.ReadAllText(csproj));
             }
         }
         var files = Inventory.Parse();
-        foreach (var f in files.Where(f => f.Path.StartsWith("labs/", StringComparison.Ordinal)))
+        foreach (var f in files.Where(f => f.Path.StartsWith("labs/", StringComparison.Ordinal))) FileRules(d, f);
+        TestRules(d, Inventory.Tests(files), s.Exercises.Exercises);
+        return d;
+    }
+
+    /// <summary>lab 프로젝트 파일: 다른 프로젝트 참조와 폴더 밖 파일 끌어오기를 금지합니다(lab끼리 파일 공유 금지).</summary>
+    internal static void ProjectRules(Diagnostics d, string rel, string text)
+    {
+        if (text.Contains("<ProjectReference", StringComparison.Ordinal)) d.Error(rel, "lab은 다른 프로젝트를 참조하지 않습니다(파일 공유 금지)");
+        if (CompileItem().IsMatch(text)) d.Error(rel, "lab은 폴더 밖 파일을 Compile/None/Content 항목으로 끌어오지 않습니다");
+    }
+
+    /// <summary>lab 소스 파일(labs/Cnn-x/폴더/파일.cs): 허용 폴더, 폴더별 네임스페이스, Sut 의존 방향, 파일마다 using CsCheck.</summary>
+    internal static void FileRules(Diagnostics d, CodeFile f)
+    {
+        var parts = f.Path.Split('/');
+        var folder = parts.Length > 3 ? parts[2] : "";
+        var root = f.Tree.GetRoot();
+        var ns = root.DescendantNodes().OfType<BaseNamespaceDeclarationSyntax>().FirstOrDefault()?.Name.ToString() ?? "";
+        if (folder.Length > 0 && !KnownFolders.Contains(folder)) { d.Error(f.Path, "알 수 없는 lab 폴더: " + folder + " (허용: " + string.Join(", ", KnownFolders) + ")"); return; }
+        var expectedNs = folder switch
         {
-            var parts = f.Path.Split('/');
-            var folder = parts.Length > 3 ? parts[2] : "";
-            var root = f.Tree.GetRoot();
-            var ns = root.DescendantNodes().OfType<BaseNamespaceDeclarationSyntax>().FirstOrDefault()?.Name.ToString() ?? "";
-            if (folder.Length > 0 && !KnownFolders.Contains(folder)) { d.Error(f.Path, "알 수 없는 lab 폴더: " + folder + " (허용: " + string.Join(", ", KnownFolders) + ")"); continue; }
-            var expectedNs = folder switch
-            {
-                "Common" => "CsCheckBook.Common",
-                "" => "",
-                _ => "CsCheckBook." + f.Chapter + "." + folder,
-            };
-            if (expectedNs.Length > 0 && ns != expectedNs && !ns.StartsWith(expectedNs + ".", StringComparison.Ordinal)) d.Error(f.Path, $"네임스페이스는 {expectedNs} 이어야 합니다(현재 {ns})");
-            if (folder == "Sut") SutRules(d, f, root);
-            if (folder is not ("Common" or "Sut" or "") && !root.DescendantNodes().OfType<UsingDirectiveSyntax>().Any(u => u.Name?.ToString() == "CsCheck") && UsesCsCheck(root))
-                d.Error(f.Path, "using CsCheck; 를 파일마다 명시합니다");
-        }
-        var tests = Inventory.Tests(files);
+            "Common" => "CsCheckBook.Common",
+            "" => "",
+            _ => "CsCheckBook." + f.Chapter + "." + folder,
+        };
+        if (expectedNs.Length > 0 && ns != expectedNs && !ns.StartsWith(expectedNs + ".", StringComparison.Ordinal)) d.Error(f.Path, $"네임스페이스는 {expectedNs} 이어야 합니다(현재 {ns})");
+        if (folder == "Sut") SutRules(d, f, root);
+        if (folder is not ("Common" or "Sut" or "") && !root.DescendantNodes().OfType<UsingDirectiveSyntax>().Any(u => u.Name?.ToString() == "CsCheck") && UsesCsCheck(root))
+            d.Error(f.Path, "using CsCheck; 를 파일마다 명시합니다");
+    }
+
+    /// <summary>테스트 태그 규칙: [Explicit]는 과제와 Slow에만, 과제 스텁과 정답의 짝(같은 과제 ID, 같은 메서드 이름), 장 태그, exercises.yaml의 FQN.</summary>
+    internal static void TestRules(Diagnostics d, IReadOnlyList<TestEntry> tests, IEnumerable<ExerciseDef> exercises)
+    {
         foreach (var t in tests)
         {
             var w = t.File + ":" + t.Line + " " + t.Fqn;
@@ -125,12 +142,11 @@ internal static partial class ScaffoldCommand
         foreach (var sol in solutions)
             foreach (var id in sol.Prop("Exercise"))
                 if (!stubs.Any(x => x.Prop("Exercise").Contains(id) && Method(x.Fqn) == Method(sol.Fqn))) d.Error(sol.Fqn, $"{id} 정답과 같은 메서드 이름의 스텁이 없습니다");
-        foreach (var e in s.Exercises.Exercises)
+        foreach (var e in exercises)
         {
             if (e.Stub is not null && !tests.Any(t => t.Fqn == e.Stub)) d.Error("ssot/exercises.yaml " + e.Id, "stub 테스트가 없습니다: " + e.Stub);
             if (e.Solution is not null && !tests.Any(t => t.Fqn == e.Solution)) d.Error("ssot/exercises.yaml " + e.Id, "solution 테스트가 없습니다: " + e.Solution);
         }
-        return d;
     }
 
     static string Method(string fqn) => fqn[(fqn.LastIndexOf('.') + 1)..];
@@ -146,7 +162,8 @@ internal static partial class ScaffoldCommand
             if (name.StartsWith("CsCheck", StringComparison.Ordinal) || name.StartsWith("TUnit", StringComparison.Ordinal))
                 d.Error(f.Path, "Sut/는 CsCheck, TUnit을 참조하지 않습니다(의존 방향: 구현 → 명세 → 테스트): using " + name);
         }
-        foreach (var q in root.DescendantNodes().OfType<QualifiedNameSyntax>())
+        // using 지시문 안의 이름은 위에서 이미 보고했으므로 본문의 한정 이름만 봅니다(바깥쪽 이름 하나만).
+        foreach (var q in root.DescendantNodes().OfType<QualifiedNameSyntax>().Where(q => q.Parent is not (QualifiedNameSyntax or UsingDirectiveSyntax)))
             if (q.ToString().StartsWith("CsCheck.", StringComparison.Ordinal) || q.ToString().StartsWith("TUnit.", StringComparison.Ordinal))
                 d.Error(f.Path, "Sut/는 CsCheck, TUnit을 참조하지 않습니다: " + q);
         foreach (var a in root.DescendantNodes().OfType<AttributeSyntax>())

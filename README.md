@@ -108,7 +108,7 @@ powershell -ExecutionPolicy Bypass -File .\scripts\build.ps1
 | 명령 | 용도 |
 |---|---|
 | `.\scripts\build.ps1 [-Chapter C14 \| -Part P4 \| -Capstone \| -Tools]` | 빌드(기본 전체, Release) |
-| `.\scripts\test.ps1 [-Chapter C14] [-Kind Examples\|Facts\|Specs\|Solutions\|Exercises] [-Slow]` | 테스트(과제 스텁과 Slow는 기본 제외) |
+| `.\scripts\test.ps1 [-Chapter C14 \| -Part P4 \| -Capstone \| -Tools] [-Kind Examples\|Facts\|Specs\|Solutions\|Exercises] [-Slow]` | 테스트(과제 스텁과 Slow는 기본 제외) |
 | `.\scripts\exercise.ps1 C14-E1 [-Solution]` | 과제 하나 실행 |
 | `.\scripts\list.ps1 [-Part P4] [-Chapter C14]` | 장, 과제, 상태 목록 |
 | `.\scripts\check.ps1 [-Summary]` | 수시 점검(기록 없음). 인자가 없으면 빌드 → 전체 테스트 → 전체 검사 |

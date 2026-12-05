@@ -565,7 +565,7 @@ internal static partial class RenderCommand
         return passed.Contains("4") ? "완료" : passed.Contains("3") ? "4단계" : passed.Contains("2") ? "3단계" : passed.Contains("1") ? "2단계" : "1단계";
     }
 
-    static string ProgressStatus(Ssot s, List<GateRecord> log)
+    internal static string ProgressStatus(Ssot s, List<GateRecord> log)
     {
         var sb = new StringBuilder();
         sb.Append($"- 현재 단계: **{CurrentStage(log)}**\n");
@@ -575,7 +575,7 @@ internal static partial class RenderCommand
         return sb.ToString();
     }
 
-    static string ProgressGates(List<GateRecord> log)
+    internal static string ProgressGates(List<GateRecord> log)
     {
         if (log.Count == 0) return "아직 게이트 기록이 없습니다.\n";
         var sb = new StringBuilder("| 게이트 | 수준 | 대상 | 결과 | 시각 | 커밋 | 상태 변경 |\n|---|---|---|---|---|---|---|\n");
@@ -739,10 +739,15 @@ internal static partial class RenderCommand
     public static List<BusinessRule> LoadBusinessRules()
     {
         var path = Repo.P("capstone", "OrderFlow", "docs", "business-rules.md");
-        if (!File.Exists(path)) return [];
+        return File.Exists(path) ? ParseBusinessRules(File.ReadAllLines(path)) : [];
+    }
+
+    /// <summary>규칙서 줄: "## 영역" 머리 아래 "- **BR-###** [Cnn] 문장". 형식이 다른 줄은 규칙이 아닙니다.</summary>
+    internal static List<BusinessRule> ParseBusinessRules(IEnumerable<string> lines)
+    {
         List<BusinessRule> list = [];
         var area = "";
-        foreach (var line in File.ReadAllLines(path))
+        foreach (var line in lines)
         {
             if (line.StartsWith("## ", StringComparison.Ordinal)) { area = line[3..].Trim(); continue; }
             var m = RulePattern().Match(line);
@@ -751,7 +756,7 @@ internal static partial class RenderCommand
         return list;
     }
 
-    static string TestStrategy(List<BusinessRule> rules, List<TestEntry> tests)
+    internal static string TestStrategy(List<BusinessRule> rules, List<TestEntry> tests)
     {
         var sb = new StringBuilder("<!-- GENERATED from capstone/OrderFlow/docs/business-rules.md + 테스트 태그 — 직접 수정 금지 -->\n# OrderFlow 테스트 전략: 규칙 → 테스트\n\n| 규칙 | 장 | 내용 | 테스트 |\n|---|---|---|---|\n");
         foreach (var r in rules)

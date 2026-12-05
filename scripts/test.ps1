@@ -13,6 +13,8 @@
   .\scripts\test.ps1 -Part P6
 .EXAMPLE
   .\scripts\test.ps1 -Slow
+.EXAMPLE
+  .\scripts\test.ps1 -Capstone
 #>
 [CmdletBinding()]
 param(
@@ -20,6 +22,7 @@ param(
     [string]$Part,
     [ValidateSet('Examples', 'Facts', 'Specs', 'Solutions', 'Exercises')][string]$Kind,
     [switch]$Slow,
+    [switch]$Capstone,
     [switch]$Tools,
     [switch]$Coverage,
     [switch]$List,
@@ -57,6 +60,18 @@ function Get-Targets($c, [bool]$many) {
 $targets = @()
 if ($Tools) {
     $targets += [pscustomobject]@{ name = 'tools'; project = $book.tools.tests; filter = $null; allowEmpty = $false; solution = $false }
+}
+elseif ($Capstone) {
+    # 실무 예제 전체(OrderFlow.Tests, OrderFlow.Learning)를 솔루션 한 번으로 돌립니다. 장별 실행은 -Chapter C30~C34입니다.
+    # lab 폴더 종류(-Kind)는 실무 예제에 없습니다. 시간을 재는 테스트는 전체 실행과 같이 따로, 하나씩 돌립니다(D-023).
+    if ($Kind) { throw '-Capstone에는 -Kind를 쓸 수 없습니다(장별 -Chapter C3x를 씁니다)' }
+    if ($Slow) {
+        $targets += [pscustomobject]@{ name = 'capstone Slow'; project = $book.capstone.solution; filter = '/*/*/*/*[Category=Slow]'; allowEmpty = $true; solution = $true }
+    }
+    else {
+        $targets += [pscustomobject]@{ name = 'capstone'; project = $book.capstone.solution; filter = '/*/*/*/*[Category!=Timing]'; allowEmpty = $false; solution = $true }
+        $targets += [pscustomobject]@{ name = 'capstone Timing'; project = $book.capstone.solution; filter = '/*/*/*/*[Category=Timing]'; allowEmpty = $true; solution = $true; serial = $true }
+    }
 }
 elseif ($Chapter) {
     $targets += Get-Targets (Get-Chapter $Chapter) $false

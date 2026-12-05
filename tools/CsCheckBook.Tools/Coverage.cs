@@ -96,12 +96,22 @@ internal static class CoverageCommand
 
     public static (CoverageReport, Diagnostics) Compute(Ssot s, bool plannedMode, bool check)
     {
-        var d = new Diagnostics();
         var m = Json.Load<ApiManifest>(System.IO.Path.Combine(Repo.ApiDir(), "manifest.json"));
-        var scope = Scope.Build(s, m);
-        var planned = Scope.Planned(s, m);
         var usagePath = System.IO.Path.Combine(Repo.ApiDir(), "usage.json");
         var usage = File.Exists(usagePath) ? Json.Load<UsageFile>(usagePath) : new UsageFile();
+        return Evaluate(s, m, usage, plannedMode, check);
+    }
+
+    /// <summary>
+    /// 커버리지 판정입니다. 범위 안 패밀리(api-scope 제외 뒤) 가운데 장 목표가 계획한 것과 교재 코드가 쓴 것을 셉니다(멤버가 계획되거나 쓰이면 그 타입도).
+    /// check면 planned 모드는 계획되지 않은 패밀리를, 사용 모드는 쓰이지 않은 패밀리와 verified 이상 장이 주장했지만 쓰지 않은 API를 오류로 냅니다.
+    /// 파일과 떼어 테스트합니다.
+    /// </summary>
+    internal static (CoverageReport, Diagnostics) Evaluate(Ssot s, ApiManifest m, UsageFile usage, bool plannedMode, bool check)
+    {
+        var d = new Diagnostics();
+        var scope = Scope.Build(s, m);
+        var planned = Scope.Planned(s, m);
         var used = Scope.WithTypes(usage.Chapters.Values.SelectMany(c => c.Families.Keys), m);
         var r = new CoverageReport
         {

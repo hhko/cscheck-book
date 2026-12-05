@@ -1,14 +1,19 @@
 {
   "filter": "/*/OrderFlow.Tests.Domain/*/*",
-  "mutants": 75,
-  "noCompile": 8,
-  "detected": 69,
+  "mutants": 118,
+  "noCompile": 18,
+  "detected": 107,
   "survivors": [
+    "InsertionSort.boundary3",
+    "MedianOfMedians.boundary1",
+    "MedianOfMedians.flag1",
+    "Partition.boundary1",
+    "Partition.boundary2",
     "Quote.boundary4",
-    "SelectFirst.boundary1",
-    "SelectFirst.boundary2",
-    "SelectFirst.boundary3",
-    "SelectFirst.boundary4",
-    "SelectFirst.cond6"
+    "Select.boundary1",
+    "Select.boundary2",
+    "Select.boundary3",
+    "Select.cond2",
+    "Select.cond7"
   ]
 }

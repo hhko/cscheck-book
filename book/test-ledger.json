@@ -1,5 +1,5 @@
 {
-  "gate": "G-0123",
+  "gate": "G-0128",
   "tests": [
     {
       "fqn": "CsCheckBook.C00.Examples.FirstSampleExamples.Adding_zero_does_not_change_an_integer",
@@ -9325,9 +9325,9 @@
       "kind": "Domain"
     },
     {
-      "fqn": "OrderFlow.Tests.Domain.AllocationWorkTests.Allocation_work_grows_at_most_linearly",
+      "fqn": "OrderFlow.Tests.Domain.AllocationWorkTests.Allocation_stays_linear_on_the_worst_order",
       "file": "capstone/OrderFlow/tests/OrderFlow.Tests/Domain/AllocationWorkTests.cs",
-      "line": 38,
+      "line": 127,
       "project": "capstone/OrderFlow/tests/OrderFlow.Tests/OrderFlow.Tests.csproj",
       "chapter": "C34",
       "properties": {
@@ -9344,14 +9344,104 @@
       "categories": [],
       "explicit": false,
       "skip": false,
-      "bodySha256": "2fce4b9ab69c9d9bd3858475ea121594806bad54c54130733d786dd0cf706bae",
+      "bodySha256": "38bc3e5c70edf21d443290ddc30a0d2a43f34769adc433adcfc93fa07464e30f",
+      "namespace": "OrderFlow.Tests.Domain",
+      "kind": "Domain"
+    },
+    {
+      "fqn": "OrderFlow.Tests.Domain.AllocationWorkTests.Allocation_work_grows_at_most_linearly",
+      "file": "capstone/OrderFlow/tests/OrderFlow.Tests/Domain/AllocationWorkTests.cs",
+      "line": 41,
+      "project": "capstone/OrderFlow/tests/OrderFlow.Tests/OrderFlow.Tests.csproj",
+      "chapter": "C34",
+      "properties": {
+        "Chapter": [
+          "C34"
+        ],
+        "Objective": [
+          "C34-O2"
+        ],
+        "Rule": [
+          "BR-053"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "ee1675032fb44e5ff9c6d898f98e04bd9d3f58bf46c23263d2c91eb6a6f1ab5b",
+      "namespace": "OrderFlow.Tests.Domain",
+      "kind": "Domain"
+    },
+    {
+      "fqn": "OrderFlow.Tests.Domain.AllocationWorkTests.Median_of_medians_leaves_enough_on_each_side",
+      "file": "capstone/OrderFlow/tests/OrderFlow.Tests/Domain/AllocationWorkTests.cs",
+      "line": 185,
+      "project": "capstone/OrderFlow/tests/OrderFlow.Tests/OrderFlow.Tests.csproj",
+      "chapter": "C34",
+      "properties": {
+        "Chapter": [
+          "C34"
+        ],
+        "Objective": [
+          "C34-O2"
+        ],
+        "Rule": [
+          "BR-053"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "dc8b8ebb039b05f61f70bd16d30477a91d43bbf90736e1fc3d0d466d98d53287",
+      "namespace": "OrderFlow.Tests.Domain",
+      "kind": "Domain"
+    },
+    {
+      "fqn": "OrderFlow.Tests.Domain.AllocationWorkTests.Nothing_to_choose_costs_no_comparisons",
+      "file": "capstone/OrderFlow/tests/OrderFlow.Tests/Domain/AllocationWorkTests.cs",
+      "line": 170,
+      "project": "capstone/OrderFlow/tests/OrderFlow.Tests/OrderFlow.Tests.csproj",
+      "chapter": "C34",
+      "properties": {
+        "Chapter": [
+          "C34"
+        ],
+        "Objective": [
+          "C34-O2"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "74502b94e4e21eb7c94b7ce865d130cee06004db95e883b489cf93c772d7628b",
+      "namespace": "OrderFlow.Tests.Domain",
+      "kind": "Domain"
+    },
+    {
+      "fqn": "OrderFlow.Tests.Domain.AllocationWorkTests.Random_orders_finish_on_the_quick_path",
+      "file": "capstone/OrderFlow/tests/OrderFlow.Tests/Domain/AllocationWorkTests.cs",
+      "line": 204,
+      "project": "capstone/OrderFlow/tests/OrderFlow.Tests/OrderFlow.Tests.csproj",
+      "chapter": "C34",
+      "properties": {
+        "Chapter": [
+          "C34"
+        ],
+        "Objective": [
+          "C34-O2"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "1a2d88b3c2b0e8fddb5a518074378c5af1803b6f76eb782d51882292339f62b4",
       "namespace": "OrderFlow.Tests.Domain",
       "kind": "Domain"
     },
     {
       "fqn": "OrderFlow.Tests.Domain.AllocationWorkTests.Selection_gives_the_same_shares_as_sorting",
       "file": "capstone/OrderFlow/tests/OrderFlow.Tests/Domain/AllocationWorkTests.cs",
-      "line": 71,
+      "line": 97,
       "project": "capstone/OrderFlow/tests/OrderFlow.Tests/OrderFlow.Tests.csproj",
       "chapter": "C34",
       "properties": {
@@ -9370,9 +9460,9 @@
       "kind": "Domain"
     },
     {
-      "fqn": "OrderFlow.Tests.Domain.AllocationWorkTests.Sorting_breaks_the_linear_bound",
+      "fqn": "OrderFlow.Tests.Domain.AllocationWorkTests.Selection_picks_the_first_items_for_any_order_and_count",
       "file": "capstone/OrderFlow/tests/OrderFlow.Tests/Domain/AllocationWorkTests.cs",
-      "line": 53,
+      "line": 156,
       "project": "capstone/OrderFlow/tests/OrderFlow.Tests/OrderFlow.Tests.csproj",
       "chapter": "C34",
       "properties": {
@@ -9386,7 +9476,52 @@
       "categories": [],
       "explicit": false,
       "skip": false,
-      "bodySha256": "ba6c745860d995dec06acee1a008cf486425f3b48cf9bcdf2ac5bdefec387af3",
+      "bodySha256": "d1294209c544a0a6286bdaea11709a9386027e6abed2e555232bf5eb0f1524b4",
+      "namespace": "OrderFlow.Tests.Domain",
+      "kind": "Domain"
+    },
+    {
+      "fqn": "OrderFlow.Tests.Domain.AllocationWorkTests.Sorting_breaks_the_linear_bound",
+      "file": "capstone/OrderFlow/tests/OrderFlow.Tests/Domain/AllocationWorkTests.cs",
+      "line": 62,
+      "project": "capstone/OrderFlow/tests/OrderFlow.Tests/OrderFlow.Tests.csproj",
+      "chapter": "C34",
+      "properties": {
+        "Chapter": [
+          "C34"
+        ],
+        "Objective": [
+          "C34-O2"
+        ],
+        "Rule": [
+          "BR-053"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "aecd98a13df0bdc656f0fcd72389c85c46ae9f42ebd9973d2e0a4746f9bc2c3f",
+      "namespace": "OrderFlow.Tests.Domain",
+      "kind": "Domain"
+    },
+    {
+      "fqn": "OrderFlow.Tests.Domain.AllocationWorkTests.The_worst_order_makes_middle_pivot_selection_quadratic",
+      "file": "capstone/OrderFlow/tests/OrderFlow.Tests/Domain/AllocationWorkTests.cs",
+      "line": 146,
+      "project": "capstone/OrderFlow/tests/OrderFlow.Tests/OrderFlow.Tests.csproj",
+      "chapter": "C34",
+      "properties": {
+        "Chapter": [
+          "C34"
+        ],
+        "Objective": [
+          "C34-O2"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "f183bb6c70bed171618d1dc5f5366af8c5897c1470cc3f9ebe831cfa125c5b62",
       "namespace": "OrderFlow.Tests.Domain",
       "kind": "Domain"
     },
@@ -10160,7 +10295,9 @@
           "C34-O2"
         ]
       },
-      "categories": [],
+      "categories": [
+        "Timing"
+      ],
       "explicit": false,
       "skip": false,
       "bodySha256": "a619943ddce8af54eea7fedc818805c9a7eeaa238177282bc67b29b5dece2335",
@@ -10181,7 +10318,9 @@
           "C34-O2"
         ]
       },
-      "categories": [],
+      "categories": [
+        "Timing"
+      ],
       "explicit": false,
       "skip": false,
       "bodySha256": "93d50c009b61fb15c7193e27174650813f8e58a90d43a56770ed9064824e9430",
@@ -10205,7 +10344,7 @@
       "categories": [],
       "explicit": false,
       "skip": false,
-      "bodySha256": "ea9d1e6e2d19c10e844fe7f3d2e3a438553d46d4d8e7b0a45504b68083a95ebc",
+      "bodySha256": "976d0914156d0a28bc725b9e1b565cf86bd5a280f82a0d4865689cf06ca2115f",
       "namespace": "OrderFlow.Tests.Regression",
       "kind": "Regression"
     },

@@ -5,8 +5,8 @@ using OrderFlow.Testing;
 
 namespace OrderFlow.Tests.Performance;
 
-/// <summary>시간을 재는 테스트끼리 CPU를 다투지 않게 묶습니다.</summary>
-[Property("Chapter", "C34"), NotInParallel("Timing")]
+/// <summary>시간을 재는 테스트끼리 CPU를 다투지 않게 묶고, 전체 실행(test.ps1)에서는 다른 테스트가 끝난 뒤 하나씩 돌립니다(D-023).</summary>
+[Property("Chapter", "C34"), Category("Timing"), NotInParallel("Timing")]
 public class PricingPerformanceTests
 {
     /// <summary>라인 n개 주문과 소계 이하의 할인입니다.</summary>

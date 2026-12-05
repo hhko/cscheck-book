@@ -28,4 +28,4 @@
 | BR-050 | C34 | 같은 멱등 키로 다시 보낸 주문 생성 요청은 처음 응답과 같은 주문을 돌려준다. | `OrderApiTests.Same_idempotency_key_returns_the_first_order` |
 | BR-051 | C34 | 잘못된 요청은 400 응답과 문제 필드 목록을 돌려준다. | `OrderApiTests.Invalid_requests_list_every_broken_field` |
 | BR-052 | C34 | 주문 조회 응답의 JSON을 다시 요청으로 보내면 같은 주문이 만들어진다. | `OrderApiTests.Fetched_order_json_recreates_the_same_order` |
-| BR-053 | C34 | 주문 라인 수에 대한 가격 계산 시간은 선형 이하로 늘어난다. | `AllocationWorkTests.Allocation_work_grows_at_most_linearly` |
+| BR-053 | C34 | 주문 라인 수에 대한 가격 계산 시간은 선형 이하로 늘어난다. | `AllocationWorkTests.Allocation_stays_linear_on_the_worst_order`<br>`AllocationWorkTests.Allocation_work_grows_at_most_linearly`<br>`AllocationWorkTests.Median_of_medians_leaves_enough_on_each_side`<br>`AllocationWorkTests.Sorting_breaks_the_linear_bound` |

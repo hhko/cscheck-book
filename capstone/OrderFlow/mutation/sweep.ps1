@@ -4,7 +4,7 @@
 .DESCRIPTION
   capstone은 SUT(OrderFlow.Domain)와 테스트(OrderFlow.Tests)가 다른 프로젝트라 mutants.cs가 그대로 동작합니다.
   스크립트는 reference/ 밖 작업 폴더로 복사해 저장소의 빌드 설정(C# 15 고정 검사)을 물려받지 않게 하고, 저장소는 --root로 넘깁니다.
-  커버리지 → 후보(Pricing.cs) → mutation/mutants.json의 뮤턴트를 C31 테스트만, 회고 테스트까지 두 묶음으로 실행 → mutation/results.<묶음>.json에 기록합니다.
+  커버리지 → 후보(Pricing.cs, Selection.cs) → mutation/mutants.json의 뮤턴트를 C31 테스트만, 회고 테스트까지 두 묶음으로 실행 → mutation/results.<묶음>.json에 기록합니다.
   NuGet 접근이 필요하고 몇 분 걸립니다. 게이트는 실행하지 않고, 기록을 Regression/MutationReportTests가 확인합니다.
 .EXAMPLE
   .\capstone\OrderFlow\mutation\sweep.ps1
@@ -57,7 +57,7 @@ $filter = '/*/OrderFlow.Tests.Domain/*/*'
 Push-Location $Work
 try {
     Invoke-Step 'coverage.log' @('run', '-c', 'Release', '--project', $tests, '--', '--treenode-filter', $filter, '--coverage', '--coverage-output-format', 'cobertura', '--results-directory', $cov)
-    Invoke-Step 'candidates.log' @('run', '--file', 'scripts\candidates.cs', '--', 'capstone\OrderFlow\src\OrderFlow.Domain\Pricing.cs', '--root', $repo, '--coverage', $cov, '--out', 'pricing.candidates.json')
+    Invoke-Step 'candidates.log' @('run', '--file', 'scripts\candidates.cs', '--', 'capstone\OrderFlow\src\OrderFlow.Domain\Pricing.cs', 'capstone\OrderFlow\src\OrderFlow.Domain\Selection.cs', '--root', $repo, '--coverage', $cov, '--out', 'pricing.candidates.json')
     # 두 묶음: C31 도메인 테스트만, 그리고 회고에서 더한 PricingGapTests까지(같은 Domain 네임스페이스).
     $suites = [ordered]@{ domain = '/*/*/*/*[Chapter=C31]'; closed = '/*/OrderFlow.Tests.Domain/*/*' }
     # 뮤턴트는 candidates.cs가 추천해 나열한 후보 전부입니다(로그의 '  <id>  <줄>  <설명>' 줄). 코드가 바뀌어 ID가 달라져도 따라갑니다.

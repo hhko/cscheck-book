@@ -1,24 +1,28 @@
 # OrderFlow 회고: 테스트 강도
 
-`mutation/sweep.ps1`이 upstream finding-test-gaps 스킬의 `candidates.cs`, `mutants.cs`로 가격 엔진(`src/OrderFlow.Domain/Pricing.cs`)에 뮤턴트를 넣고, 도메인 테스트가 잡는지 쟀습니다. 뮤턴트는 `candidates.cs`가 추천한 후보 전부(83개, 컴파일된 75개)입니다. 결과는 `mutation/results.domain.json`(C31 테스트만)과 `mutation/results.closed.json`(갭 보강 후)이고, `Regression/MutationReportTests`가 이 문서와 기록이 맞는지 확인합니다.
+`mutation/sweep.ps1`이 upstream finding-test-gaps 스킬의 `candidates.cs`, `mutants.cs`로 가격 엔진(`src/OrderFlow.Domain/Pricing.cs`, `Selection.cs`)에 뮤턴트를 넣고, 도메인 테스트가 잡는지 쟀습니다. 뮤턴트는 `candidates.cs`가 추천한 후보 전부(136개, 컴파일된 118개)입니다. 결과는 `mutation/results.domain.json`(C31 테스트만)과 `mutation/results.closed.json`(갭 보강 후)이고, `Regression/MutationReportTests`가 이 문서와 기록이 맞는지 확인합니다.
 
-가격 엔진은 BR-053(선형 이하)을 지키려고 남은 센트 대상 라인을 정렬 대신 선택(`SelectFirst`, 퀵셀렉트)으로 고릅니다(D-028). 아래는 그 구현을 잰 결과입니다.
+가격 엔진은 BR-053(선형 이하)을 최악에도 지키려고 남은 센트 대상 라인을 정렬 대신 선택(`Selection.SelectFirst`)으로 고릅니다. 구간 가운데를 피벗으로 쓰는 퀵셀렉트로 시작하고, 나누는 비교가 4n을 넘으면 중앙값의 중앙값(BFPRT) 피벗으로 바꿉니다(D-028, D-030). 아래는 그 구현을 잰 결과입니다.
 
 ## C31 도메인 테스트만으로 잰 결과
 
-속성(오라클, 불변식, 메타모픽)과 고정 해시가 있는데도 컴파일된 뮤턴트 75개 중 27개가 살아남았습니다.
+속성(오라클, 불변식, 메타모픽)과 고정 해시가 있는데도 컴파일된 뮤턴트 118개 중 57개가 살아남았습니다. C31 테스트는 결과만 보므로, 선택 구현의 비용과 최악 보장을 바꾸는 뮤턴트는 모두 놓칩니다.
 
 | 생존 뮤턴트 | 바꾼 것 | 왜 놓쳤나 |
 |---|---|---|
-| `Quote.cond2`, `Quote.operand1`, `Quote.operand2` | 세율 범위 검사를 지움 | 잘못된 세율은 API 검증(BR-051)이 먼저 막아, 도메인에 넣어 본 테스트가 없었습니다. |
+| `Quote.cond2`, `Quote.operand1`, `Quote.operand2`, `Quote.boundary2` | 세율 범위 검사를 지우거나 세율 1을 거부 | 잘못된 세율은 API 검증(BR-051)이 먼저 막아, 도메인에 넣어 본 테스트가 없었습니다. 경계 1도 넣어 본 적이 없습니다. |
 | `Quote.cond4` | 음수 할인 검사를 지움 | 같은 이유입니다. |
 | `Subtotal.cond2` | 빈 라인 검사를 지움 | 지워도 빈 배열에서 다른 예외가 나서, "예외가 난다"만 보면 구별되지 않습니다. |
 | `Allocate.cond2` | 소계 0 처리를 지움 | 생성기 금액이 0.01 이상이라 0원 상품만 있는 주문을 만든 적이 없습니다. |
-| `Allocate.cond7`, `Allocate.cond9`, `Allocate.cond11`, `Allocate.statement5`, `Allocate.statement6`, `Allocate.statement7`, `Allocate.swap5`, `Allocate.swap6`, `Allocate.swap7` | 동점일 때 금액, SKU, 수량 기준을 빼거나 뒤집음 | 동점 순서는 문서에 적힌 정책인데, 속성(합계 보존, 비례, 단조, 순서 무관)은 어느 순서든 만족하고, 고정 해시의 입력 200개에는 동점이 없었습니다. |
-| `Allocate.cond13`, `Allocate.swap8` | 모두 같은 라인끼리의 순서(앞 라인 먼저)를 없애거나 뒤집음 | 같은 이유입니다. 같은 라인만 있는 주문을 만든 적도 없습니다. |
-| `Allocate.cond4`, `Allocate.boundary2`, `Allocate.statement4`, `Allocate.statement10` | 남은 센트가 없어도 고르거나, 비교 횟수를 세지 않음 | 결과는 같고 비용(BR-053)만 다릅니다. C31에는 비용을 보는 테스트가 없습니다. |
-| `Quote.boundary4` | 할인 = 소계일 때 `>`를 `>=`로 | 동등 뮤턴트입니다. 두 경우 모두 할인이 소계와 같아 결과가 같습니다. |
-| `SelectFirst.boundary1`, `SelectFirst.boundary2`, `SelectFirst.boundary3`, `SelectFirst.boundary4`, `SelectFirst.cond6` | 선택 루프의 경계, 조기 종료 | 동등 뮤턴트입니다(아래). |
+| `Allocate.cond5`, `Allocate.cond7`, `Allocate.cond9`, `Allocate.statement5`, `Allocate.statement6`, `Allocate.statement7`, `Allocate.swap5`, `Allocate.swap6`, `Allocate.swap7` | 동점일 때 금액, SKU, 수량 기준을 빼거나 뒤집음 | 동점 순서는 문서에 적힌 정책인데, 속성(합계 보존, 비례, 단조, 순서 무관)은 어느 순서든 만족하고, 고정 해시의 입력 200개에는 동점이 없었습니다. |
+| `Allocate.cond11`, `Allocate.swap8` | 모두 같은 라인끼리의 순서(앞 라인 먼저)를 없애거나 뒤집음 | 같은 이유입니다. 같은 라인만 있는 주문을 만든 적도 없습니다. |
+| `Allocate.statement4`, `Allocate.statement10` | 비교 횟수를 세지 않음 | 결과는 같고 비용 기록만 다릅니다. C31에는 비용을 보는 테스트가 없습니다. |
+| `SelectFirst.cond2`, `SelectFirst.operand1`, `SelectFirst.operand2`, `SelectFirst.boundary1`, `SelectFirst.boundary2` | 고를 것이 없을 때(0개, 전부) 돌아오는 검사를 지우거나 경계를 바꿈 | 그래도 결과는 맞고 비교만 늘어납니다. |
+| `SelectFirst.flag1`, `Select.cond1`, `Select.cond5`, `Select.swap1` | 처음부터 BFPRT로 고름 | 결과와 선형은 같고, 무작위 순서의 비교가 두 배 남짓으로 늘어납니다. |
+| `Select.cond4`, `Select.statement1`, `Select.swap7` | 쓴 비교를 세지 않거나 예산을 무시해 BFPRT로 바꾸지 않음 | 무작위 순서에서는 퀵셀렉트만으로 끝나 차이가 없고, 나쁜 순서에서만 이차가 됩니다. |
+| `Select.cond3`, `Select.swap2` | 나누지 않고 구간 전체를 삽입 정렬 | 결과는 맞고 비용이 이차가 됩니다. |
+| `Select.swap5`, `MedianOfMedians.statement1`, `MedianOfMedians.swap2`, `MedianOfMedians.swap4`, `MedianOfMedians.sibling1`, `MedianOfMedians.statement2`, `MedianOfMedians.statement3`, `MedianOfMedians.cond1`, `MedianOfMedians.statement4`, `MedianOfMedians.swap5`, `MedianOfMedians.swap6`, `MedianOfMedians.swap9` | 묶음 정렬, 묶음 중앙값 모으기, 중앙값들의 중앙값 선택을 빼거나 비틂 | C31의 무작위 주문은 퀵셀렉트 예산 안에서 끝나 BFPRT 경로에 닿지 않습니다. 닿더라도 대부분 피벗만 나빠지고 나누기는 맞아 결과가 같습니다. 최악 보장만 사라집니다. |
+| `Quote.boundary4`, `Partition.boundary1`, `Partition.boundary2`, `InsertionSort.boundary3`, `Select.boundary1`, `Select.boundary2`, `Select.boundary3`, `Select.cond2`, `Select.cond7`, `MedianOfMedians.boundary1`, `MedianOfMedians.flag1` | 경계, 조기 종료, 재귀의 모드 | 동등 뮤턴트입니다(아래). |
 
 시간 측정 테스트(Faster, BigO)는 여러 뮤턴트를 동시에 돌리면 부하로 실패해 판정을 흐리므로 스펙의 `exclude`로 뺐습니다. 이 기록을 읽는 `MutationReportTests`도 스윕 중에는 기록이 바뀌므로 뺍니다.
 
@@ -27,20 +31,29 @@
 C34 테스트가 위 생존자를 겨눕니다.
 
 - `Domain/PricingGapTests.cs`: 도메인 입력 검사(세율 -2~2와 경계 0, 1, 음수 할인, 빈 라인의 오류 필드), 0원 상품만 있는 주문, 동점 정책 예제 고정(라인 순서를 바꿔 가며 금액, SKU, 수량), 같은 라인만 있는 주문에서 앞 라인이 먼저 받음.
-- `Domain/AllocationWorkTests.cs`(BR-053): 비교 횟수가 라인당 8번 이하이고, 남은 센트가 없으면 0번, 있으면 n - 1번 이상. 정렬 구현과 결과가 같고, 정렬로 되돌리면 상한을 넘음.
+- `Domain/AllocationWorkTests.cs`(BR-053):
+  - 무작위 주문의 비교 횟수가 남은 센트가 없으면 0번, 있으면 n - 1번 이상 35n(증명된 최악 상한) 이하입니다. 정렬 구현과 결과가 같습니다.
+  - 크기(4k, 16k, 64k)마다 주문 5개 평균으로 지금 구현은 라인당 6번 미만이고, 정렬은 그 3배를 넘으며 라인 수와 함께 늘어납니다. 정렬로 되돌린 구현을 이 테스트가 떨어뜨립니다.
+  - 적대적 비교자(McIlroy)가 선택을 공격해 찾은 최악 순서를 SKU로 만든 실제 주문에서도 35n 이하이고, 결과가 맞습니다. 같은 공격에서 가운데 피벗만 쓰는 이전 선택은 이차입니다.
+  - 중앙값의 중앙값 피벗은 묶음이 g개일 때 앞에 3⌈g/2⌉ - 1개, 뒤에 3(⌊g/2⌋ + 1) - 1개 이상을 남깁니다. 최악 선형의 근거입니다.
+  - 무작위 순서는 퀵셀렉트로 끝나 라인당 평균 5번 미만(실측 3.1)이고, 고를 것이 없으면 비교하지 않습니다.
 
-보강 후 다시 재면 동등 뮤턴트 6개만 남습니다.
+보강 후 다시 재면 동등 뮤턴트 11개만 남습니다. 모두 결과가 같고 선형도 그대로입니다.
 
 | 남은 뮤턴트 | 왜 결과가 같은가 |
 |---|---|
 | `Quote.boundary4` | 할인이 소계와 같으면 `>`든 `>=`든 할인은 소계입니다. |
-| `SelectFirst.boundary1` | 원소 하나인 구간을 한 번 더 나누지만 아무것도 옮기지 않습니다. |
-| `SelectFirst.boundary2` | 피벗 자리까지 훑어 피벗을 자기 자신과 한 번 더 비교합니다(앞서지 않으므로 옮기지 않음). |
-| `SelectFirst.boundary3` | 순서가 전순서라 피벗과 같은 원소는 피벗뿐인데, 훑는 구간에 피벗이 없습니다. |
-| `SelectFirst.cond6` | 앞 count개가 정해진 뒤에도 멈추지 않고 한쪽을 더 나눕니다. 일만 늘고 결과는 같습니다. |
-| `SelectFirst.boundary4` | `store == count`면 바로 앞에서 끝나므로 `<`와 `<=`가 갈리는 경우에 닿지 않습니다. |
+| `Partition.boundary1` | 피벗 자리까지 훑어 피벗을 자기 자신과 한 번 더 비교합니다. 앞서지 않으므로 옮기지 않습니다. |
+| `Partition.boundary2` | 순서가 전순서라 피벗과 같은 원소는 피벗뿐인데, 훑는 구간에 피벗이 없습니다. |
+| `InsertionSort.boundary3` | 같은 이유로 이웃한 두 원소가 같을 수 없어 `<`와 `<=`가 갈리지 않습니다. |
+| `Select.boundary1` | 원소 6개인 구간도 삽입 정렬로 끝냅니다. 비교가 몇 번 늘 뿐입니다. |
+| `Select.boundary2` | 예산이 정확히 바닥났을 때 퀵셀렉트로 한 번 더 나눕니다. 퀵 단계가 n 늘어날 뿐 선형입니다. |
+| `Select.boundary3` | `store == k`면 바로 앞에서 끝나므로 `<`와 `<=`가 갈리는 경우에 닿지 않습니다. |
+| `Select.cond7` | 자리를 찾은 뒤에도 멈추지 않고 앞쪽을 더 나눕니다. 앞 k개의 집합은 그대로이고, 예산을 함께 써서 선형입니다. |
+| `Select.cond2`, `MedianOfMedians.flag1` | 중앙값들의 중앙값을 고르는 재귀도 퀵셀렉트부터 시작합니다. 재귀는 어느 방식이든 정확한 중앙값을 고르므로 피벗이 같습니다. |
+| `MedianOfMedians.boundary1` | 원소 하나짜리 마지막 묶음을 후보에서 뺍니다. 피벗은 나머지 온전한 묶음으로 같은 하한을 지킵니다. |
 
-`SelectFirst` 다섯은 비교를 몇 번 더 할 뿐이라 라인당 8번 상한 안에 듭니다. 정확한 비교 횟수를 예제로 고정하면 잡을 수 있지만, 그것은 알고리즘의 세부를 고정하는 일이라 하지 않습니다.
+정확한 비교 횟수를 예제로 고정하면 비교만 늘리는 뮤턴트도 잡을 수 있습니다. 하지만 그것은 알고리즘의 세부를 고정하는 일이라 하지 않습니다.
 
 ## 스윕이 테스트와 구현 쪽에서 찾은 것
 
@@ -48,6 +61,8 @@ C34 테스트가 위 생존자를 겨눕니다.
 - `Quote`를 부르지 않는 C31 배분 속성이 `Quote`의 뮤턴트를 "잡았다"고 나왔습니다. 그 속성이 드물게 실패한다는 신호였고, 반복 20만 번으로 찾은 반례는 금액이 같은 두 라인에 남은 1센트였습니다. 단조성 단언이 "금액이 같으면 몫도 같다"까지 요구해 합계 보존과 함께 만족할 수 없었으므로 바로잡았습니다(D-027).
 - 선택 구현의 첫 판은 세 점 중앙값으로 피벗을 골랐습니다. 그 코드의 뮤턴트 12개가 모두 살아남았고, 살펴보니 구간 가운데 피벗만으로도 정렬된 입력에서 평균 선형이라 필요 없는 코드였습니다. 지웠습니다.
 - 비교 횟수 상한만 있을 때는 셈을 빠뜨린 구현(0번)도 통과했습니다. 하한(n - 1)을 더했습니다.
+- 최악 선형으로 바꾼 첫 스윕에서 BFPRT 예비 경로의 핵심 단계(묶음 정렬, 중앙값들의 중앙값 선택)를 빼도 테스트가 통과했습니다(보강 테스트까지 돌려 26개 생존). 결과 테스트는 피벗이 나빠도 통과하고, 적대적 순서는 원래 알고리즘에 맞춘 공격이라 바뀐 피벗 규칙에서는 최악이 되지 않습니다. 피벗의 하한, 무작위 순서의 평균 비용, 빈 선택의 비용을 직접 확인하는 테스트를 더해 11개(모두 동등 뮤턴트)로 줄였습니다.
+- `Allocate`의 "남은 센트가 있을 때만 고른다" 검사는 `SelectFirst`의 검사와 겹쳐 뮤턴트가 늘 살아남았습니다. 겹치는 쪽을 지웠습니다.
 
 ## 배운 것
 
@@ -55,5 +70,7 @@ C34 테스트가 위 생존자를 겨눕니다.
 - 고정 해시는 입력에 그 경우가 있을 때만 회귀를 잡습니다. 문서로 약속한 정책은 예제로 고정합니다.
 - "예외가 난다"보다 "어떤 필드의 도메인 오류인가"를 확인해야 검사를 지운 뮤턴트가 잡힙니다.
 - 비용을 세는 테스트에는 상한과 함께 하한을 둡니다. 상한만 있으면 세지 않는 구현이 통과합니다.
+- 맞는 구현도 주문 하나의 비용은 튈 수 있습니다. 그때 상한을 올리거나 대조 단언을 지우면 테스트가 나쁜 구현(정렬)을 더는 가르지 못합니다. 주문 하나에는 증명된 상한을 걸고, 구현을 가르는 일은 여러 주문의 평균에 맡깁니다.
+- 최악을 재현하는 공격 입력은 특정 구현에 맞춘 것입니다. 보장 장치를 빼면 공격도 빗나가므로, 보장의 근거(피벗이 남기는 원소 수)를 속성으로 따로 확인합니다.
 - 뮤턴트 스윕은 결과만 봅니다. 성능만 바꾸는 뮤턴트는 동등 뮤턴트로 남고, 그런 뮤턴트가 많으면 필요 없는 코드가 아닌지 봅니다.
 - 시간 측정 테스트는 뮤턴트 스윕에서 뺍니다. 부하에 따라 결과가 바뀌어 판정을 흐립니다.
