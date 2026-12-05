@@ -27,8 +27,12 @@ Assert(Add(2, 2) == 4);
 **속성 테스트는 모든 입력에서 지켜져야 할 규칙을 적습니다.**
 
 ```csharp
-Gen.Int.Select(Gen.Int).Sample((a, b) => Add(a, b) == Add(b, a));   // 순서를 바꿔도 같다
-Gen.Int.Sample(a => Add(a, 0) == a);                                 // 0을 더하면 그대로다
+Gen.Int
+   .Select(Gen.Int)
+   .Sample((a, b) => Add(a, b) == Add(b, a));   // 순서를 바꿔도 같다
+
+Gen.Int
+   .Sample(a => Add(a, 0) == a);                // 0을 더하면 그대로다
 ```
 
 여기에는 구체적인 값이 없습니다. CsCheck가 `a`, `b`를 정수 전체 범위에서 골라 기본 100번 확인합니다.
