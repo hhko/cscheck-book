@@ -4,9 +4,9 @@
   "inScope": 273,
   "excluded": 185,
   "planned": 273,
-  "used": 244,
+  "used": 261,
   "plannedPercent": 100,
-  "usedPercent": 89.37728937728937,
+  "usedPercent": 95.6043956043956,
   "byCategory": {
     "causal": {
       "inScope": 16,
@@ -16,7 +16,7 @@
     "check": {
       "inScope": 37,
       "planned": 37,
-      "used": 33
+      "used": 35
     },
     "engine": {
       "inScope": 17,
@@ -56,7 +56,7 @@
     "spec": {
       "inScope": 65,
       "planned": 65,
-      "used": 40
+      "used": 55
     }
   },
   "byChapter": {
@@ -199,34 +199,16 @@
       "missingClaims": []
     },
     "C23": {
-      "status": "coded",
+      "status": "verified",
       "claimed": 15,
       "used": 53,
       "missingClaims": []
     },
     "C24": {
-      "status": "planned",
+      "status": "coded",
       "claimed": 17,
-      "used": 0,
-      "missingClaims": [
-        "api:Spec<S>.Fault",
-        "api:Check.Faults",
-        "api:Check.SampleFaults",
-        "api:FaultOutcome.Caught",
-        "api:FaultOutcome.NotDetected",
-        "api:FaultOutcome.Inconclusive",
-        "api:FaultOutcome.NotFound",
-        "api:SpecFaultsReport.CaughtBy",
-        "api:SpecFaultsReport.Results",
-        "api:SpecFaultsReport.Uncaught",
-        "api:SpecFaultsReport.Inconclusive",
-        "api:SpecFaultsReport.Unexercised",
-        "api:SpecFaultsReport.ToString",
-        "api:SpecFaultResult.Fault",
-        "api:SpecFaultResult.Outcome",
-        "api:SpecFaultResult.CaughtBy",
-        "api:SpecFaultResult.Steps"
-      ]
+      "used": 41,
+      "missingClaims": []
     },
     "C25": {
       "status": "planned",
@@ -337,24 +319,7 @@
   "unused": [
     "api:Check.Conform",
     "api:Check.ConformExhaustive",
-    "api:Check.Faults",
-    "api:Check.SampleFaults",
-    "api:FaultOutcome.Caught",
-    "api:FaultOutcome.Inconclusive",
-    "api:FaultOutcome.NotDetected",
-    "api:FaultOutcome.NotFound",
-    "api:Spec<S>.Fault",
     "api:Spec<S>.GenTrace",
-    "api:SpecFaultResult.CaughtBy",
-    "api:SpecFaultResult.Fault",
-    "api:SpecFaultResult.Outcome",
-    "api:SpecFaultResult.Steps",
-    "api:SpecFaultsReport.CaughtBy",
-    "api:SpecFaultsReport.Inconclusive",
-    "api:SpecFaultsReport.Results",
-    "api:SpecFaultsReport.ToString",
-    "api:SpecFaultsReport.Uncaught",
-    "api:SpecFaultsReport.Unexercised",
     "api:SpecReport<S>.ConformedStates",
     "api:SpecReport<S>.ConformedTransitions",
     "api:Trace<S>.Initial",
@@ -643,6 +608,26 @@
     "api:SpecViolation<S>.ToString",
     "api:Transition<S>",
     "api:Transition<S>.Before",
+    "api:Check.Faults",
+    "api:Check.SampleFaults",
+    "api:FaultOutcome",
+    "api:FaultOutcome.Caught",
+    "api:FaultOutcome.Inconclusive",
+    "api:FaultOutcome.NotDetected",
+    "api:FaultOutcome.NotFound",
+    "api:Spec<S>.Fault",
+    "api:SpecFaultResult",
+    "api:SpecFaultResult.CaughtBy",
+    "api:SpecFaultResult.Fault",
+    "api:SpecFaultResult.Outcome",
+    "api:SpecFaultResult.Steps",
+    "api:SpecFaultsReport",
+    "api:SpecFaultsReport.CaughtBy",
+    "api:SpecFaultsReport.Inconclusive",
+    "api:SpecFaultsReport.Results",
+    "api:SpecFaultsReport.ToString",
+    "api:SpecFaultsReport.Uncaught",
+    "api:SpecFaultsReport.Unexercised",
     "api:GenInt",
     "api:GenChar",
     "api:GenString",

@@ -1,7 +1,7 @@
 <!-- GENERATED:head from ssot — 직접 수정 금지 -->
 # C24. 결함 주입
 
-> Part 6. 명세(Spec) 테스트, 상태 `planned`, 실습 [`labs/C24-spec-faults`](../../labs/C24-spec-faults/README.md), 선수 장 [C23](C23-spec-requirements.md)
+> Part 6. 명세(Spec) 테스트, 상태 `verified`, 실습 [`labs/C24-spec-faults`](../../labs/C24-spec-faults/README.md), 선수 장 [C23](C23-spec-requirements.md)
 
 ## 목적
 
@@ -59,12 +59,14 @@
 명세에 결함을 넣고 CaughtBy 표를 고정합니다.
 
 - 목표: C24-O1, C24-O2
+- 스텁: `CsCheckBook.C24.Exercises.C24Exercises.Fault_table`
 
 ### C24-E2. 빠진 요구사항
 
 잡히지 않는 결함으로 빠진 요구사항을 찾습니다.
 
 - 목표: C24-O2, C24-O3
+- 스텁: `CsCheckBook.C24.Exercises.C24Exercises.Missing_requirement`
 <!-- /GENERATED -->
 
 ## 정답 해설

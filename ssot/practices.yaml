@@ -115,6 +115,7 @@ practices:
     why: "결함을 잡지 못하는 요구사항은 아무것도 검사하지 않을 수 있습니다."
     sources: [src:specintro-faults]
     terms: [t:fault-injection]
+    demos: [CsCheckBook.C24.Specs.WalletFaultsTests.Every_fault_is_caught_by_the_expected_requirement, CsCheckBook.C24.Specs.WalletFaultsTests.Safety_needs_its_anti_degenerate_twin]
   - id: BP-014
     area: "코드 구성"
     chapter: C02

@@ -2284,7 +2284,7 @@
       "part": "P6",
       "title": "결함 주입",
       "slug": "spec-faults",
-      "status": "planned",
+      "status": "verified",
       "kind": "lab",
       "dir": "labs/C24-spec-faults",
       "project": "labs/C24-spec-faults/C24-spec-faults.csproj",

@@ -677,7 +677,7 @@ chapters:
     terms: [t:fault-injection, t:fault, t:anti-degeneracy]
     sources: [src:specintro-faults]
     releases: ["rel:5.0.0#28", "rel:5.0.0#46"]
-    status: planned
+    status: verified
   - id: C25
     part: P6
     slug: spec-conformance

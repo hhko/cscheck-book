@@ -670,6 +670,8 @@ exercises:
     title: "결함 표 만들기"
     summary: "명세에 결함을 넣고 CaughtBy 표를 고정합니다."
     objectives: [C24-O1, C24-O2]
+    stub: CsCheckBook.C24.Exercises.C24Exercises.Fault_table
+    solution: CsCheckBook.C24.Solutions.C24Solutions.Fault_table
   - id: C24-E2
     chapter: C24
     type: E
@@ -677,6 +679,8 @@ exercises:
     title: "빠진 요구사항"
     summary: "잡히지 않는 결함으로 빠진 요구사항을 찾습니다."
     objectives: [C24-O2, C24-O3]
+    stub: CsCheckBook.C24.Exercises.C24Exercises.Missing_requirement
+    solution: CsCheckBook.C24.Solutions.C24Solutions.Missing_requirement
   - id: C25-E1
     chapter: C25
     type: E

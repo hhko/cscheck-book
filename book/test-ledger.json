@@ -1,5 +1,5 @@
 {
-  "gate": "G-0079",
+  "gate": "G-0081",
   "tests": [
     {
       "fqn": "CsCheckBook.C00.Examples.FirstSampleExamples.Adding_zero_does_not_change_an_integer",
@@ -7258,6 +7258,201 @@
       "skip": false,
       "bodySha256": "ae1edf740e54c583b8c3972895eb59cf205a5353f2c3ec53a2cd601a7c5e172b",
       "namespace": "CsCheckBook.C23.Specs",
+      "kind": "Specs"
+    },
+    {
+      "fqn": "CsCheckBook.C24.Exercises.C24Exercises.Fault_table",
+      "file": "labs/C24-spec-faults/Exercises/C24Exercises.cs",
+      "line": 13,
+      "project": "labs/C24-spec-faults/C24-spec-faults.csproj",
+      "chapter": "C24",
+      "properties": {
+        "Exercise": [
+          "C24-E1"
+        ]
+      },
+      "categories": [],
+      "explicit": true,
+      "skip": false,
+      "bodySha256": "7e51a0d35b45f500fa4524aac7480254f436169c18125c623dd887ac2de4bf98",
+      "namespace": "CsCheckBook.C24.Exercises",
+      "kind": "Exercises"
+    },
+    {
+      "fqn": "CsCheckBook.C24.Exercises.C24Exercises.Missing_requirement",
+      "file": "labs/C24-spec-faults/Exercises/C24Exercises.cs",
+      "line": 23,
+      "project": "labs/C24-spec-faults/C24-spec-faults.csproj",
+      "chapter": "C24",
+      "properties": {
+        "Exercise": [
+          "C24-E2"
+        ]
+      },
+      "categories": [],
+      "explicit": true,
+      "skip": false,
+      "bodySha256": "0566af8bfc93f99d6b449d96e4b6cdb4dddc35ae1babbccf37ee2d98b3dc718e",
+      "namespace": "CsCheckBook.C24.Exercises",
+      "kind": "Exercises"
+    },
+    {
+      "fqn": "CsCheckBook.C24.Solutions.C24Solutions.Fault_table",
+      "file": "labs/C24-spec-faults/Solutions/C24Solutions.cs",
+      "line": 12,
+      "project": "labs/C24-spec-faults/C24-spec-faults.csproj",
+      "chapter": "C24",
+      "properties": {
+        "Exercise": [
+          "C24-E1"
+        ],
+        "Objective": [
+          "C24-O1",
+          "C24-O2"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "bc49d7337117a3bb75b46305258a7d9a741d2dee3085609ee923ceda5523c6fc",
+      "namespace": "CsCheckBook.C24.Solutions",
+      "kind": "Solutions"
+    },
+    {
+      "fqn": "CsCheckBook.C24.Solutions.C24Solutions.Missing_requirement",
+      "file": "labs/C24-spec-faults/Solutions/C24Solutions.cs",
+      "line": 50,
+      "project": "labs/C24-spec-faults/C24-spec-faults.csproj",
+      "chapter": "C24",
+      "properties": {
+        "Exercise": [
+          "C24-E2"
+        ],
+        "Objective": [
+          "C24-O2",
+          "C24-O3"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "538e7ed4124a5825682b5442d23bfaca29bf39604502628e51740cb0e12ff1d2",
+      "namespace": "CsCheckBook.C24.Solutions",
+      "kind": "Solutions"
+    },
+    {
+      "fqn": "CsCheckBook.C24.Specs.WalletFaultsTests.Every_fault_is_caught_by_the_expected_requirement",
+      "file": "labs/C24-spec-faults/Specs/WalletFaultsTests.cs",
+      "line": 10,
+      "project": "labs/C24-spec-faults/C24-spec-faults.csproj",
+      "chapter": "C24",
+      "properties": {
+        "Objective": [
+          "C24-O1"
+        ],
+        "Practice": [
+          "BP-013"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "5a022b698e0ce2347914a2fad61fbfc3fbcf84d1e1b79f87e411b7cbb611ddee",
+      "namespace": "CsCheckBook.C24.Specs",
+      "kind": "Specs"
+    },
+    {
+      "fqn": "CsCheckBook.C24.Specs.WalletFaultsTests.Inconclusive_when_the_search_gives_up",
+      "file": "labs/C24-spec-faults/Specs/WalletFaultsTests.cs",
+      "line": 70,
+      "project": "labs/C24-spec-faults/C24-spec-faults.csproj",
+      "chapter": "C24",
+      "properties": {
+        "Objective": [
+          "C24-O2"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "541b1bb1e55016c316875d57475b7e3069e6a8b74d9be68c23d0ad080978f72b",
+      "namespace": "CsCheckBook.C24.Specs",
+      "kind": "Specs"
+    },
+    {
+      "fqn": "CsCheckBook.C24.Specs.WalletFaultsTests.Reading_the_results",
+      "file": "labs/C24-spec-faults/Specs/WalletFaultsTests.cs",
+      "line": 39,
+      "project": "labs/C24-spec-faults/C24-spec-faults.csproj",
+      "chapter": "C24",
+      "properties": {
+        "Objective": [
+          "C24-O2"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "e2d403941e0f044f877726cb14752aeca43b53f86da3f738af9c664baa800ff3",
+      "namespace": "CsCheckBook.C24.Specs",
+      "kind": "Specs"
+    },
+    {
+      "fqn": "CsCheckBook.C24.Specs.WalletFaultsTests.Safety_needs_its_anti_degenerate_twin",
+      "file": "labs/C24-spec-faults/Specs/WalletFaultsTests.cs",
+      "line": 81,
+      "project": "labs/C24-spec-faults/C24-spec-faults.csproj",
+      "chapter": "C24",
+      "properties": {
+        "Objective": [
+          "C24-O3"
+        ],
+        "Practice": [
+          "BP-013"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "51f9e82e123e7f4b4e0e4367fdefed98064a1a43be6715a93af19e1c8dc9b342",
+      "namespace": "CsCheckBook.C24.Specs",
+      "kind": "Specs"
+    },
+    {
+      "fqn": "CsCheckBook.C24.Specs.WalletFaultsTests.SampleFaults_walks_instead_of_proving",
+      "file": "labs/C24-spec-faults/Specs/WalletFaultsTests.cs",
+      "line": 22,
+      "project": "labs/C24-spec-faults/C24-spec-faults.csproj",
+      "chapter": "C24",
+      "properties": {
+        "Objective": [
+          "C24-O1",
+          "C24-O2"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "3de8439a73012ea4fc783f01a5a8ac24f2f9daf7f09a479f89f346e2cf447991",
+      "namespace": "CsCheckBook.C24.Specs",
+      "kind": "Specs"
+    },
+    {
+      "fqn": "CsCheckBook.C24.Specs.WalletFaultsTests.Unexercised_lists_requirements_no_fault_targets",
+      "file": "labs/C24-spec-faults/Specs/WalletFaultsTests.cs",
+      "line": 60,
+      "project": "labs/C24-spec-faults/C24-spec-faults.csproj",
+      "chapter": "C24",
+      "properties": {
+        "Objective": [
+          "C24-O2"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "179baae4584eabc92661b223538cd0a70b118632bc41bbc5ad7e681d6cc55954",
+      "namespace": "CsCheckBook.C24.Specs",
       "kind": "Specs"
     },
     {

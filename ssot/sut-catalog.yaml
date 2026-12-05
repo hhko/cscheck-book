@@ -241,6 +241,12 @@ suts:
       - { name: VendingMachine, kind: correct }
       - { name: VendingMachineBug1, kind: bug, description: "고른 뒤에도 환불을 받아 주고 선택을 남김", caught_by: CsCheckBook.C23.Specs.VendingSpecTests.Violation_says_which_requirement_where_and_how }
       - { name: VendingMachineBug2, kind: bug, description: "고른 뒤 동전을 받고 선택을 풀어 버림", caught_by: CsCheckBook.C23.Specs.VendingSpecTests.Until_closes_its_scope_before_never_looks }
+  - id: "sut:wallet"
+    chapter: C24
+    type: Wallet
+    purpose: "입금과 출금만 있는 지갑. 결함 주입과 퇴화 방지 짝 예제."
+    variants:
+      - { name: Wallet, kind: correct }
   - id: "sut:bounded-queue"
     chapter: C25
     type: BoundedQueue
