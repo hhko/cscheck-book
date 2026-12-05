@@ -3,9 +3,9 @@
 
 | 상태 | 장 수 |
 |---|---|
-| planned | 9 |
+| planned | 8 |
 | coded | 0 |
-| verified | 26 |
+| verified | 27 |
 | written | 0 |
 
 ## Part 0. 시작하기
@@ -82,7 +82,7 @@
 | C23 | [요구사항 심화](chapters/C23-spec-requirements.md) | 4 | 3 | verified | `labs/C23-spec-requirements` |
 | C24 | [결함 주입](chapters/C24-spec-faults.md) | 3 | 2 | verified | `labs/C24-spec-faults` |
 | C25 | [구현 적합성](chapters/C25-spec-conformance.md) | 4 | 2 | verified | `labs/C25-spec-conformance` |
-| C26 | [Spec 사례 연구](chapters/C26-spec-case-studies.md) | 2 | 2 | planned | `labs/C26-spec-case-studies` |
+| C26 | [Spec 사례 연구](chapters/C26-spec-case-studies.md) | 2 | 2 | verified | `labs/C26-spec-case-studies` |
 
 ## Part 7. 실전 모범 사례와 생태계
 

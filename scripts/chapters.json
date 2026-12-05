@@ -2444,7 +2444,7 @@
       "part": "P6",
       "title": "Spec 사례 연구",
       "slug": "spec-case-studies",
-      "status": "planned",
+      "status": "verified",
       "kind": "lab",
       "dir": "labs/C26-spec-case-studies",
       "project": "labs/C26-spec-case-studies/C26-spec-case-studies.csproj",

@@ -891,14 +891,14 @@
         "labs/C25-spec-conformance"
       ],
       "families": {
+        "api:Check.clone": 1,
         "api:Check.Conform": 5,
         "api:Check.ConformExhaustive": 6,
-        "api:Check.Sample": 1,
-        "api:Check.Single": 1,
-        "api:Check.clone": 1,
         "api:Check.iter": 4,
         "api:Check.maxSteps": 1,
         "api:Check.minSteps": 1,
+        "api:Check.Sample": 1,
+        "api:Check.Single": 1,
         "api:Check.threads": 3,
         "api:CsCheckException": 4,
         "api:Spec": 3,
@@ -907,12 +907,12 @@
         "api:Spec<S>.Action": 4,
         "api:Spec<S>.GenTrace": 2,
         "api:Spec<S>.Invariant": 1,
-        "api:Spec<S>.Print": 1,
-        "api:Spec<S>.Rule": 1,
-        "api:Spec<S>.Terminal": 1,
         "api:Spec<S>.maxSteps": 2,
         "api:Spec<S>.minSteps": 2,
         "api:Spec<S>.on": 1,
+        "api:Spec<S>.Print": 1,
+        "api:Spec<S>.Rule": 1,
+        "api:Spec<S>.Terminal": 1,
         "api:Spec<S>.then": 1,
         "api:Spec<S>.when": 1,
         "api:SpecReport<S>": 5,
@@ -937,6 +937,34 @@
         "api:Transition<S>.Before": 3,
         "api:Transition<S>.Index": 2,
         "api:Transition<S>.ToString": 1
+      }
+    },
+    "C26": {
+      "projects": [
+        "labs/C26-spec-case-studies"
+      ],
+      "families": {
+        "api:Check.Exhaustive": 6,
+        "api:Spec": 3,
+        "api:Spec.From": 3,
+        "api:Spec<S>": 2,
+        "api:Spec<S>.Action": 10,
+        "api:Spec<S>.Invariant": 2,
+        "api:Spec<S>.Never": 1,
+        "api:Spec<S>.Print": 1,
+        "api:Spec<S>.Reachable": 6,
+        "api:Spec<S>.Rule": 1,
+        "api:Spec<S>.Terminal": 1,
+        "api:Spec<S>.on": 1,
+        "api:Spec<S>.then": 1,
+        "api:SpecReport<S>": 6,
+        "api:SpecReport<S>.Closed": 2,
+        "api:SpecReport<S>.Deadlock": 2,
+        "api:SpecReport<S>.DeadlockStates": 4,
+        "api:SpecReport<S>.DeadlockTrace": 1,
+        "api:SpecReport<S>.ToString": 1,
+        "api:Trace<S>.Steps": 2,
+        "api:Transition<S>.After": 2
       }
     }
   }

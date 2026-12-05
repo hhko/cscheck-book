@@ -723,7 +723,7 @@ chapters:
     terms: []
     sources: [src:blockingqueue-spec, src:fencing-spec, src:refreshcache-spec, src:spec-md]
     releases: []
-    status: planned
+    status: verified
   - id: C27
     part: P7
     slug: practical-strategies

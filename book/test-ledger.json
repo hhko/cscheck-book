@@ -1,5 +1,5 @@
 {
-  "gate": "G-0083",
+  "gate": "G-0085",
   "tests": [
     {
       "fqn": "CsCheckBook.C00.Examples.FirstSampleExamples.Adding_zero_does_not_change_an_integer",
@@ -7659,6 +7659,123 @@
       "skip": false,
       "bodySha256": "bc9b70a6a26dd358e9a75205f4cffec9577d5a08281bd1f19c73a478d41b602e",
       "namespace": "CsCheckBook.C25.Specs",
+      "kind": "Specs"
+    },
+    {
+      "fqn": "CsCheckBook.C26.Exercises.C26Exercises.Dining_philosophers",
+      "file": "labs/C26-spec-case-studies/Exercises/C26Exercises.cs",
+      "line": 14,
+      "project": "labs/C26-spec-case-studies/C26-spec-case-studies.csproj",
+      "chapter": "C26",
+      "properties": {
+        "Exercise": [
+          "C26-E1"
+        ]
+      },
+      "categories": [],
+      "explicit": true,
+      "skip": false,
+      "bodySha256": "0a8b91424c54ee386f376ce030dbb03ac26a05c2cf69c857f73620b7f1ce7801",
+      "namespace": "CsCheckBook.C26.Exercises",
+      "kind": "Exercises"
+    },
+    {
+      "fqn": "CsCheckBook.C26.Exercises.C26Exercises.Two_phase_commit",
+      "file": "labs/C26-spec-case-studies/Exercises/C26Exercises.cs",
+      "line": 26,
+      "project": "labs/C26-spec-case-studies/C26-spec-case-studies.csproj",
+      "chapter": "C26",
+      "properties": {
+        "Exercise": [
+          "C26-E2"
+        ]
+      },
+      "categories": [],
+      "explicit": true,
+      "skip": false,
+      "bodySha256": "e48c57c679c315362fbf17c8922683c8e3823fdfe122fe3817244ce994bdce5d",
+      "namespace": "CsCheckBook.C26.Exercises",
+      "kind": "Exercises"
+    },
+    {
+      "fqn": "CsCheckBook.C26.Solutions.C26Solutions.Dining_philosophers",
+      "file": "labs/C26-spec-case-studies/Solutions/C26Solutions.cs",
+      "line": 22,
+      "project": "labs/C26-spec-case-studies/C26-spec-case-studies.csproj",
+      "chapter": "C26",
+      "properties": {
+        "Exercise": [
+          "C26-E1"
+        ],
+        "Objective": [
+          "C26-O2"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "a0be7c31f1d753fdab7e484236882cee593405f1376679ffa1434d87499109f0",
+      "namespace": "CsCheckBook.C26.Solutions",
+      "kind": "Solutions"
+    },
+    {
+      "fqn": "CsCheckBook.C26.Solutions.C26Solutions.Two_phase_commit",
+      "file": "labs/C26-spec-case-studies/Solutions/C26Solutions.cs",
+      "line": 47,
+      "project": "labs/C26-spec-case-studies/C26-spec-case-studies.csproj",
+      "chapter": "C26",
+      "properties": {
+        "Exercise": [
+          "C26-E2"
+        ],
+        "Objective": [
+          "C26-O1",
+          "C26-O2"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "4b060b4534c0d4836bc1d665861526e089244964ea56911685c096f631e362c6",
+      "namespace": "CsCheckBook.C26.Solutions",
+      "kind": "Solutions"
+    },
+    {
+      "fqn": "CsCheckBook.C26.Specs.CaseStudyTests.Notify_one_deadlocks_without_any_requirement",
+      "file": "labs/C26-spec-case-studies/Specs/CaseStudyTests.cs",
+      "line": 9,
+      "project": "labs/C26-spec-case-studies/C26-spec-case-studies.csproj",
+      "chapter": "C26",
+      "properties": {
+        "Objective": [
+          "C26-O1",
+          "C26-O2"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "ebdc13921e5f3c7e4927f2d6c8d53e2fef5ef1b6d024abae6d0fbd4484cfb681",
+      "namespace": "CsCheckBook.C26.Specs",
+      "kind": "Specs"
+    },
+    {
+      "fqn": "CsCheckBook.C26.Specs.CaseStudyTests.Sweep_checks_the_closed_form_over_many_configurations",
+      "file": "labs/C26-spec-case-studies/Specs/CaseStudyTests.cs",
+      "line": 28,
+      "project": "labs/C26-spec-case-studies/C26-spec-case-studies.csproj",
+      "chapter": "C26",
+      "properties": {
+        "Objective": [
+          "C26-O1",
+          "C26-O2"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "1bb4402d22d55c86d914738b4692268bfc7e54f17ea7a1531c7aede1b228a1ca",
+      "namespace": "CsCheckBook.C26.Specs",
       "kind": "Specs"
     },
     {

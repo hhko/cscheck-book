@@ -1,7 +1,7 @@
 <!-- GENERATED:head from ssot — 직접 수정 금지 -->
 # C26. Spec 사례 연구
 
-> Part 6. 명세(Spec) 테스트, 상태 `planned`, 실습 [`labs/C26-spec-case-studies`](../../labs/C26-spec-case-studies/README.md), 선수 장 [C25](C25-spec-conformance.md)
+> Part 6. 명세(Spec) 테스트, 상태 `verified`, 실습 [`labs/C26-spec-case-studies`](../../labs/C26-spec-case-studies/README.md), 선수 장 [C25](C25-spec-conformance.md)
 
 ## 목적
 
@@ -50,12 +50,14 @@ BlockingQueue, Fencing, RefreshCache, AlternatingBit, FIX, Disruptor, Terminatio
 교착 상태를 찾고 고친 명세를 증명합니다.
 
 - 목표: C26-O2
+- 스텁: `CsCheckBook.C26.Exercises.C26Exercises.Dining_philosophers`
 
 ### C26-E2. 2단계 커밋 축소판
 
 2단계 커밋 축소판을 명세로 옮깁니다.
 
 - 목표: C26-O1, C26-O2
+- 스텁: `CsCheckBook.C26.Exercises.C26Exercises.Two_phase_commit`
 <!-- /GENERATED -->
 
 ## 정답 해설

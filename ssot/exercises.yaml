@@ -710,6 +710,8 @@ exercises:
     summary: "교착 상태를 찾고 고친 명세를 증명합니다."
     objectives: [C26-O2]
     sut: "sut:dining-philosophers"
+    stub: CsCheckBook.C26.Exercises.C26Exercises.Dining_philosophers
+    solution: CsCheckBook.C26.Solutions.C26Solutions.Dining_philosophers
   - id: C26-E2
     chapter: C26
     type: E
@@ -717,6 +719,8 @@ exercises:
     title: "2단계 커밋 축소판"
     summary: "2단계 커밋 축소판을 명세로 옮깁니다."
     objectives: [C26-O1, C26-O2]
+    stub: CsCheckBook.C26.Exercises.C26Exercises.Two_phase_commit
+    solution: CsCheckBook.C26.Solutions.C26Solutions.Two_phase_commit
   - id: C27-E1
     chapter: C27
     type: A
