@@ -18,13 +18,13 @@
 | BR-022 | C32 | 동시에 들어온 예약 요청도 하나씩 처리한 결과와 같아야 한다. | `InventoryParallelTests.Concurrent_reservations_are_linearizable` |
 | BR-030 | C32 | 저장한 주문을 다시 읽으면 금액, 수량, 시각이 저장 전과 같다. | `PersistenceRoundTripTests.Json_round_trip_keeps_amounts_quantities_and_time`<br>`PersistenceRoundTripTests.Sqlite_round_trip_keeps_amounts_quantities_and_time` |
 | BR-031 | C32 | 같은 주문 ID로 동시에 조회하면 저장소는 한 번만 호출된다. | `SingleFlightTests.Concurrent_reads_of_one_order_call_the_store_once` |
-| BR-040 | C33 | 주문은 생성됨 상태에서 시작한다. | (없음) |
-| BR-041 | C33 | 결제는 생성된 주문에만 할 수 있다. | (없음) |
-| BR-042 | C33 | 출고는 결제가 끝난 주문만 할 수 있다. | (없음) |
-| BR-043 | C33 | 출고된 주문은 취소할 수 없다. | (없음) |
-| BR-044 | C33 | 환불은 결제 후 취소된 주문에만 한 번 할 수 있다. | (없음) |
-| BR-045 | C33 | 결제 요청이 오면 주문은 결국 결제됨 또는 결제 실패 상태가 된다. | (없음) |
-| BR-046 | C33 | 완료되거나 환불된 주문은 더 이상 상태가 바뀌지 않는다. | (없음) |
+| BR-040 | C33 | 주문은 생성됨 상태에서 시작한다. | `LifecycleSpecTests.New_orders_start_created` |
+| BR-041 | C33 | 결제는 생성된 주문에만 할 수 있다. | `LifecycleSpecTests.Lifecycle_rules_hold_in_every_reachable_state` |
+| BR-042 | C33 | 출고는 결제가 끝난 주문만 할 수 있다. | `LifecycleSpecTests.Lifecycle_rules_hold_in_every_reachable_state` |
+| BR-043 | C33 | 출고된 주문은 취소할 수 없다. | `LifecycleSpecTests.Lifecycle_rules_hold_in_every_reachable_state` |
+| BR-044 | C33 | 환불은 결제 후 취소된 주문에만 한 번 할 수 있다. | `LifecycleSpecTests.Lifecycle_rules_hold_in_every_reachable_state` |
+| BR-045 | C33 | 결제 요청이 오면 주문은 결국 결제됨 또는 결제 실패 상태가 된다. | `LifecycleSpecTests.Lifecycle_rules_hold_in_every_reachable_state` |
+| BR-046 | C33 | 완료되거나 환불된 주문은 더 이상 상태가 바뀌지 않는다. | `LifecycleSpecTests.Lifecycle_rules_hold_in_every_reachable_state` |
 | BR-050 | C34 | 같은 멱등 키로 다시 보낸 주문 생성 요청은 처음 응답과 같은 주문을 돌려준다. | (없음) |
 | BR-051 | C34 | 잘못된 요청은 400 응답과 문제 필드 목록을 돌려준다. | (없음) |
 | BR-052 | C34 | 주문 조회 응답의 JSON을 다시 요청으로 보내면 같은 주문이 만들어진다. | (없음) |

@@ -1,7 +1,7 @@
 <!-- GENERATED:head from ssot — 직접 수정 금지 -->
 # C33. 주문 수명주기 명세와 적합성
 
-> Part 8. 최종 실무 예제: 주문 처리 서비스 OrderFlow, 상태 `planned`, 실습 [`capstone/OrderFlow`](../../capstone/OrderFlow/docs/business-rules.md), 선수 장 [C32](C32-capstone-application.md)
+> Part 8. 최종 실무 예제: 주문 처리 서비스 OrderFlow, 상태 `verified`, 실습 [`capstone/OrderFlow`](../../capstone/OrderFlow/docs/business-rules.md), 선수 장 [C32](C32-capstone-application.md)
 
 ## 목적
 

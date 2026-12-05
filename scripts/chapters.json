@@ -2914,7 +2914,7 @@
       "part": "P8",
       "title": "주문 수명주기 명세와 적합성",
       "slug": "capstone-lifecycle-spec",
-      "status": "planned",
+      "status": "verified",
       "kind": "capstone",
       "dir": "capstone/OrderFlow",
       "project": "capstone/OrderFlow/tests/OrderFlow.Tests/OrderFlow.Tests.csproj",

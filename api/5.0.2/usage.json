@@ -1012,8 +1012,8 @@
         "labs/C29-ai-and-test-gaps"
       ],
       "families": {
-        "api:Check.Sample": 10,
         "api:Check.iter": 10,
+        "api:Check.Sample": 10,
         "api:Check.seed": 1,
         "api:CsCheckException": 3,
         "api:Gen": 8,
@@ -1053,7 +1053,32 @@
         "api:GenDateTime.this[]": 1,
         "api:GenExtensions.Array": 3,
         "api:GenInt.this[]": 6,
-        "api:GenLong.this[]": 2
+        "api:GenLong.this[]": 2,
+        "api:Spec": 1,
+        "api:Spec.From": 1,
+        "api:Spec<S>": 2,
+        "api:Spec<S>.Action": 6,
+        "api:Spec<S>.after": 1,
+        "api:Spec<S>.Fault": 4,
+        "api:Spec<S>.first": 1,
+        "api:Spec<S>.never": 1,
+        "api:Spec<S>.Never": 2,
+        "api:Spec<S>.NeverAfter": 1,
+        "api:Spec<S>.on": 6,
+        "api:Spec<S>.Precedes": 1,
+        "api:Spec<S>.Print": 1,
+        "api:Spec<S>.response": 1,
+        "api:Spec<S>.Response": 1,
+        "api:Spec<S>.Rule": 2,
+        "api:Spec<S>.second": 1,
+        "api:Spec<S>.Terminal": 1,
+        "api:Spec<S>.then": 2,
+        "api:Spec<S>.trigger": 1,
+        "api:Spec<S>.within": 1,
+        "api:Transition<S>": 1,
+        "api:Transition<S>.Action": 1,
+        "api:Transition<S>.After": 3,
+        "api:Transition<S>.ArgIndex": 1
       }
     },
     "C31": {
@@ -1114,6 +1139,32 @@
         "api:GenInt.this[]": 9,
         "api:GenOperation<Actual, Model>": 2,
         "api:GenOperation<T>": 1
+      }
+    },
+    "C33": {
+      "projects": [
+        "capstone/OrderFlow/tests/OrderFlow.Tests"
+      ],
+      "families": {
+        "api:Check.ConformExhaustive": 3,
+        "api:Check.Exhaustive": 2,
+        "api:Check.Faults": 1,
+        "api:Check.Mermaid": 1,
+        "api:CsCheckException": 3,
+        "api:Spec": 1,
+        "api:Spec.From": 1,
+        "api:Spec<S>.Action": 1,
+        "api:Spec<S>.Precedes": 1,
+        "api:Spec<S>.first": 1,
+        "api:Spec<S>.second": 1,
+        "api:SpecFaultsReport": 1,
+        "api:SpecFaultsReport.ToString": 1,
+        "api:SpecFaultsReport.Unexercised": 1,
+        "api:SpecReport<S>": 2,
+        "api:SpecReport<S>.Closed": 1,
+        "api:SpecReport<S>.ConformedStates": 1,
+        "api:SpecReport<S>.ConformedTransitions": 1,
+        "api:SpecReport<S>.ToString": 1
       }
     }
   }

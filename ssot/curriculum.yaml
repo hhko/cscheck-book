@@ -899,7 +899,7 @@ chapters:
     terms: []
     sources: []
     releases: []
-    status: planned
+    status: verified
   - id: C34
     part: P8
     slug: capstone-api-ops

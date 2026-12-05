@@ -5,13 +5,13 @@
 
 <!-- GENERATED:status from ssot/curriculum.yaml + book/gate-log.jsonl — 직접 수정 금지 -->
 - 현재 단계: **2단계**
-- 장 상태: planned 2, coded 0, verified 33, written 0 (전체 35)
-- 마지막 게이트: G-0108 turn  **PASS** (2026-12-05 12:00:09)
+- 장 상태: planned 1, coded 0, verified 34, written 0 (전체 35)
+- 마지막 게이트: G-0110 turn  **PASS** (2026-12-05 12:08:10)
 <!-- /GENERATED -->
 
 ## 현재 초점
 
-- 2단계 진행 중. Part 0(C00) 완료(G-0011 장, G-0012 Part). Part 1(C01~C04) 완료(G-0016, G-0020, G-0022, G-0024 장, G-0025 Part). Part 2(C05~C11) 완료(G-0027, G-0029, G-0031, G-0033, G-0035, G-0037, G-0040 장, G-0042 Part). Part 3(C12~C13) 완료(G-0044, G-0047 장, G-0049 Part). Part 4(C14~C17) 완료(G-0052, G-0054, G-0056, G-0058 장, G-0060 Part). Part 5(C18~C21) 완료(G-0063, G-0065, G-0067, G-0069 장, G-0071 Part). Part 6(C22~C26) 완료(G-0076, G-0078, G-0080, G-0082, G-0084 장, G-0086 Part). Part 7(C27~C29) 완료(G-0088, G-0093, G-0097 장, G-0099 Part). 도구 테스트 리뷰 대응(D-024). Part 8 진행 중: C30(G-0101), C31(G-0103), C32(G-0105) 완료. 다음은 C33.
+- 2단계 진행 중. Part 0(C00) 완료(G-0011 장, G-0012 Part). Part 1(C01~C04) 완료(G-0016, G-0020, G-0022, G-0024 장, G-0025 Part). Part 2(C05~C11) 완료(G-0027, G-0029, G-0031, G-0033, G-0035, G-0037, G-0040 장, G-0042 Part). Part 3(C12~C13) 완료(G-0044, G-0047 장, G-0049 Part). Part 4(C14~C17) 완료(G-0052, G-0054, G-0056, G-0058 장, G-0060 Part). Part 5(C18~C21) 완료(G-0063, G-0065, G-0067, G-0069 장, G-0071 Part). Part 6(C22~C26) 완료(G-0076, G-0078, G-0080, G-0082, G-0084 장, G-0086 Part). Part 7(C27~C29) 완료(G-0088, G-0093, G-0097 장, G-0099 Part). 도구 테스트 리뷰 대응(D-024). Part 8 진행 중: C30(G-0101), C31(G-0103), C32(G-0105), C33(G-0109) 완료. C29 갭 측정을 upstream 스크립트로 다시 검증(G-0107, D-026). 다음은 C34.
 - 장을 시작할 때 curriculum 상태를 planned → coded로 손으로 바꿉니다(D-009). 게이트는 planned에서 verified로 건너뛰지 못합니다(G-0015).
 - verified 장에만 걸리는 validate 규칙(D 유형 mutants 목록 등)은 장 게이트가 승격 전에 검사하지 못합니다. 장 게이트 전에 exercises, qa 항목을 모두 채웁니다(G-0017).
 - Bash heredoc은 C# 문자열의 백슬래시 시퀀스를 바꿀 수 있습니다. 백슬래시가 있는 C# 파일은 Write 도구로 씁니다.
@@ -42,6 +42,7 @@
 - 문자열을 정규화한 뒤 검사하면 'ı', 'ſ'처럼 ToUpperInvariant로 ASCII가 되는 문자가 통과합니다. 검사를 먼저 하고 정규화합니다(C31 Sku). Check.Hash에 decimal을 넣으면 1.0과 1.00의 비트가 달라 해시가 달라지므로 센트(long)로 바꿔 넣습니다.
 - double은 유효 숫자 15자리까지만 되돌려 주므로, 금액을 double로 저장하는 실수는 16자리 이상 금액을 생성해야 드러납니다(C32 OrderGen.WideAmount).
 - upstream 스크립트를 흉내 내지 말고 먼저 실제로 실행합니다. C29는 처음에 실행하지 않고 흉내 내 갭 셋을 놓쳤습니다(D-026). reference/ 안의 .cs 앱은 저장소 빌드 설정을 물려받으므로 밖으로 복사해 실행합니다.
+- 명세 적합성 검사의 apply에서 후 상태에 허용되지 않는 동작을 모두 시도해 거절되는지 보면, 모델 안의 결함으로는 깰 수 없는 요구사항(가드가 구조로 지키는 것)도 구현 쪽에서 검증됩니다(C33).
 - 시간을 재는 테스트는 `Category("Timing")`을 붙입니다. test.ps1 전체 실행이 따로 하나씩 돌립니다(D-023).
 - 도구 인자 해석 수정(D-019): contract --trx, status --min 값이 버려지던 문제. 장, 2단계 게이트가 이제 실제로 돕니다.
 
@@ -90,12 +91,14 @@
 
 ## 다음 할 일
 
-1. S2-P8 C33: 주문 수명주기 명세(BR-040~046), Faults, ConformExhaustive, Mermaid
+1. S2-P8 C34: API 계약(WebApplicationFactory), Faster와 BigO, 시드 재현과 반례 승격, 뮤턴트 강도(mutants.cs 실제 실행)
 2. 도구 단위 테스트 보강(게이트 기록, 승격, Validate 규칙, ledger, contract; D-024 남은 일)
 
 <!-- GENERATED:gates from book/gate-log.jsonl — 직접 수정 금지 -->
 | 게이트 | 수준 | 대상 | 결과 | 시각 | 커밋 | 상태 변경 |
 |---|---|---|---|---|---|---|
+| G-0110 | turn |  | PASS | 2026-12-05 12:08:10 | 94be334662+ |  |
+| G-0109 | chapter | C33 | PASS | 2026-12-05 12:07:44 | 94be334662+ | C33 coded→verified |
 | G-0108 | turn |  | PASS | 2026-12-05 12:00:09 | 7915b9dd7d+ |  |
 | G-0107 | chapter | C29 | PASS | 2026-12-05 11:59:43 | 7915b9dd7d+ |  |
 | G-0106 | turn |  | PASS | 2026-12-05 11:42:47 | 3fc0ab165b+ |  |
@@ -104,23 +107,21 @@
 | G-0103 | chapter | C31 | PASS | 2026-12-05 11:35:06 | 7653a42ef3+ | C31 coded→verified |
 | G-0102 | turn |  | PASS | 2026-12-05 11:27:12 | f03f058cd5+ |  |
 | G-0101 | chapter | C30 | PASS | 2026-12-05 11:26:46 | f03f058cd5+ | C30 coded→verified |
-| G-0100 | turn |  | PASS | 2026-12-05 11:17:27 | 1627951da7+ |  |
-| G-0099 | part | P7 | PASS | 2026-12-05 11:16:59 | 1627951da7+ |  |
 <!-- /GENERATED -->
 
 <!-- GENERATED:last-check from tool gate record — 직접 수정 금지 -->
-G-0108 turn  **PASS** (2026-12-05 12:00:09)
+G-0110 turn  **PASS** (2026-12-05 12:08:10)
 
 | 단계 | 결과 | 시간(초) |
 |---|---|---|
-| validate | PASS | 0.6 |
+| validate | PASS | 0.5 |
 | render | PASS | 2.1 |
-| scaffold | PASS | 2.0 |
-| csharp | PASS | 1.8 |
-| encoding | PASS | 0.4 |
-| terms | PASS | 0.7 |
+| scaffold | PASS | 1.8 |
+| csharp | PASS | 1.7 |
+| encoding | PASS | 0.5 |
+| terms | PASS | 0.8 |
 | sources | PASS | 0.4 |
-| ledger | PASS | 1.4 |
+| ledger | PASS | 1.5 |
 | reference | PASS | 0.2 |
 | gates | PASS | 0.4 |
 | progress | PASS | 0.6 |

@@ -1,5 +1,5 @@
 {
-  "gate": "G-0108",
+  "gate": "G-0110",
   "tests": [
     {
       "fqn": "CsCheckBook.C00.Examples.FirstSampleExamples.Adding_zero_does_not_change_an_integer",
@@ -9923,6 +9923,164 @@
       "bodySha256": "7746180820e9b479debcb1a0b066441f59453231a1ff95be00327a37cfa15945",
       "namespace": "OrderFlow.Tests.Overview",
       "kind": "Overview"
+    },
+    {
+      "fqn": "OrderFlow.Tests.Specs.LifecycleSpecTests.Conformance_finds_a_cancel_after_shipping",
+      "file": "capstone/OrderFlow/tests/OrderFlow.Tests/Specs/LifecycleSpecTests.cs",
+      "line": 85,
+      "project": "capstone/OrderFlow/tests/OrderFlow.Tests/OrderFlow.Tests.csproj",
+      "chapter": "C33",
+      "properties": {
+        "Chapter": [
+          "C33"
+        ],
+        "Objective": [
+          "C33-O3"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "86d6a5ce73842859a720aff307ac7ced1b2b54fc504c4c89077ef8e962f9fca2",
+      "namespace": "OrderFlow.Tests.Specs",
+      "kind": "Specs"
+    },
+    {
+      "fqn": "OrderFlow.Tests.Specs.LifecycleSpecTests.Conformance_finds_a_refund_without_payment",
+      "file": "capstone/OrderFlow/tests/OrderFlow.Tests/Specs/LifecycleSpecTests.cs",
+      "line": 92,
+      "project": "capstone/OrderFlow/tests/OrderFlow.Tests/OrderFlow.Tests.csproj",
+      "chapter": "C33",
+      "properties": {
+        "Chapter": [
+          "C33"
+        ],
+        "Objective": [
+          "C33-O3"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "7adea40c20e93d1e4658f3df41b8b0585f82da8aad978abb185f9dfe5db2e5d0",
+      "namespace": "OrderFlow.Tests.Specs",
+      "kind": "Specs"
+    },
+    {
+      "fqn": "OrderFlow.Tests.Specs.LifecycleSpecTests.Every_fault_is_caught_by_its_rule",
+      "file": "capstone/OrderFlow/tests/OrderFlow.Tests/Specs/LifecycleSpecTests.cs",
+      "line": 43,
+      "project": "capstone/OrderFlow/tests/OrderFlow.Tests/OrderFlow.Tests.csproj",
+      "chapter": "C33",
+      "properties": {
+        "Chapter": [
+          "C33"
+        ],
+        "Objective": [
+          "C33-O2"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "55ad6eb23d2c5b70040c8512a1a8b4343cf1ecb14cf78f1947b24b1c1cef2373",
+      "namespace": "OrderFlow.Tests.Specs",
+      "kind": "Specs"
+    },
+    {
+      "fqn": "OrderFlow.Tests.Specs.LifecycleSpecTests.Lifecycle_document_shows_the_current_state_graph",
+      "file": "capstone/OrderFlow/tests/OrderFlow.Tests/Specs/LifecycleSpecTests.cs",
+      "line": 104,
+      "project": "capstone/OrderFlow/tests/OrderFlow.Tests/OrderFlow.Tests.csproj",
+      "chapter": "C33",
+      "properties": {
+        "Chapter": [
+          "C33"
+        ],
+        "Objective": [
+          "C33-O4"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "9b16376ad5ea16785693a4417a1ec0c4ce2eeae61f115ecc67881e44721a0089",
+      "namespace": "OrderFlow.Tests.Specs",
+      "kind": "Specs"
+    },
+    {
+      "fqn": "OrderFlow.Tests.Specs.LifecycleSpecTests.Lifecycle_rules_hold_in_every_reachable_state",
+      "file": "capstone/OrderFlow/tests/OrderFlow.Tests/Specs/LifecycleSpecTests.cs",
+      "line": 14,
+      "project": "capstone/OrderFlow/tests/OrderFlow.Tests/OrderFlow.Tests.csproj",
+      "chapter": "C33",
+      "properties": {
+        "Chapter": [
+          "C33"
+        ],
+        "Objective": [
+          "C33-O1"
+        ],
+        "Rule": [
+          "BR-041",
+          "BR-042",
+          "BR-043",
+          "BR-044",
+          "BR-045",
+          "BR-046"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "c64beb833b3582e0792f8d3f210835879a0e2f7fb22522b20611e589846bdec7",
+      "namespace": "OrderFlow.Tests.Specs",
+      "kind": "Specs"
+    },
+    {
+      "fqn": "OrderFlow.Tests.Specs.LifecycleSpecTests.New_orders_start_created",
+      "file": "capstone/OrderFlow/tests/OrderFlow.Tests/Specs/LifecycleSpecTests.cs",
+      "line": 26,
+      "project": "capstone/OrderFlow/tests/OrderFlow.Tests/OrderFlow.Tests.csproj",
+      "chapter": "C33",
+      "properties": {
+        "Chapter": [
+          "C33"
+        ],
+        "Objective": [
+          "C33-O1"
+        ],
+        "Rule": [
+          "BR-040"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "37ff19bff6f087c70b1865b33c3dfbbb90191beb2632311f8576cda3f069e226",
+      "namespace": "OrderFlow.Tests.Specs",
+      "kind": "Specs"
+    },
+    {
+      "fqn": "OrderFlow.Tests.Specs.LifecycleSpecTests.OrderService_conforms_in_every_state",
+      "file": "capstone/OrderFlow/tests/OrderFlow.Tests/Specs/LifecycleSpecTests.cs",
+      "line": 74,
+      "project": "capstone/OrderFlow/tests/OrderFlow.Tests/OrderFlow.Tests.csproj",
+      "chapter": "C33",
+      "properties": {
+        "Chapter": [
+          "C33"
+        ],
+        "Objective": [
+          "C33-O3"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "7770f5cffd1cf2723ebb27c802b67cb1d2737c1fcbcdde0883f808700aecf5b5",
+      "namespace": "OrderFlow.Tests.Specs",
+      "kind": "Specs"
     }
   ]
 }

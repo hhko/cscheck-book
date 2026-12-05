@@ -243,7 +243,7 @@
     "C30": {
       "status": "verified",
       "claimed": 2,
-      "used": 29,
+      "used": 54,
       "missingClaims": []
     },
     "C31": {
@@ -253,21 +253,16 @@
       "missingClaims": []
     },
     "C32": {
-      "status": "coded",
+      "status": "verified",
       "claimed": 3,
       "used": 25,
       "missingClaims": []
     },
     "C33": {
-      "status": "planned",
+      "status": "coded",
       "claimed": 4,
-      "used": 0,
-      "missingClaims": [
-        "api:Check.Exhaustive",
-        "api:Check.Faults",
-        "api:Check.ConformExhaustive",
-        "api:Check.Mermaid"
-      ]
+      "used": 21,
+      "missingClaims": []
     },
     "C34": {
       "status": "planned",
