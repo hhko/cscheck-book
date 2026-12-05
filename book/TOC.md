@@ -3,9 +3,9 @@
 
 | 상태 | 장 수 |
 |---|---|
-| planned | 6 |
+| planned | 5 |
 | coded | 0 |
-| verified | 29 |
+| verified | 30 |
 | written | 0 |
 
 ## Part 0. 시작하기
@@ -92,7 +92,7 @@
 |---|---|---|---|---|---|
 | C27 | [실전 도입 전략](chapters/C27-practical-strategies.md) | 4 | 2 | verified | `labs/C27-practical-strategies` |
 | C28 | [PBT, CsCheck 모범 사례와 안티패턴](chapters/C28-best-practices.md) | 4 | 3 | verified | `labs/C28-best-practices` |
-| C29 | [AI 에이전트와 테스트 갭](chapters/C29-ai-and-test-gaps.md) | 2 | 1 | planned | `labs/C29-ai-and-test-gaps` |
+| C29 | [AI 에이전트와 테스트 갭](chapters/C29-ai-and-test-gaps.md) | 2 | 1 | verified | `labs/C29-ai-and-test-gaps` |
 
 ## Part 8. 최종 실무 예제: 주문 처리 서비스 OrderFlow
 

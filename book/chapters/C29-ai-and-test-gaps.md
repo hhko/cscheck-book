@@ -1,7 +1,7 @@
 <!-- GENERATED:head from ssot — 직접 수정 금지 -->
 # C29. AI 에이전트와 테스트 갭
 
-> Part 7. 실전 모범 사례와 생태계, 상태 `planned`, 실습 [`labs/C29-ai-and-test-gaps`](../../labs/C29-ai-and-test-gaps/README.md), 선수 장 [C28](C28-best-practices.md)
+> Part 7. 실전 모범 사례와 생태계, 상태 `verified`, 실습 [`labs/C29-ai-and-test-gaps`](../../labs/C29-ai-and-test-gaps/README.md), 선수 장 [C28](C28-best-practices.md)
 
 ## 목적
 
@@ -52,6 +52,7 @@ CsCheck는 llms.txt, AGENTS.md, 에이전트 스킬을 제공합니다. 갭 측�
 갭 측정 결과를 읽고 빠진 속성을 추가합니다.
 
 - 목표: C29-O2
+- 스텁: `CsCheckBook.C29.Exercises.C29Exercises.Close_the_recorded_gaps`
 <!-- /GENERATED -->
 
 ## 정답 해설

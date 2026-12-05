@@ -5,13 +5,13 @@
 
 <!-- GENERATED:status from ssot/curriculum.yaml + book/gate-log.jsonl — 직접 수정 금지 -->
 - 현재 단계: **2단계**
-- 장 상태: planned 6, coded 0, verified 29, written 0 (전체 35)
-- 마지막 게이트: G-0096 turn  **PASS** (2026-12-05 11:08:35)
+- 장 상태: planned 5, coded 0, verified 30, written 0 (전체 35)
+- 마지막 게이트: G-0098 turn  **PASS** (2026-12-05 11:15:22)
 <!-- /GENERATED -->
 
 ## 현재 초점
 
-- 2단계 진행 중. Part 0(C00) 완료(G-0011 장, G-0012 Part). Part 1(C01~C04) 완료(G-0016, G-0020, G-0022, G-0024 장, G-0025 Part). Part 2(C05~C11) 완료(G-0027, G-0029, G-0031, G-0033, G-0035, G-0037, G-0040 장, G-0042 Part). Part 3(C12~C13) 완료(G-0044, G-0047 장, G-0049 Part). Part 4(C14~C17) 완료(G-0052, G-0054, G-0056, G-0058 장, G-0060 Part). Part 5(C18~C21) 완료(G-0063, G-0065, G-0067, G-0069 장, G-0071 Part). Part 6(C22~C26) 완료(G-0076, G-0078, G-0080, G-0082, G-0084 장, G-0086 Part). Part 7 진행 중: C27, C28 완료(G-0088, G-0093 장). 도구 테스트 리뷰 대응(D-024). 다음은 C29.
+- 2단계 진행 중. Part 0(C00) 완료(G-0011 장, G-0012 Part). Part 1(C01~C04) 완료(G-0016, G-0020, G-0022, G-0024 장, G-0025 Part). Part 2(C05~C11) 완료(G-0027, G-0029, G-0031, G-0033, G-0035, G-0037, G-0040 장, G-0042 Part). Part 3(C12~C13) 완료(G-0044, G-0047 장, G-0049 Part). Part 4(C14~C17) 완료(G-0052, G-0054, G-0056, G-0058 장, G-0060 Part). Part 5(C18~C21) 완료(G-0063, G-0065, G-0067, G-0069 장, G-0071 Part). Part 6(C22~C26) 완료(G-0076, G-0078, G-0080, G-0082, G-0084 장, G-0086 Part). Part 7 진행 중: C27~C29 완료(G-0088, G-0093, G-0097 장). 도구 테스트 리뷰 대응(D-024). 다음은 Part 7 게이트.
 - 장을 시작할 때 curriculum 상태를 planned → coded로 손으로 바꿉니다(D-009). 게이트는 planned에서 verified로 건너뛰지 못합니다(G-0015).
 - verified 장에만 걸리는 validate 규칙(D 유형 mutants 목록 등)은 장 게이트가 승격 전에 검사하지 못합니다. 장 게이트 전에 exercises, qa 항목을 모두 채웁니다(G-0017).
 - Bash heredoc은 C# 문자열의 백슬래시 시퀀스를 바꿀 수 있습니다. 백슬래시가 있는 C# 파일은 Write 도구로 씁니다.
@@ -37,6 +37,7 @@
 - 안티패턴(AP-) 시연은 verified 장에서 문제 재현과 고친 버전을 각각 테스트로 둡니다(demos 2개 이상). 승격 뒤 테스트 이름을 바꾸면 ledger가 삭제로 봅니다. 기존 이름을 살립니다(G-0091, G-0092).
 - 턴 게이트 결과를 확인한 뒤에만 커밋합니다. 명령을 한 줄로 이으면 FAIL이어도 커밋이 진행됩니다(G-0091).
 - 파일을 백업에서 Copy-Item으로 되돌리면 옛 수정 시각이 따라와 MSBuild가 다시 빌드하지 않습니다. 되돌린 뒤 시각을 갱신하고 빌드합니다(G-0095).
+- MutantAssert를 쓰는 장은 curriculum helpers에 등록하고 scaffold로 Common에 생성합니다(C29).
 - 시간을 재는 테스트는 `Category("Timing")`을 붙입니다. test.ps1 전체 실행이 따로 하나씩 돌립니다(D-023).
 - 도구 인자 해석 수정(D-019): contract --trx, status --min 값이 버려지던 문제. 장, 2단계 게이트가 이제 실제로 돕니다.
 
@@ -85,12 +86,14 @@
 
 ## 다음 할 일
 
-1. S2-P7 C29: 테스트 갭 측정, Part 7 게이트
+1. S2-P7 Part 7 게이트, 이어서 S2-P8 capstone C30
 2. 도구 단위 테스트 보강(게이트 기록, 승격, Validate 규칙, ledger, contract; D-024 남은 일)
 
 <!-- GENERATED:gates from book/gate-log.jsonl — 직접 수정 금지 -->
 | 게이트 | 수준 | 대상 | 결과 | 시각 | 커밋 | 상태 변경 |
 |---|---|---|---|---|---|---|
+| G-0098 | turn |  | PASS | 2026-12-05 11:15:22 | ad1bc4e451+ |  |
+| G-0097 | chapter | C29 | PASS | 2026-12-05 11:14:15 | ad1bc4e451+ | C29 coded→verified |
 | G-0096 | turn |  | PASS | 2026-12-05 11:08:35 | df829c417d+ |  |
 | G-0095 | turn |  | FAIL | 2026-12-05 11:06:45 | df829c417d+ |  |
 | G-0094 | turn |  | PASS | 2026-12-05 11:00:12 | f3547f0235+ |  |
@@ -99,20 +102,18 @@
 | G-0091 | turn |  | FAIL | 2026-12-05 10:57:08 | f936fc0adf+ |  |
 | G-0090 | chapter | C28 | PASS | 2026-12-05 10:56:44 | f936fc0adf+ | C28 coded→verified |
 | G-0089 | turn |  | PASS | 2026-12-05 10:51:03 | a92c98f2e4+ |  |
-| G-0088 | chapter | C27 | PASS | 2026-12-05 10:50:23 | a92c98f2e4+ | C27 coded→verified |
-| G-0087 | turn |  | PASS | 2026-12-05 10:46:03 | c6fbb4b46b+ |  |
 <!-- /GENERATED -->
 
 <!-- GENERATED:last-check from tool gate record — 직접 수정 금지 -->
-G-0096 turn  **PASS** (2026-12-05 11:08:35)
+G-0098 turn  **PASS** (2026-12-05 11:15:22)
 
 | 단계 | 결과 | 시간(초) |
 |---|---|---|
-| validate | PASS | 1.2 |
-| render | PASS | 3.4 |
-| scaffold | PASS | 1.9 |
-| csharp | PASS | 1.8 |
-| encoding | PASS | 0.5 |
+| validate | PASS | 0.6 |
+| render | PASS | 1.9 |
+| scaffold | PASS | 1.6 |
+| csharp | PASS | 1.6 |
+| encoding | PASS | 0.4 |
 | terms | PASS | 0.7 |
 | sources | PASS | 0.4 |
 | ledger | PASS | 1.4 |

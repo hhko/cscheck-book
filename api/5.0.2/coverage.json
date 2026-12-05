@@ -229,15 +229,15 @@
       "missingClaims": []
     },
     "C28": {
-      "status": "coded",
+      "status": "verified",
       "claimed": 1,
       "used": 14,
       "missingClaims": []
     },
     "C29": {
-      "status": "planned",
+      "status": "coded",
       "claimed": 0,
-      "used": 0,
+      "used": 12,
       "missingClaims": []
     },
     "C30": {

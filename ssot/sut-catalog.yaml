@@ -287,3 +287,4 @@ suts:
     purpose: "테스트 갭 측정 대상 라이브러리."
     variants:
       - { name: GapTarget, kind: correct }
+      - { name: GapTargetMutants, kind: mutant, description: "영업일 계산의 손으로 쓴 뮤턴트 6개" }

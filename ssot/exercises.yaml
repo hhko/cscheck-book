@@ -782,3 +782,5 @@ exercises:
     summary: "갭 측정 결과를 읽고 빠진 속성을 추가합니다."
     objectives: [C29-O2]
     sut: "sut:gap-target"
+    stub: CsCheckBook.C29.Exercises.C29Exercises.Close_the_recorded_gaps
+    solution: CsCheckBook.C29.Solutions.C29Solutions.Close_the_recorded_gaps

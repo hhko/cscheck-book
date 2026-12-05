@@ -2699,7 +2699,7 @@
       "part": "P7",
       "title": "AI 에이전트와 테스트 갭",
       "slug": "ai-and-test-gaps",
-      "status": "planned",
+      "status": "verified",
       "kind": "lab",
       "dir": "labs/C29-ai-and-test-gaps",
       "project": "labs/C29-ai-and-test-gaps/C29-ai-and-test-gaps.csproj",

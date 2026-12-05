@@ -1,5 +1,5 @@
 {
-  "gate": "G-0096",
+  "gate": "G-0098",
   "tests": [
     {
       "fqn": "CsCheckBook.C00.Examples.FirstSampleExamples.Adding_zero_does_not_change_an_integer",
@@ -8409,6 +8409,118 @@
       "skip": false,
       "bodySha256": "b78c660237af71d7e683440e0f9b1f82770fb64f02bc3ea7280ca90f9d6cd500",
       "namespace": "CsCheckBook.C28.Solutions",
+      "kind": "Solutions"
+    },
+    {
+      "fqn": "CsCheckBook.C29.Examples.TestGapExamples.Correct_implementation_passes_both_suites",
+      "file": "labs/C29-ai-and-test-gaps/Examples/TestGapExamples.cs",
+      "line": 49,
+      "project": "labs/C29-ai-and-test-gaps/C29-ai-and-test-gaps.csproj",
+      "chapter": "C29",
+      "properties": {
+        "Objective": [
+          "C29-O2"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "fcf6e0aea0a85997462415057dd60a3fee587fe42c1cfde372dd6a01c246d661",
+      "namespace": "CsCheckBook.C29.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C29.Examples.TestGapExamples.Llms_txt_facts_an_agent_relies_on",
+      "file": "labs/C29-ai-and-test-gaps/Examples/TestGapExamples.cs",
+      "line": 10,
+      "project": "labs/C29-ai-and-test-gaps/C29-ai-and-test-gaps.csproj",
+      "chapter": "C29",
+      "properties": {
+        "Objective": [
+          "C29-O1"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "d10e31560d7d25275861fdf9c8c84d0855a017d83938bdb4585a6674bf9274cc",
+      "namespace": "CsCheckBook.C29.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C29.Examples.TestGapExamples.Properties_close_every_gap",
+      "file": "labs/C29-ai-and-test-gaps/Examples/TestGapExamples.cs",
+      "line": 58,
+      "project": "labs/C29-ai-and-test-gaps/C29-ai-and-test-gaps.csproj",
+      "chapter": "C29",
+      "properties": {
+        "Objective": [
+          "C29-O2"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "26ee984a17495f3343614de641428efe4f8b1f21590b7d43451c01cc2321c979",
+      "namespace": "CsCheckBook.C29.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C29.Examples.TestGapExamples.Sweep_records_what_the_existing_tests_miss",
+      "file": "labs/C29-ai-and-test-gaps/Examples/TestGapExamples.cs",
+      "line": 28,
+      "project": "labs/C29-ai-and-test-gaps/C29-ai-and-test-gaps.csproj",
+      "chapter": "C29",
+      "properties": {
+        "Objective": [
+          "C29-O1",
+          "C29-O2"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "401ea61f79988b84141fe5f2e6a6406a1b46f4e7d09581c9aeb023c652d018df",
+      "namespace": "CsCheckBook.C29.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C29.Exercises.C29Exercises.Close_the_recorded_gaps",
+      "file": "labs/C29-ai-and-test-gaps/Exercises/C29Exercises.cs",
+      "line": 13,
+      "project": "labs/C29-ai-and-test-gaps/C29-ai-and-test-gaps.csproj",
+      "chapter": "C29",
+      "properties": {
+        "Exercise": [
+          "C29-E1"
+        ]
+      },
+      "categories": [],
+      "explicit": true,
+      "skip": false,
+      "bodySha256": "d3d14f2681b922178768045a184a5f6226ffee01886f0f9f7da9205fdc40de8f",
+      "namespace": "CsCheckBook.C29.Exercises",
+      "kind": "Exercises"
+    },
+    {
+      "fqn": "CsCheckBook.C29.Solutions.C29Solutions.Close_the_recorded_gaps",
+      "file": "labs/C29-ai-and-test-gaps/Solutions/C29Solutions.cs",
+      "line": 10,
+      "project": "labs/C29-ai-and-test-gaps/C29-ai-and-test-gaps.csproj",
+      "chapter": "C29",
+      "properties": {
+        "Exercise": [
+          "C29-E1"
+        ],
+        "Objective": [
+          "C29-O2"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "f4712d0ac7574d80ddb8928f4edd1f40ced20a0065fc92d11a1a4118eaae02aa",
+      "namespace": "CsCheckBook.C29.Solutions",
       "kind": "Solutions"
     },
     {
