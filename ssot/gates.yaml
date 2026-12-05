@@ -12,6 +12,7 @@ levels:
       - { id: scaffold, run: tool, args: [scaffold, --verify], description: "lab 구조, Common 동기화, 자기완결" }
       - { id: csharp, run: tool, args: [csharp], description: C# 15 문법 강제(CB###) }
       - { id: encoding, run: tool, args: [encoding], description: "인코딩 정책(ps1 BOM 필수, 그 밖 BOM 금지)" }
+      - { id: ps1, run: script, args: [syntax.ps1], description: "모든 ps1의 구문(PowerShell 5.1, 7 파서)과 명령 자리의 키워드" }
       - { id: terms, run: tool, args: [terms, --changed], description: 바뀐 파일의 용어 린트 }
       - { id: sources, run: tool, args: [sources, drift], description: 출처 해시 }
       - { id: ledger, run: tool, args: [ledger], description: "테스트 원장(삭제, Skip, Explicit)" }

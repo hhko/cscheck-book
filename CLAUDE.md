@@ -40,6 +40,7 @@ CsCheck 5.0.2 학습 프로그램(교재 + 실습 솔루션)입니다. 계획은
 | `.\scripts\gate.ps1 -Turn \| -Chapter \| -Part \| -Stage` | 검증 게이트(기록, 승격) |
 | `.\scripts\tool.ps1 <명령>` | 도구 CLI(ssot, render, scaffold, csharp, terms, coverage 등) |
 | `.\scripts\api.ps1 [-Refresh]` | API 인벤토리, 커버리지 |
+| `.\scripts\syntax.ps1` | 모든 ps1의 구문을 PowerShell 5.1, 7 파서로 검사(턴 게이트의 ps1 단계) |
 | `.\scripts\upstream.ps1 -Version x` | upstream 원본을 그 릴리스의 빌드 커밋으로 갱신(사용자가 요청할 때만, rehash는 하지 않음) |
 모든 스크립트는 실행할 dotnet 명령을 먼저 출력하고 `-DryRun`을 지원합니다.
 

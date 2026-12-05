@@ -75,6 +75,10 @@ jobs:
           }
           if ($failed.Count -gt 0) { Write-Error ("실패한 검사: " + ($failed -join ', ')); exit 1 }
 
+      # 턴 게이트의 ps1 단계와 같습니다. windows-latest에는 pwsh와 powershell(5.1)이 모두 있어 두 파서로 검사합니다.
+      - name: ps1 구문 검사
+        run: ./scripts/syntax.ps1
+
       - name: 빌드 (Release)
         run: ./scripts/build.ps1
 

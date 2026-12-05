@@ -50,6 +50,14 @@
           ]
         },
         {
+          "id": "ps1",
+          "description": "모든 ps1의 구문(PowerShell 5.1, 7 파서)과 명령 자리의 키워드",
+          "run": "script",
+          "args": [
+            "syntax.ps1"
+          ]
+        },
+        {
           "id": "terms",
           "description": "바뀐 파일의 용어 린트",
           "run": "tool",
@@ -146,6 +154,14 @@
           "run": "tool",
           "args": [
             "encoding"
+          ]
+        },
+        {
+          "id": "ps1",
+          "description": "모든 ps1의 구문(PowerShell 5.1, 7 파서)과 명령 자리의 키워드",
+          "run": "script",
+          "args": [
+            "syntax.ps1"
           ]
         },
         {
@@ -311,6 +327,14 @@
           "run": "tool",
           "args": [
             "encoding"
+          ]
+        },
+        {
+          "id": "ps1",
+          "description": "모든 ps1의 구문(PowerShell 5.1, 7 파서)과 명령 자리의 키워드",
+          "run": "script",
+          "args": [
+            "syntax.ps1"
           ]
         },
         {
@@ -491,6 +515,14 @@
           ]
         },
         {
+          "id": "ps1",
+          "description": "모든 ps1의 구문(PowerShell 5.1, 7 파서)과 명령 자리의 키워드",
+          "run": "script",
+          "args": [
+            "syntax.ps1"
+          ]
+        },
+        {
           "id": "terms",
           "description": "바뀐 파일의 용어 린트",
           "run": "tool",
@@ -632,6 +664,14 @@
           "run": "tool",
           "args": [
             "encoding"
+          ]
+        },
+        {
+          "id": "ps1",
+          "description": "모든 ps1의 구문(PowerShell 5.1, 7 파서)과 명령 자리의 키워드",
+          "run": "script",
+          "args": [
+            "syntax.ps1"
           ]
         },
         {
@@ -796,6 +836,14 @@
           ]
         },
         {
+          "id": "ps1",
+          "description": "모든 ps1의 구문(PowerShell 5.1, 7 파서)과 명령 자리의 키워드",
+          "run": "script",
+          "args": [
+            "syntax.ps1"
+          ]
+        },
+        {
           "id": "terms",
           "description": "바뀐 파일의 용어 린트",
           "run": "tool",
@@ -955,6 +1003,14 @@
           "run": "tool",
           "args": [
             "encoding"
+          ]
+        },
+        {
+          "id": "ps1",
+          "description": "모든 ps1의 구문(PowerShell 5.1, 7 파서)과 명령 자리의 키워드",
+          "run": "script",
+          "args": [
+            "syntax.ps1"
           ]
         },
         {

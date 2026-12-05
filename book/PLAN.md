@@ -116,7 +116,7 @@ cscheck-book\
 ├─ api\<version>\                   수집형 SSOT: CsCheck.<tfm>.api.txt, manifest.json, release-notes.json, usage.json, coverage.json
 ├─ tools\CsCheckBook.Tools\         scaffold, SSOT 검증, 렌더링, API 인벤토리, 커버리지, 교재 검증 CLI
 ├─ tools\CsCheckBook.Tools.Tests\   도구 골든 테스트 (렌더, 용어 린트, 커버리지 계산)
-├─ scripts\                         실행 CLI (7.7절): build, test, exercise, list, check, gate, tool, api, clean.ps1, _common.ps1, chapters.json, gates.json(생성)
+├─ scripts\                         실행 CLI (7.7절): build, test, exercise, list, check, gate, tool, api, clean, syntax.ps1, _common.ps1, chapters.json, gates.json(생성)
 └─ CsCheckBook.slnx (생성, Part별 솔루션 폴더), global.json, Directory.Build.props, Directory.Packages.props, .editorconfig   빌드, 버전 SSOT
 ```
 
@@ -705,6 +705,7 @@ capstone\OrderFlow\
 | `tool.ps1` | 도구 CLI 래퍼(`dotnet run --project tools/CsCheckBook.Tools -c Release -- …`) | 도구 명령 그대로 |
 | `api.ps1` | API 인벤토리. 기본은 usage → coverage | `-Refresh`(snapshot, release-notes부터), `-Version 5.1.0 -DiffFrom 5.0.2`(새 버전 수집과 diff) |
 | `clean.ps1` | bin, obj, TestResults 삭제 | `-Chapter` |
+| `syntax.ps1` | 모든 ps1의 구문 검사(5.1, 7 파서, 명령 자리의 키워드). 턴 게이트의 ps1 단계(D-040) | `-Path`, `-ThisEditionOnly` |
 | `_common.ps1` | 공통 함수(dot-source): 루트 찾기, chapters.json 읽기, ID 해석, dotnet 호출과 종료 코드, 결과 표 | (없음) |
 
 ```
