@@ -1,6 +1,6 @@
 # 주문 수명주기
 
-규칙서 BR-040~BR-046을 옮긴 명세(`tests/OrderFlow.Tests/Specs/LifecycleSpec.cs`)에서 `Mermaid()`로 그린 상태도입니다. `LifecycleSpecTests.Lifecycle_document_shows_the_current_state_graph`가 이 그림과 명세가 같은지 확인하므로, 명세를 바꾸면 테스트 출력의 그림으로 이 블록을 바꿉니다.
+규칙서 BR-040~BR-046을 옮긴 명세(`tests/OrderFlow.Tests/Specs/LifecycleSpec.cs`)에서 `Mermaid()`로 그린 상태도입니다. `LifecycleSpecTests.Lifecycle_document_shows_the_current_state_graph`가 이 그림과 명세를 대조합니다. 명세를 바꾸면 그 테스트가 출력에 찍은 그림으로 이 블록을 바꿉니다.
 
 ```mermaid
 flowchart LR

@@ -67,7 +67,7 @@ public static class Pricing
         return [.. shares.Select(c => Money.Of(currency, c / 100m))];
     }
 
-    /// <summary>BR-014: 할인 후 금액에 세율을 곱해 소수 둘째 자리에서 은행가 반올림합니다.</summary>
+    /// <summary>BR-014: 할인 후 금액에 세율을 곱해 소수 둘째 자리까지 은행가 반올림합니다.</summary>
     public static Money Tax(Money afterDiscount, decimal rate) =>
         Money.Of(afterDiscount.Currency, decimal.Round(afterDiscount.Amount * rate, 2, MidpointRounding.ToEven));
 
