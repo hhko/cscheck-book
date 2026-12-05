@@ -1,6 +1,26 @@
 {
   "type": "object",
   "properties": {
+    "upstream": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "repo": {
+          "type": "string"
+        },
+        "commit": {
+          "type": "string"
+        },
+        "date": {
+          "type": "string"
+        },
+        "release": {
+          "type": "string"
+        }
+      }
+    },
     "sources": {
       "type": "array",
       "items": {

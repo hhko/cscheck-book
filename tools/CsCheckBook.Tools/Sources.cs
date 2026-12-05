@@ -1,3 +1,5 @@
+using System.Globalization;
+using System.IO.Compression;
 using System.Text.RegularExpressions;
 
 namespace CsCheckBook.Tools;
@@ -71,6 +73,46 @@ internal static partial class SourcesCommand
         return d;
     }
 
+    /// <summary>
+    /// upstream 블록 규칙입니다. packageVersion은 Directory.Packages.props의 CsCheck 버전,
+    /// zipComment는 reference/CsCheck-master.zip의 주석(GitHub가 받은 커밋을 적어 둠, 파일이 없으면 null)입니다.
+    /// </summary>
+    internal static void UpstreamRules(UpstreamDef? u, string? packageVersion, string? zipComment, Diagnostics d)
+    {
+        const string w = "ssot/sources.yaml upstream";
+        if (u is null) { d.Error(w, "upstream(repo, commit, date, release)이 없습니다"); return; }
+        if (!u.Repo.StartsWith("https://github.com/", StringComparison.Ordinal)) d.Error(w, "repo는 https://github.com/ 주소입니다: " + u.Repo);
+        if (!Commit().IsMatch(u.Commit)) d.Error(w, "commit은 40자리 소문자 16진수입니다: " + u.Commit);
+        if (!DateTimeOffset.TryParseExact(u.Date, "yyyy-MM-ddTHH:mm:ssZ", CultureInfo.InvariantCulture, DateTimeStyles.AssumeUniversal, out _))
+            d.Error(w, "date는 UTC ISO 8601(예: 2026-11-29T12:51:19Z)입니다: " + u.Date);
+        if (packageVersion is null) d.Error(w, "Directory.Packages.props에서 CsCheckVersion을 찾지 못했습니다");
+        else if (u.Release != packageVersion) d.Error(w, $"기록한 릴리스({u.Release})와 CsCheck 패키지 버전({packageVersion})이 다릅니다. upstream 원본과 패키지를 같은 릴리스로 맞춥니다");
+        if (zipComment is not null && zipComment.Trim() != u.Commit)
+            d.Error(w, $"reference/CsCheck-master.zip은 커밋 {zipComment.Trim()}에서 받은 것입니다(기록은 {u.Commit})");
+    }
+
+    /// <summary>Directory.Packages.props의 CsCheckVersion 속성 값입니다.</summary>
+    internal static string? PackageVersion(string propsPath)
+    {
+        if (!File.Exists(propsPath)) return null;
+        var m = PackageVersionProperty().Match(File.ReadAllText(propsPath));
+        return m.Success ? m.Groups[1].Value.Trim() : null;
+    }
+
+    /// <summary>zip 파일의 주석입니다. GitHub 압축 파일은 받은 커밋 해시를 주석에 담습니다. 파일이 없거나 주석이 비면 null입니다.</summary>
+    internal static string? ZipComment(string zipPath)
+    {
+        if (!File.Exists(zipPath)) return null;
+        using var zip = ZipFile.OpenRead(zipPath);
+        return string.IsNullOrWhiteSpace(zip.Comment) ? null : zip.Comment;
+    }
+
     [GeneratedRegex(@"^(\d+)(?:-(\d+))?$")]
     private static partial Regex Range();
+
+    [GeneratedRegex("^[0-9a-f]{40}$")]
+    private static partial Regex Commit();
+
+    [GeneratedRegex(@"<CsCheckVersion\b[^>]*>([^<]+)</CsCheckVersion>")]
+    private static partial Regex PackageVersionProperty();
 }

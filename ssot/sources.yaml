@@ -1,5 +1,12 @@
 # yaml-language-server: $schema=schemas/sources.schema.json
 # upstream 인용 출처 SSOT. 경로는 reference/CsCheck-master 기준. sha256은 tool sources rehash가 채웁니다.
+# upstream: reference/CsCheck-master를 받은 커밋. CI가 이 커밋을 받고, ssot validate가 release와 패키지 버전,
+# reference/CsCheck-master.zip의 주석(GitHub가 적어 둔 커밋)을 대조합니다. upstream을 올릴 때는 여기, 패키지 버전, sha256을 함께 바꿉니다.
+upstream:
+  repo: https://github.com/AnthonyLloyd/CsCheck
+  commit: d32f57134bf24ad86cee1bdc13262def8de62764
+  date: "2026-11-29T12:51:19Z"
+  release: "5.0.2"
 sources:
   - { id: src:tunitx-writeline, path: Tests/TUnitX.cs, lines: "9-9", sha256: "49c23c43fadaf1cd", description: "CsCheck 출력을 TUnit 테스트 출력으로 보내는 헬퍼" }
   - { id: src:agents-md, path: AGENTS.md, sha256: "0f3c9e04bd6ecd5b", description: "upstream 에이전트, 기여 지침(테스트 작성 권고 포함)" }

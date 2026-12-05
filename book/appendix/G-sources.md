@@ -1,7 +1,7 @@
 <!-- GENERATED from ssot/sources.yaml — 직접 수정 금지 -->
 # 부록 G. 출처, upstream 예제 색인
 
-경로는 `reference/CsCheck-master/` 기준입니다.
+출처는 모두 [AnthonyLloyd/CsCheck@d32f571](https://github.com/AnthonyLloyd/CsCheck/tree/d32f57134bf24ad86cee1bdc13262def8de62764)(2026-11-29, CsCheck 5.0.2 릴리스) 기준이고, 경로는 그 소스를 받아 둔 `reference/CsCheck-master/` 기준입니다.
 
 | 출처 | 위치 | 설명 | 인용한 장 |
 |---|---|---|---|

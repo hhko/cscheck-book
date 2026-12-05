@@ -280,3 +280,13 @@
   - ssot/README의 빈 칸 표시 줄표를 "(없음)"으로 바꿉니다(PLAN과 같은 표기).
 - 결과: 기계 줄과 결정 번호는 바뀌지 않아 `ssot validate`의 번호 연속, 게이트 해시 대조가 그대로 통과합니다.
 
+## D-036 upstream 기준 커밋을 SSOT에 기록하고 검사한다
+
+- 날짜: 2026-12-05
+- 맥락: 인용 출처(`ssot/sources.yaml`)의 경로, 줄, sha256은 `reference/CsCheck-master` 기준인데, 그 폴더는 git에 올리지 않고 어느 커밋인지는 CI 설정(`ci.yml`의 `CSCHECK_COMMIT`)에만 있었습니다. 저장소를 새로 받은 사람은 본문, 부록 G, README 어디에서도 기준 커밋을 알 수 없었습니다(사용자 지적). 받아 둔 `reference/CsCheck-master.zip`의 주석(GitHub가 적는 커밋)은 `d32f57134bf24ad86cee1bdc13262def8de62764`이고, GitHub API로 보면 2026-11-29T12:51:19Z의 "release 5.0.2" 커밋입니다. NuGet 5.0.2 공개일과 같습니다.
+- 결정:
+  - `ssot/sources.yaml`에 `upstream`(repo, commit, date, release)을 두고 이 사실의 주인으로 삼습니다. CI는 환경 변수 대신 이 값을 읽어 원본을 받습니다.
+  - `ssot validate`가 확인합니다: commit은 40자리 소문자 16진수, date는 UTC ISO 8601, repo는 GitHub 주소, release는 `Directory.Packages.props`의 `CsCheckVersion`과 같음, 로컬 `reference/CsCheck-master.zip`이 있으면 그 주석이 commit과 같음. 패키지만 올리거나 다른 커밋의 zip을 받아 두면 실패합니다.
+  - 부록 G 머리말과 루트 README 준비물(새 생성 블록 `upstream`)에 커밋 트리 링크, 날짜, 릴리스, zip 주소를 render가 적습니다.
+- 결과: 도구 테스트 13개를 더했습니다(142개 → 155개). 실제 저장소에서 commit과 release를 하나씩 틀리게 바꾸면 `ssot validate`가 실패하는 것을 확인했습니다. upstream을 올릴 때는 `upstream`, 패키지 버전, `sources rehash`를 한 턴에 함께 바꿉니다.
+

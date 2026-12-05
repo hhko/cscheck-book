@@ -98,6 +98,7 @@ internal static partial class RenderCommand
             {
                 "parts" => PartsTable([.. s.Curriculum.Parts.Select(p => (p.Id, p.Title, (IReadOnlyList<string>)[.. s.Chapters.Where(c => c.Part == p.Id).Select(c => c.Id)]))], d),
                 "versions" => RootVersions(Repo.Root, d),
+                "upstream" => RootUpstream(s.Sources.Upstream, d),
                 _ => null,
             }, out var rootUnknown);
             foreach (var u in rootUnknown) d.Error("README.md", "알 수 없는 생성 블록: " + u);
@@ -296,7 +297,7 @@ internal static partial class RenderCommand
     }
 
     /// <summary>루트 README가 반드시 가져야 하는 생성 블록. 블록을 지우면 검증에서 빠지므로 없으면 오류로 봅니다.</summary>
-    internal static readonly string[] RootReadmeBlocks = ["parts", "versions"];
+    internal static readonly string[] RootReadmeBlocks = ["parts", "versions", "upstream"];
 
     /// <summary>루트 README의 Part 표: 번호는 Part ID의 숫자, 주제는 제목에서 "Part n. "을 뺀 부분입니다.</summary>
     internal static string PartsTable(IReadOnlyList<(string Id, string Title, IReadOnlyList<string> Chapters)> parts, Diagnostics d)
@@ -550,13 +551,35 @@ internal static partial class RenderCommand
 
     static string AppendixG(Ssot s)
     {
-        var sb = new StringBuilder("<!-- GENERATED from ssot/sources.yaml — 직접 수정 금지 -->\n# 부록 G. 출처, upstream 예제 색인\n\n경로는 `reference/CsCheck-master/` 기준입니다.\n\n| 출처 | 위치 | 설명 | 인용한 장 |\n|---|---|---|---|\n");
+        var sb = new StringBuilder("<!-- GENERATED from ssot/sources.yaml — 직접 수정 금지 -->\n# 부록 G. 출처, upstream 예제 색인\n\n");
+        sb.Append(s.Sources.Upstream is { } u
+            ? $"출처는 모두 {UpstreamLink(u)}({u.Date[..Math.Min(10, u.Date.Length)]}, CsCheck {u.Release} 릴리스) 기준이고, 경로는 그 소스를 받아 둔 `reference/CsCheck-master/` 기준입니다.\n\n"
+            : "경로는 `reference/CsCheck-master/` 기준입니다.\n\n");
+        sb.Append("| 출처 | 위치 | 설명 | 인용한 장 |\n|---|---|---|---|\n");
         foreach (var x in s.Sources.Sources.OrderBy(x => x.Path, StringComparer.Ordinal).ThenBy(x => x.Id, StringComparer.Ordinal))
         {
             var chapters = s.Chapters.Where(c => c.Sources.Contains(x.Id)).Select(c => c.Id);
             sb.Append($"| <a id=\"{x.Id.Replace(':', '-')}\"></a>`{x.Id}` | `{x.Path}{(x.Lines is null ? "" : ":" + x.Lines)}` | {Esc(x.Description)} | {string.Join(", ", chapters)} |\n");
         }
         return sb.ToString();
+    }
+
+    /// <summary>upstream 커밋의 GitHub 트리 링크입니다(예: [AnthonyLloyd/CsCheck@d32f571](…/tree/전체 해시)).</summary>
+    internal static string UpstreamLink(UpstreamDef u)
+    {
+        var repo = u.Repo.TrimEnd('/');
+        var name = repo.StartsWith("https://github.com/", StringComparison.Ordinal) ? repo["https://github.com/".Length..] : repo;
+        return $"[{name}@{u.Commit[..Math.Min(7, u.Commit.Length)]}]({repo}/tree/{u.Commit})";
+    }
+
+    /// <summary>루트 README 준비물의 upstream 원본 줄입니다.</summary>
+    internal static string RootUpstream(UpstreamDef? u, Diagnostics d)
+    {
+        if (u is null) { d.Error("ssot/sources.yaml", "upstream이 없어 README의 upstream 블록을 만들 수 없습니다"); return ""; }
+        var repo = u.Repo.TrimEnd('/');
+        return $"- **upstream 원본**: CsCheck {u.Release} 릴리스 커밋 {UpstreamLink(u)}({u.Date[..Math.Min(10, u.Date.Length)]})을 `reference/CsCheck-master/`에 받아 둡니다. "
+            + $"[zip]({repo}/archive/{u.Commit}.zip)을 풀면 생기는 `CsCheck-{u.Commit}` 폴더 이름을 `CsCheck-master`로 바꿉니다. "
+            + "도구가 출처 해시 검사에 쓰므로 고치지 않고, git에도 올리지 않습니다. 커밋은 `ssot/sources.yaml`의 `upstream`이 정합니다.\n";
     }
 
     static string AppendixH(Ssot s)

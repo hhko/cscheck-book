@@ -9,7 +9,7 @@
 | `exercises.yaml` | 과제(유형 A~E, 난이도, 목표, SUT, 스텁/정답 FQN) | 장 과제 블록 | 장 계약 |
 | `qa.yaml` | Q&A, FAQ와 뒷받침 Fact 테스트 | 장 문답 블록, 부록 F | 장 계약 |
 | `sut-catalog.yaml` | 테스트 대상과 정상, 버그, 뮤턴트 변형 | 과제, 정답 해설 | 장 계약 |
-| `sources.yaml` | upstream 인용 출처(경로, 줄, 해시) | `[[src:id]]`, 부록 G | sources drift |
+| `sources.yaml` | upstream 기준 커밋(저장소, 커밋, 날짜, 릴리스)과 인용 출처(경로, 줄, 해시) | `[[src:id]]`, 부록 G, README 준비물, CI 원본 받기 | ssot validate(커밋, 릴리스, zip 주석), sources drift |
 | `release-map.yaml` | 릴리스 항목 ↔ 장, API | 장 릴리스 블록, 부록 A | ssot validate |
 | `practices.yaml` | 모범 사례 BP, 안티패턴 AP와 시연 테스트 | 장 모범 사례 블록, 부록 H | 장 계약 |
 | `api-scope.yaml` | API 커버리지 제외 규칙과 사유 | coverage | ssot validate |

@@ -20,8 +20,6 @@ env:
   DOTNET_NOLOGO: true
   DOTNET_CLI_TELEMETRY_OPTOUT: true
   DOTNET_SKIP_FIRST_TIME_EXPERIENCE: true
-  # reference/CsCheck-master의 upstream 커밋. git에 올리지 않은 원본을 CI에서 같은 내용으로 받습니다.
-  CSCHECK_COMMIT: d32f57134bf24ad86cee1bdc13262def8de62764
 
 jobs:
   build-test:
@@ -50,13 +48,16 @@ jobs:
           restore-keys: nuget-${{ runner.os }}-
 
       - name: upstream 원본 받기 (reference/CsCheck-master)
+        # 커밋은 ssot/sources.yaml의 upstream이 정합니다. git에 올리지 않은 원본을 CI에서 같은 내용으로 받습니다.
         run: |
+          $commit = (Select-String -Path ssot/sources.yaml -Pattern '^\s+commit:\s*"?([0-9a-f]{40})').Matches[0].Groups[1].Value
+          if (-not $commit) { throw 'ssot/sources.yaml에서 upstream commit을 찾지 못했습니다' }
           $zip = Join-Path $env:RUNNER_TEMP 'cscheck.zip'
           $out = Join-Path $env:RUNNER_TEMP 'cscheck'
-          Invoke-WebRequest "https://codeload.github.com/AnthonyLloyd/CsCheck/zip/$env:CSCHECK_COMMIT" -OutFile $zip
+          Invoke-WebRequest "https://codeload.github.com/AnthonyLloyd/CsCheck/zip/$commit" -OutFile $zip
           Expand-Archive $zip -DestinationPath $out
           New-Item -ItemType Directory -Force reference | Out-Null
-          Move-Item (Join-Path $out "CsCheck-$env:CSCHECK_COMMIT") reference/CsCheck-master
+          Move-Item (Join-Path $out "CsCheck-$commit") reference/CsCheck-master
           Get-ChildItem reference/CsCheck-master | Select-Object -ExpandProperty Name
 
       # tool check --summary와 같은 검사입니다. reference 해시 검사만 뺍니다:

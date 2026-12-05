@@ -136,7 +136,20 @@ internal sealed class SutVariant
     public string? CaughtBy { get; set; }
 }
 
-internal sealed class SourcesFile { public List<SourceDef> Sources { get; set; } = []; }
+internal sealed class SourcesFile
+{
+    public UpstreamDef? Upstream { get; set; }
+    public List<SourceDef> Sources { get; set; } = [];
+}
+
+/// <summary>reference/CsCheck-master를 받은 upstream 커밋입니다. 인용 출처의 경로, 줄, 해시는 모두 이 커밋 기준입니다.</summary>
+internal sealed class UpstreamDef
+{
+    public string Repo { get; set; } = "";
+    public string Commit { get; set; } = "";
+    public string Date { get; set; } = "";
+    public string Release { get; set; } = "";
+}
 
 internal sealed class SourceDef
 {

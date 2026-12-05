@@ -8,7 +8,7 @@ CsCheck 5.0.2 학습 프로그램(교재 + 실습 솔루션)입니다. 계획은
 - `book/` 교재: `book/chapters/`(장), `book/appendix/`, `book/PROGRESS.md`, `book/gate-log.jsonl`(수집형)
 - `labs/` 장마다 자기완결 TUnit 프로젝트(C00~C29), `capstone/OrderFlow/` 최종 실무 예제(C30~C34)
 - `api/` 수집형 API 인벤토리, `tools/` 검증, 생성 도구, `scripts/` 실행 CLI(ps1)
-- `reference/` upstream 원본. 읽기 전용이며 수정하지 않습니다
+- `reference/` upstream 원본(커밋은 `ssot/sources.yaml`의 `upstream`). 읽기 전용이며 수정하지 않습니다
 
 ## 2. 시작 절차 (매 턴)
 1. `book/PROGRESS.md`의 현재 초점, 다음 할 일을 읽습니다.
