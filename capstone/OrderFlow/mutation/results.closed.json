@@ -1,9 +1,14 @@
 {
   "filter": "/*/OrderFlow.Tests.Domain/*/*",
-  "mutants": 33,
-  "noCompile": 1,
-  "detected": 32,
+  "mutants": 75,
+  "noCompile": 8,
+  "detected": 69,
   "survivors": [
-    "Quote.boundary4"
+    "Quote.boundary4",
+    "SelectFirst.boundary1",
+    "SelectFirst.boundary2",
+    "SelectFirst.boundary3",
+    "SelectFirst.boundary4",
+    "SelectFirst.cond6"
   ]
 }

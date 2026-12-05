@@ -4,7 +4,7 @@
 
 ## 1. 시작 전 확인
 
-1. 저장소 루트(`E:\2026\GitHub\cscheck-book`)에서 Claude Code를 엽니다.
+1. 저장소 루트에서 Claude Code를 엽니다.
 2. 상태를 확인합니다. 아래 두 명령이 모두 통과해야 합니다.
    ```
    .\scripts\check.ps1 -Summary
@@ -45,7 +45,7 @@
 ## 4. 4단계 /goal 문장 (최종 검증)
 
 ```
-/goal E:\2026\GitHub\cscheck-book\book\PLAN.md 의 4단계(최종 검증)를 수행한다. book/README.md를 완성하고 지표(API 커버리지, 테스트, 과제, 용어, 문답, 모범 사례 수)를 요약한 뒤 .\scripts\gate.ps1 -Stage 4 를 통과시킨다.
+/goal .\book\PLAN.md 의 4단계(최종 검증)를 수행한다. book/README.md를 완성하고 지표(API 커버리지, 테스트, 과제, 용어, 문답, 모범 사례 수)를 요약한 뒤 .\scripts\gate.ps1 -Stage 4 를 통과시킨다.
 완료 조건(마지막 턴 출력에 실제 명령 결과로 보여야 함): .\scripts\gate.ps1 -Stage 4 → PASS(exit 0). 결과 표에 전체 Release 빌드 경고 0, 오류 0, Examples, Facts, Solutions, Specs, Slow 테스트 실패 0, tools check --all 통과, 모든 장 written, PROGRESS 전 항목 완료가 나타난다.
 제약: 2단계와 같다. 또는 40턴이 지나면 중단하고 남은 작업과 이유를 보고한다.
 ```

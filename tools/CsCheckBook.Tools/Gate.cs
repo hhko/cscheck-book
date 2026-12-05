@@ -200,11 +200,11 @@ internal static partial class GateCommands
             return missing;
         }
         var log = GateLog.Load().ToDictionary(r => r.Id, r => r.Result, StringComparer.Ordinal);
-        return ProgressLines(File.ReadAllLines(path), log, Git.CommitExists, complete);
+        return ProgressLines(File.ReadAllLines(path), log, Git.InHistory, complete);
     }
 
-    /// <summary>PROGRESS 체크리스트 줄 검사: 완료 표시마다 PASS 게이트가 있고, 적힌 커밋이 있는지 봅니다. 파일과 git에서 떼어 테스트합니다.</summary>
-    internal static Diagnostics ProgressLines(string[] lines, IReadOnlyDictionary<string, string> gateResults, Func<string, bool> commitExists, bool complete)
+    /// <summary>PROGRESS 체크리스트 줄 검사: 완료 표시마다 PASS 게이트가 있고, 적힌 커밋이 HEAD 히스토리에 있는지 봅니다. 파일과 git에서 떼어 테스트합니다.</summary>
+    internal static Diagnostics ProgressLines(string[] lines, IReadOnlyDictionary<string, string> gateResults, Func<string, bool> inHistory, bool complete)
     {
         var d = new Diagnostics();
         HashSet<string> ids = [with(StringComparer.Ordinal)];
@@ -223,7 +223,7 @@ internal static partial class GateCommands
                 if (!gateResults.TryGetValue(g, out var r)) d.Error(w, "gate-log에 없는 게이트: " + g);
                 else if (r != "PASS") d.Error(w, $"{g}는 PASS가 아닙니다");
             foreach (Match c in CommitRef().Matches(lines[i]))
-                if (!commitExists(c.Groups[1].Value)) d.Error(w, "없는 커밋: " + c.Groups[1].Value);
+                if (!inHistory(c.Groups[1].Value)) d.Error(w, "HEAD 히스토리에 없는 커밋: " + c.Groups[1].Value);
         }
         if (complete && open > 0) d.Error("book/PROGRESS.md", $"미완료 작업 {open}개");
         return d;

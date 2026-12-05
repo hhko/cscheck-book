@@ -5,7 +5,7 @@
 > **기준 변경(2026-12-04, D-002, D-017)**: 사용자 요청으로 대상을 .NET 11(net11.0), C# 15로 바꾸고, 모든 코드에 C# 15 최신 문법을 강제한다. net10 기준과 `C19-equality.Net11` 선택 프로젝트는 폐기했다.
 
 ## 1. Context
-- 사용자는 CsCheck(.NET용 property-based/random testing 라이브러리)의 최신 소스 **5.0.2**를 `E:\2026\GitHub\cscheck-book\reference\CsCheck-master`에 받아 두었다. PBT를 처음 접하는 C# 실무자가 기본 개념부터 CsCheck 고급 기능(모델 기반, 병렬, 성능, 회귀, 동등성, 인과 프로파일링, Spec 모델 검사)까지 익힐 수 있도록 **목차와 학습 프로그램**(예제 코드, Q&A, FAQ, 코드 과제, 정답)을 만드는 것이 목표다.
+- 사용자는 CsCheck(.NET용 property-based/random testing 라이브러리)의 최신 소스 **5.0.2**를 `.\reference\CsCheck-master`에 받아 두었다. PBT를 처음 접하는 C# 실무자가 기본 개념부터 CsCheck 고급 기능(모델 기반, 병렬, 성능, 회귀, 동등성, 인과 프로파일링, Spec 모델 검사)까지 익힐 수 있도록 **목차와 학습 프로그램**(예제 코드, Q&A, FAQ, 코드 과제, 정답)을 만드는 것이 목표다.
 - 조사 범위: 문서(README, docs/*, llms.txt, AGENTS.md), 예제(Tests/ 22개 파일, 454개 테스트, Tests/Specs 사례 9개), 공개 API 소스, 에이전트 스킬(plugins/cscheck), 릴리스 노트. GitHub Releases는 비어 있으므로 **NuGet에 올라간 89개 버전의 nuspec releaseNotes**에서 수집했다.
 - 진행 원칙(사용자 지시):
   1. **1단계만 사용자 승인**을 받고, 이후 단계는 사용자가 `/goal`로 자동 수행한다.
@@ -34,7 +34,7 @@
 | 실행 CLI | `scripts/*.ps1`: 장별, Part별, 전체 빌드와 실행, 과제 실행, 완료 판정, API 인벤토리. Windows PowerShell 5.1과 PowerShell 7 겸용(이 PC: 5.1.19041, 7.6.9, 실행 정책 RemoteSigned) |
 | 검증 게이트 | 턴, 장, Part, 단계마다 `scripts/gate.ps1`로 SSOT 준수와 코드 상태를 검증하고 기록한다. 통과해야 다음으로 진행하며, 장 상태는 게이트만 바꾼다(5.8절) |
 | 에이전트 지침 | 루트 `CLAUDE.md`: 운영 규칙의 SSOT. 세션마다 자동으로 읽혀 /goal 자동 진행과 재개를 이끈다(5.9절) |
-| 위치 | `E:\2026\GitHub\cscheck-book` 루트(`reference/`는 읽기 전용, 수정 금지) |
+| 위치 | 저장소 루트(`reference/`는 읽기 전용, 수정 금지) |
 | 원본 탐색 보조 | codebase-memory 인덱스 `E-2026-GitHub-cscheck-book-reference-CsCheck-master` (생성 완료) |
 
 ## 3. 조사 핵심 요약 (교재에 반영할 사실)
@@ -82,7 +82,7 @@
 
 ## 4. 산출물 구조
 ```
-E:\2026\GitHub\cscheck-book\
+cscheck-book\
 ├─ CLAUDE.md                       ★ 에이전트 운영 지침 (5.9절, Claude Code가 세션마다 읽음)
 ├─ reference\CsCheck-master\        읽기 전용 원본
 ├─ ssot\                            ★ 작성형 SSOT (5절)
@@ -849,7 +849,7 @@ capstone\OrderFlow\
 
 `/goal`은 사용자만 입력할 수 있는 명령이다. 무인 실행을 하려면 입력하기 전에 auto 모드로 바꾸는 것을 권장한다.
 ```
-/goal E:\2026\GitHub\cscheck-book\book\PLAN.md 의 2~4단계(코드 우선 구현 → 코드로 검증된 목차 확정 → MD 본문 작성 → 최종 검증)를 끝까지 수행한다. 운영 규칙은 CLAUDE.md, 사실의 원천은 ssot/ 와 book/PROGRESS.md 이다. 빌드, 실행, 검증은 scripts\*.ps1 로만 한다.
+/goal .\book\PLAN.md 의 2~4단계(코드 우선 구현 → 코드로 검증된 목차 확정 → MD 본문 작성 → 최종 검증)를 끝까지 수행한다. 운영 규칙은 CLAUDE.md, 사실의 원천은 ssot/ 와 book/PROGRESS.md 이다. 빌드, 실행, 검증은 scripts\*.ps1 로만 한다.
 게이트 의무: 매 턴 끝 .\scripts\gate.ps1 -Turn, 장 완료 시 .\scripts\gate.ps1 -Chapter Cnn -Promote verified(2단계), written(3단계), Part 완료 시 .\scripts\gate.ps1 -Part Pn, 단계 전환 시 .\scripts\gate.ps1 -Stage n. 게이트가 FAIL이면 다음 작업으로 넘어가지 않고 원인을 고친 뒤 같은 게이트를 다시 통과시킨다. 장 상태는 게이트로만 바꾼다.
 완료 조건(마지막 턴 출력에 실제 명령 결과로 보여야 함):
 1) .\scripts\gate.ps1 -Stage 4 → PASS(exit 0). 결과 표에 다음이 모두 나타남

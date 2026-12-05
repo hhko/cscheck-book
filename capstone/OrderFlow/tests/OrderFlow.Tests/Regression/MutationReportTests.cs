@@ -17,15 +17,18 @@ public class MutationReportTests
     [Test, Property("Objective", "C34-O4")]
     public async Task Domain_tests_left_gaps_that_the_retrospective_closed()
     {
-        // C31 테스트만으로는 33개 중 11개가 살아남았습니다. 회고 표가 그 11개를 모두 설명해야 합니다.
+        // C31 테스트만으로는 75개 중 27개가 살아남았습니다. 회고 표가 그 27개를 모두 설명해야 합니다.
         var domain = Survivors("domain");
-        await Assert.That(domain.Length).IsEqualTo(11);
+        await Assert.That(domain.Length).IsEqualTo(27);
         var retrospective = OrderFlowRoot.Read("docs", "retrospective.md");
         foreach (var id in domain)
             await Assert.That(retrospective).Contains($"`{id}`");
 
-        // 갭 보강(PricingGapTests) 뒤에는 동등 뮤턴트 하나만 남습니다. 할인이 소계와 같으면 > 와 >= 가 같은 결과를 냅니다.
-        await Assert.That(Survivors("closed")).IsEquivalentTo(["Quote.boundary4"]);
+        // 갭 보강(PricingGapTests, AllocationWorkTests) 뒤에는 결과가 같은 동등 뮤턴트만 남고, 회고가 각각의 이유를 적습니다.
+        var closed = Survivors("closed");
+        await Assert.That(closed).IsEquivalentTo(["Quote.boundary4", "SelectFirst.boundary1", "SelectFirst.boundary2", "SelectFirst.boundary3", "SelectFirst.boundary4", "SelectFirst.cond6"]);
+        foreach (var id in closed)
+            await Assert.That(retrospective).Contains($"| `{id}` |");
     }
     // </snippet>
 }

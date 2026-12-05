@@ -60,7 +60,13 @@ try {
     Invoke-Step 'candidates.log' @('run', '--file', 'scripts\candidates.cs', '--', 'capstone\OrderFlow\src\OrderFlow.Domain\Pricing.cs', '--root', $repo, '--coverage', $cov, '--out', 'pricing.candidates.json')
     # 두 묶음: C31 도메인 테스트만, 그리고 회고에서 더한 PricingGapTests까지(같은 Domain 네임스페이스).
     $suites = [ordered]@{ domain = '/*/*/*/*[Chapter=C31]'; closed = '/*/OrderFlow.Tests.Domain/*/*' }
-    $spec = [IO.File]::ReadAllText((Join-Path $here 'mutants.json'))
+    # 뮤턴트는 candidates.cs가 추천해 나열한 후보 전부입니다(로그의 '  <id>  <줄>  <설명>' 줄). 코드가 바뀌어 ID가 달라져도 따라갑니다.
+    $listed = @()
+    if (-not $DryRun) {
+        $listed = @(Get-Content 'candidates.log' | Where-Object { $_ -match '^\s{2}(\w+\.[a-z]+\d+)\s+\d+\s' } | ForEach-Object { $null = $_ -match '^\s{2}(\w+\.[a-z]+\d+)\s'; '{ "id": "' + $Matches[1] + '" }' })
+        Write-Host "추천 후보 $($listed.Count)개"
+    }
+    $spec = [IO.File]::ReadAllText((Join-Path $here 'mutants.json')).Replace('"{{listed}}"', '[' + ($listed -join ', ') + ']')
     foreach ($name in @($suites.Keys)) {
         if ($Suite -ne 'all' -and $Suite -ne $name) { continue }
         if (-not $DryRun) { Write-Text (Join-Path $Work "$name.json") $spec.Replace('{{filter}}', $suites[$name]) }

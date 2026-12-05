@@ -73,4 +73,18 @@ public class PricingGapTests
         await Assert.That(Shares(0.01m, Line("AAAA0001", 1m, 2), Line("AAAA0001", 2m, 1))).IsEqualTo("0.00 0.01");
     }
     // </snippet>
+
+    [Test, Property("Objective", "C34-O4")]
+    public void Identical_lines_take_leftover_cents_in_line_order()
+    {
+        // 생존(선택 구현): Allocate.cond13, swap8. 나머지, 금액, SKU, 수량이 모두 같으면 앞 라인이 먼저 받습니다.
+        // 같은 라인만 있는 주문이면 몫이 라인 순서대로 줄지 않아야 합니다(앞쪽이 1센트씩 더 받음).
+        Gen.Select(DomainGen.Line("KRW"), Gen.Int[2, 40], Gen.Int[1, 10_000], (line, n, c) => (Lines: Enumerable.Repeat(line, n).ToArray(), Cents: c))
+            .Sample(o =>
+            {
+                var discount = Money.Of("KRW", Math.Min(o.Cents / 100m, Pricing.Subtotal(o.Lines).Amount));
+                var shares = Pricing.Allocate(discount, o.Lines);
+                return shares.Zip(shares.Skip(1)).All(p => p.First.Amount >= p.Second.Amount);
+            });
+    }
 }

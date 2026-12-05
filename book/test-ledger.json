@@ -1,5 +1,5 @@
 {
-  "gate": "G-0115",
+  "gate": "G-0119",
   "tests": [
     {
       "fqn": "CsCheckBook.C00.Examples.FirstSampleExamples.Adding_zero_does_not_change_an_integer",
@@ -9325,6 +9325,72 @@
       "kind": "Domain"
     },
     {
+      "fqn": "OrderFlow.Tests.Domain.AllocationWorkTests.Allocation_work_grows_at_most_linearly",
+      "file": "capstone/OrderFlow/tests/OrderFlow.Tests/Domain/AllocationWorkTests.cs",
+      "line": 38,
+      "project": "capstone/OrderFlow/tests/OrderFlow.Tests/OrderFlow.Tests.csproj",
+      "chapter": "C34",
+      "properties": {
+        "Chapter": [
+          "C34"
+        ],
+        "Objective": [
+          "C34-O2"
+        ],
+        "Rule": [
+          "BR-053"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "2fce4b9ab69c9d9bd3858475ea121594806bad54c54130733d786dd0cf706bae",
+      "namespace": "OrderFlow.Tests.Domain",
+      "kind": "Domain"
+    },
+    {
+      "fqn": "OrderFlow.Tests.Domain.AllocationWorkTests.Selection_gives_the_same_shares_as_sorting",
+      "file": "capstone/OrderFlow/tests/OrderFlow.Tests/Domain/AllocationWorkTests.cs",
+      "line": 71,
+      "project": "capstone/OrderFlow/tests/OrderFlow.Tests/OrderFlow.Tests.csproj",
+      "chapter": "C34",
+      "properties": {
+        "Chapter": [
+          "C34"
+        ],
+        "Objective": [
+          "C34-O2"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "555d1257a4af30323344c6dd740b88196ca144e5264658d196e24c6c3fb08017",
+      "namespace": "OrderFlow.Tests.Domain",
+      "kind": "Domain"
+    },
+    {
+      "fqn": "OrderFlow.Tests.Domain.AllocationWorkTests.Sorting_breaks_the_linear_bound",
+      "file": "capstone/OrderFlow/tests/OrderFlow.Tests/Domain/AllocationWorkTests.cs",
+      "line": 53,
+      "project": "capstone/OrderFlow/tests/OrderFlow.Tests/OrderFlow.Tests.csproj",
+      "chapter": "C34",
+      "properties": {
+        "Chapter": [
+          "C34"
+        ],
+        "Objective": [
+          "C34-O2"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "ba6c745860d995dec06acee1a008cf486425f3b48cf9bcdf2ac5bdefec387af3",
+      "namespace": "OrderFlow.Tests.Domain",
+      "kind": "Domain"
+    },
+    {
       "fqn": "OrderFlow.Tests.Domain.PinnedPricingTests.Hash_pins_two_hundred_quotes",
       "file": "capstone/OrderFlow/tests/OrderFlow.Tests/Domain/PinnedPricingTests.cs",
       "line": 51,
@@ -9384,6 +9450,27 @@
       "explicit": false,
       "skip": false,
       "bodySha256": "ff6eb1650a8a31df971ea3717d15f0b3119f72e84e8927ac311fee9d60f24f3d",
+      "namespace": "OrderFlow.Tests.Domain",
+      "kind": "Domain"
+    },
+    {
+      "fqn": "OrderFlow.Tests.Domain.PricingGapTests.Identical_lines_take_leftover_cents_in_line_order",
+      "file": "capstone/OrderFlow/tests/OrderFlow.Tests/Domain/PricingGapTests.cs",
+      "line": 77,
+      "project": "capstone/OrderFlow/tests/OrderFlow.Tests/OrderFlow.Tests.csproj",
+      "chapter": "C34",
+      "properties": {
+        "Chapter": [
+          "C34"
+        ],
+        "Objective": [
+          "C34-O4"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "8fd804f74f2fdb4cf7c31860f8cb991f6cdf72ebe8f83ce28c49cdf1bbaa5baf",
       "namespace": "OrderFlow.Tests.Domain",
       "kind": "Domain"
     },
@@ -10081,7 +10168,7 @@
       "kind": "Performance"
     },
     {
-      "fqn": "OrderFlow.Tests.Performance.PricingPerformanceTests.Pricing_grows_no_faster_than_n_log_n",
+      "fqn": "OrderFlow.Tests.Performance.PricingPerformanceTests.Pricing_time_does_not_grow_quadratically",
       "file": "capstone/OrderFlow/tests/OrderFlow.Tests/Performance/PricingPerformanceTests.cs",
       "line": 29,
       "project": "capstone/OrderFlow/tests/OrderFlow.Tests/OrderFlow.Tests.csproj",
@@ -10092,15 +10179,12 @@
         ],
         "Objective": [
           "C34-O2"
-        ],
-        "Rule": [
-          "BR-053"
         ]
       },
       "categories": [],
       "explicit": false,
       "skip": false,
-      "bodySha256": "80991f4b1002aef7adb859ea58de8c4c5fb01f749af548f681f974ff0606642d",
+      "bodySha256": "93d50c009b61fb15c7193e27174650813f8e58a90d43a56770ed9064824e9430",
       "namespace": "OrderFlow.Tests.Performance",
       "kind": "Performance"
     },
@@ -10121,7 +10205,7 @@
       "categories": [],
       "explicit": false,
       "skip": false,
-      "bodySha256": "ead70657053ed412c64957161d23cd0b20a8baff10a843c3a61c91c4b2e08e5c",
+      "bodySha256": "ea9d1e6e2d19c10e844fe7f3d2e3a438553d46d4d8e7b0a45504b68083a95ebc",
       "namespace": "OrderFlow.Tests.Regression",
       "kind": "Regression"
     },

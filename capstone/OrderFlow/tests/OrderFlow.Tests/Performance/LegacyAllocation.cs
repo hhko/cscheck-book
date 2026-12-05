@@ -4,7 +4,7 @@ namespace OrderFlow.Tests.Performance;
 
 /// <summary>
 /// 할인 배분의 이전 구현입니다. 남은 센트마다 모든 라인을 훑어 가장 앞 순위 라인을 고르므로 O(n²)입니다.
-/// 결과는 지금 구현(정렬 한 번, O(n log n))과 같아야 하며, Faster가 결과 일치와 속도를 함께 확인합니다.
+/// 결과는 지금 구현(선택, 평균 O(n))과 같아야 하며, Faster가 결과 일치와 속도를 함께 확인합니다.
 /// </summary>
 public static class LegacyAllocation
 {

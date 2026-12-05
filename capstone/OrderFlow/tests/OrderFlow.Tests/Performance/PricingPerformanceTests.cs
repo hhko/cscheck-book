@@ -26,10 +26,12 @@ public class PricingPerformanceTests
     // </snippet>
 
     // <snippet id="C34-bigo">
-    [Test, Property("Objective", "C34-O2"), Property("Rule", "BR-053")]
-    public async Task Pricing_grows_no_faster_than_n_log_n()
+    [Test, Property("Objective", "C34-O2")]
+    public async Task Pricing_time_does_not_grow_quadratically()
     {
-        // 라인 수를 두 배씩 늘리며 시간을 재고 복잡도 등급을 맞춥니다. 이전 구현으로 되돌리면 Quadratic이 나와 실패합니다.
+        // 라인 수를 늘리며 시간을 재고 복잡도 등급을 맞춥니다. 이전 O(n²) 배분으로 되돌리면 Quadratic이 나와 실패합니다.
+        // 시간으로는 Linear와 Linearithmic을 가르지 못합니다(정렬 구현도 Linear로, 선택 구현도 가끔 Linearithmic으로 나옵니다).
+        // BR-053(선형 이하)은 비교 횟수를 세는 AllocationWorkTests가 확인합니다(D-028).
         var grade = Check.BigO([1_000, 2_000, 4_000, 8_000], Orders, o => Pricing.Quote(o.Lines, o.Discount, 0.1m), iter: 20);
         Out.WriteLine("Pricing.Quote: " + grade);
         await Assert.That(grade is BigO.Quadratic or BigO.Cubic or BigO.Quartic or BigO.Exponential).IsFalse();

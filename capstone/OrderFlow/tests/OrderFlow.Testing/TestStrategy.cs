@@ -30,7 +30,7 @@ public static class TestStrategy
         ("BR-050", "API SampleAsync: 같은 키 두 번"),
         ("BR-051", "API SampleAsync: 잘못된 필드"),
         ("BR-052", "API 왕복: 조회 JSON을 다시 생성"),
-        ("BR-053", "Check.BigO + Faster"),
+        ("BR-053", "비교 횟수 상한(선형) + 정렬 대조군 + Check.BigO + Faster"),
     ];
 
     public static readonly IReadOnlyDictionary<string, string> Techniques = Entries.ToDictionary(e => e.Rule, e => e.Technique, StringComparer.Ordinal);

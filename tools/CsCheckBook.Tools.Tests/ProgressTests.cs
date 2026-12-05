@@ -30,8 +30,8 @@ public sealed class ProgressTests
     [Arguments("- [x] S2-P6 Part 6", "S2-P6 완료 표시에 게이트 ID")]
     [Arguments("- [x] S2-P6 Part 6 (G-0002)", "G-0002는 PASS가 아닙니다")]
     [Arguments("- [x] S2-P5 Part 5 (G-0009)", "gate-log에 없는 게이트: G-0009")]
-    [Arguments("- [x] S1-02 기반 (fffffff, G-0001)", "없는 커밋: fffffff")]
-    [Arguments("- [x] S1-03 도구 commit deadbee (G-0001)", "없는 커밋: deadbee")]
+    [Arguments("- [x] S1-02 기반 (fffffff, G-0001)", "HEAD 히스토리에 없는 커밋: fffffff")]
+    [Arguments("- [x] S1-03 도구 commit deadbee (G-0001)", "HEAD 히스토리에 없는 커밋: deadbee")]
     public async Task Unevidenced_lines_fail(string line, string expected)
     {
         var errors = Errors(false, line);

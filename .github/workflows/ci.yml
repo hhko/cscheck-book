@@ -32,7 +32,10 @@ jobs:
         shell: pwsh
 
     steps:
+      # progress 검사가 PROGRESS.md에 적힌 커밋이 HEAD 히스토리에 있는지 보므로 전체 히스토리를 받습니다(기본은 커밋 1개).
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
 
       - name: .NET SDK (global.json)
         uses: actions/setup-dotnet@v6

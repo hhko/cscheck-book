@@ -388,5 +388,9 @@ internal static class Git
             .Where(l => l.Length > 0)];
     }
 
-    public static bool CommitExists(string hash) => Run("cat-file", "-e", hash + "^{commit}").Code == 0;
+    /// <summary>
+    /// 커밋이 HEAD의 히스토리에 있는지 봅니다. 객체만 남은 커밋(고쳐 쓴 히스토리의 옛 해시)은 원격 클론에 없으므로 거절합니다.
+    /// 얕은 클론에서는 옛 커밋을 모르므로 CI는 전체 히스토리를 받아야 합니다(fetch-depth: 0).
+    /// </summary>
+    public static bool InHistory(string hash) => Run("merge-base", "--is-ancestor", hash, "HEAD").Code == 0;
 }

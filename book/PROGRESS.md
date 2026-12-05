@@ -6,12 +6,12 @@
 <!-- GENERATED:status from ssot/curriculum.yaml + book/gate-log.jsonl — 직접 수정 금지 -->
 - 현재 단계: **3단계**
 - 장 상태: planned 0, coded 0, verified 35, written 0 (전체 35)
-- 마지막 게이트: G-0115 turn  **PASS** (2026-12-05 12:54:06)
+- 마지막 게이트: G-0119 turn  **PASS** (2026-12-05 19:04:11)
 <!-- /GENERATED -->
 
 ## 현재 초점
 
-- 2단계 완료. Part 0(C00) 완료(G-0011 장, G-0012 Part). Part 1(C01~C04) 완료(G-0016, G-0020, G-0022, G-0024 장, G-0025 Part). Part 2(C05~C11) 완료(G-0027, G-0029, G-0031, G-0033, G-0035, G-0037, G-0040 장, G-0042 Part). Part 3(C12~C13) 완료(G-0044, G-0047 장, G-0049 Part). Part 4(C14~C17) 완료(G-0052, G-0054, G-0056, G-0058 장, G-0060 Part). Part 5(C18~C21) 완료(G-0063, G-0065, G-0067, G-0069 장, G-0071 Part). Part 6(C22~C26) 완료(G-0076, G-0078, G-0080, G-0082, G-0084 장, G-0086 Part). Part 7(C27~C29) 완료(G-0088, G-0093, G-0097 장, G-0099 Part). 도구 테스트 리뷰 대응(D-024). Part 8(C30~C34) 완료: C30(G-0101), C31(G-0103), C32(G-0105), C33(G-0109), C34(G-0111) 완료. C29 갭 측정을 upstream 스크립트로 다시 검증(G-0107, D-026). Part 8 게이트 PASS(G-0113), 2단계 게이트 PASS(G-0114). 다음은 3단계(MD 본문).
+- 2단계 완료. Part 0(C00) 완료(G-0011 장, G-0012 Part). Part 1(C01~C04) 완료(G-0016, G-0020, G-0022, G-0024 장, G-0025 Part). Part 2(C05~C11) 완료(G-0027, G-0029, G-0031, G-0033, G-0035, G-0037, G-0040 장, G-0042 Part). Part 3(C12~C13) 완료(G-0044, G-0047 장, G-0049 Part). Part 4(C14~C17) 완료(G-0052, G-0054, G-0056, G-0058 장, G-0060 Part). Part 5(C18~C21) 완료(G-0063, G-0065, G-0067, G-0069 장, G-0071 Part). Part 6(C22~C26) 완료(G-0076, G-0078, G-0080, G-0082, G-0084 장, G-0086 Part). Part 7(C27~C29) 완료(G-0088, G-0093, G-0097 장, G-0099 Part). 도구 테스트 리뷰 대응(D-024). Part 8(C30~C34) 완료: C30(G-0101), C31(G-0103), C32(G-0105), C33(G-0109), C34(G-0111) 완료. C29 갭 측정을 upstream 스크립트로 다시 검증(G-0107, D-026). Part 8 게이트 PASS(G-0113), 2단계 게이트 PASS(G-0114). BR-053 완화(D-025)를 되돌리고 배분을 선형 선택으로 고침(D-028, C31 G-0116, C34 G-0117, Part 8 G-0118). CI progress 검사 실패(얕은 클론, 고쳐 쓴 해시) 수정. 다음은 2단계 게이트 재실행, 그다음 3단계(MD 본문).
 - 장을 시작할 때 curriculum 상태를 planned → coded로 손으로 바꿉니다(D-009). 게이트는 planned에서 verified로 건너뛰지 못합니다(G-0015).
 - verified 장에만 걸리는 validate 규칙(D 유형 mutants 목록 등)은 장 게이트가 승격 전에 검사하지 못합니다. 장 게이트 전에 exercises, qa 항목을 모두 채웁니다(G-0017).
 - Bash heredoc은 C# 문자열의 백슬래시 시퀀스를 바꿀 수 있습니다. 백슬래시가 있는 C# 파일은 Write 도구로 씁니다.
@@ -44,6 +44,8 @@
 - upstream 스크립트를 흉내 내지 말고 먼저 실제로 실행합니다. C29는 처음에 실행하지 않고 흉내 내 갭 셋을 놓쳤습니다(D-026). reference/ 안의 .cs 앱은 저장소 빌드 설정을 물려받으므로 밖으로 복사해 실행합니다.
 - 명세 적합성 검사의 apply에서 후 상태에 허용되지 않는 동작을 모두 시도해 거절되는지 보면, 모델 안의 결함으로는 깰 수 없는 요구사항(가드가 구조로 지키는 것)도 구현 쪽에서 검증됩니다(C33).
 - 뮤턴트 스윕에서 그 코드를 부르지 않는 테스트가 "잡았다"고 나오면 그 테스트가 드물게 실패한다는 신호입니다. 반복을 크게 늘려 반례를 찾습니다(C34, D-027). 스윕에서는 시간 측정 테스트를 exclude로 빼고, 메모리가 빠듯하면 --parallel을 낮춰 포그라운드로 돌립니다.
+- 업무 규칙(BR)이 테스트와 어긋나면 규칙을 고치지 않습니다. 먼저 구현을 규칙에 맞출 수 있는지, 측정이 규칙을 가를 수 있는지 확인합니다. BR-053은 정렬을 선택으로 바꾸고 시간 대신 비교 횟수를 세어 "선형 이하"를 지켰습니다(D-028이 D-025 대체). 실행 시간 BigO는 n과 n log n을 가르지 못합니다.
+- PROGRESS에 적는 커밋은 원격에 올라간 해시여야 합니다. 히스토리를 고쳐 쓰면 옛 해시가 로컬에만 남아 CI에서 실패합니다(progress 검사는 이제 HEAD 히스토리 기준).
 - 시간을 재는 테스트는 `Category("Timing")`을 붙입니다. test.ps1 전체 실행이 따로 하나씩 돌립니다(D-023).
 - 도구 인자 해석 수정(D-019): contract --trx, status --min 값이 버려지던 문제. 장, 2단계 게이트가 이제 실제로 돕니다.
 
@@ -51,14 +53,14 @@
 
 ### 1단계 (사용자 승인)
 
-- [x] S1-01 작업 공간: git, PLAN.md, PROGRESS.md, decisions.md, CLAUDE.md, gates.yaml (cd139f5, G-0003)
-- [x] S1-02 빌드 기반: global.json, Directory.*.props/targets, .editorconfig, labs 공통 설정, lab 템플릿 (cd139f5, G-0003)
-- [x] S1-03 도구 v1: snapshot, release-notes, usage, coverage, ssot, scaffold, render, terms, sources, gate, ledger, reference, check, selftest (cd139f5, G-0003)
-- [x] S1-04 SSOT 초기 작성: curriculum, glossary, sources, release-map, api-scope, exercises, qa, sut-catalog, practices, STYLE-GUIDE, README, business-rules (cd139f5, G-0003)
-- [x] S1-05 scaffold와 render: labs C00~C29, capstone 뼈대, 장 md, 부록, slnx, chapters.json (cd139f5, G-0003)
-- [x] S1-06 실행 스크립트 9종과 _common.ps1, 인코딩 정책(D-018) (cd139f5, G-0003)
-- [x] S1-07 스크립트 시나리오(PS 5.1, 7)와 실수 주입 검증 (cd139f5, G-0003)
-- [x] S1-08 계획 커버리지 100% (cd139f5, G-0003)
+- [x] S1-01 작업 공간: git, PLAN.md, PROGRESS.md, decisions.md, CLAUDE.md, gates.yaml (d351d84, G-0003)
+- [x] S1-02 빌드 기반: global.json, Directory.*.props/targets, .editorconfig, labs 공통 설정, lab 템플릿 (d351d84, G-0003)
+- [x] S1-03 도구 v1: snapshot, release-notes, usage, coverage, ssot, scaffold, render, terms, sources, gate, ledger, reference, check, selftest (d351d84, G-0003)
+- [x] S1-04 SSOT 초기 작성: curriculum, glossary, sources, release-map, api-scope, exercises, qa, sut-catalog, practices, STYLE-GUIDE, README, business-rules (d351d84, G-0003)
+- [x] S1-05 scaffold와 render: labs C00~C29, capstone 뼈대, 장 md, 부록, slnx, chapters.json (d351d84, G-0003)
+- [x] S1-06 실행 스크립트 9종과 _common.ps1, 인코딩 정책(D-018) (d351d84, G-0003)
+- [x] S1-07 스크립트 시나리오(PS 5.1, 7)와 실수 주입 검증 (d351d84, G-0003)
+- [x] S1-08 계획 커버리지 100% (d351d84, G-0003)
 - [x] S1-09 1단계 게이트(기준선 기록) (G-0003)
 - [x] S1-10 2~4단계 시작 안내: book/GOAL-PROMPTS.md(/goal 문장과 실행 방법) (G-0003)
 
@@ -71,7 +73,7 @@
 - [x] S2-P5 Part 5(C18~C21) (G-0063, G-0065, G-0067, G-0069, Part G-0071)
 - [x] S2-P6 Part 6(C22~C26) (G-0076, G-0078, G-0080, G-0082, G-0084, Part G-0086)
 - [x] S2-P7 Part 7(C27~C29) (G-0088, G-0093, G-0097, Part G-0099)
-- [x] S2-P8 Part 8(C30~C34, OrderFlow) (G-0101, G-0103, G-0105, G-0109, G-0111, Part G-0113)
+- [x] S2-P8 Part 8(C30~C34, OrderFlow) (G-0101, G-0103, G-0105, G-0109, G-0111, Part G-0113; D-028 뒤 G-0116, G-0117, Part G-0118)
 - [x] S2-P0 Part 0(C00) verified (G-0011, G-0012)
 - [x] S2-99 2단계 게이트 (G-0114)
 
@@ -92,38 +94,39 @@
 
 ## 다음 할 일
 
-1. S3-01 장 본문 C00~C34 written과 Part 게이트(3단계 시작은 book/GOAL-PROMPTS.md)
-2. 도구 단위 테스트 보강(게이트 기록, 승격, Validate 규칙, ledger, contract; D-024 남은 일)
+1. D-028 반영 뒤 2단계 게이트 재실행(gate.ps1 -Stage 2). 메모리 부족으로 중단되었으므로 다른 프로그램을 줄이고 포그라운드로 돌립니다
+2. S3-01 장 본문 C00~C34 written과 Part 게이트(3단계 시작은 book/GOAL-PROMPTS.md)
+3. 도구 단위 테스트 보강(게이트 기록, 승격, Validate 규칙, ledger, contract; D-024 남은 일)
 
 <!-- GENERATED:gates from book/gate-log.jsonl — 직접 수정 금지 -->
 | 게이트 | 수준 | 대상 | 결과 | 시각 | 커밋 | 상태 변경 |
 |---|---|---|---|---|---|---|
+| G-0119 | turn |  | PASS | 2026-12-05 19:04:11 | a6c11fa9ec+ |  |
+| G-0118 | part | P8 | PASS | 2026-12-05 19:02:40 | a6c11fa9ec+ |  |
+| G-0117 | chapter | C34 | PASS | 2026-12-05 19:00:04 | a6c11fa9ec+ |  |
+| G-0116 | chapter | C31 | PASS | 2026-12-05 18:59:26 | a6c11fa9ec+ |  |
 | G-0115 | turn |  | PASS | 2026-12-05 12:54:06 | 2359fd72e2+ |  |
 | G-0114 | stage | 2 | PASS | 2026-12-05 12:53:32 | 2359fd72e2+ |  |
 | G-0113 | part | P8 | PASS | 2026-12-05 12:47:26 | 2359fd72e2+ |  |
 | G-0112 | turn |  | PASS | 2026-12-05 12:44:37 | 5bdd960593+ |  |
 | G-0111 | chapter | C34 | PASS | 2026-12-05 12:44:14 | 5bdd960593+ | C34 coded→verified |
 | G-0110 | turn |  | PASS | 2026-12-05 12:08:10 | 94be334662+ |  |
-| G-0109 | chapter | C33 | PASS | 2026-12-05 12:07:44 | 94be334662+ | C33 coded→verified |
-| G-0108 | turn |  | PASS | 2026-12-05 12:00:09 | 7915b9dd7d+ |  |
-| G-0107 | chapter | C29 | PASS | 2026-12-05 11:59:43 | 7915b9dd7d+ |  |
-| G-0106 | turn |  | PASS | 2026-12-05 11:42:47 | 3fc0ab165b+ |  |
 <!-- /GENERATED -->
 
 <!-- GENERATED:last-check from tool gate record — 직접 수정 금지 -->
-G-0115 turn  **PASS** (2026-12-05 12:54:06)
+G-0119 turn  **PASS** (2026-12-05 19:04:11)
 
 | 단계 | 결과 | 시간(초) |
 |---|---|---|
-| validate | PASS | 0.6 |
-| render | PASS | 2.2 |
-| scaffold | PASS | 1.8 |
-| csharp | PASS | 1.8 |
+| validate | PASS | 0.5 |
+| render | PASS | 2.1 |
+| scaffold | PASS | 1.7 |
+| csharp | PASS | 1.7 |
 | encoding | PASS | 0.4 |
 | terms | PASS | 0.7 |
 | sources | PASS | 0.4 |
-| ledger | PASS | 1.6 |
-| reference | PASS | 0.2 |
-| gates | PASS | 0.4 |
-| progress | PASS | 0.6 |
+| ledger | PASS | 1.9 |
+| reference | PASS | 0.4 |
+| gates | PASS | 0.6 |
+| progress | PASS | 0.8 |
 <!-- /GENERATED -->
