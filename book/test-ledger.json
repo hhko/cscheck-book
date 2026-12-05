@@ -1,5 +1,5 @@
 {
-  "gate": "G-0077",
+  "gate": "G-0079",
   "tests": [
     {
       "fqn": "CsCheckBook.C00.Examples.FirstSampleExamples.Adding_zero_does_not_change_an_integer",
@@ -6978,6 +6978,286 @@
       "skip": false,
       "bodySha256": "cca7b1465cc1c2afcb58f6971975f9accebb7bcbfe66fa0bae1d9b98a9231296",
       "namespace": "CsCheckBook.C22.Specs",
+      "kind": "Specs"
+    },
+    {
+      "fqn": "CsCheckBook.C23.Exercises.C23Exercises.Analyze_violation",
+      "file": "labs/C23-spec-requirements/Exercises/C23Exercises.cs",
+      "line": 35,
+      "project": "labs/C23-spec-requirements/C23-spec-requirements.csproj",
+      "chapter": "C23",
+      "properties": {
+        "Exercise": [
+          "C23-E3"
+        ]
+      },
+      "categories": [],
+      "explicit": true,
+      "skip": false,
+      "bodySha256": "09abbb6a0916002b85b46f7edd2aa34c829e3d598fff0b3cc4d8aba180c66ee8",
+      "namespace": "CsCheckBook.C23.Exercises",
+      "kind": "Exercises"
+    },
+    {
+      "fqn": "CsCheckBook.C23.Exercises.C23Exercises.Retry_policy",
+      "file": "labs/C23-spec-requirements/Exercises/C23Exercises.cs",
+      "line": 25,
+      "project": "labs/C23-spec-requirements/C23-spec-requirements.csproj",
+      "chapter": "C23",
+      "properties": {
+        "Exercise": [
+          "C23-E2"
+        ]
+      },
+      "categories": [],
+      "explicit": true,
+      "skip": false,
+      "bodySha256": "32fe2f307e486daebe331de3622375e0ef059c79ab9efd6276eab75864db4090",
+      "namespace": "CsCheckBook.C23.Exercises",
+      "kind": "Exercises"
+    },
+    {
+      "fqn": "CsCheckBook.C23.Exercises.C23Exercises.Vending_requirements",
+      "file": "labs/C23-spec-requirements/Exercises/C23Exercises.cs",
+      "line": 14,
+      "project": "labs/C23-spec-requirements/C23-spec-requirements.csproj",
+      "chapter": "C23",
+      "properties": {
+        "Exercise": [
+          "C23-E1"
+        ]
+      },
+      "categories": [],
+      "explicit": true,
+      "skip": false,
+      "bodySha256": "1614c28ec34729e7eb12d5ac77e6481e02e583c377aec0ef329ad545957b14ee",
+      "namespace": "CsCheckBook.C23.Exercises",
+      "kind": "Exercises"
+    },
+    {
+      "fqn": "CsCheckBook.C23.Solutions.C23Solutions.Analyze_violation",
+      "file": "labs/C23-spec-requirements/Solutions/C23Solutions.cs",
+      "line": 52,
+      "project": "labs/C23-spec-requirements/C23-spec-requirements.csproj",
+      "chapter": "C23",
+      "properties": {
+        "Exercise": [
+          "C23-E3"
+        ],
+        "Objective": [
+          "C23-O2"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "dec72d219178edf778d331fd49bc5ba555b68731f099fb48d1d08198e01891b3",
+      "namespace": "CsCheckBook.C23.Solutions",
+      "kind": "Solutions"
+    },
+    {
+      "fqn": "CsCheckBook.C23.Solutions.C23Solutions.Retry_policy",
+      "file": "labs/C23-spec-requirements/Solutions/C23Solutions.cs",
+      "line": 33,
+      "project": "labs/C23-spec-requirements/C23-spec-requirements.csproj",
+      "chapter": "C23",
+      "properties": {
+        "Exercise": [
+          "C23-E2"
+        ],
+        "Objective": [
+          "C23-O1",
+          "C23-O3"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "03209b71186c573dcee9358315000c01fea6e2d77f3dc8d198b48b9d3ba5dcdc",
+      "namespace": "CsCheckBook.C23.Solutions",
+      "kind": "Solutions"
+    },
+    {
+      "fqn": "CsCheckBook.C23.Solutions.C23Solutions.Vending_requirements",
+      "file": "labs/C23-spec-requirements/Solutions/C23Solutions.cs",
+      "line": 10,
+      "project": "labs/C23-spec-requirements/C23-spec-requirements.csproj",
+      "chapter": "C23",
+      "properties": {
+        "Exercise": [
+          "C23-E1"
+        ],
+        "Objective": [
+          "C23-O1"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "57a2c170a5c93c22dbc9b3ec4fe402a54cfca2184dbfb5e8d80f728f340ac77e",
+      "namespace": "CsCheckBook.C23.Solutions",
+      "kind": "Solutions"
+    },
+    {
+      "fqn": "CsCheckBook.C23.Specs.VendingSpecTests.Boundary_scopes_an_unbounded_model",
+      "file": "labs/C23-spec-requirements/Specs/VendingSpecTests.cs",
+      "line": 135,
+      "project": "labs/C23-spec-requirements/C23-spec-requirements.csproj",
+      "chapter": "C23",
+      "properties": {
+        "Objective": [
+          "C23-O3"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "34bc6316bfa3a1053c8a3f399d1e79bdc738424839d4f9b40f29f8a0fc77c4ac",
+      "namespace": "CsCheckBook.C23.Specs",
+      "kind": "Specs"
+    },
+    {
+      "fqn": "CsCheckBook.C23.Specs.VendingSpecTests.Order_and_count_requirements_are_proved",
+      "file": "labs/C23-spec-requirements/Specs/VendingSpecTests.cs",
+      "line": 9,
+      "project": "labs/C23-spec-requirements/C23-spec-requirements.csproj",
+      "chapter": "C23",
+      "properties": {
+        "Objective": [
+          "C23-O1"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "6a8a76aead084b74bbad609d6307e36455c59b07f49c0533a25d78605a99e857",
+      "namespace": "CsCheckBook.C23.Specs",
+      "kind": "Specs"
+    },
+    {
+      "fqn": "CsCheckBook.C23.Specs.VendingSpecTests.Over_gives_each_subject_its_own_count",
+      "file": "labs/C23-spec-requirements/Specs/VendingSpecTests.cs",
+      "line": 64,
+      "project": "labs/C23-spec-requirements/C23-spec-requirements.csproj",
+      "chapter": "C23",
+      "properties": {
+        "Objective": [
+          "C23-O1"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "b8f37fae26b5f92c38c67e948215a15d34a2afdac573389cd70b6a7c7b756c5d",
+      "namespace": "CsCheckBook.C23.Specs",
+      "kind": "Specs"
+    },
+    {
+      "fqn": "CsCheckBook.C23.Specs.VendingSpecTests.Response_counts_from_the_next_step",
+      "file": "labs/C23-spec-requirements/Specs/VendingSpecTests.cs",
+      "line": 18,
+      "project": "labs/C23-spec-requirements/C23-spec-requirements.csproj",
+      "chapter": "C23",
+      "properties": {
+        "Objective": [
+          "C23-O1"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "a936b2ebe257569bdb1a3b874d456519e0b1d90f67ff2ae8347d377d94ccefa1",
+      "namespace": "CsCheckBook.C23.Specs",
+      "kind": "Specs"
+    },
+    {
+      "fqn": "CsCheckBook.C23.Specs.VendingSpecTests.Sample_walks_random_traces",
+      "file": "labs/C23-spec-requirements/Specs/VendingSpecTests.cs",
+      "line": 114,
+      "project": "labs/C23-spec-requirements/C23-spec-requirements.csproj",
+      "chapter": "C23",
+      "properties": {
+        "Objective": [
+          "C23-O3"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "861b33c594ed580bbead935f156ca8421fcbda0a6083568e7ca7d26ead33c1ad",
+      "namespace": "CsCheckBook.C23.Specs",
+      "kind": "Specs"
+    },
+    {
+      "fqn": "CsCheckBook.C23.Specs.VendingSpecTests.Symmetry_needs_a_symmetric_model",
+      "file": "labs/C23-spec-requirements/Specs/VendingSpecTests.cs",
+      "line": 195,
+      "project": "labs/C23-spec-requirements/C23-spec-requirements.csproj",
+      "chapter": "C23",
+      "properties": {
+        "Objective": [
+          "C23-O4"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "aaac29190f94ef8a4b414e51a803537eafa203386ff21e8d83b96035cf8c0288",
+      "namespace": "CsCheckBook.C23.Specs",
+      "kind": "Specs"
+    },
+    {
+      "fqn": "CsCheckBook.C23.Specs.VendingSpecTests.Too_coarse_equality_hides_a_violation",
+      "file": "labs/C23-spec-requirements/Specs/VendingSpecTests.cs",
+      "line": 164,
+      "project": "labs/C23-spec-requirements/C23-spec-requirements.csproj",
+      "chapter": "C23",
+      "properties": {
+        "Objective": [
+          "C23-O4"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "c4b4f23983d9fb08091f3d4eb43c614eb4912434c0d705318cf751d83ddd7426",
+      "namespace": "CsCheckBook.C23.Specs",
+      "kind": "Specs"
+    },
+    {
+      "fqn": "CsCheckBook.C23.Specs.VendingSpecTests.Until_closes_its_scope_before_never_looks",
+      "file": "labs/C23-spec-requirements/Specs/VendingSpecTests.cs",
+      "line": 39,
+      "project": "labs/C23-spec-requirements/C23-spec-requirements.csproj",
+      "chapter": "C23",
+      "properties": {
+        "Objective": [
+          "C23-O1"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "6c062c58d78600f5710337c4b14cd28174d4db0fb1c4492b0ee2558a89d258d4",
+      "namespace": "CsCheckBook.C23.Specs",
+      "kind": "Specs"
+    },
+    {
+      "fqn": "CsCheckBook.C23.Specs.VendingSpecTests.Violation_says_which_requirement_where_and_how",
+      "file": "labs/C23-spec-requirements/Specs/VendingSpecTests.cs",
+      "line": 90,
+      "project": "labs/C23-spec-requirements/C23-spec-requirements.csproj",
+      "chapter": "C23",
+      "properties": {
+        "Objective": [
+          "C23-O2"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "ae1edf740e54c583b8c3972895eb59cf205a5353f2c3ec53a2cd601a7c5e172b",
+      "namespace": "CsCheckBook.C23.Specs",
       "kind": "Specs"
     },
     {

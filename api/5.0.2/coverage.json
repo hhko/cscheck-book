@@ -4,9 +4,9 @@
   "inScope": 273,
   "excluded": 185,
   "planned": 273,
-  "used": 230,
+  "used": 244,
   "plannedPercent": 100,
-  "usedPercent": 84.24908424908425,
+  "usedPercent": 89.37728937728937,
   "byCategory": {
     "causal": {
       "inScope": 16,
@@ -56,7 +56,7 @@
     "spec": {
       "inScope": 65,
       "planned": 65,
-      "used": 26
+      "used": 40
     }
   },
   "byChapter": {
@@ -193,32 +193,16 @@
       "missingClaims": []
     },
     "C22": {
-      "status": "coded",
+      "status": "verified",
       "claimed": 23,
       "used": 40,
       "missingClaims": []
     },
     "C23": {
-      "status": "planned",
+      "status": "coded",
       "claimed": 15,
-      "used": 0,
-      "missingClaims": [
-        "api:Spec<S>.Response",
-        "api:Spec<S>.Precedes",
-        "api:Spec<S>.NeverAfter",
-        "api:Spec<S>.AtMost",
-        "api:SpecViolation<S>.Id",
-        "api:SpecViolation<S>.Quote",
-        "api:SpecViolation<S>.Detail",
-        "api:SpecViolation<S>.StepIndex",
-        "api:SpecViolation<S>.Trace",
-        "api:SpecViolation<S>.ToString",
-        "api:Spec<S>.Boundary",
-        "api:SpecReport<S>.Pruned",
-        "api:SpecReport<S>.TracesWalked",
-        "api:SpecReport<S>.StepsWalked",
-        "api:SpecReport<S>.DeadlockTraces"
-      ]
+      "used": 53,
+      "missingClaims": []
     },
     "C24": {
       "status": "planned",
@@ -359,13 +343,8 @@
     "api:FaultOutcome.Inconclusive",
     "api:FaultOutcome.NotDetected",
     "api:FaultOutcome.NotFound",
-    "api:Spec<S>.AtMost",
-    "api:Spec<S>.Boundary",
     "api:Spec<S>.Fault",
     "api:Spec<S>.GenTrace",
-    "api:Spec<S>.NeverAfter",
-    "api:Spec<S>.Precedes",
-    "api:Spec<S>.Response",
     "api:SpecFaultResult.CaughtBy",
     "api:SpecFaultResult.Fault",
     "api:SpecFaultResult.Outcome",
@@ -378,21 +357,12 @@
     "api:SpecFaultsReport.Unexercised",
     "api:SpecReport<S>.ConformedStates",
     "api:SpecReport<S>.ConformedTransitions",
-    "api:SpecReport<S>.DeadlockTraces",
-    "api:SpecReport<S>.Pruned",
-    "api:SpecReport<S>.StepsWalked",
-    "api:SpecReport<S>.TracesWalked",
-    "api:SpecViolation<S>.Detail",
-    "api:SpecViolation<S>.Quote",
-    "api:SpecViolation<S>.StepIndex",
-    "api:SpecViolation<S>.ToString",
     "api:Trace<S>.Initial",
     "api:Trace<S>.NoActionEnabled",
     "api:Trace<S>.ToString",
     "api:Transition<S>.ActionIndex",
     "api:Transition<S>.Arg",
     "api:Transition<S>.ArgIndex",
-    "api:Transition<S>.Before",
     "api:Transition<S>.Index"
   ],
   "usedFamilies": [
@@ -658,6 +628,21 @@
     "api:Trace<S>.Steps",
     "api:Transition<S>.Action",
     "api:Transition<S>.After",
+    "api:Spec<S>.AtMost",
+    "api:Spec<S>.Boundary",
+    "api:Spec<S>.NeverAfter",
+    "api:Spec<S>.Precedes",
+    "api:Spec<S>.Response",
+    "api:SpecReport<S>.DeadlockTraces",
+    "api:SpecReport<S>.Pruned",
+    "api:SpecReport<S>.StepsWalked",
+    "api:SpecReport<S>.TracesWalked",
+    "api:SpecViolation<S>.Detail",
+    "api:SpecViolation<S>.Quote",
+    "api:SpecViolation<S>.StepIndex",
+    "api:SpecViolation<S>.ToString",
+    "api:Transition<S>",
+    "api:Transition<S>.Before",
     "api:GenInt",
     "api:GenChar",
     "api:GenString",
@@ -689,7 +674,6 @@
     "api:GenSortedDictionary<K, V>",
     "api:UnionFields<T, TField>",
     "api:UnionFields<T>",
-    "api:Trace<S>",
-    "api:Transition<S>"
+    "api:Trace<S>"
   ]
 }

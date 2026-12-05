@@ -654,7 +654,7 @@ chapters:
     terms: [t:safety-property, t:liveness-property, t:search-boundary]
     sources: [src:spec-md, src:specdesign-md]
     releases: ["rel:5.0.0#10", "rel:5.0.0#45"]
-    status: planned
+    status: verified
   - id: C24
     part: P6
     slug: spec-faults

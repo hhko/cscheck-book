@@ -2189,7 +2189,7 @@
       "part": "P6",
       "title": "요구사항 심화",
       "slug": "spec-requirements",
-      "status": "planned",
+      "status": "verified",
       "kind": "lab",
       "dir": "labs/C23-spec-requirements",
       "project": "labs/C23-spec-requirements/C23-spec-requirements.csproj",

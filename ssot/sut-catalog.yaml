@@ -239,6 +239,8 @@ suts:
     purpose: "자판기 상태 기계."
     variants:
       - { name: VendingMachine, kind: correct }
+      - { name: VendingMachineBug1, kind: bug, description: "고른 뒤에도 환불을 받아 주고 선택을 남김", caught_by: CsCheckBook.C23.Specs.VendingSpecTests.Violation_says_which_requirement_where_and_how }
+      - { name: VendingMachineBug2, kind: bug, description: "고른 뒤 동전을 받고 선택을 풀어 버림", caught_by: CsCheckBook.C23.Specs.VendingSpecTests.Until_closes_its_scope_before_never_looks }
   - id: "sut:bounded-queue"
     chapter: C25
     type: BoundedQueue

@@ -1,7 +1,7 @@
 <!-- GENERATED:head from ssot — 직접 수정 금지 -->
 # C23. 요구사항 심화
 
-> Part 6. 명세(Spec) 테스트, 상태 `planned`, 실습 [`labs/C23-spec-requirements`](../../labs/C23-spec-requirements/README.md), 선수 장 [C22](C22-spec-intro.md)
+> Part 6. 명세(Spec) 테스트, 상태 `verified`, 실습 [`labs/C23-spec-requirements`](../../labs/C23-spec-requirements/README.md), 선수 장 [C22](C22-spec-intro.md)
 
 ## 목적
 
@@ -57,18 +57,21 @@
 Response와 Precedes로 자판기 요구사항을 씁니다.
 
 - 목표: C23-O1
+- 스텁: `CsCheckBook.C23.Exercises.C23Exercises.Vending_requirements`
 
 ### C23-E2. 재시도 정책
 
 AtMost와 Boundary로 재시도 정책을 명세합니다.
 
 - 목표: C23-O1, C23-O3
+- 스텁: `CsCheckBook.C23.Exercises.C23Exercises.Retry_policy`
 
 ### C23-E3. 위반 분석
 
 Exhaustive(out violation)로 위반 트레이스를 분석합니다.
 
 - 목표: C23-O2
+- 스텁: `CsCheckBook.C23.Exercises.C23Exercises.Analyze_violation`
 <!-- /GENERATED -->
 
 ## 정답 해설

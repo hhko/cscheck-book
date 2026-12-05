@@ -641,6 +641,8 @@ exercises:
     summary: "Response와 Precedes로 자판기 요구사항을 씁니다."
     objectives: [C23-O1]
     sut: "sut:vending-machine"
+    stub: CsCheckBook.C23.Exercises.C23Exercises.Vending_requirements
+    solution: CsCheckBook.C23.Solutions.C23Solutions.Vending_requirements
   - id: C23-E2
     chapter: C23
     type: E
@@ -648,6 +650,8 @@ exercises:
     title: "재시도 정책"
     summary: "AtMost와 Boundary로 재시도 정책을 명세합니다."
     objectives: [C23-O1, C23-O3]
+    stub: CsCheckBook.C23.Exercises.C23Exercises.Retry_policy
+    solution: CsCheckBook.C23.Solutions.C23Solutions.Retry_policy
   - id: C23-E3
     chapter: C23
     type: B
@@ -655,6 +659,10 @@ exercises:
     title: "위반 분석"
     summary: "Exhaustive(out violation)로 위반 트레이스를 분석합니다."
     objectives: [C23-O2]
+    sut: "sut:vending-machine"
+    stub: CsCheckBook.C23.Exercises.C23Exercises.Analyze_violation
+    solution: CsCheckBook.C23.Solutions.C23Solutions.Analyze_violation
+    expected_counterexample: "고른 뒤 동전을 넣자 선택이 풀림([Insert, Insert, Select, Insert], 넷째 단계에서 NO-COIN-WHILE-SELECTED)"
   - id: C24-E1
     chapter: C24
     type: E

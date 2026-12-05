@@ -3,9 +3,9 @@
 
 | 상태 | 장 수 |
 |---|---|
-| planned | 12 |
+| planned | 11 |
 | coded | 0 |
-| verified | 23 |
+| verified | 24 |
 | written | 0 |
 
 ## Part 0. 시작하기
@@ -79,7 +79,7 @@
 | 장 | 제목 | 목표 | 과제 | 상태 | 실습 |
 |---|---|---|---|---|---|
 | C22 | [Spec 입문](chapters/C22-spec-intro.md) | 4 | 2 | verified | `labs/C22-spec-intro` |
-| C23 | [요구사항 심화](chapters/C23-spec-requirements.md) | 4 | 3 | planned | `labs/C23-spec-requirements` |
+| C23 | [요구사항 심화](chapters/C23-spec-requirements.md) | 4 | 3 | verified | `labs/C23-spec-requirements` |
 | C24 | [결함 주입](chapters/C24-spec-faults.md) | 3 | 2 | planned | `labs/C24-spec-faults` |
 | C25 | [구현 적합성](chapters/C25-spec-conformance.md) | 4 | 2 | planned | `labs/C25-spec-conformance` |
 | C26 | [Spec 사례 연구](chapters/C26-spec-case-studies.md) | 2 | 2 | planned | `labs/C26-spec-case-studies` |
