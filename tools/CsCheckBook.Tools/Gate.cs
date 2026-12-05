@@ -184,13 +184,19 @@ internal static partial class GateCommands
         return ReferenceCheck().Report("reference", a.Has("quiet"));
     }
 
-    public static Diagnostics ReferenceCheck()
+    public static Diagnostics ReferenceCheck() =>
+        ReferenceVerdict(GateLog.Baseline(GateLog.Load())?.ReferenceSha256, ReferenceHash(), Ssot.LoadDecisions());
+
+    /// <summary>
+    /// reference/ 트리 해시를 1단계 기준선과 대조합니다. 다르면 upstream 갱신(scripts/upstream.ps1)을 설명하는 결정에
+    /// "- reference-sha256: 현재 해시" 줄이 있을 때만 받아들입니다(D-037).
+    /// </summary>
+    internal static Diagnostics ReferenceVerdict(string? baseline, string? now, IEnumerable<Decision> decisions)
     {
         var d = new Diagnostics();
-        var baseline = GateLog.Baseline(GateLog.Load());
-        var now = ReferenceHash();
-        if (baseline?.ReferenceSha256 is null) d.Warn("reference", "기준선이 아직 없습니다(gate.ps1 -Stage 1이 기록)");
-        else if (now != baseline.ReferenceSha256) d.Error("reference/", $"원본이 바뀌었습니다(기준선 {baseline.ReferenceSha256}, 현재 {now}). reference/는 읽기 전용입니다");
+        if (baseline is null) d.Warn("reference", "기준선이 아직 없습니다(gate.ps1 -Stage 1이 기록)");
+        else if (now != baseline && !(now is not null && decisions.Any(x => x.ReferenceSha256.Contains(now))))
+            d.Error("reference/", $"원본이 바뀌었습니다(기준선 {baseline}, 현재 {now}). reference/는 읽기 전용입니다. upstream을 올렸다면 scripts/upstream.ps1이 출력한 '- reference-sha256: {now}' 줄을 그 결정에 적습니다");
         return d;
     }
 

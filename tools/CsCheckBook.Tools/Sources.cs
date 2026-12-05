@@ -77,7 +77,7 @@ internal static partial class SourcesCommand
     /// upstream 블록 규칙입니다. packageVersion은 Directory.Packages.props의 CsCheck 버전,
     /// zipComment는 reference/CsCheck-master.zip의 주석(GitHub가 받은 커밋을 적어 둠, 파일이 없으면 null)입니다.
     /// </summary>
-    internal static void UpstreamRules(UpstreamDef? u, string? packageVersion, string? zipComment, Diagnostics d)
+    internal static void UpstreamRules(UpstreamDef? u, string? packageVersion, string? zipComment, Diagnostics d, string? nuspecCommit = null)
     {
         const string w = "ssot/sources.yaml upstream";
         if (u is null) { d.Error(w, "upstream(repo, commit, date, release)이 없습니다"); return; }
@@ -87,8 +87,18 @@ internal static partial class SourcesCommand
             d.Error(w, "date는 UTC ISO 8601(예: 2026-11-29T12:51:19Z)입니다: " + u.Date);
         if (packageVersion is null) d.Error(w, "Directory.Packages.props에서 CsCheckVersion을 찾지 못했습니다");
         else if (u.Release != packageVersion) d.Error(w, $"기록한 릴리스({u.Release})와 CsCheck 패키지 버전({packageVersion})이 다릅니다. upstream 원본과 패키지를 같은 릴리스로 맞춥니다");
+        if (nuspecCommit is not null && nuspecCommit != u.Commit)
+            d.Error(w, $"CsCheck {packageVersion} 패키지의 nuspec은 커밋 {nuspecCommit}에서 빌드했습니다(기록은 {u.Commit}). scripts/upstream.ps1로 맞춥니다");
         if (zipComment is not null && zipComment.Trim() != u.Commit)
             d.Error(w, $"reference/CsCheck-master.zip은 커밋 {zipComment.Trim()}에서 받은 것입니다(기록은 {u.Commit})");
+    }
+
+    /// <summary>NuGet 전역 캐시에 있는 CsCheck 패키지 nuspec의 빌드 커밋입니다. 캐시에 없으면(복원 전) null입니다.</summary>
+    internal static string? NuspecCommit(string packagesRoot, string? version)
+    {
+        if (version is null) return null;
+        var path = Path.Combine(packagesRoot, "cscheck", version.ToLowerInvariant(), "cscheck.nuspec");
+        return File.Exists(path) ? UpstreamCommand.NuspecRepository(File.ReadAllText(path))?.Commit : null;
     }
 
     /// <summary>Directory.Packages.props의 CsCheckVersion 속성 값입니다.</summary>

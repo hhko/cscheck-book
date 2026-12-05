@@ -28,6 +28,7 @@ internal static class Cli
                 "render" => RenderCommand.Run(a),
                 "terms" => TermsCommand.Run(a),
                 "sources" => SourcesCommand.Run(a),
+                "upstream" => await UpstreamCommand.RunAsync(a),
                 "rules" => BookCommands.Rules(a),
                 "verify-book" => BookCommands.VerifyBook(a),
                 "gate" => GateCommands.Record(a),
@@ -74,6 +75,7 @@ internal static class Cli
           render [--verify]                 생성물 일괄 생성 / 최신성 검사
           terms [--changed|--chapter|--part] [--strict]   용어 린트
           sources rehash | sources drift    출처 해시 계산 / 드리프트 보고
+          upstream fetch --version x        nuspec의 빌드 커밋으로 reference/와 upstream, 패키지 버전 갱신(rehash는 하지 않음)
           rules                             OrderFlow 규칙서 ↔ 테스트, 명세 인용문
           verify-book [--chapter Cnn] [--appendix]       본문 완성도, 링크
           encoding                          인코딩 정책(*.ps1은 UTF-8 BOM, 그 밖의 텍스트는 BOM 없음)

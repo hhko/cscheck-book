@@ -6,7 +6,7 @@
 <!-- GENERATED:status from ssot/curriculum.yaml + book/gate-log.jsonl — 직접 수정 금지 -->
 - 현재 단계: **3단계**
 - 장 상태: planned 0, coded 0, verified 35, written 0 (전체 35)
-- 마지막 게이트: G-0135 turn  **PASS** (2026-12-05 22:28:25)
+- 마지막 게이트: G-0136 turn  **PASS** (2026-12-05 22:44:48)
 <!-- /GENERATED -->
 
 ## 현재 초점
@@ -105,6 +105,7 @@
 <!-- GENERATED:gates from book/gate-log.jsonl — 직접 수정 금지 -->
 | 게이트 | 수준 | 대상 | 결과 | 시각 | 커밋 | 상태 변경 |
 |---|---|---|---|---|---|---|
+| G-0136 | turn |  | PASS | 2026-12-05 22:44:48 | 1361b5bccb+ |  |
 | G-0135 | turn |  | PASS | 2026-12-05 22:28:25 | c92b6c2dc8+ |  |
 | G-0134 | turn |  | PASS | 2026-12-05 22:20:09 | f60046baac+ |  |
 | G-0133 | turn |  | PASS | 2026-12-05 22:17:22 | cc1c8d22bd+ |  |
@@ -114,23 +115,22 @@
 | G-0129 | turn |  | PASS | 2026-12-05 21:21:15 | 89ac3b1887+ |  |
 | G-0128 | turn |  | PASS | 2026-12-05 21:18:37 | 8a3444fbcd+ |  |
 | G-0127 | part | P8 | PASS | 2026-12-05 21:18:06 | 8a3444fbcd+ |  |
-| G-0126 | chapter | C34 | PASS | 2026-12-05 21:14:26 | 8a3444fbcd+ |  |
 <!-- /GENERATED -->
 
 <!-- GENERATED:last-check from tool gate record — 직접 수정 금지 -->
-G-0135 turn  **PASS** (2026-12-05 22:28:25)
+G-0136 turn  **PASS** (2026-12-05 22:44:48)
 
 | 단계 | 결과 | 시간(초) |
 |---|---|---|
-| validate | PASS | 0.6 |
-| render | PASS | 2.2 |
-| scaffold | PASS | 1.8 |
-| csharp | PASS | 2.0 |
+| validate | PASS | 0.5 |
+| render | PASS | 2.1 |
+| scaffold | PASS | 1.7 |
+| csharp | PASS | 1.8 |
 | encoding | PASS | 0.5 |
 | terms | PASS | 0.7 |
 | sources | PASS | 0.4 |
 | ledger | PASS | 1.6 |
 | reference | PASS | 0.2 |
 | gates | PASS | 0.4 |
-| progress | PASS | 0.8 |
+| progress | PASS | 0.7 |
 <!-- /GENERATED -->

@@ -290,3 +290,15 @@
   - 부록 G 머리말과 루트 README 준비물(새 생성 블록 `upstream`)에 커밋 트리 링크, 날짜, 릴리스, zip 주소를 render가 적습니다.
 - 결과: 도구 테스트 13개를 더했습니다(142개 → 155개). 실제 저장소에서 commit과 release를 하나씩 틀리게 바꾸면 `ssot validate`가 실패하는 것을 확인했습니다. upstream을 올릴 때는 `upstream`, 패키지 버전, `sources rehash`를 한 턴에 함께 바꿉니다.
 
+## D-037 upstream 갱신은 버전만 받아 커밋을 nuspec에서 찾고, 출처 해시는 사람이 확인한 뒤 고친다
+
+- 날짜: 2026-12-05
+- 맥락: D-036으로 기준 커밋을 기록했지만, 새 릴리스로 올리려면 커밋을 찾아 옮겨 적고, zip을 받아 풀고, 폴더 이름을 바꾸고, SSOT와 패키지 버전을 손으로 맞춰야 했습니다. 커밋을 잘못 옮겨 적어도 release와 패키지 버전만 맞으면 검사를 통과했습니다. NuGet 패키지 nuspec의 `<repository commit>`에 빌드한 커밋이 들어 있어(5.0.2는 `d32f571`, 5.0.1은 `4f1e921`) 버전에서 커밋을 정확히 찾을 수 있습니다. upstream 저장소에는 태그가 없습니다.
+- 결정:
+  - `tool upstream fetch --version x`(`scripts/upstream.ps1 -Version x`): nuspec에서 커밋과 저장소를 읽고, GitHub API에서 커밋 날짜를 받고, 그 커밋의 zip을 받아 주석이 커밋과 같은지 확인한 뒤 `reference/CsCheck-master`와 `CsCheck-master.zip`을 다시 만듭니다. `ssot/sources.yaml`의 `upstream`과 `Directory.Packages.props`의 `CsCheckVersion`을 바꿉니다. 받은 zip에 커밋 폴더가 없으면 이전 원본을 그대로 둡니다.
+  - 스크립트는 `ssot validate`와 `sources drift`를 돌려 보고하고 멈춥니다. `sources rehash`는 돌리지 않습니다. 바뀐 인용을 확인하지 않고 해시만 새로 채우면 내용이 바뀐 인용도 통과하므로(검사 약화), 사람이 줄 범위와 본문을 고친 뒤 rehash합니다.
+  - 자동으로 최신 버전을 따라가지 않습니다. 커밋은 저장소에 기록하고 CI는 기록된 커밋만 받아, 같은 커밋의 저장소는 언제 받아도 같은 출처를 씁니다.
+  - `reference` 검사(1단계 기준선 대조)는 원본이 바뀌면 실패합니다. upstream 갱신을 설명하는 결정에 `- reference-sha256: <해시>` 줄이 있을 때만 받아들입니다(`gates-sha256`과 같은 방식). fetch가 받기 전후 해시를 비교해, 바뀌었을 때 그 줄을 출력합니다.
+  - `ssot validate`는 NuGet 캐시에 패키지가 있으면 nuspec의 빌드 커밋과 `upstream.commit`도 대조합니다. 버전은 맞고 커밋만 틀린 경우를 잡습니다.
+- 결과: 도구 테스트 9개를 더했습니다(155개 → 164개). 임시 복사본에서 실제로 돌려 5.0.2는 지금 원본과 같은 트리를 받고(SSOT와 패키지 버전 그대로), 5.0.1은 다른 커밋을 받아 `sources drift`가 바뀐 출처 21개를 보고하고 해시는 고치지 않는 것을 확인했습니다. upstream 갱신은 사용자가 요청할 때만 합니다.
+

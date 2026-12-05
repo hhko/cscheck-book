@@ -121,6 +121,7 @@ powershell -ExecutionPolicy Bypass -File .\scripts\build.ps1
 | `.\scripts\gate.ps1 -Turn \| -Chapter Cnn -Promote verified\|written \| -Part Pn \| -Stage n` | 검증 게이트(`book/gate-log.jsonl`에 기록하고 장 상태를 승격) |
 | `.\scripts\tool.ps1 <명령>` | 도구 CLI(ssot, render, scaffold, terms, csharp, coverage 등) |
 | `.\scripts\api.ps1 [-Refresh]` | CsCheck 공개 API 인벤토리와 커버리지 |
+| `.\scripts\upstream.ps1 -Version x` | upstream 원본을 그 릴리스의 빌드 커밋(NuGet nuspec)으로 다시 받고, 바뀐 인용 출처를 보고 |
 | `.\scripts\clean.ps1 [-Chapter C14]` | bin, obj, TestResults 삭제(`reference/`는 건드리지 않음) |
 
 ## 폴더 구조

@@ -135,14 +135,18 @@ internal static class NuGet
 
     public static Task<string> GetStringAsync(string url) => Http.GetStringAsync(url);
 
+    public static Task<byte[]> GetBytesAsync(string url) => Http.GetByteArrayAsync(url);
+
+    /// <summary>NuGet 전역 패키지 폴더(NUGET_PACKAGES, 없으면 ~/.nuget/packages)입니다.</summary>
+    public static string GlobalPackagesRoot => Environment.GetEnvironmentVariable("NUGET_PACKAGES")
+        ?? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), ".nuget", "packages");
+
     /// <summary>패키지 폴더: NuGet 전역 캐시에 있으면 그것을, 없으면 artifacts/nuget에 내려받아 푼다.</summary>
     public static async Task<string> PackageDirAsync(string id, string version)
     {
         var lid = id.ToLowerInvariant();
         var lver = version.ToLowerInvariant();
-        var globalRoot = Environment.GetEnvironmentVariable("NUGET_PACKAGES")
-            ?? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), ".nuget", "packages");
-        var global = Path.Combine(globalRoot, lid, lver);
+        var global = Path.Combine(GlobalPackagesRoot, lid, lver);
         if (Directory.Exists(Path.Combine(global, "lib"))) return global;
         var dir = Repo.P("artifacts", "nuget", lid + "." + lver);
         if (Directory.Exists(Path.Combine(dir, "lib"))) return dir;

@@ -179,8 +179,9 @@ internal static partial class ValidateCommand
 
         // sources
         const string srf = "ssot/sources.yaml";
-        SourcesCommand.UpstreamRules(s.Sources.Upstream, SourcesCommand.PackageVersion(Repo.P("Directory.Packages.props")),
-            SourcesCommand.ZipComment(Repo.P("reference", "CsCheck-master.zip")), d);
+        var packageVersion = SourcesCommand.PackageVersion(Repo.P("Directory.Packages.props"));
+        SourcesCommand.UpstreamRules(s.Sources.Upstream, packageVersion, SourcesCommand.ZipComment(Repo.P("reference", "CsCheck-master.zip")), d,
+            SourcesCommand.NuspecCommit(NuGet.GlobalPackagesRoot, packageVersion));
         Unique(srf, s.Sources.Sources.Select(x => x.Id));
         foreach (var x in s.Sources.Sources)
         {

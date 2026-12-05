@@ -8,7 +8,7 @@ CsCheck 5.0.2 학습 프로그램(교재 + 실습 솔루션)입니다. 계획은
 - `book/` 교재: `book/chapters/`(장), `book/appendix/`, `book/PROGRESS.md`, `book/gate-log.jsonl`(수집형)
 - `labs/` 장마다 자기완결 TUnit 프로젝트(C00~C29), `capstone/OrderFlow/` 최종 실무 예제(C30~C34)
 - `api/` 수집형 API 인벤토리, `tools/` 검증, 생성 도구, `scripts/` 실행 CLI(ps1)
-- `reference/` upstream 원본(커밋은 `ssot/sources.yaml`의 `upstream`). 읽기 전용이며 수정하지 않습니다
+- `reference/` upstream 원본(커밋은 `ssot/sources.yaml`의 `upstream`). 읽기 전용이며, 새 릴리스로 바꿀 때만 `scripts/upstream.ps1`을 씁니다(D-037)
 
 ## 2. 시작 절차 (매 턴)
 1. `book/PROGRESS.md`의 현재 초점, 다음 할 일을 읽습니다.
@@ -40,6 +40,7 @@ CsCheck 5.0.2 학습 프로그램(교재 + 실습 솔루션)입니다. 계획은
 | `.\scripts\gate.ps1 -Turn \| -Chapter \| -Part \| -Stage` | 검증 게이트(기록, 승격) |
 | `.\scripts\tool.ps1 <명령>` | 도구 CLI(ssot, render, scaffold, csharp, terms, coverage 등) |
 | `.\scripts\api.ps1 [-Refresh]` | API 인벤토리, 커버리지 |
+| `.\scripts\upstream.ps1 -Version x` | upstream 원본을 그 릴리스의 빌드 커밋으로 갱신(사용자가 요청할 때만, rehash는 하지 않음) |
 모든 스크립트는 실행할 dotnet 명령을 먼저 출력하고 `-DryRun`을 지원합니다.
 
 ## 6. 코드 규칙
@@ -67,7 +68,7 @@ CsCheck 5.0.2 학습 프로그램(교재 + 실습 솔루션)입니다. 계획은
 - 버전 숫자는 본문에 직접 쓰지 않고 생성 블록에서 가져옵니다. 세부 규칙은 `ssot/STYLE-GUIDE.md`.
 
 ## 8. 금지 사항
-- `reference/` 수정, 생성 블록, 생성 파일 직접 수정(Common, chapters.json, gates.json, slnx, TOC 등).
+- `reference/` 수정(`upstream.ps1` 갱신 제외), 생성 블록, 생성 파일 직접 수정(Common, chapters.json, gates.json, slnx, TOC 등).
 - 테스트 삭제, Skip, 속성 약화로 통과시키기, 게이트 정의(`ssot/gates.yaml`), 검사 도구 완화.
 - push, 비밀 파일 커밋(`.claude/settings.local.json` 등).
 

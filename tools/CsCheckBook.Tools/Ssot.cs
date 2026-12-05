@@ -244,6 +244,7 @@ internal sealed class Decision
     public string Title { get; set; } = "";
     public List<string> Removes { get; set; } = [];
     public List<string> GatesSha256 { get; set; } = [];
+    public List<string> ReferenceSha256 { get; set; } = [];
     public List<string> Skips { get; set; } = [];
 }
 
@@ -320,14 +321,18 @@ internal sealed partial class Ssot
         Decisions = LoadDecisions(),
     };
 
-    /// <summary>decisions.md: "## D-001 제목" 머리와 "- removes: a, b" / "- gates-sha256: x" / "- skips: a" 줄.</summary>
+    /// <summary>decisions.md: "## D-001 제목" 머리와 "- removes: a, b" / "- gates-sha256: x" / "- reference-sha256: x" / "- skips: a" 줄.</summary>
     public static List<Decision> LoadDecisions()
     {
         var path = Repo.P("ssot", "decisions.md");
+        return File.Exists(path) ? ParseDecisions(File.ReadAllLines(path)) : [];
+    }
+
+    internal static List<Decision> ParseDecisions(IEnumerable<string> lines)
+    {
         List<Decision> list = [];
-        if (!File.Exists(path)) return list;
         Decision? current = null;
-        foreach (var line in File.ReadAllLines(path))
+        foreach (var line in lines)
         {
             var h = DecisionHeading().Match(line);
             if (h.Success)
@@ -345,6 +350,7 @@ internal sealed partial class Ssot
             {
                 case "removes": current.Removes.AddRange(values); break;
                 case "gates-sha256": current.GatesSha256.AddRange(values); break;
+                case "reference-sha256": current.ReferenceSha256.AddRange(values); break;
                 case "skips": current.Skips.AddRange(values); break;
             }
         }
@@ -354,7 +360,7 @@ internal sealed partial class Ssot
     [GeneratedRegex(@"^##\s+(D-\d{3})\s+(.*)$")]
     private static partial Regex DecisionHeading();
 
-    [GeneratedRegex(@"^\s*-\s*(removes|gates-sha256|skips)\s*:\s*(.+)$")]
+    [GeneratedRegex(@"^\s*-\s*(removes|gates-sha256|reference-sha256|skips)\s*:\s*(.+)$")]
     private static partial Regex DecisionField();
 }
 
