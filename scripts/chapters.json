@@ -2764,7 +2764,7 @@
       "part": "P8",
       "title": "실무 예제 개요와 테스트 전략",
       "slug": "capstone-overview",
-      "status": "planned",
+      "status": "verified",
       "kind": "capstone",
       "dir": "capstone/OrderFlow",
       "project": "capstone/OrderFlow/tests/OrderFlow.Tests/OrderFlow.Tests.csproj",

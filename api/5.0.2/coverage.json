@@ -241,13 +241,10 @@
       "missingClaims": []
     },
     "C30": {
-      "status": "planned",
+      "status": "coded",
       "claimed": 2,
-      "used": 0,
-      "missingClaims": [
-        "api:Gen.Select",
-        "api:Gen.Frequency"
-      ]
+      "used": 23,
+      "missingClaims": []
     },
     "C31": {
       "status": "planned",

@@ -1,5 +1,5 @@
 {
-  "gate": "G-0100",
+  "gate": "G-0102",
   "tests": [
     {
       "fqn": "CsCheckBook.C00.Examples.FirstSampleExamples.Adding_zero_does_not_change_an_integer",
@@ -9122,6 +9122,132 @@
       "bodySha256": "8b19df290bbe163f0f059477aba31d729ac83a13eb7e6e065d2637f093de530b",
       "namespace": "OrderFlow.Tests.Generated",
       "kind": "Generated"
+    },
+    {
+      "fqn": "OrderFlow.Tests.Overview.OverviewTests.Ci_plan_has_fast_nightly_and_replay_jobs",
+      "file": "capstone/OrderFlow/tests/OrderFlow.Tests/Overview/OverviewTests.cs",
+      "line": 70,
+      "project": "capstone/OrderFlow/tests/OrderFlow.Tests/OrderFlow.Tests.csproj",
+      "chapter": "C30",
+      "properties": {
+        "Chapter": [
+          "C30"
+        ],
+        "Objective": [
+          "C30-O4"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "a3e62b4208fc0a63b5702a73f5d63d3e4514f2146119b92d3d1a9b9abda86a54",
+      "namespace": "OrderFlow.Tests.Overview",
+      "kind": "Overview"
+    },
+    {
+      "fqn": "OrderFlow.Tests.Overview.OverviewTests.Frequency_makes_the_edges_common",
+      "file": "capstone/OrderFlow/tests/OrderFlow.Tests/Overview/OverviewTests.cs",
+      "line": 54,
+      "project": "capstone/OrderFlow/tests/OrderFlow.Tests/OrderFlow.Tests.csproj",
+      "chapter": "C30",
+      "properties": {
+        "Chapter": [
+          "C30"
+        ],
+        "Objective": [
+          "C30-O3"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "f89665b3d9de8897f3236fa4d8b5998e70e823a901b5ed0c3021c706997bef4a",
+      "namespace": "OrderFlow.Tests.Overview",
+      "kind": "Overview"
+    },
+    {
+      "fqn": "OrderFlow.Tests.Overview.OverviewTests.Generators_make_only_valid_domain_values",
+      "file": "capstone/OrderFlow/tests/OrderFlow.Tests/Overview/OverviewTests.cs",
+      "line": 46,
+      "project": "capstone/OrderFlow/tests/OrderFlow.Tests/OrderFlow.Tests.csproj",
+      "chapter": "C30",
+      "properties": {
+        "Chapter": [
+          "C30"
+        ],
+        "Objective": [
+          "C30-O3"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "42b6ea207f858b79ee18ef0a2d481dfcfcf5c3290bac8c8e90f7a6fad34c1f5d",
+      "namespace": "OrderFlow.Tests.Overview",
+      "kind": "Overview"
+    },
+    {
+      "fqn": "OrderFlow.Tests.Overview.OverviewTests.Layers_depend_only_downward",
+      "file": "capstone/OrderFlow/tests/OrderFlow.Tests/Overview/OverviewTests.cs",
+      "line": 17,
+      "project": "capstone/OrderFlow/tests/OrderFlow.Tests/OrderFlow.Tests.csproj",
+      "chapter": "C30",
+      "properties": {
+        "Chapter": [
+          "C30"
+        ],
+        "Objective": [
+          "C30-O1"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "b77bd3792cbcd88bf3e4c5493b66b7093cced602c23f4dfe18de1b8286522b66",
+      "namespace": "OrderFlow.Tests.Overview",
+      "kind": "Overview"
+    },
+    {
+      "fqn": "OrderFlow.Tests.Overview.OverviewTests.Rule_book_assigns_every_rule_to_one_chapter",
+      "file": "capstone/OrderFlow/tests/OrderFlow.Tests/Overview/OverviewTests.cs",
+      "line": 27,
+      "project": "capstone/OrderFlow/tests/OrderFlow.Tests/OrderFlow.Tests.csproj",
+      "chapter": "C30",
+      "properties": {
+        "Chapter": [
+          "C30"
+        ],
+        "Objective": [
+          "C30-O1"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "e5d5b22ae7a35846f585e93a9776a418204825111de22348972f279092ff64b8",
+      "namespace": "OrderFlow.Tests.Overview",
+      "kind": "Overview"
+    },
+    {
+      "fqn": "OrderFlow.Tests.Overview.OverviewTests.Strategy_table_covers_every_rule",
+      "file": "capstone/OrderFlow/tests/OrderFlow.Tests/Overview/OverviewTests.cs",
+      "line": 37,
+      "project": "capstone/OrderFlow/tests/OrderFlow.Tests/OrderFlow.Tests.csproj",
+      "chapter": "C30",
+      "properties": {
+        "Chapter": [
+          "C30"
+        ],
+        "Objective": [
+          "C30-O2"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "7746180820e9b479debcb1a0b066441f59453231a1ff95be00327a37cfa15945",
+      "namespace": "OrderFlow.Tests.Overview",
+      "kind": "Overview"
     }
   ]
 }

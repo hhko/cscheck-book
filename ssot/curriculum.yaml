@@ -821,7 +821,7 @@ chapters:
     terms: [t:business-rule, t:test-strategy]
     sources: []
     releases: []
-    status: planned
+    status: verified
   - id: C31
     part: P8
     slug: capstone-domain
