@@ -1,5 +1,5 @@
 <!-- GENERATED from ssot/curriculum.yaml — 직접 수정 금지 -->
-# C27. 실전 도입 전략 — 실습 프로젝트
+# C27 실습 프로젝트: 실전 도입 전략
 
 기존 프로젝트에 PBT를 들이는 순서와 기법 선택 기준을 익힙니다.
 
@@ -26,10 +26,8 @@
 
 | 폴더 | 내용 |
 |---|---|
-| `Sut/` | 테스트 대상(정상, 버그, 뮤턴트). CsCheck, TUnit을 참조하지 않는다 |
-| `Common/` | 공통 헬퍼(생성물, 수정 금지) |
-| `Examples/` | 예제(항상 통과) |
-| `Facts/` | Q&A, FAQ 사실 확인 테스트 |
-| `Exercises/` | 과제 스텁([Explicit]) |
+| `Sut/` | 테스트 대상(정상 구현, 버그 변형, 뮤턴트). CsCheck, TUnit을 참조하지 않습니다 |
+| `Common/` | 공통 헬퍼(scaffold가 만든 생성물, 수정 금지) |
+| `Examples/` | 예제(모두 통과) |
+| `Exercises/` | 과제 스텁(`[Explicit]`, 구현 전에는 실패) |
 | `Solutions/` | 정답(스포일러 주의) |
-| `Specs/` | 명세(Part 6) |

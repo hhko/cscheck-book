@@ -246,3 +246,12 @@
   - 명령표(CLAUDE.md, README)에 `-Part`, `-Capstone`, `-Tools`를 적습니다.
 - 결과: `test.ps1 -Capstone`이 154개(측정 4개는 따로)를 통과합니다. PowerShell 5.1과 7에서 `-DryRun`으로 명령을 확인했습니다.
 
+## D-033 lab README의 폴더 표는 그 lab에 코드가 있는 폴더만 적는다
+
+- 날짜: 2026-12-05
+- 맥락: lab README(생성물)는 모든 lab에 Sut, Common, Examples, Facts, Exercises, Solutions, Specs 7개 폴더를 똑같이 나열했습니다. 실제로는 C00에 Sut가 없고, Facts는 일부 장에만 있으며, Part 6(C22~C26)에는 Examples 대신 Specs가 있습니다. stop-slop 정리에서 막연한 나열로 걸렸습니다.
+- 결정:
+  - `RenderCommand.LabReadme`가 폴더마다 `.cs` 파일이 있을 때만 표에 적습니다. 빈 폴더는 git에 올라가지 않아 로컬과 CI의 `render --verify`가 어긋날 수 있으므로 폴더 존재가 아니라 `.cs` 파일로 판단합니다.
+  - 제목의 줄표를 빼고(`# Cnn 실습 프로젝트: 제목`), 표 설명을 합니다체로 맞추고 구체화합니다(예: 과제 스텁은 구현 전에는 실패). 첫 줄의 생성 표식(`— 직접 수정 금지`)은 모든 생성물이 공유하는 기계 표식이라 그대로 둡니다.
+- 결과: 30개 README의 폴더 목록이 git에 올라간 코드와 일치하는 것을 대조했습니다.
+

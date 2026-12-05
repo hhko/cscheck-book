@@ -431,17 +431,30 @@ internal static partial class RenderCommand
     [GeneratedRegex(@"\$\((\w+)\)")]
     private static partial Regex PropertyRef();
 
+    static readonly (string Folder, string What)[] LabFolders =
+    [
+        ("Sut", "테스트 대상(정상 구현, 버그 변형, 뮤턴트). CsCheck, TUnit을 참조하지 않습니다"),
+        ("Common", "공통 헬퍼(scaffold가 만든 생성물, 수정 금지)"),
+        ("Examples", "예제(모두 통과)"),
+        ("Facts", "Q&A, FAQ의 사실 주장을 확인하는 테스트"),
+        ("Exercises", "과제 스텁(`[Explicit]`, 구현 전에는 실패)"),
+        ("Solutions", "정답(스포일러 주의)"),
+        ("Specs", "명세(Spec)와 그 테스트"),
+    ];
+
     static string LabReadme(Ssot s, ChapterDef c)
     {
         var sb = new StringBuilder("<!-- GENERATED from ssot/curriculum.yaml — 직접 수정 금지 -->\n");
-        sb.Append($"# {c.Id}. {c.Title} — 실습 프로젝트\n\n{c.Purpose.Trim()}\n\n교재: [book/chapters/{c.Id}-{c.Slug}.md](../../book/chapters/{c.Id}-{c.Slug}.md)\n\n## 학습목표\n\n");
+        sb.Append($"# {c.Id} 실습 프로젝트: {c.Title}\n\n{c.Purpose.Trim()}\n\n교재: [book/chapters/{c.Id}-{c.Slug}.md](../../book/chapters/{c.Id}-{c.Slug}.md)\n\n## 학습목표\n\n");
         foreach (var o in c.Objectives) sb.Append($"- **{o.Id}** {o.Text.Trim()}\n");
         sb.Append("\n## 실행\n\n```powershell\n");
         sb.Append($".\\scripts\\build.ps1 -Chapter {c.Id}\n.\\scripts\\test.ps1 -Chapter {c.Id}\n.\\scripts\\test.ps1 -Chapter {c.Id} -Kind Examples\n");
         foreach (var e in s.Exercises.Exercises.Where(e => e.Chapter == c.Id)) sb.Append($".\\scripts\\exercise.ps1 {e.Id}\n");
         sb.Append("```\n\n## 폴더\n\n| 폴더 | 내용 |\n|---|---|\n");
-        foreach (var (folder, what) in new[] { ("Sut", "테스트 대상(정상, 버그, 뮤턴트). CsCheck, TUnit을 참조하지 않는다"), ("Common", "공통 헬퍼(생성물, 수정 금지)"), ("Examples", "예제(항상 통과)"), ("Facts", "Q&A, FAQ 사실 확인 테스트"), ("Exercises", "과제 스텁([Explicit])"), ("Solutions", "정답(스포일러 주의)"), ("Specs", "명세(Part 6)") })
-            sb.Append($"| `{folder}/` | {what} |\n");
+        // 이 lab에 코드가 있는 폴더만 적습니다. 빈 폴더는 git에 올라가지 않아 CI의 render --verify와 어긋나므로 .cs 파일로 판단합니다.
+        foreach (var (folder, what) in LabFolders)
+            if (Directory.Exists(Repo.P(c.Project, folder)) && Directory.EnumerateFiles(Repo.P(c.Project, folder), "*.cs", SearchOption.AllDirectories).Any())
+                sb.Append($"| `{folder}/` | {what} |\n");
         return sb.ToString();
     }
 
