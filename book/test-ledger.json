@@ -1,5 +1,5 @@
 {
-  "gate": "G-0090",
+  "gate": "G-0094",
   "tests": [
     {
       "fqn": "CsCheckBook.C00.Examples.FirstSampleExamples.Adding_zero_does_not_change_an_integer",
@@ -7955,7 +7955,7 @@
     {
       "fqn": "CsCheckBook.C28.Examples.AntiPatternExamples.Check_the_distribution_before_trusting_the_generator",
       "file": "labs/C28-best-practices/Examples/AntiPatternExamples.cs",
-      "line": 55,
+      "line": 85,
       "project": "labs/C28-best-practices/C28-best-practices.csproj",
       "chapter": "C28",
       "properties": {
@@ -7969,14 +7969,79 @@
       "categories": [],
       "explicit": false,
       "skip": false,
-      "bodySha256": "06fcabd705b279d3595d412566fed1886de28a7fc539e07c5a2f2d59f04294c3",
+      "bodySha256": "3085c33adf3c69c31b8d7d0dab18bfdbb74776b27e224dc4550edec555341a0a",
+      "namespace": "CsCheckBook.C28.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C28.Examples.AntiPatternExamples.Count_the_calls_and_reject_zero",
+      "file": "labs/C28-best-practices/Examples/AntiPatternExamples.cs",
+      "line": 198,
+      "project": "labs/C28-best-practices/C28-best-practices.csproj",
+      "chapter": "C28",
+      "properties": {
+        "Objective": [
+          "C28-O2",
+          "C28-O3"
+        ],
+        "Practice": [
+          "AP-008"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "bc3bbcc41d4cd7e762c1d02dbf3a201831566ba5288b210afe7d427fd35fec1a",
+      "namespace": "CsCheckBook.C28.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C28.Examples.AntiPatternExamples.Debug_build_marks_the_optimizer_disabled",
+      "file": "labs/C28-best-practices/Examples/AntiPatternExamples.cs",
+      "line": 171,
+      "project": "labs/C28-best-practices/C28-best-practices.csproj",
+      "chapter": "C28",
+      "properties": {
+        "Objective": [
+          "C28-O2",
+          "C28-O3"
+        ],
+        "Practice": [
+          "AP-007"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "1717d007271a91be96908811e9e4752e14c155506e8a53fe47a0f122923d5d34",
+      "namespace": "CsCheckBook.C28.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C28.Examples.AntiPatternExamples.Exact_property_keeps_catching_the_bug",
+      "file": "labs/C28-best-practices/Examples/AntiPatternExamples.cs",
+      "line": 160,
+      "project": "labs/C28-best-practices/C28-best-practices.csproj",
+      "chapter": "C28",
+      "properties": {
+        "Objective": [
+          "C28-O2"
+        ],
+        "Practice": [
+          "AP-006"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "c9f1a874746356599f115b7e990d3b6019e4bcd6654bd5455e7ac4272301d4cc",
       "namespace": "CsCheckBook.C28.Examples",
       "kind": "Examples"
     },
     {
       "fqn": "CsCheckBook.C28.Examples.AntiPatternExamples.Heavy_where_throws_away_most_values",
       "file": "labs/C28-best-practices/Examples/AntiPatternExamples.cs",
-      "line": 32,
+      "line": 37,
       "project": "labs/C28-best-practices/C28-best-practices.csproj",
       "chapter": "C28",
       "properties": {
@@ -7990,14 +8055,36 @@
       "categories": [],
       "explicit": false,
       "skip": false,
-      "bodySha256": "b065e74220588307c06a6eeed788f60d41e9e8716193b0014b94cc2f697ae853",
+      "bodySha256": "d771a0a8e5e141b29ce9a97815035695a59df8a9dbafb777bf6c26c33796b4b5",
+      "namespace": "CsCheckBook.C28.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C28.Examples.AntiPatternExamples.Independent_properties_catch_the_copied_bug",
+      "file": "labs/C28-best-practices/Examples/AntiPatternExamples.cs",
+      "line": 26,
+      "project": "labs/C28-best-practices/C28-best-practices.csproj",
+      "chapter": "C28",
+      "properties": {
+        "Objective": [
+          "C28-O1",
+          "C28-O2"
+        ],
+        "Practice": [
+          "AP-001"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "1429b70389329e42b8bcb78194462dc03f22c0f864d3eafd0ae65786cc72b000",
       "namespace": "CsCheckBook.C28.Examples",
       "kind": "Examples"
     },
     {
       "fqn": "CsCheckBook.C28.Examples.AntiPatternExamples.Inject_the_clock_instead_of_reading_it",
       "file": "labs/C28-best-practices/Examples/AntiPatternExamples.cs",
-      "line": 78,
+      "line": 109,
       "project": "labs/C28-best-practices/C28-best-practices.csproj",
       "chapter": "C28",
       "properties": {
@@ -8011,14 +8098,14 @@
       "categories": [],
       "explicit": false,
       "skip": false,
-      "bodySha256": "b36d6b69679a095c328d8c5fb2b028a649e12da031543713f58a45314cc91059",
+      "bodySha256": "c71ccc5aa9be2bd8b7e0662be069fecf2c8535a238ba85ddcca3f02356b2f833",
       "namespace": "CsCheckBook.C28.Examples",
       "kind": "Examples"
     },
     {
       "fqn": "CsCheckBook.C28.Examples.AntiPatternExamples.Make_state_inside_each_iteration",
       "file": "labs/C28-best-practices/Examples/AntiPatternExamples.cs",
-      "line": 97,
+      "line": 137,
       "project": "labs/C28-best-practices/C28-best-practices.csproj",
       "chapter": "C28",
       "properties": {
@@ -8032,14 +8119,14 @@
       "categories": [],
       "explicit": false,
       "skip": false,
-      "bodySha256": "cd8d613315715f9e3b8e237fd1857df141257594bb05d5fe6de59bec6ba43768",
+      "bodySha256": "037e107a86dc49f783ab2eb82bfdf0e0130fbed5f6d5fa6f9fbaf5309c579c70",
       "namespace": "CsCheckBook.C28.Examples",
       "kind": "Examples"
     },
     {
       "fqn": "CsCheckBook.C28.Examples.AntiPatternExamples.Measure_performance_only_in_an_optimized_build",
       "file": "labs/C28-best-practices/Examples/AntiPatternExamples.cs",
-      "line": 138,
+      "line": 179,
       "project": "labs/C28-best-practices/C28-best-practices.csproj",
       "chapter": "C28",
       "properties": {
@@ -8059,14 +8146,76 @@
       "kind": "Examples"
     },
     {
-      "fqn": "CsCheckBook.C28.Examples.AntiPatternExamples.Tautology_copies_the_bug_into_the_expected_value",
+      "fqn": "CsCheckBook.C28.Examples.AntiPatternExamples.Reading_the_clock_tests_one_hour",
       "file": "labs/C28-best-practices/Examples/AntiPatternExamples.cs",
-      "line": 15,
+      "line": 96,
       "project": "labs/C28-best-practices/C28-best-practices.csproj",
       "chapter": "C28",
       "properties": {
         "Objective": [
-          "C28-O1",
+          "C28-O2"
+        ],
+        "Practice": [
+          "AP-004"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "56b0ac04fe097976a2284a4a5e9816069ce411147a34ffbc5e671108e3b1352d",
+      "namespace": "CsCheckBook.C28.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C28.Examples.AntiPatternExamples.Select_makes_the_wanted_values_directly",
+      "file": "labs/C28-best-practices/Examples/AntiPatternExamples.cs",
+      "line": 52,
+      "project": "labs/C28-best-practices/C28-best-practices.csproj",
+      "chapter": "C28",
+      "properties": {
+        "Objective": [
+          "C28-O2"
+        ],
+        "Practice": [
+          "AP-002"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "a579b37e638abba1c08a88da0e4dcf522122c610093b5e678bad154db1917655",
+      "namespace": "CsCheckBook.C28.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C28.Examples.AntiPatternExamples.Shared_state_leaks_between_iterations",
+      "file": "labs/C28-best-practices/Examples/AntiPatternExamples.cs",
+      "line": 124,
+      "project": "labs/C28-best-practices/C28-best-practices.csproj",
+      "chapter": "C28",
+      "properties": {
+        "Objective": [
+          "C28-O2"
+        ],
+        "Practice": [
+          "AP-005"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "fddbc86414447c91b89412e78693ee2002ec9e466c6f1d622b36507d4329d2fd",
+      "namespace": "CsCheckBook.C28.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C28.Examples.AntiPatternExamples.Tautology_copies_the_bug_into_the_expected_value",
+      "file": "labs/C28-best-practices/Examples/AntiPatternExamples.cs",
+      "line": 16,
+      "project": "labs/C28-best-practices/C28-best-practices.csproj",
+      "chapter": "C28",
+      "properties": {
+        "Objective": [
           "C28-O2"
         ],
         "Practice": [
@@ -8076,14 +8225,14 @@
       "categories": [],
       "explicit": false,
       "skip": false,
-      "bodySha256": "ad4ea310c6583ca63a223936e30f471e500ba1fe2b6c3425fdb1e3b8084bdeca",
+      "bodySha256": "63a81042dd8b50457b22c063b4568b145f9920dae3c99dca28aea2dbe4115875",
       "namespace": "CsCheckBook.C28.Examples",
       "kind": "Examples"
     },
     {
       "fqn": "CsCheckBook.C28.Examples.AntiPatternExamples.Weakening_a_failing_property_hides_the_bug",
       "file": "labs/C28-best-practices/Examples/AntiPatternExamples.cs",
-      "line": 120,
+      "line": 151,
       "project": "labs/C28-best-practices/C28-best-practices.csproj",
       "chapter": "C28",
       "properties": {
@@ -8097,14 +8246,35 @@
       "categories": [],
       "explicit": false,
       "skip": false,
-      "bodySha256": "4eb84adf6532e03cc6f064112a4a89e6166abd3669b159c42953cbf9da2aba05",
+      "bodySha256": "b13b195a8b51420cbbe0b2bdc264a06db7f9b2c1a8988bb8328b7e2b0beaa225",
+      "namespace": "CsCheckBook.C28.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C28.Examples.AntiPatternExamples.Wide_generator_rarely_reaches_the_case",
+      "file": "labs/C28-best-practices/Examples/AntiPatternExamples.cs",
+      "line": 76,
+      "project": "labs/C28-best-practices/C28-best-practices.csproj",
+      "chapter": "C28",
+      "properties": {
+        "Objective": [
+          "C28-O2"
+        ],
+        "Practice": [
+          "AP-003"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "b25c465831e2f42f9dbb24206aeaf3344192051049ca2cab7093ec151fd232d8",
       "namespace": "CsCheckBook.C28.Examples",
       "kind": "Examples"
     },
     {
       "fqn": "CsCheckBook.C28.Examples.AntiPatternExamples.Zero_iterations_check_nothing",
       "file": "labs/C28-best-practices/Examples/AntiPatternExamples.cs",
-      "line": 148,
+      "line": 189,
       "project": "labs/C28-best-practices/C28-best-practices.csproj",
       "chapter": "C28",
       "properties": {
@@ -8119,7 +8289,7 @@
       "categories": [],
       "explicit": false,
       "skip": false,
-      "bodySha256": "3e0b62a00a094877e554f6b67c0cd20316a5c37e19b91dca920333b37e64d415",
+      "bodySha256": "10009b8ab5a6189ff54456e38b8b624dddc09cee177a9c120bebf46ee039370b",
       "namespace": "CsCheckBook.C28.Examples",
       "kind": "Examples"
     },
