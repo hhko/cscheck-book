@@ -1,6 +1,6 @@
 ﻿<#
 .SYNOPSIS
-  테스트를 실행합니다. 기본은 전체이며 [Explicit](과제 스텁, Slow)는 제외됩니다.
+  테스트를 실행합니다. 기본은 전체를 돌리고 [Explicit](과제 스텁, Slow)는 뺍니다.
 .DESCRIPTION
   장의 실행 대상과 필터는 scripts/chapters.json(생성물)에서 읽습니다. 실행할 dotnet 명령을 먼저 출력합니다.
   결과는 TRX로 남기고 합계를 "total/succeeded/failed/skipped" 한 줄로 출력합니다.
@@ -63,7 +63,7 @@ if ($Tools) {
 }
 elseif ($Capstone) {
     # 실무 예제 전체(OrderFlow.Tests, OrderFlow.Learning)를 솔루션 한 번으로 돌립니다. 장별 실행은 -Chapter C30~C34입니다.
-    # lab 폴더 종류(-Kind)는 실무 예제에 없습니다. 시간을 재는 테스트는 전체 실행과 같이 따로, 하나씩 돌립니다(D-023).
+    # lab 폴더 종류(-Kind)는 실무 예제에 없습니다. 시간을 재는 테스트는 전체 실행 때처럼 따로, 하나씩 돌립니다(D-023).
     if ($Kind) { throw '-Capstone에는 -Kind를 쓸 수 없습니다(장별 -Chapter C3x를 씁니다)' }
     if ($Slow) {
         $targets += [pscustomobject]@{ name = 'capstone Slow'; project = $book.capstone.solution; filter = '/*/*/*/*[Category=Slow]'; allowEmpty = $true; solution = $true }

@@ -6,7 +6,7 @@
 <!-- GENERATED:status from ssot/curriculum.yaml + book/gate-log.jsonl — 직접 수정 금지 -->
 - 현재 단계: **3단계**
 - 장 상태: planned 0, coded 0, verified 35, written 0 (전체 35)
-- 마지막 게이트: G-0140 turn  **PASS** (2026-12-06 05:50:47)
+- 마지막 게이트: G-0141 turn  **PASS** (2026-12-06 06:04:47)
 <!-- /GENERATED -->
 
 ## 현재 초점
@@ -85,7 +85,7 @@
 
 ### 2단계 후속 정비
 
-- [x] S2-90 계획 밖 정비: 문체 정리(stop-slop, G-0129~G-0134), upstream 기준 커밋 기록과 갱신 자동화(D-036, D-037, G-0135, G-0136), README upstream 줄 정리(G-0137), reference 폴더 이름과 트리 해시(D-038, G-0138), PLAN 장식 기호 제거(G-0139), render 템플릿 문체와 줄표 검사(D-039, G-0140)
+- [x] S2-90 계획 밖 정비: 문체 정리(stop-slop, G-0129~G-0134), upstream 기준 커밋 기록과 갱신 자동화(D-036, D-037, G-0135, G-0136), README upstream 줄 정리(G-0137), reference 폴더 이름과 트리 해시(D-038, G-0138), PLAN 장식 기호 제거(G-0139), render 템플릿 문체와 줄표 검사(D-039, G-0140), scripts 문구(G-0141)
 
 ### 3단계 (MD 본문)
 
@@ -109,6 +109,7 @@
 <!-- GENERATED:gates from book/gate-log.jsonl — 직접 수정 금지 -->
 | 게이트 | 수준 | 대상 | 결과 | 시각 | 커밋 | 상태 변경 |
 |---|---|---|---|---|---|---|
+| G-0141 | turn |  | PASS | 2026-12-06 06:04:47 | 59eb040405+ |  |
 | G-0140 | turn |  | PASS | 2026-12-06 05:50:47 | 0bddede6f4+ |  |
 | G-0139 | turn |  | PASS | 2026-12-05 23:02:37 | 4034be7e1c+ |  |
 | G-0138 | turn |  | PASS | 2026-12-05 23:01:21 | ae18d7c09e+ |  |
@@ -118,23 +119,22 @@
 | G-0134 | turn |  | PASS | 2026-12-05 22:20:09 | f60046baac+ |  |
 | G-0133 | turn |  | PASS | 2026-12-05 22:17:22 | cc1c8d22bd+ |  |
 | G-0132 | turn |  | PASS | 2026-12-05 22:01:28 | cd0063589c+ |  |
-| G-0131 | turn |  | PASS | 2026-12-05 21:47:24 | 31f7c6e9d7+ |  |
 <!-- /GENERATED -->
 
 <!-- GENERATED:last-check from tool gate record — 직접 수정 금지 -->
-G-0140 turn  **PASS** (2026-12-06 05:50:47)
+G-0141 turn  **PASS** (2026-12-06 06:04:47)
 
 | 단계 | 결과 | 시간(초) |
 |---|---|---|
-| validate | PASS | 0.6 |
-| render | PASS | 2.9 |
-| scaffold | PASS | 2.0 |
-| csharp | PASS | 2.1 |
-| encoding | PASS | 0.5 |
-| terms | PASS | 0.8 |
-| sources | PASS | 0.4 |
-| ledger | PASS | 1.9 |
+| validate | PASS | 1.2 |
+| render | PASS | 4.3 |
+| scaffold | PASS | 2.6 |
+| csharp | PASS | 3.1 |
+| encoding | PASS | 0.7 |
+| terms | PASS | 1.2 |
+| sources | PASS | 0.6 |
+| ledger | PASS | 2.4 |
 | reference | PASS | 0.3 |
-| gates | PASS | 0.6 |
-| progress | PASS | 1.1 |
+| gates | PASS | 0.8 |
+| progress | PASS | 1.2 |
 <!-- /GENERATED -->

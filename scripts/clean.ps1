@@ -18,8 +18,9 @@ foreach ($r in $roots) {
 }
 if (-not $Chapter) { $tr = Get-RepoPath 'TestResults'; if (Test-Path $tr) { $targets += Get-Item $tr } }
 foreach ($t in $targets) {
-    Write-Host ('삭제: ' + $t.FullName)
+    Write-Host ($(if ($DryRun) { '지울 폴더: ' } else { '삭제: ' }) + $t.FullName)
     if (-not $DryRun) { Remove-Item -LiteralPath $t.FullName -Recurse -Force }
 }
-Write-Host ("{0}개 폴더" -f $targets.Count)
+if ($DryRun) { Write-Host ("DryRun: {0}개 폴더를 지우지 않았습니다" -f $targets.Count) }
+else { Write-Host ("{0}개 폴더를 지웠습니다" -f $targets.Count) }
 exit 0
