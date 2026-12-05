@@ -6,12 +6,12 @@
 <!-- GENERATED:status from ssot/curriculum.yaml + book/gate-log.jsonl — 직접 수정 금지 -->
 - 현재 단계: **2단계**
 - 장 상태: planned 5, coded 0, verified 30, written 0 (전체 35)
-- 마지막 게이트: G-0098 turn  **PASS** (2026-12-05 11:15:22)
+- 마지막 게이트: G-0100 turn  **PASS** (2026-12-05 11:17:27)
 <!-- /GENERATED -->
 
 ## 현재 초점
 
-- 2단계 진행 중. Part 0(C00) 완료(G-0011 장, G-0012 Part). Part 1(C01~C04) 완료(G-0016, G-0020, G-0022, G-0024 장, G-0025 Part). Part 2(C05~C11) 완료(G-0027, G-0029, G-0031, G-0033, G-0035, G-0037, G-0040 장, G-0042 Part). Part 3(C12~C13) 완료(G-0044, G-0047 장, G-0049 Part). Part 4(C14~C17) 완료(G-0052, G-0054, G-0056, G-0058 장, G-0060 Part). Part 5(C18~C21) 완료(G-0063, G-0065, G-0067, G-0069 장, G-0071 Part). Part 6(C22~C26) 완료(G-0076, G-0078, G-0080, G-0082, G-0084 장, G-0086 Part). Part 7 진행 중: C27~C29 완료(G-0088, G-0093, G-0097 장). 도구 테스트 리뷰 대응(D-024). 다음은 Part 7 게이트.
+- 2단계 진행 중. Part 0(C00) 완료(G-0011 장, G-0012 Part). Part 1(C01~C04) 완료(G-0016, G-0020, G-0022, G-0024 장, G-0025 Part). Part 2(C05~C11) 완료(G-0027, G-0029, G-0031, G-0033, G-0035, G-0037, G-0040 장, G-0042 Part). Part 3(C12~C13) 완료(G-0044, G-0047 장, G-0049 Part). Part 4(C14~C17) 완료(G-0052, G-0054, G-0056, G-0058 장, G-0060 Part). Part 5(C18~C21) 완료(G-0063, G-0065, G-0067, G-0069 장, G-0071 Part). Part 6(C22~C26) 완료(G-0076, G-0078, G-0080, G-0082, G-0084 장, G-0086 Part). Part 7(C27~C29) 완료(G-0088, G-0093, G-0097 장, G-0099 Part). 도구 테스트 리뷰 대응(D-024). 다음은 Part 8 capstone(C30).
 - 장을 시작할 때 curriculum 상태를 planned → coded로 손으로 바꿉니다(D-009). 게이트는 planned에서 verified로 건너뛰지 못합니다(G-0015).
 - verified 장에만 걸리는 validate 규칙(D 유형 mutants 목록 등)은 장 게이트가 승격 전에 검사하지 못합니다. 장 게이트 전에 exercises, qa 항목을 모두 채웁니다(G-0017).
 - Bash heredoc은 C# 문자열의 백슬래시 시퀀스를 바꿀 수 있습니다. 백슬래시가 있는 C# 파일은 Write 도구로 씁니다.
@@ -64,7 +64,7 @@
 - [x] S2-P4 Part 4(C14~C17) (G-0052, G-0054, G-0056, G-0058, Part G-0060)
 - [x] S2-P5 Part 5(C18~C21) (G-0063, G-0065, G-0067, G-0069, Part G-0071)
 - [x] S2-P6 Part 6(C22~C26) (G-0076, G-0078, G-0080, G-0082, G-0084, Part G-0086)
-- [ ] S2-P7 Part 7(C27~C29)
+- [x] S2-P7 Part 7(C27~C29) (G-0088, G-0093, G-0097, Part G-0099)
 - [ ] S2-P8 Part 8(C30~C34, OrderFlow)
 - [x] S2-P0 Part 0(C00) verified (G-0011, G-0012)
 - [ ] S2-99 2단계 게이트
@@ -86,12 +86,14 @@
 
 ## 다음 할 일
 
-1. S2-P7 Part 7 게이트, 이어서 S2-P8 capstone C30
+1. S2-P8 capstone C30: OrderFlow 도메인, 규칙서(BR), 첫 속성
 2. 도구 단위 테스트 보강(게이트 기록, 승격, Validate 규칙, ledger, contract; D-024 남은 일)
 
 <!-- GENERATED:gates from book/gate-log.jsonl — 직접 수정 금지 -->
 | 게이트 | 수준 | 대상 | 결과 | 시각 | 커밋 | 상태 변경 |
 |---|---|---|---|---|---|---|
+| G-0100 | turn |  | PASS | 2026-12-05 11:17:27 | 1627951da7+ |  |
+| G-0099 | part | P7 | PASS | 2026-12-05 11:16:59 | 1627951da7+ |  |
 | G-0098 | turn |  | PASS | 2026-12-05 11:15:22 | ad1bc4e451+ |  |
 | G-0097 | chapter | C29 | PASS | 2026-12-05 11:14:15 | ad1bc4e451+ | C29 coded→verified |
 | G-0096 | turn |  | PASS | 2026-12-05 11:08:35 | df829c417d+ |  |
@@ -100,23 +102,21 @@
 | G-0093 | chapter | C28 | PASS | 2026-12-05 10:59:45 | f3547f0235+ |  |
 | G-0092 | chapter | C28 | FAIL | 2026-12-05 10:58:59 | f3547f0235+ |  |
 | G-0091 | turn |  | FAIL | 2026-12-05 10:57:08 | f936fc0adf+ |  |
-| G-0090 | chapter | C28 | PASS | 2026-12-05 10:56:44 | f936fc0adf+ | C28 coded→verified |
-| G-0089 | turn |  | PASS | 2026-12-05 10:51:03 | a92c98f2e4+ |  |
 <!-- /GENERATED -->
 
 <!-- GENERATED:last-check from tool gate record — 직접 수정 금지 -->
-G-0098 turn  **PASS** (2026-12-05 11:15:22)
+G-0100 turn  **PASS** (2026-12-05 11:17:27)
 
 | 단계 | 결과 | 시간(초) |
 |---|---|---|
 | validate | PASS | 0.6 |
-| render | PASS | 1.9 |
-| scaffold | PASS | 1.6 |
-| csharp | PASS | 1.6 |
-| encoding | PASS | 0.4 |
+| render | PASS | 2.3 |
+| scaffold | PASS | 2.1 |
+| csharp | PASS | 1.7 |
+| encoding | PASS | 0.5 |
 | terms | PASS | 0.7 |
 | sources | PASS | 0.4 |
-| ledger | PASS | 1.4 |
+| ledger | PASS | 1.5 |
 | reference | PASS | 0.2 |
 | gates | PASS | 0.4 |
 | progress | PASS | 0.6 |
