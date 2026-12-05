@@ -6,12 +6,12 @@
 <!-- GENERATED:status from ssot/curriculum.yaml + book/gate-log.jsonl — 직접 수정 금지 -->
 - 현재 단계: **3단계**
 - 장 상태: planned 0, coded 0, verified 35, written 0 (전체 35)
-- 마지막 게이트: G-0120 turn  **PASS** (2026-12-05 19:13:37)
+- 마지막 게이트: G-0123 turn  **PASS** (2026-12-05 19:33:35)
 <!-- /GENERATED -->
 
 ## 현재 초점
 
-- 2단계 완료. Part 0(C00) 완료(G-0011 장, G-0012 Part). Part 1(C01~C04) 완료(G-0016, G-0020, G-0022, G-0024 장, G-0025 Part). Part 2(C05~C11) 완료(G-0027, G-0029, G-0031, G-0033, G-0035, G-0037, G-0040 장, G-0042 Part). Part 3(C12~C13) 완료(G-0044, G-0047 장, G-0049 Part). Part 4(C14~C17) 완료(G-0052, G-0054, G-0056, G-0058 장, G-0060 Part). Part 5(C18~C21) 완료(G-0063, G-0065, G-0067, G-0069 장, G-0071 Part). Part 6(C22~C26) 완료(G-0076, G-0078, G-0080, G-0082, G-0084 장, G-0086 Part). Part 7(C27~C29) 완료(G-0088, G-0093, G-0097 장, G-0099 Part). 도구 테스트 리뷰 대응(D-024). Part 8(C30~C34) 완료: C30(G-0101), C31(G-0103), C32(G-0105), C33(G-0109), C34(G-0111) 완료. C29 갭 측정을 upstream 스크립트로 다시 검증(G-0107, D-026). Part 8 게이트 PASS(G-0113), 2단계 게이트 PASS(G-0114). BR-053 완화(D-025)를 되돌리고 배분을 선형 선택으로 고침(D-028, C31 G-0116, C34 G-0117, Part 8 G-0118). CI progress 검사 실패(얕은 클론, 고쳐 쓴 해시) 수정. 다음은 2단계 게이트 재실행, 그다음 3단계(MD 본문).
+- 2단계 완료. Part 0(C00) 완료(G-0011 장, G-0012 Part). Part 1(C01~C04) 완료(G-0016, G-0020, G-0022, G-0024 장, G-0025 Part). Part 2(C05~C11) 완료(G-0027, G-0029, G-0031, G-0033, G-0035, G-0037, G-0040 장, G-0042 Part). Part 3(C12~C13) 완료(G-0044, G-0047 장, G-0049 Part). Part 4(C14~C17) 완료(G-0052, G-0054, G-0056, G-0058 장, G-0060 Part). Part 5(C18~C21) 완료(G-0063, G-0065, G-0067, G-0069 장, G-0071 Part). Part 6(C22~C26) 완료(G-0076, G-0078, G-0080, G-0082, G-0084 장, G-0086 Part). Part 7(C27~C29) 완료(G-0088, G-0093, G-0097 장, G-0099 Part). 도구 테스트 리뷰 대응(D-024). Part 8(C30~C34) 완료: C30(G-0101), C31(G-0103), C32(G-0105), C33(G-0109), C34(G-0111) 완료. C29 갭 측정을 upstream 스크립트로 다시 검증(G-0107, D-026). Part 8 게이트 PASS(G-0113), 2단계 게이트 PASS(G-0114). BR-053 완화(D-025)를 되돌리고 배분을 선형 선택으로 고침(D-028, C31 G-0116, C34 G-0117, Part 8 G-0118). CI progress 검사 실패(얕은 클론, 고쳐 쓴 해시) 수정. 2단계 게이트 재실행 PASS(G-0122). 도구 판정 로직 단위 테스트(D-029, 57개 → 106개). 다음은 3단계(MD 본문).
 - 장을 시작할 때 curriculum 상태를 planned → coded로 손으로 바꿉니다(D-009). 게이트는 planned에서 verified로 건너뛰지 못합니다(G-0015).
 - verified 장에만 걸리는 validate 규칙(D 유형 mutants 목록 등)은 장 게이트가 승격 전에 검사하지 못합니다. 장 게이트 전에 exercises, qa 항목을 모두 채웁니다(G-0017).
 - Bash heredoc은 C# 문자열의 백슬래시 시퀀스를 바꿀 수 있습니다. 백슬래시가 있는 C# 파일은 Write 도구로 씁니다.
@@ -75,7 +75,7 @@
 - [x] S2-P7 Part 7(C27~C29) (G-0088, G-0093, G-0097, Part G-0099)
 - [x] S2-P8 Part 8(C30~C34, OrderFlow) (G-0101, G-0103, G-0105, G-0109, G-0111, Part G-0113; D-028 뒤 G-0116, G-0117, Part G-0118)
 - [x] S2-P0 Part 0(C00) verified (G-0011, G-0012)
-- [x] S2-99 2단계 게이트 (G-0114)
+- [x] S2-99 2단계 게이트 (G-0114; D-028 뒤 재실행 G-0122)
 
 ### 3단계 (MD 본문)
 
@@ -94,13 +94,15 @@
 
 ## 다음 할 일
 
-1. D-028 반영 뒤 2단계 게이트 재실행(gate.ps1 -Stage 2). 메모리 부족으로 중단되었으므로 다른 프로그램을 줄이고 포그라운드로 돌립니다
-2. S3-01 장 본문 C00~C34 written과 Part 게이트(3단계 시작은 book/GOAL-PROMPTS.md)
-3. 도구 단위 테스트 보강(게이트 기록, 승격, Validate 규칙, ledger, contract; D-024 남은 일)
+1. S3-01 장 본문 C00~C34 written과 Part 게이트(3단계 시작은 book/GOAL-PROMPTS.md)
+2. 도구 테스트 남은 일: coverage, render, scaffold 판정(D-029)
 
 <!-- GENERATED:gates from book/gate-log.jsonl — 직접 수정 금지 -->
 | 게이트 | 수준 | 대상 | 결과 | 시각 | 커밋 | 상태 변경 |
 |---|---|---|---|---|---|---|
+| G-0123 | turn |  | PASS | 2026-12-05 19:33:35 | 237f3edc19+ |  |
+| G-0122 | stage | 2 | PASS | 2026-12-05 19:25:39 | 237f3edc19+ |  |
+| G-0121 | stage | 2 | FAIL | 2026-12-05 19:20:27 | 237f3edc19+ |  |
 | G-0120 | turn |  | PASS | 2026-12-05 19:13:37 | cf60c826be+ |  |
 | G-0119 | turn |  | PASS | 2026-12-05 19:04:11 | a6c11fa9ec+ |  |
 | G-0118 | part | P8 | PASS | 2026-12-05 19:02:40 | a6c11fa9ec+ |  |
@@ -108,24 +110,21 @@
 | G-0116 | chapter | C31 | PASS | 2026-12-05 18:59:26 | a6c11fa9ec+ |  |
 | G-0115 | turn |  | PASS | 2026-12-05 12:54:06 | 2359fd72e2+ |  |
 | G-0114 | stage | 2 | PASS | 2026-12-05 12:53:32 | 2359fd72e2+ |  |
-| G-0113 | part | P8 | PASS | 2026-12-05 12:47:26 | 2359fd72e2+ |  |
-| G-0112 | turn |  | PASS | 2026-12-05 12:44:37 | 5bdd960593+ |  |
-| G-0111 | chapter | C34 | PASS | 2026-12-05 12:44:14 | 5bdd960593+ | C34 coded→verified |
 <!-- /GENERATED -->
 
 <!-- GENERATED:last-check from tool gate record — 직접 수정 금지 -->
-G-0120 turn  **PASS** (2026-12-05 19:13:37)
+G-0123 turn  **PASS** (2026-12-05 19:33:35)
 
 | 단계 | 결과 | 시간(초) |
 |---|---|---|
 | validate | PASS | 0.5 |
-| render | PASS | 1.9 |
+| render | PASS | 2.0 |
 | scaffold | PASS | 1.7 |
 | csharp | PASS | 1.7 |
 | encoding | PASS | 0.4 |
-| terms | PASS | 0.6 |
+| terms | PASS | 0.7 |
 | sources | PASS | 0.4 |
-| ledger | PASS | 1.4 |
+| ledger | PASS | 1.5 |
 | reference | PASS | 0.2 |
 | gates | PASS | 0.4 |
 | progress | PASS | 0.7 |

@@ -22,20 +22,38 @@ internal static partial class GateCommands
         var promote = a.Get("promote");
         var steps = Json.Load<List<GateStepResult>>(resultsPath);
         var s = Ssot.Load();
-        var log = GateLog.Load();
+        var record = Decide(level, target, promote, steps, id => s.Chapter(id)?.Status, GateLog.Load());
+        record.Time = DateTimeOffset.Now.ToString("yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture);
+        record.Commit = Git.Head();
+        record.Dirty = Git.Dirty();
+        record.GatesSha256 = GatesHash();
+        record.ReferenceSha256 = ReferenceHash();
+        GateLog.Append(record);
+        foreach (var change in record.Demote.Concat(record.Promote is null ? [] : [record.Promote]))
+            SetStatus(change.Chapter, change.To);
+        if (record.Result == "PASS") WriteLedger(record.Id);
+        WriteLastCheck(record);
+        var reloaded = Ssot.Load();
+        var (outputs, _) = RenderCommand.Build(reloaded);
+        foreach (var (path, content) in outputs) TextFile.Write(Repo.P(path), content);
+        Console.WriteLine($"{record.Id} {level} {target} → {record.Result}" + (record.Promote is { } p ? $" ({p.Chapter} {p.From} → {p.To})" : "") + string.Concat(record.Demote.Select(x => $" (강등 {x.Chapter} {x.From} → {x.To})")));
+        return record.Result == "PASS" ? 0 : 1;
+    }
+
+    /// <summary>
+    /// 게이트 기록의 판정 부분입니다: 결과(단계가 모두 PASS 또는 SKIP), 승격(장 게이트, 한 단계씩), 회귀 강등, 테스트 합계, 다음 ID.
+    /// statusOf는 장 ID의 현재 상태(없는 장이면 null)입니다. 파일, git과 떼어 테스트합니다.
+    /// </summary>
+    internal static GateRecord Decide(string level, string target, string? promote, List<GateStepResult> steps, Func<string, string?> statusOf, IEnumerable<GateRecord> log)
+    {
         var pass = steps.Count > 0 && steps.All(x => x.Result is "PASS" or "SKIP");
         var record = new GateRecord
         {
             Id = GateLog.NextId(log),
             Level = level,
             Target = target,
-            Time = DateTimeOffset.Now.ToString("yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture),
-            Commit = Git.Head(),
-            Dirty = Git.Dirty(),
             Result = pass ? "PASS" : "FAIL",
             Steps = steps,
-            GatesSha256 = GatesHash(),
-            ReferenceSha256 = ReferenceHash(),
             Baseline = pass && level == "stage" && target == "1",
         };
         var testCounts = steps.Where(x => x.Detail is not null).Select(x => TestSummary().Match(x.Detail!)).Where(m => m.Success).ToList();
@@ -49,44 +67,39 @@ internal static partial class GateCommands
             };
         if (pass && promote is not null && level == "chapter")
         {
-            var c = s.Chapter(target) ?? throw new ToolException("없는 장: " + target);
+            var status = statusOf(target) ?? throw new ToolException("없는 장: " + target);
             if (Ssot.Rank(promote) < 2) throw new ToolException("--promote는 verified 또는 written");
-            if (Ssot.Rank(c.Status) < Ssot.Rank(promote) - 1) { record.Result = "FAIL"; record.Steps.Add(new GateStepResult { Id = "promote", Result = "FAIL", Detail = $"{c.Status}에서 {promote}로 건너뛸 수 없습니다" }); }
-            else if (c.Status != promote) record.Promote = new StatusChange { Chapter = c.Id, From = c.Status, To = promote };
+            if (Ssot.Rank(status) < Ssot.Rank(promote) - 1) { record.Result = "FAIL"; record.Steps.Add(new GateStepResult { Id = "promote", Result = "FAIL", Detail = $"{status}에서 {promote}로 건너뛸 수 없습니다" }); }
+            else if (status != promote) record.Promote = new StatusChange { Chapter = target, From = status, To = promote };
         }
         // 회귀 강등: Part, 단계 게이트에서 장 단위 단계가 실패하면 verified 이상인 장을 coded로 내린다.
-        foreach (var failed in steps.Where(x => x.Result == "FAIL" && x.Id.Contains(':', StringComparison.Ordinal)))
+        foreach (var failed in steps.Where(x => x.Result == "FAIL" && x.Id.Contains(':', StringComparison.Ordinal)).ToList())
         {
             var chapterId = failed.Id[(failed.Id.IndexOf(':', StringComparison.Ordinal) + 1)..];
-            var c = s.Chapter(chapterId);
-            if (c is not null && Ssot.Rank(c.Status) >= 2 && record.Demote.All(x => x.Chapter != c.Id))
-                record.Demote.Add(new StatusChange { Chapter = c.Id, From = c.Status, To = "coded" });
+            if (statusOf(chapterId) is { } status && Ssot.Rank(status) >= 2 && record.Demote.All(x => x.Chapter != chapterId))
+                record.Demote.Add(new StatusChange { Chapter = chapterId, From = status, To = "coded" });
         }
-        GateLog.Append(record);
-        foreach (var change in record.Demote.Concat(record.Promote is null ? [] : [record.Promote]))
-            SetStatus(change.Chapter, change.To);
-        if (record.Result == "PASS") WriteLedger(record.Id);
-        WriteLastCheck(record);
-        var reloaded = Ssot.Load();
-        var (outputs, _) = RenderCommand.Build(reloaded);
-        foreach (var (path, content) in outputs) TextFile.Write(Repo.P(path), content);
-        Console.WriteLine($"{record.Id} {level} {target} → {record.Result}" + (record.Promote is { } p ? $" ({p.Chapter} {p.From} → {p.To})" : "") + string.Concat(record.Demote.Select(x => $" (강등 {x.Chapter} {x.From} → {x.To})")));
-        return record.Result == "PASS" ? 0 : 1;
+        return record;
     }
 
     internal static void SetStatus(string chapter, string status)
     {
         var path = Repo.P("ssot", "curriculum.yaml");
-        var lines = File.ReadAllLines(path).ToList();
-        var start = lines.FindIndex(l => Regex.IsMatch(l, @"^\s*-\s*id:\s*" + chapter + @"\s*$"));
+        TextFile.Write(path, string.Join("\n", WithStatus(File.ReadAllLines(path), chapter, status)) + "\n");
+    }
+
+    /// <summary>curriculum.yaml 줄에서 그 장 블록의 첫 status 값만 바꿉니다(뒤 주석은 둡니다). 다른 장은 건드리지 않습니다.</summary>
+    internal static List<string> WithStatus(IReadOnlyList<string> source, string chapter, string status)
+    {
+        List<string> lines = [.. source];
+        var start = lines.FindIndex(l => Regex.IsMatch(l, @"^\s*-\s*id:\s*" + Regex.Escape(chapter) + @"\s*$"));
         if (start < 0) throw new ToolException("curriculum.yaml에서 장을 찾지 못했습니다: " + chapter);
         for (var i = start + 1; i < lines.Count && !Regex.IsMatch(lines[i], @"^\s*-\s*id:\s*C\d{2}\s*$"); i++)
         {
             var m = Regex.Match(lines[i], @"^(\s*status:\s*)\S+(.*)$");
             if (!m.Success) continue;
             lines[i] = m.Groups[1].Value + status + m.Groups[2].Value;
-            TextFile.Write(path, string.Join("\n", lines) + "\n");
-            return;
+            return lines;
         }
         throw new ToolException("curriculum.yaml의 " + chapter + "에 status 줄이 없습니다");
     }
@@ -118,21 +131,29 @@ internal static partial class GateCommands
 
     public static Diagnostics LedgerCheck(Ssot s)
     {
-        var d = new Diagnostics();
-        var current = Inventory.Tests(Inventory.Parse());
         var removes = s.Decisions.SelectMany(x => x.Removes).ToHashSet(StringComparer.Ordinal);
         var skips = s.Decisions.SelectMany(x => x.Skips).ToHashSet(StringComparer.Ordinal);
+        var status = s.Chapters.ToDictionary(c => c.Id, c => c.Status, StringComparer.Ordinal);
+        var ledger = File.Exists(LedgerPath) ? Json.Load<LedgerFile>(LedgerPath).Tests : null;
+        return LedgerDiff(Inventory.Tests(Inventory.Parse()), ledger, id => status.GetValueOrDefault(id, "planned"), removes, skips);
+    }
+
+    /// <summary>
+    /// 원장 비교입니다. 결정 없는 [Skip]은 늘 오류이고, verified 이상인 장에서는 결정(removes:) 없이 사라진 테스트와 새 [Explicit]가 오류,
+    /// 본문 변경은 경고입니다. ledger가 null이면 원장이 아직 없다는 경고만 냅니다. 파일과 떼어 테스트합니다.
+    /// </summary>
+    internal static Diagnostics LedgerDiff(IReadOnlyList<TestEntry> current, IReadOnlyList<TestEntry>? ledger, Func<string, string> statusOf, IReadOnlySet<string> removes, IReadOnlySet<string> skips)
+    {
+        var d = new Diagnostics();
         foreach (var t in current.Where(t => t.Skip && !skips.Contains(t.Fqn)))
             d.Error(t.Fqn, "[Skip]으로 테스트를 끄려면 그 테스트를 명시한 결정(D-###의 skips:)이 필요합니다");
-        if (!File.Exists(LedgerPath)) { d.Warn("book/test-ledger.json", "원장이 아직 없습니다(첫 PASS 게이트가 만듭니다)"); return d; }
-        var ledger = Json.Load<LedgerFile>(LedgerPath);
+        if (ledger is null) { d.Warn("book/test-ledger.json", "원장이 아직 없습니다(첫 PASS 게이트가 만듭니다)"); return d; }
         // 공통 헬퍼 복사본(CsCheckBook.Common.*)은 lab마다 같은 FQN을 가지므로 프로젝트와 FQN을 함께 키로 씁니다.
         static string Key(TestEntry t) => t.Project + "|" + t.Fqn;
         var now = current.ToDictionary(Key, StringComparer.Ordinal);
-        var status = s.Chapters.ToDictionary(c => c.Id, c => c.Status, StringComparer.Ordinal);
-        foreach (var old in ledger.Tests)
+        foreach (var old in ledger)
         {
-            var guarded = Ssot.Rank(status.GetValueOrDefault(old.Chapter, "planned")) >= 2;
+            var guarded = Ssot.Rank(statusOf(old.Chapter)) >= 2;
             if (!now.TryGetValue(Key(old), out var cur))
             {
                 if (guarded && !removes.Contains(old.Fqn)) d.Error(old.Fqn, $"승격된 장({old.Chapter})의 테스트가 사라졌습니다. 삭제, 이름 변경은 결정(D-###의 removes:)이 필요합니다");
@@ -294,13 +315,12 @@ internal static partial class GateCommands
         var c = s.Chapter(chapterId) ?? throw new ToolException("없는 장: " + chapterId);
         var results = ReadTrx(trxDir);
         if (results.Count == 0) { d.Error(chapterId, "TRX 결과가 없습니다: " + trxDir); return d; }
-        foreach (var f in results.Where(r => r.Outcome is not ("Passed" or "NotExecuted"))) d.Error(f.Fqn, "테스트 결과: " + f.Outcome);
-        var passed = results.Where(r => r.Outcome == "Passed").ToList();
+        var passed = PassedResults(d, results);
         bool Passed(string fqn) => passed.Any(p => p.Fqn == fqn);
         var inventory = Inventory.Tests(Inventory.Parse(c.IsCapstone ? "capstone/OrderFlow" : c.Project)).Where(t => t.Chapter == c.Id).ToList();
 
         foreach (var o in c.Objectives)
-            if (!passed.Any(p => p.Properties.GetValueOrDefault("Objective", []).Contains(o.Id))) d.Error(o.Id, "이 목표 태그([Property(\"Objective\", \"" + o.Id + "\")])가 달린 통과 테스트가 없습니다");
+            RequireTagged(d, passed, "Objective", o.Id, "이 목표 태그([Property(\"Objective\", \"" + o.Id + "\")])가 달린 통과 테스트가 없습니다");
 
         foreach (var e in s.Exercises.Exercises.Where(e => e.Chapter == c.Id))
         {
@@ -318,9 +338,7 @@ internal static partial class GateCommands
         foreach (var q in s.Qa.Items.Where(q => q.Chapter == c.Id && q.Claim))
         {
             if (q.BackedBy is null) { d.Error(q.Id, "사실 주장(claim)에 backed_by가 없습니다"); continue; }
-            var t = passed.FirstOrDefault(p => p.Fqn == q.BackedBy);
-            if (t is null) d.Error(q.Id, "뒷받침 테스트가 통과하지 않았습니다: " + q.BackedBy);
-            else if (!t.Properties.GetValueOrDefault("Qa", []).Contains(q.Id)) d.Error(q.Id, $"뒷받침 테스트에 [Property(\"Qa\", \"{q.Id}\")]가 없습니다");
+            RequireBacked(d, passed, "Qa", q.Id, q.BackedBy, "뒷받침 테스트가 통과하지 않았습니다: " + q.BackedBy, $"뒷받침 테스트에 [Property(\"Qa\", \"{q.Id}\")]가 없습니다");
         }
 
         var code = string.Join("\n", Inventory.SourceFiles(c.IsCapstone ? "capstone/OrderFlow" : c.Project).Select(File.ReadAllText));
@@ -336,11 +354,7 @@ internal static partial class GateCommands
         {
             if (p.Demos.Count == 0) d.Error(p.Id, "시연 테스트가 없습니다");
             foreach (var demo in p.Demos)
-            {
-                var t = passed.FirstOrDefault(x => x.Fqn == demo);
-                if (t is null) d.Error(p.Id, "시연 테스트가 통과하지 않았습니다: " + demo);
-                else if (!t.Properties.GetValueOrDefault("Practice", []).Contains(p.Id)) d.Error(p.Id, $"시연 테스트에 [Property(\"Practice\", \"{p.Id}\")]가 없습니다: {demo}");
-            }
+                RequireBacked(d, passed, "Practice", p.Id, demo, "시연 테스트가 통과하지 않았습니다: " + demo, $"시연 테스트에 [Property(\"Practice\", \"{p.Id}\")]가 없습니다: {demo}");
         }
 
         var (coverage, _) = CoverageCommand.Compute(s, false, false);
@@ -349,9 +363,30 @@ internal static partial class GateCommands
 
         if (c.IsCapstone)
             foreach (var r in RenderCommand.LoadBusinessRules().Where(r => r.Chapter == c.Id))
-                if (!passed.Any(p => p.Properties.GetValueOrDefault("Rule", []).Contains(r.Id))) d.Error(r.Id, "이 규칙을 검증하는 통과 테스트([Property(\"Rule\", \"" + r.Id + "\")])가 없습니다");
+                RequireTagged(d, passed, "Rule", r.Id, "이 규칙을 검증하는 통과 테스트([Property(\"Rule\", \"" + r.Id + "\")])가 없습니다");
 
         Console.WriteLine($"  {c.Id}: 통과 테스트 {passed.Count}개, 목표 {c.Objectives.Count}개, 과제 {s.Exercises.Exercises.Count(e => e.Chapter == c.Id)}개");
         return d;
+    }
+
+    /// <summary>TRX 결과 중 통과(Passed)만 돌려주고, 통과도 미실행(NotExecuted, [Explicit])도 아닌 결과는 오류로 남깁니다.</summary>
+    internal static List<TrxTest> PassedResults(Diagnostics d, IReadOnlyList<TrxTest> results)
+    {
+        foreach (var f in results.Where(r => r.Outcome is not ("Passed" or "NotExecuted"))) d.Error(f.Fqn, "테스트 결과: " + f.Outcome);
+        return [.. results.Where(r => r.Outcome == "Passed")];
+    }
+
+    /// <summary>key 속성에 id가 달린 통과 테스트가 하나 이상 있어야 합니다(목표, 업무 규칙).</summary>
+    internal static void RequireTagged(Diagnostics d, IReadOnlyList<TrxTest> passed, string key, string id, string missing)
+    {
+        if (!passed.Any(p => p.Properties.GetValueOrDefault(key, []).Contains(id))) d.Error(id, missing);
+    }
+
+    /// <summary>지목한 테스트(fqn)가 통과했고 key 속성에 id가 달려 있어야 합니다(문답의 Fact 테스트, 모범 사례 시연).</summary>
+    internal static void RequireBacked(Diagnostics d, IReadOnlyList<TrxTest> passed, string key, string id, string fqn, string notPassed, string untagged)
+    {
+        var t = passed.FirstOrDefault(p => p.Fqn == fqn);
+        if (t is null) d.Error(id, notPassed);
+        else if (!t.Properties.GetValueOrDefault(key, []).Contains(id)) d.Error(id, untagged);
     }
 }

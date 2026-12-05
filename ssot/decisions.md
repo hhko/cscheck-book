@@ -199,3 +199,14 @@
 - 결정: 규칙서 BR-053을 원래 문장으로 되돌립니다. `Pricing.Allocate`는 정렬 대신 퀵셀렉트(세 점 중앙값 피벗, 평균 선형)로 남은 센트 대상 라인을 고르고, 동점 정책은 라인 위치까지 넣은 전순서로 그대로 지킵니다. BR-053 테스트(`Domain.AllocationWorkTests`)는 시간이 아니라 선형을 넘을 수 있는 유일한 단계의 비용(라인끼리 비교한 횟수)을 세어 "라인당 8번 이하"를 단언합니다. 선택은 평균 약 2번(2만 표본 최대 4.5), 정렬은 4,000라인에서 12번을 넘고 라인 수와 함께 늘어나며, 이 대조군과 정렬 오라클과의 결과 일치도 테스트로 둡니다. 시간을 재는 BigO 테스트는 이전 O(n²) 회귀를 막는 용도로 이름을 사실대로 바꿉니다.
 - 결과: 규칙은 원래 약속을 지키고, 테스트는 부하에 흔들리지 않는 셈으로 n log n을 걸러 냅니다. 규칙이 구현과 어긋나면 먼저 구현을 고칠 수 있는지, 측정이 규칙을 가를 수 있는지를 확인하고, 규칙을 바꾸는 것은 사용자의 결정으로 남깁니다.
 - removes: OrderFlow.Tests.Performance.PricingPerformanceTests.Pricing_grows_no_faster_than_n_log_n
+
+## D-029 게이트 판정 로직을 떼어 단위 테스트한다 (D-024 남은 일)
+
+- 날짜: 2026-12-05
+- 맥락: D-024는 게이트 기록(Record), 승격과 강등, Validate 규칙 대부분, ledger, contract에 단위 테스트가 없다고 남겼습니다. 이 판정은 파일, git, 전역 `Repo.Root`와 엉켜 있어 selftest(실수 주입 21건)로만 일부 덮였습니다.
+- 결정:
+  - 판정을 입출력 없는 함수로 뗍니다(동작과 메시지는 그대로): `GateCommands.Decide`(결과, 한 단계 승격, 회귀 강등, 테스트 합계, 기준선), `WithStatus`(curriculum status 줄), `LedgerDiff`(원장 비교), `PassedResults`, `RequireTagged`, `RequireBacked`(TRX 계약 판정).
+  - 테스트를 더합니다(57개 → 106개): 게이트 판정, 상태 줄, 원장, TRX 읽기와 계약, Validate 규칙 28개. Validate는 실제 SSOT가 통과하는지 본 뒤 필드 하나를 메모리에서 망가뜨려 그 오류가 나는지 보는 변이 방식이며 `NotInParallel("Repo.Root")`로 묶습니다.
+  - 테스트가 찾은 결함을 고칩니다: 장 ID가 중복되면 validate가 "ID 중복"을 보고하기 전에 사전 생성에서 예외로 멈췄습니다.
+- 결과: 도구 코드에 변이 8개(승격 건너뛰기 허용, coded 강등, removes 무시, 원장 키에서 프로젝트 제외, 실패 결과 무시, 뒷받침 태그 확인 끔, 다음 장 status 수정, 결정 순서 검사 끔)를 넣어 모두 잡히는 것을 확인했습니다. 남은 일: 커버리지(coverage), 렌더(render), scaffold의 판정은 여전히 selftest와 verify 검사로만 덮입니다.
+

@@ -24,8 +24,9 @@ internal static partial class ValidateCommand
         var manifest = LoadManifest(d);
         var families = manifest?.Families.Select(f => f.Key).ToHashSet(StringComparer.Ordinal) ?? [];
         var releaseIds = LoadReleaseIds();
-        var chapters = s.Chapters.ToDictionary(c => c.Id, StringComparer.Ordinal);
-        var chapterIndex = s.Curriculum.Chapters.Select((c, i) => (c.Id, i)).ToDictionary(x => x.Id, x => x.i);
+        // 장 ID가 중복되어도 멈추지 않고 아래 Unique가 "ID 중복"으로 보고하도록 첫 항목만 씁니다.
+        var chapters = s.Chapters.GroupBy(c => c.Id, StringComparer.Ordinal).ToDictionary(g => g.Key, g => g.First(), StringComparer.Ordinal);
+        var chapterIndex = s.Curriculum.Chapters.Select((c, i) => (c.Id, i)).GroupBy(x => x.Id, StringComparer.Ordinal).ToDictionary(g => g.Key, g => g.First().i, StringComparer.Ordinal);
         var terms = s.Glossary.Terms.Select(t => t.Id).ToHashSet(StringComparer.Ordinal);
         var sources = s.Sources.Sources.Select(x => x.Id).ToHashSet(StringComparer.Ordinal);
         var objectives = s.Chapters.SelectMany(c => c.Objectives.Select(o => (o.Id, c.Id))).ToList();
