@@ -2864,7 +2864,7 @@
       "part": "P8",
       "title": "애플리케이션, 인프라 계층: 상태, 동시성, 영속성",
       "slug": "capstone-application",
-      "status": "planned",
+      "status": "verified",
       "kind": "capstone",
       "dir": "capstone/OrderFlow",
       "project": "capstone/OrderFlow/tests/OrderFlow.Tests/OrderFlow.Tests.csproj",

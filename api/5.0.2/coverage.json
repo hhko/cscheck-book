@@ -243,24 +243,20 @@
     "C30": {
       "status": "verified",
       "claimed": 2,
-      "used": 23,
+      "used": 29,
       "missingClaims": []
     },
     "C31": {
-      "status": "coded",
+      "status": "verified",
       "claimed": 4,
       "used": 31,
       "missingClaims": []
     },
     "C32": {
-      "status": "planned",
+      "status": "coded",
       "claimed": 3,
-      "used": 0,
-      "missingClaims": [
-        "api:Check.SampleModelBased",
-        "api:Check.SampleParallel",
-        "api:Check.SampleAsync"
-      ]
+      "used": 25,
+      "missingClaims": []
     },
     "C33": {
       "status": "planned",

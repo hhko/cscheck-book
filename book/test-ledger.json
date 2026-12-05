@@ -1,5 +1,5 @@
 {
-  "gate": "G-0104",
+  "gate": "G-0106",
   "tests": [
     {
       "fqn": "CsCheckBook.C00.Examples.FirstSampleExamples.Adding_zero_does_not_change_an_integer",
@@ -9034,6 +9034,120 @@
       "kind": "Generated"
     },
     {
+      "fqn": "OrderFlow.Tests.Application.InventoryModelTests.Cancelled_quantity_can_be_reserved_again",
+      "file": "capstone/OrderFlow/tests/OrderFlow.Tests/Application/InventoryModelTests.cs",
+      "line": 110,
+      "project": "capstone/OrderFlow/tests/OrderFlow.Tests/OrderFlow.Tests.csproj",
+      "chapter": "C32",
+      "properties": {
+        "Chapter": [
+          "C32"
+        ],
+        "Objective": [
+          "C32-O1"
+        ],
+        "Rule": [
+          "BR-021"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "1c4f6df4f12c37b260ed0e3d03710c58c90042ad92e1ecd945785882d149a160",
+      "namespace": "OrderFlow.Tests.Application",
+      "kind": "Application"
+    },
+    {
+      "fqn": "OrderFlow.Tests.Application.InventoryModelTests.Double_cancel_returns_stock_twice",
+      "file": "capstone/OrderFlow/tests/OrderFlow.Tests/Application/InventoryModelTests.cs",
+      "line": 101,
+      "project": "capstone/OrderFlow/tests/OrderFlow.Tests/OrderFlow.Tests.csproj",
+      "chapter": "C32",
+      "properties": {
+        "Chapter": [
+          "C32"
+        ],
+        "Objective": [
+          "C32-O1"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "a66c33a12f413a2afd7c92f1f0f9f0a48af4d860fcd0e4999307116f1ad0f613",
+      "namespace": "OrderFlow.Tests.Application",
+      "kind": "Application"
+    },
+    {
+      "fqn": "OrderFlow.Tests.Application.InventoryModelTests.Reservations_follow_the_model",
+      "file": "capstone/OrderFlow/tests/OrderFlow.Tests/Application/InventoryModelTests.cs",
+      "line": 94,
+      "project": "capstone/OrderFlow/tests/OrderFlow.Tests/OrderFlow.Tests.csproj",
+      "chapter": "C32",
+      "properties": {
+        "Chapter": [
+          "C32"
+        ],
+        "Objective": [
+          "C32-O1"
+        ],
+        "Rule": [
+          "BR-020"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "077af16d15ef161f40628fab9527efc3ba2fce870ac227c083bbf2c989ef948e",
+      "namespace": "OrderFlow.Tests.Application",
+      "kind": "Application"
+    },
+    {
+      "fqn": "OrderFlow.Tests.Application.InventoryParallelTests.Check_then_act_without_a_lock_oversells",
+      "file": "capstone/OrderFlow/tests/OrderFlow.Tests/Application/InventoryParallelTests.cs",
+      "line": 31,
+      "project": "capstone/OrderFlow/tests/OrderFlow.Tests/OrderFlow.Tests.csproj",
+      "chapter": "C32",
+      "properties": {
+        "Chapter": [
+          "C32"
+        ],
+        "Objective": [
+          "C32-O2"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "5e7d1a4c205177f5b400c9905d8b617a1f95e0565ed618c5c32816fe70d3ec12",
+      "namespace": "OrderFlow.Tests.Application",
+      "kind": "Application"
+    },
+    {
+      "fqn": "OrderFlow.Tests.Application.InventoryParallelTests.Concurrent_reservations_are_linearizable",
+      "file": "capstone/OrderFlow/tests/OrderFlow.Tests/Application/InventoryParallelTests.cs",
+      "line": 24,
+      "project": "capstone/OrderFlow/tests/OrderFlow.Tests/OrderFlow.Tests.csproj",
+      "chapter": "C32",
+      "properties": {
+        "Chapter": [
+          "C32"
+        ],
+        "Objective": [
+          "C32-O2"
+        ],
+        "Rule": [
+          "BR-022"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "da67ce8441c1e049d83e8f9fb625b1670f5bdab23a5a40e978cea516d14dee06",
+      "namespace": "OrderFlow.Tests.Application",
+      "kind": "Application"
+    },
+    {
       "fqn": "OrderFlow.Tests.Domain.AllocationTests.Allocation_sums_to_the_discount_and_follows_line_amounts",
       "file": "capstone/OrderFlow/tests/OrderFlow.Tests/Domain/AllocationTests.cs",
       "line": 22,
@@ -9470,6 +9584,183 @@
       "bodySha256": "8b19df290bbe163f0f059477aba31d729ac83a13eb7e6e065d2637f093de530b",
       "namespace": "OrderFlow.Tests.Generated",
       "kind": "Generated"
+    },
+    {
+      "fqn": "OrderFlow.Tests.Infrastructure.PersistenceRoundTripTests.Double_columns_lose_digits_of_large_amounts",
+      "file": "capstone/OrderFlow/tests/OrderFlow.Tests/Infrastructure/PersistenceRoundTripTests.cs",
+      "line": 42,
+      "project": "capstone/OrderFlow/tests/OrderFlow.Tests/OrderFlow.Tests.csproj",
+      "chapter": "C32",
+      "properties": {
+        "Chapter": [
+          "C32"
+        ],
+        "Objective": [
+          "C32-O4"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "14ea9ff3befb89fe897009ae76bcc6c6dcb6ba2573447d2dad7b8505a67180df",
+      "namespace": "OrderFlow.Tests.Infrastructure",
+      "kind": "Infrastructure"
+    },
+    {
+      "fqn": "OrderFlow.Tests.Infrastructure.PersistenceRoundTripTests.Json_round_trip_keeps_amounts_quantities_and_time",
+      "file": "capstone/OrderFlow/tests/OrderFlow.Tests/Infrastructure/PersistenceRoundTripTests.cs",
+      "line": 15,
+      "project": "capstone/OrderFlow/tests/OrderFlow.Tests/OrderFlow.Tests.csproj",
+      "chapter": "C32",
+      "properties": {
+        "Chapter": [
+          "C32"
+        ],
+        "Objective": [
+          "C32-O4"
+        ],
+        "Rule": [
+          "BR-030"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "69c083a6b3e58707847abc4ecca605e286d4e959d885765c8f012036383ad49c",
+      "namespace": "OrderFlow.Tests.Infrastructure",
+      "kind": "Infrastructure"
+    },
+    {
+      "fqn": "OrderFlow.Tests.Infrastructure.PersistenceRoundTripTests.Sqlite_round_trip_keeps_amounts_quantities_and_time",
+      "file": "capstone/OrderFlow/tests/OrderFlow.Tests/Infrastructure/PersistenceRoundTripTests.cs",
+      "line": 36,
+      "project": "capstone/OrderFlow/tests/OrderFlow.Tests/OrderFlow.Tests.csproj",
+      "chapter": "C32",
+      "properties": {
+        "Chapter": [
+          "C32"
+        ],
+        "Objective": [
+          "C32-O4"
+        ],
+        "Rule": [
+          "BR-030"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "551e338a347c17bb369e46ac61abcacb8d24364491f190323f093f72af71d6a6",
+      "namespace": "OrderFlow.Tests.Infrastructure",
+      "kind": "Infrastructure"
+    },
+    {
+      "fqn": "OrderFlow.Tests.Infrastructure.PersistenceRoundTripTests.Utc_columns_lose_the_offset",
+      "file": "capstone/OrderFlow/tests/OrderFlow.Tests/Infrastructure/PersistenceRoundTripTests.cs",
+      "line": 51,
+      "project": "capstone/OrderFlow/tests/OrderFlow.Tests/OrderFlow.Tests.csproj",
+      "chapter": "C32",
+      "properties": {
+        "Chapter": [
+          "C32"
+        ],
+        "Objective": [
+          "C32-O4"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "898f1085d84ed2a00ee3e96a41474c3505407b5d18e215184179df0b3cd26272",
+      "namespace": "OrderFlow.Tests.Infrastructure",
+      "kind": "Infrastructure"
+    },
+    {
+      "fqn": "OrderFlow.Tests.Infrastructure.SingleFlightTests.Async_store_returns_what_was_saved",
+      "file": "capstone/OrderFlow/tests/OrderFlow.Tests/Infrastructure/SingleFlightTests.cs",
+      "line": 13,
+      "project": "capstone/OrderFlow/tests/OrderFlow.Tests/OrderFlow.Tests.csproj",
+      "chapter": "C32",
+      "properties": {
+        "Chapter": [
+          "C32"
+        ],
+        "Objective": [
+          "C32-O3"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "a4b2fac81ef0fd9ebbc2710f2a4b4ee8d1ddefc5ff4e06c25c0e2494a1e6d2dc",
+      "namespace": "OrderFlow.Tests.Infrastructure",
+      "kind": "Infrastructure"
+    },
+    {
+      "fqn": "OrderFlow.Tests.Infrastructure.SingleFlightTests.Concurrent_reads_of_one_order_call_the_store_once",
+      "file": "capstone/OrderFlow/tests/OrderFlow.Tests/Infrastructure/SingleFlightTests.cs",
+      "line": 25,
+      "project": "capstone/OrderFlow/tests/OrderFlow.Tests/OrderFlow.Tests.csproj",
+      "chapter": "C32",
+      "properties": {
+        "Chapter": [
+          "C32"
+        ],
+        "Objective": [
+          "C32-O3"
+        ],
+        "Rule": [
+          "BR-031"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "e71d1cba0de2a79fd3bcfe6f0b37a58256b40964b082a580eaa97d3f07f1af8c",
+      "namespace": "OrderFlow.Tests.Infrastructure",
+      "kind": "Infrastructure"
+    },
+    {
+      "fqn": "OrderFlow.Tests.Infrastructure.SingleFlightTests.Finished_reads_are_not_cached",
+      "file": "capstone/OrderFlow/tests/OrderFlow.Tests/Infrastructure/SingleFlightTests.cs",
+      "line": 52,
+      "project": "capstone/OrderFlow/tests/OrderFlow.Tests/OrderFlow.Tests.csproj",
+      "chapter": "C32",
+      "properties": {
+        "Chapter": [
+          "C32"
+        ],
+        "Objective": [
+          "C32-O3"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "61ce1a6f52c5c3d5a8a16901c1fded881909af2a0cb644500d39d0553342eafa",
+      "namespace": "OrderFlow.Tests.Infrastructure",
+      "kind": "Infrastructure"
+    },
+    {
+      "fqn": "OrderFlow.Tests.Infrastructure.SingleFlightTests.Without_single_flight_every_read_hits_the_store",
+      "file": "capstone/OrderFlow/tests/OrderFlow.Tests/Infrastructure/SingleFlightTests.cs",
+      "line": 40,
+      "project": "capstone/OrderFlow/tests/OrderFlow.Tests/OrderFlow.Tests.csproj",
+      "chapter": "C32",
+      "properties": {
+        "Chapter": [
+          "C32"
+        ],
+        "Objective": [
+          "C32-O3"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "c52936cf2435e291cdb406038365f9611439c5ca0b74118e72c700ee4118c72b",
+      "namespace": "OrderFlow.Tests.Infrastructure",
+      "kind": "Infrastructure"
     },
     {
       "fqn": "OrderFlow.Tests.Overview.OverviewTests.Ci_plan_has_fast_nightly_and_replay_jobs",

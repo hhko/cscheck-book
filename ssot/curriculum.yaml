@@ -873,7 +873,7 @@ chapters:
     terms: [t:repository]
     sources: []
     releases: []
-    status: planned
+    status: verified
   - id: C33
     part: P8
     slug: capstone-lifecycle-spec

@@ -13,11 +13,11 @@
 | BR-013 | C31 | 라인 순서가 바뀌어도 주문 합계와 라인별 배분 결과는 같다. | `PricingTests.Line_order_does_not_change_the_quote` |
 | BR-014 | C31 | 세금은 할인 후 금액에 세율을 곱해 소수 둘째 자리에서 은행가 반올림한다. | `AllocationTests.Tax_uses_bankers_rounding_at_the_cent` |
 | BR-015 | C31 | 주문 합계는 소계 - 할인 + 세금이며 0 이상이다. | `PricingTests.Total_is_subtotal_minus_discount_plus_tax_and_not_negative` |
-| BR-020 | C32 | 예약 수량의 합은 재고 수량을 넘을 수 없다. | (없음) |
-| BR-021 | C32 | 예약을 취소하면 그 수량만큼 다시 예약할 수 있다. | (없음) |
-| BR-022 | C32 | 동시에 들어온 예약 요청도 하나씩 처리한 결과와 같아야 한다. | (없음) |
-| BR-030 | C32 | 저장한 주문을 다시 읽으면 금액, 수량, 시각이 저장 전과 같다. | (없음) |
-| BR-031 | C32 | 같은 주문 ID로 동시에 조회하면 저장소는 한 번만 호출된다. | (없음) |
+| BR-020 | C32 | 예약 수량의 합은 재고 수량을 넘을 수 없다. | `InventoryModelTests.Reservations_follow_the_model` |
+| BR-021 | C32 | 예약을 취소하면 그 수량만큼 다시 예약할 수 있다. | `InventoryModelTests.Cancelled_quantity_can_be_reserved_again` |
+| BR-022 | C32 | 동시에 들어온 예약 요청도 하나씩 처리한 결과와 같아야 한다. | `InventoryParallelTests.Concurrent_reservations_are_linearizable` |
+| BR-030 | C32 | 저장한 주문을 다시 읽으면 금액, 수량, 시각이 저장 전과 같다. | `PersistenceRoundTripTests.Json_round_trip_keeps_amounts_quantities_and_time`<br>`PersistenceRoundTripTests.Sqlite_round_trip_keeps_amounts_quantities_and_time` |
+| BR-031 | C32 | 같은 주문 ID로 동시에 조회하면 저장소는 한 번만 호출된다. | `SingleFlightTests.Concurrent_reads_of_one_order_call_the_store_once` |
 | BR-040 | C33 | 주문은 생성됨 상태에서 시작한다. | (없음) |
 | BR-041 | C33 | 결제는 생성된 주문에만 할 수 있다. | (없음) |
 | BR-042 | C33 | 출고는 결제가 끝난 주문만 할 수 있다. | (없음) |
