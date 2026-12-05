@@ -3,16 +3,16 @@
 
 | 규칙 | 장 | 내용 | 테스트 |
 |---|---|---|---|
-| BR-001 | C31 | 금액은 통화와 소수 둘째 자리까지의 값으로 이루어지며, 통화가 다른 금액끼리는 더할 수 없다. | (없음) |
-| BR-002 | C31 | 표현이 달라도 값이 같은 금액(1.0과 1.00)은 같은 금액이다. | (없음) |
-| BR-003 | C31 | 수량은 1 이상 999 이하의 정수다. | (없음) |
-| BR-004 | C31 | SKU는 대문자 영문과 숫자로 된 8자리 코드이며 대소문자를 구분하지 않고 비교한다. | (없음) |
-| BR-010 | C31 | 주문 소계는 모든 주문 라인의 단가 × 수량의 합이다. | (없음) |
-| BR-011 | C31 | 할인 금액은 소계를 넘을 수 없다. | (없음) |
-| BR-012 | C31 | 주문 할인은 라인 금액에 비례해 배분하고, 배분 합계는 할인 금액과 정확히 같다. | (없음) |
-| BR-013 | C31 | 라인 순서가 바뀌어도 주문 합계와 라인별 배분 결과는 같다. | (없음) |
-| BR-014 | C31 | 세금은 할인 후 금액에 세율을 곱해 소수 둘째 자리에서 은행가 반올림한다. | (없음) |
-| BR-015 | C31 | 주문 합계는 소계 - 할인 + 세금이며 0 이상이다. | (없음) |
+| BR-001 | C31 | 금액은 통화와 소수 둘째 자리까지의 값으로 이루어지며, 통화가 다른 금액끼리는 더할 수 없다. | `ValueObjectTests.Money_adds_only_within_one_currency`<br>`ValueObjectTests.Money_has_at_most_two_decimal_places` |
+| BR-002 | C31 | 표현이 달라도 값이 같은 금액(1.0과 1.00)은 같은 금액이다. | `ValueObjectTests.Same_value_in_another_scale_is_the_same_money` |
+| BR-003 | C31 | 수량은 1 이상 999 이하의 정수다. | `ValueObjectTests.Quantity_is_between_1_and_999` |
+| BR-004 | C31 | SKU는 대문자 영문과 숫자로 된 8자리 코드이며 대소문자를 구분하지 않고 비교한다. | `ValueObjectTests.Sku_is_8_ascii_letters_or_digits_compared_ignoring_case` |
+| BR-010 | C31 | 주문 소계는 모든 주문 라인의 단가 × 수량의 합이다. | `PricingTests.Subtotal_matches_an_integer_cent_oracle` |
+| BR-011 | C31 | 할인 금액은 소계를 넘을 수 없다. | `PricingTests.Discount_never_exceeds_the_subtotal` |
+| BR-012 | C31 | 주문 할인은 라인 금액에 비례해 배분하고, 배분 합계는 할인 금액과 정확히 같다. | `AllocationTests.Allocation_sums_to_the_discount_and_follows_line_amounts` |
+| BR-013 | C31 | 라인 순서가 바뀌어도 주문 합계와 라인별 배분 결과는 같다. | `PricingTests.Line_order_does_not_change_the_quote` |
+| BR-014 | C31 | 세금은 할인 후 금액에 세율을 곱해 소수 둘째 자리에서 은행가 반올림한다. | `AllocationTests.Tax_uses_bankers_rounding_at_the_cent` |
+| BR-015 | C31 | 주문 합계는 소계 - 할인 + 세금이며 0 이상이다. | `PricingTests.Total_is_subtotal_minus_discount_plus_tax_and_not_negative` |
 | BR-020 | C32 | 예약 수량의 합은 재고 수량을 넘을 수 없다. | (없음) |
 | BR-021 | C32 | 예약을 취소하면 그 수량만큼 다시 예약할 수 있다. | (없음) |
 | BR-022 | C32 | 동시에 들어온 예약 요청도 하나씩 처리한 결과와 같아야 한다. | (없음) |

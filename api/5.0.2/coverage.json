@@ -241,21 +241,16 @@
       "missingClaims": []
     },
     "C30": {
-      "status": "coded",
+      "status": "verified",
       "claimed": 2,
       "used": 23,
       "missingClaims": []
     },
     "C31": {
-      "status": "planned",
+      "status": "coded",
       "claimed": 4,
-      "used": 0,
-      "missingClaims": [
-        "api:Check.Equality",
-        "api:Check.Sample",
-        "api:Check.Hash",
-        "api:Check.Single"
-      ]
+      "used": 31,
+      "missingClaims": []
     },
     "C32": {
       "status": "planned",

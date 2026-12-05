@@ -1,5 +1,5 @@
 {
-  "gate": "G-0102",
+  "gate": "G-0104",
   "tests": [
     {
       "fqn": "CsCheckBook.C00.Examples.FirstSampleExamples.Adding_zero_does_not_change_an_integer",
@@ -9032,6 +9032,354 @@
       "bodySha256": "8b19df290bbe163f0f059477aba31d729ac83a13eb7e6e065d2637f093de530b",
       "namespace": "OrderFlow.Learning.Generated",
       "kind": "Generated"
+    },
+    {
+      "fqn": "OrderFlow.Tests.Domain.AllocationTests.Allocation_sums_to_the_discount_and_follows_line_amounts",
+      "file": "capstone/OrderFlow/tests/OrderFlow.Tests/Domain/AllocationTests.cs",
+      "line": 22,
+      "project": "capstone/OrderFlow/tests/OrderFlow.Tests/OrderFlow.Tests.csproj",
+      "chapter": "C31",
+      "properties": {
+        "Chapter": [
+          "C31"
+        ],
+        "Objective": [
+          "C31-O3"
+        ],
+        "Rule": [
+          "BR-012"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "fea4f8b088db9205438e0cb0018e4dc3eaa65a7fda72bc0b811d8cbff744b923",
+      "namespace": "OrderFlow.Tests.Domain",
+      "kind": "Domain"
+    },
+    {
+      "fqn": "OrderFlow.Tests.Domain.AllocationTests.Rounding_each_share_loses_cents",
+      "file": "capstone/OrderFlow/tests/OrderFlow.Tests/Domain/AllocationTests.cs",
+      "line": 38,
+      "project": "capstone/OrderFlow/tests/OrderFlow.Tests/OrderFlow.Tests.csproj",
+      "chapter": "C31",
+      "properties": {
+        "Chapter": [
+          "C31"
+        ],
+        "Objective": [
+          "C31-O3"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "9fff25dc1de2d92c48833a4589fbbe3296d075c92a81e2e64c8daad473a01b63",
+      "namespace": "OrderFlow.Tests.Domain",
+      "kind": "Domain"
+    },
+    {
+      "fqn": "OrderFlow.Tests.Domain.AllocationTests.Tax_uses_bankers_rounding_at_the_cent",
+      "file": "capstone/OrderFlow/tests/OrderFlow.Tests/Domain/AllocationTests.cs",
+      "line": 48,
+      "project": "capstone/OrderFlow/tests/OrderFlow.Tests/OrderFlow.Tests.csproj",
+      "chapter": "C31",
+      "properties": {
+        "Chapter": [
+          "C31"
+        ],
+        "Objective": [
+          "C31-O3"
+        ],
+        "Rule": [
+          "BR-014"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "2ca612d3592ffd0c4d56aca7e914cd95846057c22b173d962b62d0ec38d96bb1",
+      "namespace": "OrderFlow.Tests.Domain",
+      "kind": "Domain"
+    },
+    {
+      "fqn": "OrderFlow.Tests.Domain.PinnedPricingTests.Hash_pins_two_hundred_quotes",
+      "file": "capstone/OrderFlow/tests/OrderFlow.Tests/Domain/PinnedPricingTests.cs",
+      "line": 51,
+      "project": "capstone/OrderFlow/tests/OrderFlow.Tests/OrderFlow.Tests.csproj",
+      "chapter": "C31",
+      "properties": {
+        "Chapter": [
+          "C31"
+        ],
+        "Objective": [
+          "C31-O4"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "db367ab0a3b565953a27e18dd50bbc5c81c07538104fe8ddd5657ca0ac7abfc3",
+      "namespace": "OrderFlow.Tests.Domain",
+      "kind": "Domain"
+    },
+    {
+      "fqn": "OrderFlow.Tests.Domain.PinnedPricingTests.Single_pins_an_input_where_bankers_rounding_matters",
+      "file": "capstone/OrderFlow/tests/OrderFlow.Tests/Domain/PinnedPricingTests.cs",
+      "line": 24,
+      "project": "capstone/OrderFlow/tests/OrderFlow.Tests/OrderFlow.Tests.csproj",
+      "chapter": "C31",
+      "properties": {
+        "Chapter": [
+          "C31"
+        ],
+        "Objective": [
+          "C31-O4"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "208ca0d4e4e5d99e02c112a9727ffbe953e149e3de506bfaf45c06aaa6801c8e",
+      "namespace": "OrderFlow.Tests.Domain",
+      "kind": "Domain"
+    },
+    {
+      "fqn": "OrderFlow.Tests.Domain.PricingTests.Discount_never_exceeds_the_subtotal",
+      "file": "capstone/OrderFlow/tests/OrderFlow.Tests/Domain/PricingTests.cs",
+      "line": 22,
+      "project": "capstone/OrderFlow/tests/OrderFlow.Tests/OrderFlow.Tests.csproj",
+      "chapter": "C31",
+      "properties": {
+        "Chapter": [
+          "C31"
+        ],
+        "Objective": [
+          "C31-O2"
+        ],
+        "Rule": [
+          "BR-011"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "968fb9c7131516ce4c8385c419bd4385e3fb28a1c6a6b8f4fcb80f23db341ca3",
+      "namespace": "OrderFlow.Tests.Domain",
+      "kind": "Domain"
+    },
+    {
+      "fqn": "OrderFlow.Tests.Domain.PricingTests.Line_order_does_not_change_the_quote",
+      "file": "capstone/OrderFlow/tests/OrderFlow.Tests/Domain/PricingTests.cs",
+      "line": 51,
+      "project": "capstone/OrderFlow/tests/OrderFlow.Tests/OrderFlow.Tests.csproj",
+      "chapter": "C31",
+      "properties": {
+        "Chapter": [
+          "C31"
+        ],
+        "Objective": [
+          "C31-O2"
+        ],
+        "Rule": [
+          "BR-013"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "f1b05f6ff9239a84cb2454ab89ee821839c261a30b7107498dbbb316c3c55193",
+      "namespace": "OrderFlow.Tests.Domain",
+      "kind": "Domain"
+    },
+    {
+      "fqn": "OrderFlow.Tests.Domain.PricingTests.Subtotal_matches_an_integer_cent_oracle",
+      "file": "capstone/OrderFlow/tests/OrderFlow.Tests/Domain/PricingTests.cs",
+      "line": 13,
+      "project": "capstone/OrderFlow/tests/OrderFlow.Tests/OrderFlow.Tests.csproj",
+      "chapter": "C31",
+      "properties": {
+        "Chapter": [
+          "C31"
+        ],
+        "Objective": [
+          "C31-O2"
+        ],
+        "Rule": [
+          "BR-010"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "3f46f7652c4160eeebf546a392f9acddf04a8bcfc3bc798eb74e1b3781287f2b",
+      "namespace": "OrderFlow.Tests.Domain",
+      "kind": "Domain"
+    },
+    {
+      "fqn": "OrderFlow.Tests.Domain.PricingTests.Total_is_subtotal_minus_discount_plus_tax_and_not_negative",
+      "file": "capstone/OrderFlow/tests/OrderFlow.Tests/Domain/PricingTests.cs",
+      "line": 34,
+      "project": "capstone/OrderFlow/tests/OrderFlow.Tests/OrderFlow.Tests.csproj",
+      "chapter": "C31",
+      "properties": {
+        "Chapter": [
+          "C31"
+        ],
+        "Objective": [
+          "C31-O2"
+        ],
+        "Rule": [
+          "BR-015"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "d2b4b5fdb06887d338c3f612f3c909c20269ef912c08ac0f772316e9aa118427",
+      "namespace": "OrderFlow.Tests.Domain",
+      "kind": "Domain"
+    },
+    {
+      "fqn": "OrderFlow.Tests.Domain.ValueObjectTests.Money_adds_only_within_one_currency",
+      "file": "capstone/OrderFlow/tests/OrderFlow.Tests/Domain/ValueObjectTests.cs",
+      "line": 41,
+      "project": "capstone/OrderFlow/tests/OrderFlow.Tests/OrderFlow.Tests.csproj",
+      "chapter": "C31",
+      "properties": {
+        "Chapter": [
+          "C31"
+        ],
+        "Objective": [
+          "C31-O1"
+        ],
+        "Rule": [
+          "BR-001"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "413ec7da6f188bc0ec0223dd985f37c1c1c342fa9893b65505fd0de5706bdd59",
+      "namespace": "OrderFlow.Tests.Domain",
+      "kind": "Domain"
+    },
+    {
+      "fqn": "OrderFlow.Tests.Domain.ValueObjectTests.Money_has_at_most_two_decimal_places",
+      "file": "capstone/OrderFlow/tests/OrderFlow.Tests/Domain/ValueObjectTests.cs",
+      "line": 50,
+      "project": "capstone/OrderFlow/tests/OrderFlow.Tests/OrderFlow.Tests.csproj",
+      "chapter": "C31",
+      "properties": {
+        "Chapter": [
+          "C31"
+        ],
+        "Objective": [
+          "C31-O1"
+        ],
+        "Rule": [
+          "BR-001"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "278e022b4e4e9f98cfd0a47fb927a7f06e696a874fb1da5dd5012b99a464e47d",
+      "namespace": "OrderFlow.Tests.Domain",
+      "kind": "Domain"
+    },
+    {
+      "fqn": "OrderFlow.Tests.Domain.ValueObjectTests.Quantity_is_between_1_and_999",
+      "file": "capstone/OrderFlow/tests/OrderFlow.Tests/Domain/ValueObjectTests.cs",
+      "line": 74,
+      "project": "capstone/OrderFlow/tests/OrderFlow.Tests/OrderFlow.Tests.csproj",
+      "chapter": "C31",
+      "properties": {
+        "Chapter": [
+          "C31"
+        ],
+        "Objective": [
+          "C31-O1"
+        ],
+        "Rule": [
+          "BR-003"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "a40f638dd8a98f1a809fd96a8fab0fd74cb6c5683b644434d9820544a8bc9a22",
+      "namespace": "OrderFlow.Tests.Domain",
+      "kind": "Domain"
+    },
+    {
+      "fqn": "OrderFlow.Tests.Domain.ValueObjectTests.Same_value_in_another_scale_is_the_same_money",
+      "file": "capstone/OrderFlow/tests/OrderFlow.Tests/Domain/ValueObjectTests.cs",
+      "line": 59,
+      "project": "capstone/OrderFlow/tests/OrderFlow.Tests/OrderFlow.Tests.csproj",
+      "chapter": "C31",
+      "properties": {
+        "Chapter": [
+          "C31"
+        ],
+        "Objective": [
+          "C31-O1"
+        ],
+        "Rule": [
+          "BR-002"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "3cc77749d0fe78dbab5ddc4beab2eb9165a597129345e1a865b8544a12f05a33",
+      "namespace": "OrderFlow.Tests.Domain",
+      "kind": "Domain"
+    },
+    {
+      "fqn": "OrderFlow.Tests.Domain.ValueObjectTests.Sku_is_8_ascii_letters_or_digits_compared_ignoring_case",
+      "file": "capstone/OrderFlow/tests/OrderFlow.Tests/Domain/ValueObjectTests.cs",
+      "line": 90,
+      "project": "capstone/OrderFlow/tests/OrderFlow.Tests/OrderFlow.Tests.csproj",
+      "chapter": "C31",
+      "properties": {
+        "Chapter": [
+          "C31"
+        ],
+        "Objective": [
+          "C31-O1"
+        ],
+        "Rule": [
+          "BR-004"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "727c2873a3f6b5a1d03f11544288ac5c124f8c39a47c52b1706977648b0589f9",
+      "namespace": "OrderFlow.Tests.Domain",
+      "kind": "Domain"
+    },
+    {
+      "fqn": "OrderFlow.Tests.Domain.ValueObjectTests.Value_objects_keep_the_equality_contract",
+      "file": "capstone/OrderFlow/tests/OrderFlow.Tests/Domain/ValueObjectTests.cs",
+      "line": 26,
+      "project": "capstone/OrderFlow/tests/OrderFlow.Tests/OrderFlow.Tests.csproj",
+      "chapter": "C31",
+      "properties": {
+        "Chapter": [
+          "C31"
+        ],
+        "Objective": [
+          "C31-O1"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "556b22b93666001ce0d782bdae23a23d0732dc39cef1d95ca04611c789195fc0",
+      "namespace": "OrderFlow.Tests.Domain",
+      "kind": "Domain"
     },
     {
       "fqn": "OrderFlow.Tests.Generated.C30ChapterSmokeTest.Chapter_is_wired",

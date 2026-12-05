@@ -847,7 +847,7 @@ chapters:
     terms: [t:value-object]
     sources: []
     releases: []
-    status: planned
+    status: verified
   - id: C32
     part: P8
     slug: capstone-application

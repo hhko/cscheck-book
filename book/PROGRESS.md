@@ -5,13 +5,13 @@
 
 <!-- GENERATED:status from ssot/curriculum.yaml + book/gate-log.jsonl — 직접 수정 금지 -->
 - 현재 단계: **2단계**
-- 장 상태: planned 4, coded 0, verified 31, written 0 (전체 35)
-- 마지막 게이트: G-0102 turn  **PASS** (2026-12-05 11:27:12)
+- 장 상태: planned 3, coded 0, verified 32, written 0 (전체 35)
+- 마지막 게이트: G-0104 turn  **PASS** (2026-12-05 11:35:31)
 <!-- /GENERATED -->
 
 ## 현재 초점
 
-- 2단계 진행 중. Part 0(C00) 완료(G-0011 장, G-0012 Part). Part 1(C01~C04) 완료(G-0016, G-0020, G-0022, G-0024 장, G-0025 Part). Part 2(C05~C11) 완료(G-0027, G-0029, G-0031, G-0033, G-0035, G-0037, G-0040 장, G-0042 Part). Part 3(C12~C13) 완료(G-0044, G-0047 장, G-0049 Part). Part 4(C14~C17) 완료(G-0052, G-0054, G-0056, G-0058 장, G-0060 Part). Part 5(C18~C21) 완료(G-0063, G-0065, G-0067, G-0069 장, G-0071 Part). Part 6(C22~C26) 완료(G-0076, G-0078, G-0080, G-0082, G-0084 장, G-0086 Part). Part 7(C27~C29) 완료(G-0088, G-0093, G-0097 장, G-0099 Part). 도구 테스트 리뷰 대응(D-024). Part 8 진행 중: C30 완료(G-0101 장). 다음은 C31.
+- 2단계 진행 중. Part 0(C00) 완료(G-0011 장, G-0012 Part). Part 1(C01~C04) 완료(G-0016, G-0020, G-0022, G-0024 장, G-0025 Part). Part 2(C05~C11) 완료(G-0027, G-0029, G-0031, G-0033, G-0035, G-0037, G-0040 장, G-0042 Part). Part 3(C12~C13) 완료(G-0044, G-0047 장, G-0049 Part). Part 4(C14~C17) 완료(G-0052, G-0054, G-0056, G-0058 장, G-0060 Part). Part 5(C18~C21) 완료(G-0063, G-0065, G-0067, G-0069 장, G-0071 Part). Part 6(C22~C26) 완료(G-0076, G-0078, G-0080, G-0082, G-0084 장, G-0086 Part). Part 7(C27~C29) 완료(G-0088, G-0093, G-0097 장, G-0099 Part). 도구 테스트 리뷰 대응(D-024). Part 8 진행 중: C30(G-0101), C31(G-0103) 완료. 다음은 C32.
 - 장을 시작할 때 curriculum 상태를 planned → coded로 손으로 바꿉니다(D-009). 게이트는 planned에서 verified로 건너뛰지 못합니다(G-0015).
 - verified 장에만 걸리는 validate 규칙(D 유형 mutants 목록 등)은 장 게이트가 승격 전에 검사하지 못합니다. 장 게이트 전에 exercises, qa 항목을 모두 채웁니다(G-0017).
 - Bash heredoc은 C# 문자열의 백슬래시 시퀀스를 바꿀 수 있습니다. 백슬래시가 있는 C# 파일은 Write 도구로 씁니다.
@@ -39,6 +39,7 @@
 - 파일을 백업에서 Copy-Item으로 되돌리면 옛 수정 시각이 따라와 MSBuild가 다시 빌드하지 않습니다. 되돌린 뒤 시각을 갱신하고 빌드합니다(G-0095).
 - MutantAssert를 쓰는 장은 curriculum helpers에 등록하고 scaffold로 Common에 생성합니다(C29).
 - capstone 장은 과제가 없고, 목표 태그 테스트와 규칙 태그([Property("Rule", "BR-###")]) 통과 테스트, 목표가 주장한 API 사용이 장 계약입니다. 테스트 클래스마다 [Property("Chapter", "C3x")]를 답니다(C30).
+- 문자열을 정규화한 뒤 검사하면 'ı', 'ſ'처럼 ToUpperInvariant로 ASCII가 되는 문자가 통과합니다. 검사를 먼저 하고 정규화합니다(C31 Sku). Check.Hash에 decimal을 넣으면 1.0과 1.00의 비트가 달라 해시가 달라지므로 센트(long)로 바꿔 넣습니다.
 - 시간을 재는 테스트는 `Category("Timing")`을 붙입니다. test.ps1 전체 실행이 따로 하나씩 돌립니다(D-023).
 - 도구 인자 해석 수정(D-019): contract --trx, status --min 값이 버려지던 문제. 장, 2단계 게이트가 이제 실제로 돕니다.
 
@@ -87,12 +88,14 @@
 
 ## 다음 할 일
 
-1. S2-P8 C31: 도메인 계층 검증(BR-001~015)
+1. S2-P8 C32: 애플리케이션, 인프라 검증(BR-020~031, 모델 기반, 병렬, 영속성 왕복)
 2. 도구 단위 테스트 보강(게이트 기록, 승격, Validate 규칙, ledger, contract; D-024 남은 일)
 
 <!-- GENERATED:gates from book/gate-log.jsonl — 직접 수정 금지 -->
 | 게이트 | 수준 | 대상 | 결과 | 시각 | 커밋 | 상태 변경 |
 |---|---|---|---|---|---|---|
+| G-0104 | turn |  | PASS | 2026-12-05 11:35:31 | 7653a42ef3+ |  |
+| G-0103 | chapter | C31 | PASS | 2026-12-05 11:35:06 | 7653a42ef3+ | C31 coded→verified |
 | G-0102 | turn |  | PASS | 2026-12-05 11:27:12 | f03f058cd5+ |  |
 | G-0101 | chapter | C30 | PASS | 2026-12-05 11:26:46 | f03f058cd5+ | C30 coded→verified |
 | G-0100 | turn |  | PASS | 2026-12-05 11:17:27 | 1627951da7+ |  |
@@ -101,20 +104,18 @@
 | G-0097 | chapter | C29 | PASS | 2026-12-05 11:14:15 | ad1bc4e451+ | C29 coded→verified |
 | G-0096 | turn |  | PASS | 2026-12-05 11:08:35 | df829c417d+ |  |
 | G-0095 | turn |  | FAIL | 2026-12-05 11:06:45 | df829c417d+ |  |
-| G-0094 | turn |  | PASS | 2026-12-05 11:00:12 | f3547f0235+ |  |
-| G-0093 | chapter | C28 | PASS | 2026-12-05 10:59:45 | f3547f0235+ |  |
 <!-- /GENERATED -->
 
 <!-- GENERATED:last-check from tool gate record — 직접 수정 금지 -->
-G-0102 turn  **PASS** (2026-12-05 11:27:12)
+G-0104 turn  **PASS** (2026-12-05 11:35:31)
 
 | 단계 | 결과 | 시간(초) |
 |---|---|---|
 | validate | PASS | 0.5 |
 | render | PASS | 2.0 |
-| scaffold | PASS | 1.7 |
+| scaffold | PASS | 1.8 |
 | csharp | PASS | 1.7 |
-| encoding | PASS | 0.5 |
+| encoding | PASS | 0.4 |
 | terms | PASS | 0.7 |
 | sources | PASS | 0.4 |
 | ledger | PASS | 1.4 |

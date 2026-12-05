@@ -58,13 +58,11 @@ public readonly record struct Sku
 
     Sku(string code) => Code = code;
 
-    public static Sku Parse(string text)
-    {
-        var code = text.ToUpperInvariant();
-        return code.Length == 8 && code.All(c => char.IsAsciiLetterUpper(c) || char.IsAsciiDigit(c))
-            ? new(code)
+    /// <summary>검사를 먼저 하고 대문자로 바꿉니다. 거꾸로 하면 'ı', 'ſ'처럼 대문자로 바꾸면 ASCII가 되는 문자를 받아들입니다.</summary>
+    public static Sku Parse(string text) =>
+        text.Length == 8 && text.All(char.IsAsciiLetterOrDigit)
+            ? new(text.ToUpperInvariant())
             : throw new DomainException("sku", "SKU는 영문과 숫자 8자리입니다: " + text);
-    }
 
     public override string ToString() => Code;
 }

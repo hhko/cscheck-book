@@ -2814,7 +2814,7 @@
       "part": "P8",
       "title": "도메인 계층 검증",
       "slug": "capstone-domain",
-      "status": "planned",
+      "status": "verified",
       "kind": "capstone",
       "dir": "capstone/OrderFlow",
       "project": "capstone/OrderFlow/tests/OrderFlow.Tests/OrderFlow.Tests.csproj",

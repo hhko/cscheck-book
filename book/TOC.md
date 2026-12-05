@@ -3,9 +3,9 @@
 
 | 상태 | 장 수 |
 |---|---|
-| planned | 4 |
+| planned | 3 |
 | coded | 0 |
-| verified | 31 |
+| verified | 32 |
 | written | 0 |
 
 ## Part 0. 시작하기
@@ -101,7 +101,7 @@
 | 장 | 제목 | 목표 | 과제 | 상태 | 실습 |
 |---|---|---|---|---|---|
 | C30 | [실무 예제 개요와 테스트 전략](chapters/C30-capstone-overview.md) | 4 | 0 | verified | `capstone/OrderFlow` |
-| C31 | [도메인 계층 검증](chapters/C31-capstone-domain.md) | 4 | 0 | planned | `capstone/OrderFlow` |
+| C31 | [도메인 계층 검증](chapters/C31-capstone-domain.md) | 4 | 0 | verified | `capstone/OrderFlow` |
 | C32 | [애플리케이션, 인프라 계층: 상태, 동시성, 영속성](chapters/C32-capstone-application.md) | 4 | 0 | planned | `capstone/OrderFlow` |
 | C33 | [주문 수명주기 명세와 적합성](chapters/C33-capstone-lifecycle-spec.md) | 4 | 0 | planned | `capstone/OrderFlow` |
 | C34 | [API 계약, 성능, 운영과 회고](chapters/C34-capstone-api-ops.md) | 4 | 0 | planned | `capstone/OrderFlow` |
