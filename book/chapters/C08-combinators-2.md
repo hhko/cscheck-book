@@ -24,7 +24,7 @@ SelectMany는 앞서 만든 값으로 다음 생성기를 고릅니다. 쿼리 �
 | 용어 | 영문 | 정의 |
 |---|---|---|
 | [의존 생성](../appendix/E-glossary.md#t-dependent-generation) | dependent generation | 앞서 생성한 값에 따라 다음 생성기를 고르는 생성 방식. |
-| [쿼리 구문](../appendix/E-glossary.md#t-query-syntax) | query syntax | from … select 형태의 LINQ 문법. 생성기 조합을 읽기 쉽게 씁니다. |
+| [쿼리 구문](../appendix/E-glossary.md#t-query-syntax) | query syntax | from … select 형태의 LINQ 문법. 생성기를 조합하는 코드를 읽기 쉽게 만듭니다. |
 | [섞기](../appendix/E-glossary.md#t-shuffle) | shuffle | 컬렉션의 순서를 무작위로 바꾸는 생성기. |
 <!-- /GENERATED -->
 

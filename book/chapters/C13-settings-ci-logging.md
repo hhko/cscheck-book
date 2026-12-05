@@ -44,7 +44,7 @@
 
 **C13-F1. iter: 0이면 어떻게 되나요?**
 
-아무 반복도 실행하지 않고 통과합니다. 공허한 참이므로 주의해야 합니다.
+아무 반복도 실행하지 않고 통과합니다. 속성을 한 번도 검사하지 않은 공허한 참입니다.
 
 <sub>확인 테스트: `CsCheckBook.C13.Facts.C13Facts.Iter_zero_runs_nothing_and_passes`</sub>
 

@@ -189,7 +189,7 @@ Equals, GetHashCode, ==가 서로 일관되게 동작해야 한다는 규약.
 
 ### <a id="t-safety-net"></a>리팩터링 안전망 (refactoring safety net)
 
-구조를 바꾸는 동안 동작이 바뀌지 않았음을 확인해 주는 테스트 묶음.
+구조를 바꾸는 동안 동작이 바뀌지 않았음을 확인하는 테스트 묶음.
 
 - 도입 장: [C27. 실전 도입 전략](../chapters/C27-practical-strategies.md)
 
@@ -619,7 +619,7 @@ Gen.Int[0, 9]처럼 생성 범위를 인덱서로 지정하는 CsCheck 문법.
 
 ### <a id="t-query-syntax"></a>쿼리 구문 (query syntax)
 
-from … select 형태의 LINQ 문법. 생성기 조합을 읽기 쉽게 씁니다.
+from … select 형태의 LINQ 문법. 생성기를 조합하는 코드를 읽기 쉽게 만듭니다.
 
 - 허용 표기: LINQ 쿼리 구문
 - 도입 장: [C08. 조합 II: SelectMany, 쿼리 구문, 섞기](../chapters/C08-combinators-2.md)

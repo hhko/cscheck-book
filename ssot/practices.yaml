@@ -121,7 +121,7 @@ practices:
     chapter: C02
     verify: process
     rule: "테스트 이름은 규칙을 문장으로 적습니다."
-    why: "실패했을 때 어떤 규칙이 깨졌는지 바로 압니다."
+    why: "실패한 테스트 이름만 보고 어떤 규칙이 깨졌는지 압니다."
     sources: [src:agents-md]
     terms: []
   - id: AP-001
@@ -174,7 +174,7 @@ practices:
     chapter: C28
     verify: test
     rule: "실패한 속성을 통과시키려고 조건을 약하게 바꿉니다."
-    why: "버그를 숨기고 테스트의 의미를 없앱니다."
+    why: "버그가 숨고, 약해진 테스트는 그 버그를 더는 잡지 못합니다."
     sources: [src:agents-md]
     terms: []
     demos: [CsCheckBook.C28.Examples.AntiPatternExamples.Weakening_a_failing_property_hides_the_bug, CsCheckBook.C28.Examples.AntiPatternExamples.Exact_property_keeps_catching_the_bug]
@@ -183,7 +183,7 @@ practices:
     chapter: C28
     verify: test
     rule: "Debug 빌드에서 성능을 측정합니다."
-    why: "최적화되지 않은 코드의 비교는 실제와 다릅니다."
+    why: "최적화되지 않은 코드를 비교한 결과는 최적화된 빌드의 성능과 다릅니다."
     sources: [src:perf-md]
     terms: [t:tiered-compilation]
     demos: [CsCheckBook.C28.Examples.AntiPatternExamples.Debug_build_marks_the_optimizer_disabled, CsCheckBook.C28.Examples.AntiPatternExamples.Measure_performance_only_in_an_optimized_build]

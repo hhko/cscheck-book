@@ -380,7 +380,7 @@ terms:
     ko: "쿼리 구문"
     en: "query syntax"
     first_use: "쿼리 구문(query syntax)"
-    definition: "from … select 형태의 LINQ 문법. 생성기 조합을 읽기 쉽게 씁니다."
+    definition: "from … select 형태의 LINQ 문법. 생성기를 조합하는 코드를 읽기 쉽게 만듭니다."
     allowed: ["LINQ 쿼리 구문"]
     category: dotnet
     introduced_in: C08
@@ -800,7 +800,7 @@ terms:
     ko: "리팩터링 안전망"
     en: "refactoring safety net"
     first_use: "리팩터링 안전망(refactoring safety net)"
-    definition: "구조를 바꾸는 동안 동작이 바뀌지 않았음을 확인해 주는 테스트 묶음."
+    definition: "구조를 바꾸는 동안 동작이 바뀌지 않았음을 확인하는 테스트 묶음."
     category: testing
     introduced_in: C27
   - id: t:best-practice

@@ -97,7 +97,7 @@ CsCheck 5.0부터 Array, List 등은 확장 프로퍼티라 파일에 using CsCh
 
 **iter: 0이면 어떻게 되나요?** <sub>(C13-F1, [C13](../chapters/C13-settings-ci-logging.md))</sub>
 
-아무 반복도 실행하지 않고 통과합니다. 공허한 참이므로 주의해야 합니다.
+아무 반복도 실행하지 않고 통과합니다. 속성을 한 번도 검사하지 않은 공허한 참입니다.
 
 **잘못된 CsCheck_ 환경변수는 무시되나요?** <sub>(C13-F2, [C13](../chapters/C13-settings-ci-logging.md))</sub>
 

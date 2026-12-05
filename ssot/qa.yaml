@@ -98,7 +98,7 @@ items:
     kind: faq
     topic: "실행 설정"
     question: "iter: 0이면 어떻게 되나요?"
-    answer: "아무 반복도 실행하지 않고 통과합니다. 공허한 참이므로 주의해야 합니다."
+    answer: "아무 반복도 실행하지 않고 통과합니다. 속성을 한 번도 검사하지 않은 공허한 참입니다."
     claim: true
     backed_by: CsCheckBook.C13.Facts.C13Facts.Iter_zero_runs_nothing_and_passes
   - id: C13-F2
