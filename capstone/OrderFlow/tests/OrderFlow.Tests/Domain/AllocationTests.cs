@@ -29,8 +29,8 @@ public class AllocationTests
             var exactSum = shares.Sum(s => s.Amount) == x.Discount.Amount;
             // 비례: 몫마다 정확한 비례 값과 1센트 미만으로 차이 납니다.
             var proportional = x.Lines.Zip(shares).All(p => Math.Abs(p.Second.Amount - x.Discount.Amount * p.First.Amount.Amount / subtotal) < 0.01m);
-            // 단조: 라인 금액이 크면 몫도 작지 않습니다.
-            var monotone = x.Lines.Zip(shares).All(p => x.Lines.Zip(shares).All(q => p.First.Amount.Amount < q.First.Amount.Amount || p.Second.Amount >= q.Second.Amount));
+            // 단조: 라인 금액이 더 크면 몫이 작지 않습니다. 금액이 같은 라인끼리는 남은 1센트를 한쪽만 받을 수 있으므로 같을 필요가 없습니다(D-027).
+            var monotone = x.Lines.Zip(shares).All(p => x.Lines.Zip(shares).All(q => p.First.Amount.Amount <= q.First.Amount.Amount || p.Second.Amount >= q.Second.Amount));
             return exactSum && proportional && monotone;
         });
     }

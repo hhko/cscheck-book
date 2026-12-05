@@ -1,7 +1,7 @@
 <!-- GENERATED:head from ssot — 직접 수정 금지 -->
 # C34. API 계약, 성능, 운영과 회고
 
-> Part 8. 최종 실무 예제: 주문 처리 서비스 OrderFlow, 상태 `planned`, 실습 [`capstone/OrderFlow`](../../capstone/OrderFlow/docs/business-rules.md), 선수 장 [C33](C33-capstone-lifecycle-spec.md)
+> Part 8. 최종 실무 예제: 주문 처리 서비스 OrderFlow, 상태 `verified`, 실습 [`capstone/OrderFlow`](../../capstone/OrderFlow/docs/business-rules.md), 선수 장 [C33](C33-capstone-lifecycle-spec.md)
 
 ## 목적
 

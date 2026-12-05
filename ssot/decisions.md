@@ -184,3 +184,10 @@
 - 맥락: C29-O2는 "uncovered, candidates, mutants 스크립트로 테스트 갭을 측정하고 결과를 기록합니다"인데, 처음 구현(G-0097)은 스크립트를 실행하지 않고 하위 클래스 뮤턴트로 흉내만 냈습니다. 실제로 돌려 보니 장애가 셋 있었습니다. (1) `reference/` 안의 스크립트는 저장소의 Directory.Build.props(C# 15 고정 검사)를 물려받아 빌드되지 않습니다. (2) lab은 SUT와 테스트가 한 어셈블리인데 커버리지 엔진은 기본값으로 테스트 어셈블리를 빼서 0줄로 잽니다. (3) mutants.cs는 "mutant is in the test project"로 거부하고, 테스트가 참조하는 라이브러리만 바꿉니다. lab에 프로젝트 참조를 두는 것은 scaffold --verify가 금지합니다(CLAUDE.md 6.2).
 - 결정: 검사 도구를 완화하지 않고, `labs/C29-ai-and-test-gaps/Gaps/sweep.ps1`이 저장소 밖 작업 폴더에 SUT 라이브러리(GapLib)와 테스트 프로젝트(GapLib.Tests)를 만들어 Sut/GapTarget.cs, Examples/GapSuites.cs를 복사하고 upstream 스크립트 세 개를 실제로 실행합니다. 스펙(`Gaps/mutants.json`)은 candidates.cs 후보 27개와 손으로 쓴 find/replace 뮤턴트 4개이고, 기존 예제 묶음과 속성 묶음을 따로 스윕해 `Gaps/results.json`에 기록합니다. 스윕은 NuGet 접근과 몇 분이 필요해 게이트에서 돌리지 않고, `RecordedSweepExamples`가 기록과 하위 클래스 뮤턴트의 판정이 같은지 확인합니다.
 - 결과: 실제 스윕은 흉내 낸 표보다 갭을 셋 더 찾았습니다(주말까지 세기, 거꾸로 된 구간과 같은 날의 무한 재귀). 속성 묶음에서는 31개 모두 잡힙니다. 하위 클래스 뮤턴트는 실제 스윕의 일부를 빠르게 재현하는 용도로 남깁니다.
+
+## D-027 C31 배분 단조성 단언을 "금액이 더 크면 몫이 작지 않다"로 바로잡는다
+
+- 날짜: 2026-12-05
+- 맥락: C34 뮤턴트 스윕(capstone/OrderFlow/mutation/sweep.ps1)에서 `Quote`를 부르지 않는 `AllocationTests.Allocation_sums_to_the_discount_and_follows_line_amounts`가 `Quote.boundary4` 뮤턴트를 "잡았다"고 나왔습니다. 이 테스트가 가끔 실패한다는 신호였고, `CsCheck_Iter=200000`으로 반례를 찾았습니다(금액 0.08원 라인 둘, 남은 1센트). 테스트의 단조성 조건은 금액이 같은 라인의 몫도 같기를 요구했는데, 남은 센트는 한 라인만 받으므로 합계 보존과 함께 만족할 수 없습니다. 구현은 BR-012와 문서화한 동점 정책대로 동작했습니다.
+- 결정: 단조성 단언을 "p의 금액이 q보다 크면 p의 몫은 q보다 작지 않다"로 고칩니다. 금액이 같은 라인 사이의 순서는 C34 `PricingGapTests.Tie_break_policy_is_pinned`가 예제로 고정합니다. 실패를 숨기려는 약화가 아니라 불가능한 요구를 바로잡는 것이며, 이 기록으로 남깁니다.
+- 결과: 같은 테스트가 20만 번 반복에서 통과합니다. 드물게만 실패하는 속성은 뮤턴트 스윕의 "엉뚱한 테스트가 잡음"으로 드러날 수 있으므로, 그런 판정은 반복을 늘려 확인합니다.

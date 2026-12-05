@@ -1,0 +1,113 @@
+{
+  "testProject": "capstone/OrderFlow/tests/OrderFlow.Tests",
+  "filter": "{{filter}}",
+  "exclude": [
+    "Pricing_grows_no_faster_than_n_log_n",
+    "New_allocation_is_faster_and_gives_the_same_shares"
+  ],
+  "candidates": "pricing.candidates.json",
+  "mutants": [
+    {
+      "id": "Subtotal.cond1"
+    },
+    {
+      "id": "Subtotal.cond2"
+    },
+    {
+      "id": "Subtotal.statement1"
+    },
+    {
+      "id": "Allocate.cond1"
+    },
+    {
+      "id": "Allocate.cond2"
+    },
+    {
+      "id": "Allocate.cond3"
+    },
+    {
+      "id": "Allocate.boundary1"
+    },
+    {
+      "id": "Allocate.statement1"
+    },
+    {
+      "id": "Allocate.sibling2"
+    },
+    {
+      "id": "Allocate.statement2"
+    },
+    {
+      "id": "Allocate.swap1"
+    },
+    {
+      "id": "Allocate.swap2"
+    },
+    {
+      "id": "Allocate.sibling4"
+    },
+    {
+      "id": "Allocate.sibling5"
+    },
+    {
+      "id": "Allocate.sibling6"
+    },
+    {
+      "id": "Allocate.sibling7"
+    },
+    {
+      "id": "Allocate.sibling8"
+    },
+    {
+      "id": "Allocate.statement3"
+    },
+    {
+      "id": "Allocate.division1"
+    },
+    {
+      "id": "Tax.sibling1"
+    },
+    {
+      "id": "Quote.cond1"
+    },
+    {
+      "id": "Quote.cond2"
+    },
+    {
+      "id": "Quote.operand1"
+    },
+    {
+      "id": "Quote.operand2"
+    },
+    {
+      "id": "Quote.boundary1"
+    },
+    {
+      "id": "Quote.boundary2"
+    },
+    {
+      "id": "Quote.cond3"
+    },
+    {
+      "id": "Quote.cond4"
+    },
+    {
+      "id": "Quote.boundary3"
+    },
+    {
+      "id": "Quote.cond5"
+    },
+    {
+      "id": "Quote.cond6"
+    },
+    {
+      "id": "Quote.boundary4"
+    },
+    {
+      "id": "Quote.swap1"
+    },
+    {
+      "id": "Quote.swap2"
+    }
+  ]
+}

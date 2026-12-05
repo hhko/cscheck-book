@@ -2964,7 +2964,7 @@
       "part": "P8",
       "title": "API 계약, 성능, 운영과 회고",
       "slug": "capstone-api-ops",
-      "status": "planned",
+      "status": "verified",
       "kind": "capstone",
       "dir": "capstone/OrderFlow",
       "project": "capstone/OrderFlow/tests/OrderFlow.Tests/OrderFlow.Tests.csproj",

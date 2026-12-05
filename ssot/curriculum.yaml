@@ -925,4 +925,4 @@ chapters:
     terms: [t:contract-test, t:idempotency-key]
     sources: []
     releases: []
-    status: planned
+    status: verified

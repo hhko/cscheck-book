@@ -1,5 +1,5 @@
 {
-  "gate": "G-0110",
+  "gate": "G-0112",
   "tests": [
     {
       "fqn": "CsCheckBook.C00.Examples.FirstSampleExamples.Adding_zero_does_not_change_an_integer",
@@ -9070,6 +9070,78 @@
       "kind": "Generated"
     },
     {
+      "fqn": "OrderFlow.Tests.Api.OrderApiTests.Fetched_order_json_recreates_the_same_order",
+      "file": "capstone/OrderFlow/tests/OrderFlow.Tests/Api/OrderApiTests.cs",
+      "line": 39,
+      "project": "capstone/OrderFlow/tests/OrderFlow.Tests/OrderFlow.Tests.csproj",
+      "chapter": "C34",
+      "properties": {
+        "Chapter": [
+          "C34"
+        ],
+        "Objective": [
+          "C34-O1"
+        ],
+        "Rule": [
+          "BR-052"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "dadc39644dfe9d6016c0db583676115af272d46d32d1a5f307f10da3934b8cd7",
+      "namespace": "OrderFlow.Tests.Api",
+      "kind": "Api"
+    },
+    {
+      "fqn": "OrderFlow.Tests.Api.OrderApiTests.Invalid_requests_list_every_broken_field",
+      "file": "capstone/OrderFlow/tests/OrderFlow.Tests/Api/OrderApiTests.cs",
+      "line": 84,
+      "project": "capstone/OrderFlow/tests/OrderFlow.Tests/OrderFlow.Tests.csproj",
+      "chapter": "C34",
+      "properties": {
+        "Chapter": [
+          "C34"
+        ],
+        "Objective": [
+          "C34-O1"
+        ],
+        "Rule": [
+          "BR-051"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "c4bc2a1ab85667a3d44c0a44653498a8bc79fc603981eabec7442f4eacaeb8ad",
+      "namespace": "OrderFlow.Tests.Api",
+      "kind": "Api"
+    },
+    {
+      "fqn": "OrderFlow.Tests.Api.OrderApiTests.Same_idempotency_key_returns_the_first_order",
+      "file": "capstone/OrderFlow/tests/OrderFlow.Tests/Api/OrderApiTests.cs",
+      "line": 58,
+      "project": "capstone/OrderFlow/tests/OrderFlow.Tests/OrderFlow.Tests.csproj",
+      "chapter": "C34",
+      "properties": {
+        "Chapter": [
+          "C34"
+        ],
+        "Objective": [
+          "C34-O1"
+        ],
+        "Rule": [
+          "BR-050"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "141234798940c7dc7b9423124a0b5c4205469239b9a7cb031cf84952786e197e",
+      "namespace": "OrderFlow.Tests.Api",
+      "kind": "Api"
+    },
+    {
       "fqn": "OrderFlow.Tests.Application.InventoryModelTests.Cancelled_quantity_can_be_reserved_again",
       "file": "capstone/OrderFlow/tests/OrderFlow.Tests/Application/InventoryModelTests.cs",
       "line": 110,
@@ -9203,7 +9275,7 @@
       "categories": [],
       "explicit": false,
       "skip": false,
-      "bodySha256": "fea4f8b088db9205438e0cb0018e4dc3eaa65a7fda72bc0b811d8cbff744b923",
+      "bodySha256": "14357d0706051cd34ccc8a236bda5e56de014f5643897b58ddced54ae708ab0b",
       "namespace": "OrderFlow.Tests.Domain",
       "kind": "Domain"
     },
@@ -9291,6 +9363,69 @@
       "explicit": false,
       "skip": false,
       "bodySha256": "208ca0d4e4e5d99e02c112a9727ffbe953e149e3de506bfaf45c06aaa6801c8e",
+      "namespace": "OrderFlow.Tests.Domain",
+      "kind": "Domain"
+    },
+    {
+      "fqn": "OrderFlow.Tests.Domain.PricingGapTests.Free_items_get_no_discount",
+      "file": "capstone/OrderFlow/tests/OrderFlow.Tests/Domain/PricingGapTests.cs",
+      "line": 44,
+      "project": "capstone/OrderFlow/tests/OrderFlow.Tests/OrderFlow.Tests.csproj",
+      "chapter": "C34",
+      "properties": {
+        "Chapter": [
+          "C34"
+        ],
+        "Objective": [
+          "C34-O4"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "ff6eb1650a8a31df971ea3717d15f0b3119f72e84e8927ac311fee9d60f24f3d",
+      "namespace": "OrderFlow.Tests.Domain",
+      "kind": "Domain"
+    },
+    {
+      "fqn": "OrderFlow.Tests.Domain.PricingGapTests.Pricing_guards_its_own_inputs",
+      "file": "capstone/OrderFlow/tests/OrderFlow.Tests/Domain/PricingGapTests.cs",
+      "line": 30,
+      "project": "capstone/OrderFlow/tests/OrderFlow.Tests/OrderFlow.Tests.csproj",
+      "chapter": "C34",
+      "properties": {
+        "Chapter": [
+          "C34"
+        ],
+        "Objective": [
+          "C34-O4"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "9416878d0ac9631c95306d8081f81c6db8a32e754423b577c28cdf3bcb8af6cf",
+      "namespace": "OrderFlow.Tests.Domain",
+      "kind": "Domain"
+    },
+    {
+      "fqn": "OrderFlow.Tests.Domain.PricingGapTests.Tie_break_policy_is_pinned",
+      "file": "capstone/OrderFlow/tests/OrderFlow.Tests/Domain/PricingGapTests.cs",
+      "line": 62,
+      "project": "capstone/OrderFlow/tests/OrderFlow.Tests/OrderFlow.Tests.csproj",
+      "chapter": "C34",
+      "properties": {
+        "Chapter": [
+          "C34"
+        ],
+        "Objective": [
+          "C34-O4"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "d62fc4d04984c4f334c8cf9d39169bc95d343fc5e60e404121bb07da4cc13b0e",
       "namespace": "OrderFlow.Tests.Domain",
       "kind": "Domain"
     },
@@ -9923,6 +10058,156 @@
       "bodySha256": "7746180820e9b479debcb1a0b066441f59453231a1ff95be00327a37cfa15945",
       "namespace": "OrderFlow.Tests.Overview",
       "kind": "Overview"
+    },
+    {
+      "fqn": "OrderFlow.Tests.Performance.PricingPerformanceTests.New_allocation_is_faster_and_gives_the_same_shares",
+      "file": "capstone/OrderFlow/tests/OrderFlow.Tests/Performance/PricingPerformanceTests.cs",
+      "line": 17,
+      "project": "capstone/OrderFlow/tests/OrderFlow.Tests/OrderFlow.Tests.csproj",
+      "chapter": "C34",
+      "properties": {
+        "Chapter": [
+          "C34"
+        ],
+        "Objective": [
+          "C34-O2"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "a619943ddce8af54eea7fedc818805c9a7eeaa238177282bc67b29b5dece2335",
+      "namespace": "OrderFlow.Tests.Performance",
+      "kind": "Performance"
+    },
+    {
+      "fqn": "OrderFlow.Tests.Performance.PricingPerformanceTests.Pricing_grows_no_faster_than_n_log_n",
+      "file": "capstone/OrderFlow/tests/OrderFlow.Tests/Performance/PricingPerformanceTests.cs",
+      "line": 29,
+      "project": "capstone/OrderFlow/tests/OrderFlow.Tests/OrderFlow.Tests.csproj",
+      "chapter": "C34",
+      "properties": {
+        "Chapter": [
+          "C34"
+        ],
+        "Objective": [
+          "C34-O2"
+        ],
+        "Rule": [
+          "BR-053"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "80991f4b1002aef7adb859ea58de8c4c5fb01f749af548f681f974ff0606642d",
+      "namespace": "OrderFlow.Tests.Performance",
+      "kind": "Performance"
+    },
+    {
+      "fqn": "OrderFlow.Tests.Regression.MutationReportTests.Domain_tests_left_gaps_that_the_retrospective_closed",
+      "file": "capstone/OrderFlow/tests/OrderFlow.Tests/Regression/MutationReportTests.cs",
+      "line": 17,
+      "project": "capstone/OrderFlow/tests/OrderFlow.Tests/OrderFlow.Tests.csproj",
+      "chapter": "C34",
+      "properties": {
+        "Chapter": [
+          "C34"
+        ],
+        "Objective": [
+          "C34-O4"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "ead70657053ed412c64957161d23cd0b20a8baff10a843c3a61c91c4b2e08e5c",
+      "namespace": "OrderFlow.Tests.Regression",
+      "kind": "Regression"
+    },
+    {
+      "fqn": "OrderFlow.Tests.Regression.PromotedCounterexampleTests.Ci_failure_replays_from_its_seed",
+      "file": "capstone/OrderFlow/tests/OrderFlow.Tests/Regression/PromotedCounterexampleTests.cs",
+      "line": 18,
+      "project": "capstone/OrderFlow/tests/OrderFlow.Tests/OrderFlow.Tests.csproj",
+      "chapter": "C34",
+      "properties": {
+        "Chapter": [
+          "C34"
+        ],
+        "Objective": [
+          "C34-O3"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "31d8b353e4dd27b1bd3bb4a97e416ce7cbf4835ef56b74c0f4ea7cf8b51cf8fd",
+      "namespace": "OrderFlow.Tests.Regression",
+      "kind": "Regression"
+    },
+    {
+      "fqn": "OrderFlow.Tests.Regression.PromotedCounterexampleTests.Promoted_allocation_counterexample",
+      "file": "capstone/OrderFlow/tests/OrderFlow.Tests/Regression/PromotedCounterexampleTests.cs",
+      "line": 43,
+      "project": "capstone/OrderFlow/tests/OrderFlow.Tests/OrderFlow.Tests.csproj",
+      "chapter": "C34",
+      "properties": {
+        "Chapter": [
+          "C34"
+        ],
+        "Objective": [
+          "C34-O3"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "75ab6edee4354d18c8c35a3d6caf03b803f3ddbb150fe9c8caecb52acf54a695",
+      "namespace": "OrderFlow.Tests.Regression",
+      "kind": "Regression"
+    },
+    {
+      "fqn": "OrderFlow.Tests.Regression.PromotedCounterexampleTests.Promoted_tax_counterexamples",
+      "file": "capstone/OrderFlow/tests/OrderFlow.Tests/Regression/PromotedCounterexampleTests.cs",
+      "line": 32,
+      "project": "capstone/OrderFlow/tests/OrderFlow.Tests/OrderFlow.Tests.csproj",
+      "chapter": "C34",
+      "properties": {
+        "Chapter": [
+          "C34"
+        ],
+        "Objective": [
+          "C34-O3"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "3f37adab9952f21f460961917491013011ae2bf42f3a408936735af177e75d96",
+      "namespace": "OrderFlow.Tests.Regression",
+      "kind": "Regression"
+    },
+    {
+      "fqn": "OrderFlow.Tests.Regression.PromotedCounterexampleTests.Runbook_lists_the_replay_steps",
+      "file": "capstone/OrderFlow/tests/OrderFlow.Tests/Regression/PromotedCounterexampleTests.cs",
+      "line": 53,
+      "project": "capstone/OrderFlow/tests/OrderFlow.Tests/OrderFlow.Tests.csproj",
+      "chapter": "C34",
+      "properties": {
+        "Chapter": [
+          "C34"
+        ],
+        "Objective": [
+          "C34-O3"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "35d4040d337c514aa8846b525da30349061dc3a5d96749fc678ce6fc5f0ca55f",
+      "namespace": "OrderFlow.Tests.Regression",
+      "kind": "Regression"
     },
     {
       "fqn": "OrderFlow.Tests.Specs.LifecycleSpecTests.Conformance_finds_a_cancel_after_shipping",

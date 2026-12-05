@@ -1,0 +1,9 @@
+{
+  "filter": "/*/OrderFlow.Tests.Domain/*/*",
+  "mutants": 33,
+  "noCompile": 1,
+  "detected": 32,
+  "survivors": [
+    "Quote.boundary4"
+  ]
+}

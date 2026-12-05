@@ -25,7 +25,7 @@
 | BR-044 | C33 | 환불은 결제 후 취소된 주문에만 한 번 할 수 있다. | `LifecycleSpecTests.Lifecycle_rules_hold_in_every_reachable_state` |
 | BR-045 | C33 | 결제 요청이 오면 주문은 결국 결제됨 또는 결제 실패 상태가 된다. | `LifecycleSpecTests.Lifecycle_rules_hold_in_every_reachable_state` |
 | BR-046 | C33 | 완료되거나 환불된 주문은 더 이상 상태가 바뀌지 않는다. | `LifecycleSpecTests.Lifecycle_rules_hold_in_every_reachable_state` |
-| BR-050 | C34 | 같은 멱등 키로 다시 보낸 주문 생성 요청은 처음 응답과 같은 주문을 돌려준다. | (없음) |
-| BR-051 | C34 | 잘못된 요청은 400 응답과 문제 필드 목록을 돌려준다. | (없음) |
-| BR-052 | C34 | 주문 조회 응답의 JSON을 다시 요청으로 보내면 같은 주문이 만들어진다. | (없음) |
-| BR-053 | C34 | 주문 라인 수에 대한 가격 계산 시간은 선형 로그(n log n) 이하로 늘어난다. | (없음) |
+| BR-050 | C34 | 같은 멱등 키로 다시 보낸 주문 생성 요청은 처음 응답과 같은 주문을 돌려준다. | `OrderApiTests.Same_idempotency_key_returns_the_first_order` |
+| BR-051 | C34 | 잘못된 요청은 400 응답과 문제 필드 목록을 돌려준다. | `OrderApiTests.Invalid_requests_list_every_broken_field` |
+| BR-052 | C34 | 주문 조회 응답의 JSON을 다시 요청으로 보내면 같은 주문이 만들어진다. | `OrderApiTests.Fetched_order_json_recreates_the_same_order` |
+| BR-053 | C34 | 주문 라인 수에 대한 가격 계산 시간은 선형 로그(n log n) 이하로 늘어난다. | `PricingPerformanceTests.Pricing_grows_no_faster_than_n_log_n` |

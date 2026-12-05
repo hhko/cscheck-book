@@ -259,20 +259,16 @@
       "missingClaims": []
     },
     "C33": {
-      "status": "coded",
+      "status": "verified",
       "claimed": 4,
       "used": 21,
       "missingClaims": []
     },
     "C34": {
-      "status": "planned",
+      "status": "coded",
       "claimed": 3,
-      "used": 0,
-      "missingClaims": [
-        "api:Check.SampleAsync",
-        "api:Check.Faster",
-        "api:Check.BigO"
-      ]
+      "used": 30,
+      "missingClaims": []
     }
   },
   "unmapped": [],
