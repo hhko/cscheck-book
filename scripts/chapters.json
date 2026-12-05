@@ -2364,7 +2364,7 @@
       "part": "P6",
       "title": "구현 적합성",
       "slug": "spec-conformance",
-      "status": "planned",
+      "status": "verified",
       "kind": "lab",
       "dir": "labs/C25-spec-conformance",
       "project": "labs/C25-spec-conformance/C25-spec-conformance.csproj",

@@ -253,7 +253,13 @@ suts:
     purpose: "크기 제한 큐."
     variants:
       - { name: BoundedQueue, kind: correct }
-      - { name: BoundedQueueBug1, kind: bug, description: "용량 검사 off-by-one" }
+      - { name: BoundedQueueBug1, kind: bug, description: "용량 검사 off-by-one", caught_by: CsCheckBook.C25.Specs.QueueConformTests.Conform_finds_the_off_by_one }
+  - id: "sut:lossy-channel"
+    chapter: C25
+    type: LossyChannel
+    purpose: "메시지를 가끔 잃는 채널. 비결정성을 인자로 끌어올리는 예제."
+    variants:
+      - { name: LossyChannel, kind: correct }
   - id: "sut:dining-philosophers"
     chapter: C26
     type: DiningPhilosophers

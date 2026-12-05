@@ -703,7 +703,7 @@ chapters:
     terms: [t:conformance, t:trace, t:nondeterminism]
     sources: [src:blockingqueue-tests, src:spec-md]
     releases: ["rel:5.0.0#2", "rel:5.0.0#10", "rel:5.0.1#2"]
-    status: planned
+    status: verified
   - id: C26
     part: P6
     slug: spec-case-studies

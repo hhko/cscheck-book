@@ -689,6 +689,8 @@ exercises:
     summary: "Conform으로 큐 구현이 명세를 따르는지 검사합니다."
     objectives: [C25-O1, C25-O2]
     sut: "sut:bounded-queue"
+    stub: CsCheckBook.C25.Exercises.C25Exercises.Queue_conformance
+    solution: CsCheckBook.C25.Solutions.C25Solutions.Queue_conformance
   - id: C25-E2
     chapter: C25
     type: B
@@ -697,6 +699,9 @@ exercises:
     summary: "ConformExhaustive로 구현 버그를 찾습니다."
     objectives: [C25-O2]
     sut: "sut:bounded-queue"
+    stub: CsCheckBook.C25.Exercises.C25Exercises.Queue_off_by_one
+    solution: CsCheckBook.C25.Solutions.C25Solutions.Queue_off_by_one
+    expected_counterexample: "가득 찬 큐가 세 번째 Enqueue를 받아들임(step 3, accepted=True items=[111])"
   - id: C26-E1
     chapter: C26
     type: E

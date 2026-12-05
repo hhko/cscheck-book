@@ -1,7 +1,7 @@
 <!-- GENERATED:head from ssot — 직접 수정 금지 -->
 # C25. 구현 적합성
 
-> Part 6. 명세(Spec) 테스트, 상태 `planned`, 실습 [`labs/C25-spec-conformance`](../../labs/C25-spec-conformance/README.md), 선수 장 [C24](C24-spec-faults.md)
+> Part 6. 명세(Spec) 테스트, 상태 `verified`, 실습 [`labs/C25-spec-conformance`](../../labs/C25-spec-conformance/README.md), 선수 장 [C24](C24-spec-faults.md)
 
 ## 목적
 
@@ -56,12 +56,14 @@
 Conform으로 큐 구현이 명세를 따르는지 검사합니다.
 
 - 목표: C25-O1, C25-O2
+- 스텁: `CsCheckBook.C25.Exercises.C25Exercises.Queue_conformance`
 
 ### C25-E2. 큐 off-by-one
 
 ConformExhaustive로 구현 버그를 찾습니다.
 
 - 목표: C25-O2
+- 스텁: `CsCheckBook.C25.Exercises.C25Exercises.Queue_off_by_one`
 <!-- /GENERATED -->
 
 ## 정답 해설

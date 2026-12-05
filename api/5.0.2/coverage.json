@@ -4,9 +4,9 @@
   "inScope": 273,
   "excluded": 185,
   "planned": 273,
-  "used": 261,
+  "used": 273,
   "plannedPercent": 100,
-  "usedPercent": 95.6043956043956,
+  "usedPercent": 100,
   "byCategory": {
     "causal": {
       "inScope": 16,
@@ -16,7 +16,7 @@
     "check": {
       "inScope": 37,
       "planned": 37,
-      "used": 35
+      "used": 37
     },
     "engine": {
       "inScope": 17,
@@ -56,7 +56,7 @@
     "spec": {
       "inScope": 65,
       "planned": 65,
-      "used": 55
+      "used": 65
     }
   },
   "byChapter": {
@@ -205,33 +205,16 @@
       "missingClaims": []
     },
     "C24": {
-      "status": "coded",
+      "status": "verified",
       "claimed": 17,
       "used": 41,
       "missingClaims": []
     },
     "C25": {
-      "status": "planned",
+      "status": "coded",
       "claimed": 16,
-      "used": 0,
-      "missingClaims": [
-        "api:Check.Conform",
-        "api:Transition<S>.Action",
-        "api:Transition<S>.ActionIndex",
-        "api:Transition<S>.Arg",
-        "api:Transition<S>.ArgIndex",
-        "api:Transition<S>.Before",
-        "api:Transition<S>.After",
-        "api:Transition<S>.Index",
-        "api:SpecReport<S>.ConformedStates",
-        "api:SpecReport<S>.ConformedTransitions",
-        "api:Check.ConformExhaustive",
-        "api:Spec<S>.GenTrace",
-        "api:Trace<S>.Initial",
-        "api:Trace<S>.Steps",
-        "api:Trace<S>.NoActionEnabled",
-        "api:Trace<S>.ToString"
-      ]
+      "used": 47,
+      "missingClaims": []
     },
     "C26": {
       "status": "planned",
@@ -316,20 +299,7 @@
     }
   },
   "unmapped": [],
-  "unused": [
-    "api:Check.Conform",
-    "api:Check.ConformExhaustive",
-    "api:Spec<S>.GenTrace",
-    "api:SpecReport<S>.ConformedStates",
-    "api:SpecReport<S>.ConformedTransitions",
-    "api:Trace<S>.Initial",
-    "api:Trace<S>.NoActionEnabled",
-    "api:Trace<S>.ToString",
-    "api:Transition<S>.ActionIndex",
-    "api:Transition<S>.Arg",
-    "api:Transition<S>.ArgIndex",
-    "api:Transition<S>.Index"
-  ],
+  "unused": [],
   "usedFamilies": [
     "api:Check.Sample",
     "api:Gen",
@@ -628,6 +598,20 @@
     "api:SpecFaultsReport.ToString",
     "api:SpecFaultsReport.Uncaught",
     "api:SpecFaultsReport.Unexercised",
+    "api:Check.Conform",
+    "api:Check.ConformExhaustive",
+    "api:Spec<S>.GenTrace",
+    "api:SpecReport<S>.ConformedStates",
+    "api:SpecReport<S>.ConformedTransitions",
+    "api:Trace<S>",
+    "api:Trace<S>.Initial",
+    "api:Trace<S>.NoActionEnabled",
+    "api:Trace<S>.ToString",
+    "api:Transition<S>.ActionIndex",
+    "api:Transition<S>.Arg",
+    "api:Transition<S>.ArgIndex",
+    "api:Transition<S>.Index",
+    "api:Transition<S>.ToString",
     "api:GenInt",
     "api:GenChar",
     "api:GenString",
@@ -658,7 +642,6 @@
     "api:GenList<T>",
     "api:GenSortedDictionary<K, V>",
     "api:UnionFields<T, TField>",
-    "api:UnionFields<T>",
-    "api:Trace<S>"
+    "api:UnionFields<T>"
   ]
 }

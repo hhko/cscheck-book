@@ -5,13 +5,13 @@
 
 <!-- GENERATED:status from ssot/curriculum.yaml + book/gate-log.jsonl — 직접 수정 금지 -->
 - 현재 단계: **2단계**
-- 장 상태: planned 10, coded 0, verified 25, written 0 (전체 35)
-- 마지막 게이트: G-0081 turn  **PASS** (2026-12-05 10:32:05)
+- 장 상태: planned 9, coded 0, verified 26, written 0 (전체 35)
+- 마지막 게이트: G-0083 turn  **PASS** (2026-12-05 10:38:18)
 <!-- /GENERATED -->
 
 ## 현재 초점
 
-- 2단계 진행 중. Part 0(C00) 완료(G-0011 장, G-0012 Part). Part 1(C01~C04) 완료(G-0016, G-0020, G-0022, G-0024 장, G-0025 Part). Part 2(C05~C11) 완료(G-0027, G-0029, G-0031, G-0033, G-0035, G-0037, G-0040 장, G-0042 Part). Part 3(C12~C13) 완료(G-0044, G-0047 장, G-0049 Part). Part 4(C14~C17) 완료(G-0052, G-0054, G-0056, G-0058 장, G-0060 Part). Part 5(C18~C21) 완료(G-0063, G-0065, G-0067, G-0069 장, G-0071 Part). Part 6 진행 중: C22~C24 완료(G-0076, G-0078, G-0080 장). 다음은 C25.
+- 2단계 진행 중. Part 0(C00) 완료(G-0011 장, G-0012 Part). Part 1(C01~C04) 완료(G-0016, G-0020, G-0022, G-0024 장, G-0025 Part). Part 2(C05~C11) 완료(G-0027, G-0029, G-0031, G-0033, G-0035, G-0037, G-0040 장, G-0042 Part). Part 3(C12~C13) 완료(G-0044, G-0047 장, G-0049 Part). Part 4(C14~C17) 완료(G-0052, G-0054, G-0056, G-0058 장, G-0060 Part). Part 5(C18~C21) 완료(G-0063, G-0065, G-0067, G-0069 장, G-0071 Part). Part 6 진행 중: C22~C25 완료(G-0076, G-0078, G-0080, G-0082 장). 다음은 C26.
 - 장을 시작할 때 curriculum 상태를 planned → coded로 손으로 바꿉니다(D-009). 게이트는 planned에서 verified로 건너뛰지 못합니다(G-0015).
 - verified 장에만 걸리는 validate 규칙(D 유형 mutants 목록 등)은 장 게이트가 승격 전에 검사하지 못합니다. 장 게이트 전에 exercises, qa 항목을 모두 채웁니다(G-0017).
 - Bash heredoc은 C# 문자열의 백슬래시 시퀀스를 바꿀 수 있습니다. 백슬래시가 있는 C# 파일은 Write 도구로 씁니다.
@@ -32,6 +32,7 @@
 - `gen.Single(조건)`은 값을 돌려주지 않고 찾은 시드를 예외로 알립니다. `Single(조건, 시드)`로 재생합니다.
 - C01 교훈: Gen.Int의 극값은 약 64번에 1번이라 극값에서만 드러나는 버그는 기본 100회로 놓칠 수 있습니다. iter를 늘려 결정적으로 만듭니다.
 - Spec 요구사항이 같은 단계에서 둘 이상 깨지면 먼저 선언한 것이 보고됩니다. Response는 계기의 다음 단계부터 세므로, 버그 경로에서 다른 요구사항보다 먼저 잡히기 쉽습니다(C23).
+- 구현이 스스로 무작위로 고르면 Conform이 어긋납니다. 모델이 고른 결과(Transition.Arg)를 구현의 선택 함수에 넘겨 결정적으로 만듭니다(C25).
 - 시간을 재는 테스트는 `Category("Timing")`을 붙입니다. test.ps1 전체 실행이 따로 하나씩 돌립니다(D-023).
 - 도구 인자 해석 수정(D-019): contract --trx, status --min 값이 버려지던 문제. 장, 2단계 게이트가 이제 실제로 돕니다.
 
@@ -80,12 +81,14 @@
 
 ## 다음 할 일
 
-1. S2-P6 C25: SUT, 예제, Spec, 과제, 정답
-2. C26, Part 6 게이트
+1. S2-P6 C26: SUT, 예제, Spec, 과제, 정답
+2. Part 6 게이트
 
 <!-- GENERATED:gates from book/gate-log.jsonl — 직접 수정 금지 -->
 | 게이트 | 수준 | 대상 | 결과 | 시각 | 커밋 | 상태 변경 |
 |---|---|---|---|---|---|---|
+| G-0083 | turn |  | PASS | 2026-12-05 10:38:18 | 710f1efd6f+ |  |
+| G-0082 | chapter | C25 | PASS | 2026-12-05 10:37:42 | 710f1efd6f+ | C25 coded→verified |
 | G-0081 | turn |  | PASS | 2026-12-05 10:32:05 | cbe5bacca0+ |  |
 | G-0080 | chapter | C24 | PASS | 2026-12-05 10:31:42 | cbe5bacca0+ | C24 coded→verified |
 | G-0079 | turn |  | PASS | 2026-12-05 10:27:32 | d55085460b+ |  |
@@ -94,24 +97,22 @@
 | G-0076 | chapter | C22 | PASS | 2026-12-05 01:09:18 | 57107d3861+ | C22 coded→verified |
 | G-0075 | turn |  | PASS | 2026-12-05 01:06:42 | 6e0502b07d+ |  |
 | G-0074 | turn |  | PASS | 2026-12-05 00:44:34 | 52ed94643a+ |  |
-| G-0073 | turn |  | PASS | 2026-12-05 00:29:02 | 52ed94643a+ |  |
-| G-0072 | turn |  | PASS | 2026-12-05 00:23:45 | e354929423+ |  |
 <!-- /GENERATED -->
 
 <!-- GENERATED:last-check from tool gate record — 직접 수정 금지 -->
-G-0081 turn  **PASS** (2026-12-05 10:32:05)
+G-0083 turn  **PASS** (2026-12-05 10:38:18)
 
 | 단계 | 결과 | 시간(초) |
 |---|---|---|
-| validate | PASS | 0.5 |
-| render | PASS | 2.1 |
-| scaffold | PASS | 1.6 |
-| csharp | PASS | 1.5 |
-| encoding | PASS | 0.5 |
-| terms | PASS | 1.1 |
-| sources | PASS | 0.9 |
-| ledger | PASS | 1.8 |
-| reference | PASS | 0.2 |
-| gates | PASS | 0.6 |
+| validate | PASS | 1.0 |
+| render | PASS | 4.4 |
+| scaffold | PASS | 3.6 |
+| csharp | PASS | 2.8 |
+| encoding | PASS | 0.8 |
+| terms | PASS | 1.2 |
+| sources | PASS | 0.6 |
+| ledger | PASS | 2.3 |
+| reference | PASS | 0.4 |
+| gates | PASS | 0.8 |
 | progress | PASS | 0.3 |
 <!-- /GENERATED -->

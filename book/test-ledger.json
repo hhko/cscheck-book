@@ -1,5 +1,5 @@
 {
-  "gate": "G-0081",
+  "gate": "G-0083",
   "tests": [
     {
       "fqn": "CsCheckBook.C00.Examples.FirstSampleExamples.Adding_zero_does_not_change_an_integer",
@@ -7453,6 +7453,212 @@
       "skip": false,
       "bodySha256": "179baae4584eabc92661b223538cd0a70b118632bc41bbc5ad7e681d6cc55954",
       "namespace": "CsCheckBook.C24.Specs",
+      "kind": "Specs"
+    },
+    {
+      "fqn": "CsCheckBook.C25.Exercises.C25Exercises.Queue_conformance",
+      "file": "labs/C25-spec-conformance/Exercises/C25Exercises.cs",
+      "line": 13,
+      "project": "labs/C25-spec-conformance/C25-spec-conformance.csproj",
+      "chapter": "C25",
+      "properties": {
+        "Exercise": [
+          "C25-E1"
+        ]
+      },
+      "categories": [],
+      "explicit": true,
+      "skip": false,
+      "bodySha256": "3964e39afe6a01414945ba588ab8838917879b613b7cc3a3fd8ecf30a97247d2",
+      "namespace": "CsCheckBook.C25.Exercises",
+      "kind": "Exercises"
+    },
+    {
+      "fqn": "CsCheckBook.C25.Exercises.C25Exercises.Queue_off_by_one",
+      "file": "labs/C25-spec-conformance/Exercises/C25Exercises.cs",
+      "line": 21,
+      "project": "labs/C25-spec-conformance/C25-spec-conformance.csproj",
+      "chapter": "C25",
+      "properties": {
+        "Exercise": [
+          "C25-E2"
+        ]
+      },
+      "categories": [],
+      "explicit": true,
+      "skip": false,
+      "bodySha256": "73694371edd9823e47ecedbecf3678b3a28911aaff2f9337637760c6bef739ac",
+      "namespace": "CsCheckBook.C25.Exercises",
+      "kind": "Exercises"
+    },
+    {
+      "fqn": "CsCheckBook.C25.Solutions.C25Solutions.Queue_conformance",
+      "file": "labs/C25-spec-conformance/Solutions/C25Solutions.cs",
+      "line": 10,
+      "project": "labs/C25-spec-conformance/C25-spec-conformance.csproj",
+      "chapter": "C25",
+      "properties": {
+        "Exercise": [
+          "C25-E1"
+        ],
+        "Objective": [
+          "C25-O1",
+          "C25-O2"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "5290a32a9ea4b7f3bc2c6b9d962090d59e27a84ad89c476ceb54fcec5f2eb413",
+      "namespace": "CsCheckBook.C25.Solutions",
+      "kind": "Solutions"
+    },
+    {
+      "fqn": "CsCheckBook.C25.Solutions.C25Solutions.Queue_off_by_one",
+      "file": "labs/C25-spec-conformance/Solutions/C25Solutions.cs",
+      "line": 19,
+      "project": "labs/C25-spec-conformance/C25-spec-conformance.csproj",
+      "chapter": "C25",
+      "properties": {
+        "Exercise": [
+          "C25-E2"
+        ],
+        "Objective": [
+          "C25-O2"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "81ee5d773d74a6aac7176019960b859dec2a5068ac41f655c094c39b82ad96ed",
+      "namespace": "CsCheckBook.C25.Solutions",
+      "kind": "Solutions"
+    },
+    {
+      "fqn": "CsCheckBook.C25.Specs.QueueConformTests.ConformExhaustive_drives_every_transition",
+      "file": "labs/C25-spec-conformance/Specs/QueueConformTests.cs",
+      "line": 56,
+      "project": "labs/C25-spec-conformance/C25-spec-conformance.csproj",
+      "chapter": "C25",
+      "properties": {
+        "Objective": [
+          "C25-O2"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "fbf405dbe44409e72c7428137713eb567e766b1df3a70d104c2f1ed15bfd6c51",
+      "namespace": "CsCheckBook.C25.Specs",
+      "kind": "Specs"
+    },
+    {
+      "fqn": "CsCheckBook.C25.Specs.QueueConformTests.Conform_drives_the_implementation_along_random_traces",
+      "file": "labs/C25-spec-conformance/Specs/QueueConformTests.cs",
+      "line": 10,
+      "project": "labs/C25-spec-conformance/C25-spec-conformance.csproj",
+      "chapter": "C25",
+      "properties": {
+        "Objective": [
+          "C25-O1"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "6ecc751c70e2fb09877b279d15be9a89fe4ac19a768cb8259674a1b664a2a816",
+      "namespace": "CsCheckBook.C25.Specs",
+      "kind": "Specs"
+    },
+    {
+      "fqn": "CsCheckBook.C25.Specs.QueueConformTests.Conform_finds_the_off_by_one",
+      "file": "labs/C25-spec-conformance/Specs/QueueConformTests.cs",
+      "line": 46,
+      "project": "labs/C25-spec-conformance/C25-spec-conformance.csproj",
+      "chapter": "C25",
+      "properties": {
+        "Objective": [
+          "C25-O1"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "ad25499275e5a6e16977e175baadd008d3c7cc2b8128f6f015911fcd2f84efe7",
+      "namespace": "CsCheckBook.C25.Specs",
+      "kind": "Specs"
+    },
+    {
+      "fqn": "CsCheckBook.C25.Specs.QueueConformTests.GenTrace_makes_traces_to_compose_with",
+      "file": "labs/C25-spec-conformance/Specs/QueueConformTests.cs",
+      "line": 132,
+      "project": "labs/C25-spec-conformance/C25-spec-conformance.csproj",
+      "chapter": "C25",
+      "properties": {
+        "Objective": [
+          "C25-O4"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "c66fcaf79d63ecae3f451ea4dfd459ec36f74839a873b266fb6a28d9439e73cf",
+      "namespace": "CsCheckBook.C25.Specs",
+      "kind": "Specs"
+    },
+    {
+      "fqn": "CsCheckBook.C25.Specs.QueueConformTests.Instances_that_share_state_do_not_conform",
+      "file": "labs/C25-spec-conformance/Specs/QueueConformTests.cs",
+      "line": 83,
+      "project": "labs/C25-spec-conformance/C25-spec-conformance.csproj",
+      "chapter": "C25",
+      "properties": {
+        "Objective": [
+          "C25-O2",
+          "C25-O3"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "dc99b3a8707db0b0f911c7da3fcbd1f50323b0fa1def57c37e034420e29210d4",
+      "namespace": "CsCheckBook.C25.Specs",
+      "kind": "Specs"
+    },
+    {
+      "fqn": "CsCheckBook.C25.Specs.QueueConformTests.Nondeterminism_is_lifted_into_an_argument",
+      "file": "labs/C25-spec-conformance/Specs/QueueConformTests.cs",
+      "line": 108,
+      "project": "labs/C25-spec-conformance/C25-spec-conformance.csproj",
+      "chapter": "C25",
+      "properties": {
+        "Objective": [
+          "C25-O3"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "8d9cb5ebed2a7544b1b8862a893039608fb6d3cc877d72f2d4e39f1d24d52fcf",
+      "namespace": "CsCheckBook.C25.Specs",
+      "kind": "Specs"
+    },
+    {
+      "fqn": "CsCheckBook.C25.Specs.QueueConformTests.Transition_says_what_the_model_did",
+      "file": "labs/C25-spec-conformance/Specs/QueueConformTests.cs",
+      "line": 25,
+      "project": "labs/C25-spec-conformance/C25-spec-conformance.csproj",
+      "chapter": "C25",
+      "properties": {
+        "Objective": [
+          "C25-O1"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "bc9b70a6a26dd358e9a75205f4cffec9577d5a08281bd1f19c73a478d41b602e",
+      "namespace": "CsCheckBook.C25.Specs",
       "kind": "Specs"
     },
     {
