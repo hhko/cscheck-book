@@ -1,5 +1,5 @@
 {
-  "gate": "G-0087",
+  "gate": "G-0089",
   "tests": [
     {
       "fqn": "CsCheckBook.C00.Examples.FirstSampleExamples.Adding_zero_does_not_change_an_integer",
@@ -7777,6 +7777,180 @@
       "bodySha256": "1bb4402d22d55c86d914738b4692268bfc7e54f17ea7a1531c7aede1b228a1ca",
       "namespace": "CsCheckBook.C26.Specs",
       "kind": "Specs"
+    },
+    {
+      "fqn": "CsCheckBook.C27.Examples.AdoptionExamples.Choose_the_technique_by_the_question_you_can_answer",
+      "file": "labs/C27-practical-strategies/Examples/AdoptionExamples.cs",
+      "line": 10,
+      "project": "labs/C27-practical-strategies/C27-practical-strategies.csproj",
+      "chapter": "C27",
+      "properties": {
+        "Objective": [
+          "C27-O1"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "04fa4385fab83ca549c093ffacb45e71d9291938a338667bdcf36fc579b12bde",
+      "namespace": "CsCheckBook.C27.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C27.Examples.AdoptionExamples.Example_tests_stay_as_documentation",
+      "file": "labs/C27-practical-strategies/Examples/AdoptionExamples.cs",
+      "line": 31,
+      "project": "labs/C27-practical-strategies/C27-practical-strategies.csproj",
+      "chapter": "C27",
+      "properties": {
+        "Objective": [
+          "C27-O2"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "abd07efd2a8c8352783e4923f8baa43e66f926fbdf7502d718b7b60d8056bc27",
+      "namespace": "CsCheckBook.C27.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C27.Examples.AdoptionExamples.Examples_alone_let_mutants_survive",
+      "file": "labs/C27-practical-strategies/Examples/AdoptionExamples.cs",
+      "line": 43,
+      "project": "labs/C27-practical-strategies/C27-practical-strategies.csproj",
+      "chapter": "C27",
+      "properties": {
+        "Objective": [
+          "C27-O2",
+          "C27-O3"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "c2d43b96b907201efbe03b149be98dd01f19fdd9aefeb4b634fb09cbce004ae4",
+      "namespace": "CsCheckBook.C27.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C27.Examples.AdoptionExamples.Time_runs_for_seconds_instead_of_a_count",
+      "file": "labs/C27-practical-strategies/Examples/AdoptionExamples.cs",
+      "line": 61,
+      "project": "labs/C27-practical-strategies/C27-practical-strategies.csproj",
+      "chapter": "C27",
+      "properties": {
+        "Objective": [
+          "C27-O3"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "2a70546094da6423caf03f279c4fb26eb805d3a89ac404feb5510b5f5a1a7eba",
+      "namespace": "CsCheckBook.C27.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C27.Examples.SafetyNetTimingExamples.Faster_checks_the_oracle_and_the_speed_together",
+      "file": "labs/C27-practical-strategies/Examples/AdoptionExamples.cs",
+      "line": 82,
+      "project": "labs/C27-practical-strategies/C27-practical-strategies.csproj",
+      "chapter": "C27",
+      "properties": {
+        "Objective": [
+          "C27-O4"
+        ]
+      },
+      "categories": [
+        "Timing"
+      ],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "962ec98406b71fbc56c2e212d158eeb93045d3069884925611cd305a7a2a3948",
+      "namespace": "CsCheckBook.C27.Examples",
+      "kind": "Examples"
+    },
+    {
+      "fqn": "CsCheckBook.C27.Exercises.C27Exercises.Legacy_oracle",
+      "file": "labs/C27-practical-strategies/Exercises/C27Exercises.cs",
+      "line": 10,
+      "project": "labs/C27-practical-strategies/C27-practical-strategies.csproj",
+      "chapter": "C27",
+      "properties": {
+        "Exercise": [
+          "C27-E1"
+        ]
+      },
+      "categories": [],
+      "explicit": true,
+      "skip": false,
+      "bodySha256": "dd40acfae1cb82d0c8bafa74b007024719f4eacf8e60c4c8f36ea7972ac57664",
+      "namespace": "CsCheckBook.C27.Exercises",
+      "kind": "Exercises"
+    },
+    {
+      "fqn": "CsCheckBook.C27.Exercises.C27Exercises.Refactoring_safety_net",
+      "file": "labs/C27-practical-strategies/Exercises/C27Exercises.cs",
+      "line": 18,
+      "project": "labs/C27-practical-strategies/C27-practical-strategies.csproj",
+      "chapter": "C27",
+      "properties": {
+        "Exercise": [
+          "C27-E2"
+        ]
+      },
+      "categories": [],
+      "explicit": true,
+      "skip": false,
+      "bodySha256": "c6276d9df07089e005e08da29cc91e4e566b28c969bbcdc3b3ca502c4ec5e862",
+      "namespace": "CsCheckBook.C27.Exercises",
+      "kind": "Exercises"
+    },
+    {
+      "fqn": "CsCheckBook.C27.Solutions.C27Solutions.Legacy_oracle",
+      "file": "labs/C27-practical-strategies/Solutions/C27Solutions.cs",
+      "line": 10,
+      "project": "labs/C27-practical-strategies/C27-practical-strategies.csproj",
+      "chapter": "C27",
+      "properties": {
+        "Exercise": [
+          "C27-E1"
+        ],
+        "Objective": [
+          "C27-O4"
+        ]
+      },
+      "categories": [
+        "Timing"
+      ],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "0a82dac27c95c6d250ca84f3956b484e6a3daab39264c09e52190b7ee857d3bc",
+      "namespace": "CsCheckBook.C27.Solutions",
+      "kind": "Solutions"
+    },
+    {
+      "fqn": "CsCheckBook.C27.Solutions.C27Solutions.Refactoring_safety_net",
+      "file": "labs/C27-practical-strategies/Solutions/C27Solutions.cs",
+      "line": 18,
+      "project": "labs/C27-practical-strategies/C27-practical-strategies.csproj",
+      "chapter": "C27",
+      "properties": {
+        "Exercise": [
+          "C27-E2"
+        ],
+        "Objective": [
+          "C27-O3",
+          "C27-O4"
+        ]
+      },
+      "categories": [],
+      "explicit": false,
+      "skip": false,
+      "bodySha256": "67ccbc912a71c0709e8ddced5f5feacff50a52c7ef406bcb242568bd5b181957",
+      "namespace": "CsCheckBook.C27.Solutions",
+      "kind": "Solutions"
     },
     {
       "fqn": "CsCheckBook.Common.LabSmokeTest.Lab_is_wired",

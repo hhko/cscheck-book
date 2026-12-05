@@ -1,7 +1,7 @@
 <!-- GENERATED:head from ssot — 직접 수정 금지 -->
 # C27. 실전 도입 전략
 
-> Part 7. 실전 모범 사례와 생태계, 상태 `planned`, 실습 [`labs/C27-practical-strategies`](../../labs/C27-practical-strategies/README.md), 선수 장 [C26](C26-spec-case-studies.md)
+> Part 7. 실전 모범 사례와 생태계, 상태 `verified`, 실습 [`labs/C27-practical-strategies`](../../labs/C27-practical-strategies/README.md), 선수 장 [C26](C26-spec-case-studies.md)
 
 ## 목적
 
@@ -54,12 +54,14 @@
 구버전을 오라클로 삼아 신버전을 검사합니다.
 
 - 목표: C27-O4
+- 스텁: `CsCheckBook.C27.Exercises.C27Exercises.Legacy_oracle`
 
 ### C27-E2. 리팩터링 안전망
 
 리팩터링 뮤턴트를 모두 잡는 안전망을 만듭니다.
 
 - 목표: C27-O3, C27-O4
+- 스텁: `CsCheckBook.C27.Exercises.C27Exercises.Refactoring_safety_net`
 <!-- /GENERATED -->
 
 ## 정답 해설

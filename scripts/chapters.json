@@ -2524,7 +2524,7 @@
       "part": "P7",
       "title": "실전 도입 전략",
       "slug": "practical-strategies",
-      "status": "planned",
+      "status": "verified",
       "kind": "lab",
       "dir": "labs/C27-practical-strategies",
       "project": "labs/C27-practical-strategies/C27-practical-strategies.csproj",

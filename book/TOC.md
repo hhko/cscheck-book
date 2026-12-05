@@ -3,9 +3,9 @@
 
 | 상태 | 장 수 |
 |---|---|
-| planned | 8 |
+| planned | 7 |
 | coded | 0 |
-| verified | 27 |
+| verified | 28 |
 | written | 0 |
 
 ## Part 0. 시작하기
@@ -90,7 +90,7 @@
 
 | 장 | 제목 | 목표 | 과제 | 상태 | 실습 |
 |---|---|---|---|---|---|
-| C27 | [실전 도입 전략](chapters/C27-practical-strategies.md) | 4 | 2 | planned | `labs/C27-practical-strategies` |
+| C27 | [실전 도입 전략](chapters/C27-practical-strategies.md) | 4 | 2 | verified | `labs/C27-practical-strategies` |
 | C28 | [PBT, CsCheck 모범 사례와 안티패턴](chapters/C28-best-practices.md) | 4 | 3 | planned | `labs/C28-best-practices` |
 | C29 | [AI 에이전트와 테스트 갭](chapters/C29-ai-and-test-gaps.md) | 2 | 1 | planned | `labs/C29-ai-and-test-gaps` |
 

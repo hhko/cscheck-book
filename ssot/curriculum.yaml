@@ -749,7 +749,7 @@ chapters:
     terms: [t:safety-net]
     sources: [src:gettingstarted-when, src:readme-intro]
     releases: []
-    status: planned
+    status: verified
   - id: C28
     part: P7
     slug: best-practices

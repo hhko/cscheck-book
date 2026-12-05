@@ -729,6 +729,8 @@ exercises:
     summary: "구버전을 오라클로 삼아 신버전을 검사합니다."
     objectives: [C27-O4]
     sut: "sut:legacy-calculator"
+    stub: CsCheckBook.C27.Exercises.C27Exercises.Legacy_oracle
+    solution: CsCheckBook.C27.Solutions.C27Solutions.Legacy_oracle
   - id: C27-E2
     chapter: C27
     type: D
@@ -737,6 +739,9 @@ exercises:
     summary: "리팩터링 뮤턴트를 모두 잡는 안전망을 만듭니다."
     objectives: [C27-O3, C27-O4]
     sut: "sut:legacy-calculator"
+    stub: CsCheckBook.C27.Exercises.C27Exercises.Refactoring_safety_net
+    solution: CsCheckBook.C27.Solutions.C27Solutions.Refactoring_safety_net
+    mutants: ["개수에서 +1 빠짐", "a > b 검사 누락", "int로 곱해 오버플로", "a == b를 빈 범위로 처리", "나누기를 먼저 해 내림 오차"]
   - id: C28-E1
     chapter: C28
     type: A
