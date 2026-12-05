@@ -15,7 +15,7 @@
 | `api-scope.yaml` | API 커버리지 제외 규칙과 사유 | coverage | ssot validate |
 | `gates.yaml` | 게이트 수준별 검사 | `scripts/gates.json` | 해시 기준선 + D-### |
 | `decisions.md` | 결정 로그 D-### | PLAN, PROGRESS 참조 | 번호 연속 |
-| `STYLE-GUIDE.md` | 문체, 장 템플릿, C# 15 코드 규칙, 명명 | verify-book, csharp | — |
+| `STYLE-GUIDE.md` | 문체, 장 템플릿, C# 15 코드 규칙, 명명 | verify-book, csharp | (없음) |
 | `templates/lab/` | lab csproj 뼈대, 공통 헬퍼 원본 | 각 lab의 `Common/` | scaffold --verify |
 | `schemas/` | (생성) YAML JSON Schema | 편집기 검증 | `tool ssot schema` |
 
