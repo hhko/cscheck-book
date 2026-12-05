@@ -48,7 +48,7 @@ internal static partial class CSharpLintCommand
         if (LangVersionProp().IsMatch(text)) d.Error(path, "CB100 프로젝트에서 LangVersion을 바꾸지 않습니다(Directory.Build.props의 15 고정)");
         if (Regex.IsMatch(text, @"<NoWarn>[^<]*\bIDE\d", RegexOptions.IgnoreCase)) d.Error(path, "CB101 NoWarn으로 IDE 규칙을 끄지 않습니다");
         if (Regex.IsMatch(text, @"<EnforceCodeStyleInBuild>\s*false", RegexOptions.IgnoreCase)) d.Error(path, "CB102 EnforceCodeStyleInBuild를 끄지 않습니다");
-        if (Regex.IsMatch(text, @"<TargetFramework>(?!net11\.0<)", RegexOptions.IgnoreCase)) d.Error(path, "CB103 대상 프레임워크는 net11.0입니다(Directory.Build.props 상속)");
+        if (Regex.IsMatch(text, @"<TargetFrameworks?>(?!net11\.0<)", RegexOptions.IgnoreCase)) d.Error(path, "CB103 대상 프레임워크는 net11.0입니다(Directory.Build.props 상속)");
     }
 
     public static void CheckSource(Diagnostics d, string path, string text)

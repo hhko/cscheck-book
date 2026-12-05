@@ -156,3 +156,17 @@
 - 결정: 시간을 재는 테스트 클래스와 메서드에 `[Category("Timing")]`을 붙입니다. `test.ps1`은 필터 없이 전체를 돌릴 때 `[Category!=Timing]`을 먼저 병렬로 돌리고, `[Category=Timing]`을 `--max-parallel-test-modules 1 --maximum-parallel-tests 1`로 따로 돌립니다. 테스트의 단언과 속성은 바꾸지 않습니다. 합계는 두 실행의 TRX를 더합니다.
 - C21 Causal 예제는 측정할 작업을 스케줄링 지연(약 15ms)보다 길게(긴 작업 20ms, 짧은 작업 2ms) 두고, 한 번 잰 프로파일을 클래스 안 테스트가 함께 씁니다.
 - 결과: 새로 시간을 재는 테스트를 쓰면 `Category("Timing")`을 붙입니다.
+
+## D-024 도구 테스트와 selftest를 Part, 단계 게이트에서도 돌린다
+
+- 날짜: 2026-12-05
+- 맥락: 도구 테스트 프로젝트를 독립 에이전트가 리뷰했습니다(사용자 요청). `tools-tests`와 `selftest`가 stage-1 게이트에만 있어 1단계 뒤 도구가 세 번 바뀌는 동안 아무 게이트도 이를 돌리지 않았습니다. 실제로 selftest는 FAIL 상태였습니다(준비 단계가 "C00만 verified"를 가정했고, 생성 블록이 생긴 루트 README.md를 복사하지 않음). progress 검사의 작업 ID 정규식은 `S2-P0`~`S2-P8` 줄을 보지 못했고, 커밋 표기 `(cd139f5, G-0003)`도 확인하지 않았습니다. 해시, 인코딩 전체 검사, 인자 해석, 일부 lint 분기는 테스트가 없어 리뷰어가 도구 코드에 넣은 변이 6개가 모두 살아남았습니다.
+- 결정:
+  - `ssot/gates.yaml`의 part, stage-2, stage-3, stage-4 단계에 `tools-tests`(test.ps1 -Tools)와 `selftest`를 더합니다. 검사를 더하기만 하고 빼거나 약하게 하지 않습니다.
+  - selftest 준비 단계는 C00 밖의 장을 planned로 되돌리고 README.md도 복사해, 실제 저장소가 어느 단계에 있든 같은 출발점에서 시작합니다.
+  - progress 검사는 `S\d-(\d{2}|P\d)` 작업 ID와 괄호 첫머리의 커밋 해시도 봅니다. 줄 검사(`ProgressLines`)를 파일, git에서 떼어 테스트합니다.
+  - CB103은 `<TargetFrameworks>`(복수형)도 잡습니다.
+  - 알려진 SHA-256 값, 인코딩 전체 검사(임시 루트), gates.json의 모든 `--키 값` 쌍, 정상 코드 오탐 방지, CB003, CB005, CB104 분기, 오류 내용 단언 테스트를 더합니다(26개 → 57개). 변이 4개(해시 상수, chapter 옵션 제거, BOM 금지 끄기, SuppressMessage 검사 끄기)를 넣어 모두 잡히는 것을 확인했습니다.
+- gates-sha256: 9b8d3495365cbf86
+- 남은 일: 게이트 기록(Record), 승격과 강등, Validate 규칙 대부분, ledger, contract는 여전히 단위 테스트가 없고 selftest가 일부만 덮습니다. `Repo.Root`가 전역이라 임시 루트 테스트는 `NotInParallel("Repo.Root")`로 묶습니다.
+- 결과: 도구를 바꾼 턴은 Part 게이트 전에 `test.ps1 -Tools`와 `tool selftest`를 먼저 돌려 봅니다.

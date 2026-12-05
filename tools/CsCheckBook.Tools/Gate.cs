@@ -192,12 +192,22 @@ internal static partial class GateCommands
 
     public static Diagnostics ProgressCheck(bool complete)
     {
-        var d = new Diagnostics();
         var path = Repo.P("book", "PROGRESS.md");
-        if (!File.Exists(path)) { d.Error("book/PROGRESS.md", "파일이 없습니다"); return d; }
-        var log = GateLog.Load().ToDictionary(r => r.Id, StringComparer.Ordinal);
+        if (!File.Exists(path))
+        {
+            var missing = new Diagnostics();
+            missing.Error("book/PROGRESS.md", "파일이 없습니다");
+            return missing;
+        }
+        var log = GateLog.Load().ToDictionary(r => r.Id, r => r.Result, StringComparer.Ordinal);
+        return ProgressLines(File.ReadAllLines(path), log, Git.CommitExists, complete);
+    }
+
+    /// <summary>PROGRESS 체크리스트 줄 검사: 완료 표시마다 PASS 게이트가 있고, 적힌 커밋이 있는지 봅니다. 파일과 git에서 떼어 테스트합니다.</summary>
+    internal static Diagnostics ProgressLines(string[] lines, IReadOnlyDictionary<string, string> gateResults, Func<string, bool> commitExists, bool complete)
+    {
+        var d = new Diagnostics();
         HashSet<string> ids = [with(StringComparer.Ordinal)];
-        var lines = File.ReadAllLines(path);
         var open = 0;
         for (var i = 0; i < lines.Length; i++)
         {
@@ -210,20 +220,22 @@ internal static partial class GateCommands
             var gates = GateRef().Matches(lines[i]).Select(x => x.Value).ToList();
             if (gates.Count == 0) d.Error(w, $"{id} 완료 표시에 게이트 ID(G-####)가 없습니다");
             foreach (var g in gates)
-                if (!log.TryGetValue(g, out var r)) d.Error(w, "gate-log에 없는 게이트: " + g);
-                else if (r.Result != "PASS") d.Error(w, $"{g}는 PASS가 아닙니다");
+                if (!gateResults.TryGetValue(g, out var r)) d.Error(w, "gate-log에 없는 게이트: " + g);
+                else if (r != "PASS") d.Error(w, $"{g}는 PASS가 아닙니다");
             foreach (Match c in CommitRef().Matches(lines[i]))
-                if (!Git.CommitExists(c.Groups[1].Value)) d.Error(w, "없는 커밋: " + c.Groups[1].Value);
+                if (!commitExists(c.Groups[1].Value)) d.Error(w, "없는 커밋: " + c.Groups[1].Value);
         }
         if (complete && open > 0) d.Error("book/PROGRESS.md", $"미완료 작업 {open}개");
         return d;
     }
 
-    [GeneratedRegex(@"^\s*-\s*\[( |x)\]\s*(S\d-\d{2})\b")]
+    // 작업 ID: 단계 번호와 두 자리 순번(S1-01) 또는 Part 번호(S2-P6).
+    [GeneratedRegex(@"^\s*-\s*\[( |x)\]\s*(S\d-(?:\d{2}|P\d))\b")]
     private static partial Regex TaskLine();
     [GeneratedRegex(@"\bG-\d{4}\b")]
     private static partial Regex GateRef();
-    [GeneratedRegex(@"\bcommit\s+([0-9a-f]{7,40})\b")]
+    // 커밋: "commit abc1234" 또는 괄호 첫머리 "(abc1234, G-0003)".
+    [GeneratedRegex(@"(?:\bcommit\s+|\()([0-9a-f]{7,40})\b")]
     private static partial Regex CommitRef();
 
     // ───── 상태 하한 ─────

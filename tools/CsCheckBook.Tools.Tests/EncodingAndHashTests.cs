@@ -27,6 +27,16 @@ public sealed class EncodingAndHashTests
         await Assert.That(Hashing.Sha256("a\r\nb\r\n")).IsEqualTo(Hashing.Sha256("a\nb\n"));
 
     [Test]
+    [Arguments("abc", "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad")]
+    [Arguments("", "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855")]
+    public async Task Sha256_matches_known_digests(string text, string digest) =>
+        await Assert.That(Hashing.Sha256(text)).IsEqualTo(digest);
+
+    [Test]
+    public async Task Sha256_changes_when_content_changes() =>
+        await Assert.That(Hashing.Sha256("a\nb\n")).IsNotEqualTo(Hashing.Sha256("a\nc\n"));
+
+    [Test]
     public async Task Sha256_is_lowercase_hex_of_fixed_length()
     {
         var h = Hashing.Sha256("CsCheck");

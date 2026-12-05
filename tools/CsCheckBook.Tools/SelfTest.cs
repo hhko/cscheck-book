@@ -69,11 +69,16 @@ internal static class SelfTestCommand
         };
     }
 
-    /// <summary>임시 복사본에 기준선을 만든다: C00을 verified로 올린 PASS 게이트와 1단계 기준선, 테스트 원장.</summary>
+    /// <summary>
+    /// 임시 복사본에 기준선을 만든다: C00을 verified로 올린 PASS 게이트와 1단계 기준선, 테스트 원장.
+    /// 실제 저장소가 어느 단계에 있든 같은 출발점에서 시작하도록, gate-log를 비우고 C00 밖의 장은 planned로 되돌린다.
+    /// </summary>
     static void Prepare(string root)
     {
         var log = Path.Combine(root, "book", "gate-log.jsonl");
         if (File.Exists(log)) File.Delete(log);
+        foreach (var ch in Ssot.Load().Curriculum.Chapters.Where(c => c.Id != "C00" && c.Status != "planned"))
+            GateCommands.SetStatus(ch.Id, "planned");
         GateLog.Append(new GateRecord { Id = "G-9001", Level = "stage", Target = "1", Result = "PASS", Baseline = true, Time = "selftest", GatesSha256 = GateCommands.GatesHash(), ReferenceSha256 = GateCommands.ReferenceHash(), Steps = [new GateStepResult { Id = "selftest", Result = "PASS" }] });
         var c00 = Ssot.Load().Chapter("C00")!;
         GateLog.Append(new GateRecord { Id = "G-9002", Level = "chapter", Target = "C00", Result = "PASS", Time = "selftest", GatesSha256 = GateCommands.GatesHash(), Promote = new StatusChange { Chapter = "C00", From = c00.Status, To = "verified" }, Steps = [new GateStepResult { Id = "selftest", Result = "PASS" }] });
@@ -127,7 +132,7 @@ internal static class SelfTestCommand
     }
 
     static readonly string[] CopyDirs = ["ssot", "book", "labs", "capstone", "scripts", "tools", "api", "reference"];
-    static readonly string[] CopyFiles = ["CLAUDE.md", "Directory.Packages.props", "Directory.Build.props", "Directory.Build.targets", "global.json", "CsCheckBook.slnx", ".editorconfig", ".gitattributes", ".gitignore"];
+    static readonly string[] CopyFiles = ["CLAUDE.md", "README.md", "Directory.Packages.props", "Directory.Build.props", "Directory.Build.targets", "global.json", "CsCheckBook.slnx", ".editorconfig", ".gitattributes", ".gitignore"];
 
     static void Copy(string from, string to)
     {

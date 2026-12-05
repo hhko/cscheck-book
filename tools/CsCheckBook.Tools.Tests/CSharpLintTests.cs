@@ -94,6 +94,37 @@ public sealed class CSharpLintTests
         await ExpectRule(LintSource("using System; using System.Collections.Generic; class C { Dictionary<string, int> d = new(StringComparer.Ordinal); }"), "CB003");
 
     [Test]
+    public async Task CB003_reports_qualified_collection_constructor() =>
+        await ExpectRule(LintSource("class C { System.Collections.Generic.List<int> M() => new System.Collections.Generic.List<int>(4); }"), "CB003");
+
+    [Test]
+    public async Task CB003_reports_target_typed_property_initializer() =>
+        await ExpectRule(LintSource("using System; using System.Collections.Generic; class C { HashSet<string> S { get; } = new(StringComparer.Ordinal); }"), "CB003");
+
+    [Test]
+    public async Task CB005_reports_is_not_null_then_assign() =>
+        await ExpectRule(LintSource("class P { public int V; } class C { void M(P? p) { if (p is not null) p.V = 1; } }"), "CB005");
+
+    [Test]
+    public async Task CB104_reports_suppress_message_for_ide_rule() =>
+        await ExpectRule(LintSource("""class C { [System.Diagnostics.CodeAnalysis.SuppressMessage("Style", "IDE0090")] void M() { } }"""), "CB104");
+
+    [Test]
+    public async Task CB103_reports_plural_target_frameworks() =>
+        await ExpectRule(LintProject("<Project><PropertyGroup><TargetFrameworks>net10.0</TargetFrameworks></PropertyGroup></Project>"), "CB103");
+
+    [Test]
+    [Arguments("class P { public int V; } class C { void M(P? p) { if (p is not null) p.V = 1; else p = new(); } }")]
+    [Arguments("class C { int count; int A => count; int B => count; }")]
+    [Arguments("class C { static int count; int A { get => count; set => count = value; } }")]
+    [Arguments("class C { string M(object o) => o switch { int i => \"i\", _ => throw new System.ArgumentException() }; }")]
+    public async Task Legitimate_code_is_not_flagged(string source)
+    {
+        var errors = LintSource(source);
+        await Assert.That(errors).IsEmpty().Because(string.Join(" / ", errors));
+    }
+
+    [Test]
     public async Task CB004_reports_throw_arm_in_type_switch() =>
         await ExpectRule(LintSource("""class C { string M(object o) => o switch { int i => "i", string s => s, _ => throw new System.ArgumentException() }; }"""), "CB004");
 

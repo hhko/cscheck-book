@@ -423,6 +423,23 @@
           "args": [
             "coverage"
           ]
+        },
+        {
+          "id": "tools-tests",
+          "description": "도구 골든 테스트",
+          "run": "script",
+          "args": [
+            "test.ps1",
+            "-Tools"
+          ]
+        },
+        {
+          "id": "selftest",
+          "description": "실수 주입 시나리오",
+          "run": "tool",
+          "args": [
+            "selftest"
+          ]
         }
       ]
     },
@@ -711,6 +728,23 @@
             "--min",
             "verified"
           ]
+        },
+        {
+          "id": "tools-tests",
+          "description": "도구 골든 테스트",
+          "run": "script",
+          "args": [
+            "test.ps1",
+            "-Tools"
+          ]
+        },
+        {
+          "id": "selftest",
+          "description": "실수 주입 시나리오",
+          "run": "tool",
+          "args": [
+            "selftest"
+          ]
         }
       ]
     },
@@ -855,6 +889,23 @@
           "args": [
             "verify-book",
             "--appendix"
+          ]
+        },
+        {
+          "id": "tools-tests",
+          "description": "도구 골든 테스트",
+          "run": "script",
+          "args": [
+            "test.ps1",
+            "-Tools"
+          ]
+        },
+        {
+          "id": "selftest",
+          "description": "실수 주입 시나리오",
+          "run": "tool",
+          "args": [
+            "selftest"
           ]
         }
       ]
@@ -1019,6 +1070,23 @@
           "args": [
             "progress",
             "--complete"
+          ]
+        },
+        {
+          "id": "tools-tests",
+          "description": "도구 골든 테스트",
+          "run": "script",
+          "args": [
+            "test.ps1",
+            "-Tools"
+          ]
+        },
+        {
+          "id": "selftest",
+          "description": "실수 주입 시나리오",
+          "run": "tool",
+          "args": [
+            "selftest"
           ]
         }
       ]
