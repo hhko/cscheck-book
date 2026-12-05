@@ -83,9 +83,9 @@
 ## 4. 산출물 구조
 ```
 cscheck-book\
-├─ CLAUDE.md                       ★ 에이전트 운영 지침 (5.9절, Claude Code가 세션마다 읽음)
+├─ CLAUDE.md                        에이전트 운영 지침 (5.9절, Claude Code가 세션마다 읽음)
 ├─ reference\CsCheck\               읽기 전용 원본
-├─ ssot\                            ★ 작성형 SSOT (5절)
+├─ ssot\                            작성형 SSOT (5절)
 │  ├─ README.md                     SSOT 지도: 파일별 소유 사실, 형식, 생성물, 검증, 운영 규칙
 │  ├─ curriculum.yaml               목차, 학습목표, 장 상태, 장 프로젝트 경로
 │  ├─ glossary.yaml                 용어집 (한글, 영문, 코드 표기, 정의, 허용/금지 이형)
@@ -104,19 +104,19 @@ cscheck-book\
 ├─ book\
 │  ├─ README.md                     표지, 학습 경로, 목차 (생성 블록 포함)
 │  ├─ PLAN.md                       승인된 계획 사본 (/goal이 참조)
-│  ├─ PROGRESS.md                   ★ 진행 SSOT
+│  ├─ PROGRESS.md                   진행 SSOT
 │  ├─ gate-log.jsonl                (수집형) 게이트 실행 기록: 결과, 커밋, 해시, 테스트 원장 기준선
 │  ├─ TOC.md                        생성물 ← curriculum.yaml
 │  ├─ chapters\Cnn-<slug>.md        C00~C34: 서술은 작성형, 표준 섹션은 생성 블록
 │  └─ appendix\                     A(릴리스), B(API), E(용어집), F(FAQ), G(출처 색인), H(모범 사례 체크리스트)는 생성, C, D는 작성
-├─ labs\                            ★ 장별 자기완결 실습 프로젝트: 1장 = 1 TUnit 프로젝트 (C00~C29, 7절)
+├─ labs\                            장별 자기완결 실습 프로젝트: 1장 = 1 TUnit 프로젝트 (C00~C29, 7절)
 │  ├─ Directory.Build.props         공통 빌드 설정 (코드는 공유하지 않음)
 │  └─ C00-setup\ … C29-ai-and-test-gaps\   각각 Sut\ Common\ Examples\ Facts\ Exercises\ Solutions\ (Specs\)
-├─ capstone\OrderFlow\              ★ 최종 실무 예제: 실무형 레이어드 솔루션 (Part 8, C30~C34, 7.6절)
-├─ api\<version>\                   ★ 수집형 SSOT: CsCheck.<tfm>.api.txt, manifest.json, release-notes.json, usage.json, coverage.json
+├─ capstone\OrderFlow\              최종 실무 예제: 실무형 레이어드 솔루션 (Part 8, C30~C34, 7.6절)
+├─ api\<version>\                   수집형 SSOT: CsCheck.<tfm>.api.txt, manifest.json, release-notes.json, usage.json, coverage.json
 ├─ tools\CsCheckBook.Tools\         scaffold, SSOT 검증, 렌더링, API 인벤토리, 커버리지, 교재 검증 CLI
 ├─ tools\CsCheckBook.Tools.Tests\   도구 골든 테스트 (렌더, 용어 린트, 커버리지 계산)
-├─ scripts\                         ★ 실행 CLI (7.7절): build, test, exercise, list, check, gate, tool, api, clean.ps1, _common.ps1, chapters.json, gates.json(생성)
+├─ scripts\                         실행 CLI (7.7절): build, test, exercise, list, check, gate, tool, api, clean.ps1, _common.ps1, chapters.json, gates.json(생성)
 └─ CsCheckBook.slnx (생성, Part별 솔루션 폴더), global.json, Directory.Build.props, Directory.Packages.props, .editorconfig   빌드, 버전 SSOT
 ```
 
@@ -676,7 +676,7 @@ labs\C14-model-based\
 ```
 capstone\OrderFlow\
 ├─ OrderFlow.slnx                  실무 저장소처럼 단독으로 여는 솔루션 (루트 slnx에도 포함)
-├─ docs\business-rules.md          ★ 규칙서 SSOT (BR-###, Spec 인용문과 테스트 태그의 원천)
+├─ docs\business-rules.md          규칙서 SSOT (BR-###, Spec 인용문과 테스트 태그의 원천)
 ├─ docs\test-strategy.md           (생성) 규칙 → 기법, 테스트 매핑표
 ├─ src\OrderFlow.Domain\           Money, Quantity, Sku, Order, 가격, 할인, 세금, 배분 규칙
 ├─ src\OrderFlow.Application\      OrderService(수명주기), InventoryService(예약), 포트(결제, 저장소)
