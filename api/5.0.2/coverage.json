@@ -223,18 +223,16 @@
       "missingClaims": []
     },
     "C27": {
-      "status": "coded",
+      "status": "verified",
       "claimed": 1,
       "used": 15,
       "missingClaims": []
     },
     "C28": {
-      "status": "planned",
+      "status": "coded",
       "claimed": 1,
-      "used": 0,
-      "missingClaims": [
-        "api:Check.Sample"
-      ]
+      "used": 14,
+      "missingClaims": []
     },
     "C29": {
       "status": "planned",

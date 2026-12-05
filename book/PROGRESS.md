@@ -5,13 +5,13 @@
 
 <!-- GENERATED:status from ssot/curriculum.yaml + book/gate-log.jsonl — 직접 수정 금지 -->
 - 현재 단계: **2단계**
-- 장 상태: planned 7, coded 0, verified 28, written 0 (전체 35)
-- 마지막 게이트: G-0089 turn  **PASS** (2026-12-05 10:51:03)
+- 장 상태: planned 6, coded 0, verified 29, written 0 (전체 35)
+- 마지막 게이트: G-0091 turn  **FAIL** (2026-12-05 10:57:08)
 <!-- /GENERATED -->
 
 ## 현재 초점
 
-- 2단계 진행 중. Part 0(C00) 완료(G-0011 장, G-0012 Part). Part 1(C01~C04) 완료(G-0016, G-0020, G-0022, G-0024 장, G-0025 Part). Part 2(C05~C11) 완료(G-0027, G-0029, G-0031, G-0033, G-0035, G-0037, G-0040 장, G-0042 Part). Part 3(C12~C13) 완료(G-0044, G-0047 장, G-0049 Part). Part 4(C14~C17) 완료(G-0052, G-0054, G-0056, G-0058 장, G-0060 Part). Part 5(C18~C21) 완료(G-0063, G-0065, G-0067, G-0069 장, G-0071 Part). Part 6(C22~C26) 완료(G-0076, G-0078, G-0080, G-0082, G-0084 장, G-0086 Part). Part 7 진행 중: C27 완료(G-0088 장). 다음은 C28.
+- 2단계 진행 중. Part 0(C00) 완료(G-0011 장, G-0012 Part). Part 1(C01~C04) 완료(G-0016, G-0020, G-0022, G-0024 장, G-0025 Part). Part 2(C05~C11) 완료(G-0027, G-0029, G-0031, G-0033, G-0035, G-0037, G-0040 장, G-0042 Part). Part 3(C12~C13) 완료(G-0044, G-0047 장, G-0049 Part). Part 4(C14~C17) 완료(G-0052, G-0054, G-0056, G-0058 장, G-0060 Part). Part 5(C18~C21) 완료(G-0063, G-0065, G-0067, G-0069 장, G-0071 Part). Part 6(C22~C26) 완료(G-0076, G-0078, G-0080, G-0082, G-0084 장, G-0086 Part). Part 7 진행 중: C27, C28 완료(G-0088, G-0090 장). 다음은 도구 테스트 리뷰 대응, 그다음 C29.
 - 장을 시작할 때 curriculum 상태를 planned → coded로 손으로 바꿉니다(D-009). 게이트는 planned에서 verified로 건너뛰지 못합니다(G-0015).
 - verified 장에만 걸리는 validate 규칙(D 유형 mutants 목록 등)은 장 게이트가 승격 전에 검사하지 못합니다. 장 게이트 전에 exercises, qa 항목을 모두 채웁니다(G-0017).
 - Bash heredoc은 C# 문자열의 백슬래시 시퀀스를 바꿀 수 있습니다. 백슬래시가 있는 C# 파일은 Write 도구로 씁니다.
@@ -33,6 +33,7 @@
 - C01 교훈: Gen.Int의 극값은 약 64번에 1번이라 극값에서만 드러나는 버그는 기본 100회로 놓칠 수 있습니다. iter를 늘려 결정적으로 만듭니다.
 - Spec 요구사항이 같은 단계에서 둘 이상 깨지면 먼저 선언한 것이 보고됩니다. Response는 계기의 다음 단계부터 세므로, 버그 경로에서 다른 요구사항보다 먼저 잡히기 쉽습니다(C23).
 - 구현이 스스로 무작위로 고르면 Conform이 어긋납니다. 모델이 고른 결과(Transition.Arg)를 구현의 선택 함수에 넘겨 결정적으로 만듭니다(C25).
+- Where 필터는 값 하나에 Check.WhereLimit(기본 100)번까지 시도하고 못 찾으면 "Failing Where max count"로 실패합니다. 한도 안에서 실패할 확률도 계산해 둡니다(C28).
 - 시간을 재는 테스트는 `Category("Timing")`을 붙입니다. test.ps1 전체 실행이 따로 하나씩 돌립니다(D-023).
 - 도구 인자 해석 수정(D-019): contract --trx, status --min 값이 버려지던 문제. 장, 2단계 게이트가 이제 실제로 돕니다.
 
@@ -81,12 +82,14 @@
 
 ## 다음 할 일
 
-1. S2-P7 C28: SUT, 예제, 과제, 정답, 모범 사례 시연
-2. C29, Part 7 게이트
+1. 도구 테스트 독립 리뷰 대응(progress 검사 정규식, 해시, 인코딩, 인자 해석 테스트, 도구 변경 시 도구 테스트 실행)
+2. S2-P7 C29, Part 7 게이트
 
 <!-- GENERATED:gates from book/gate-log.jsonl — 직접 수정 금지 -->
 | 게이트 | 수준 | 대상 | 결과 | 시각 | 커밋 | 상태 변경 |
 |---|---|---|---|---|---|---|
+| G-0091 | turn |  | FAIL | 2026-12-05 10:57:08 | f936fc0adf+ |  |
+| G-0090 | chapter | C28 | PASS | 2026-12-05 10:56:44 | f936fc0adf+ | C28 coded→verified |
 | G-0089 | turn |  | PASS | 2026-12-05 10:51:03 | a92c98f2e4+ |  |
 | G-0088 | chapter | C27 | PASS | 2026-12-05 10:50:23 | a92c98f2e4+ | C27 coded→verified |
 | G-0087 | turn |  | PASS | 2026-12-05 10:46:03 | c6fbb4b46b+ |  |
@@ -95,24 +98,22 @@
 | G-0084 | chapter | C26 | PASS | 2026-12-05 10:43:35 | 5037cfae3a+ | C26 coded→verified |
 | G-0083 | turn |  | PASS | 2026-12-05 10:38:18 | 710f1efd6f+ |  |
 | G-0082 | chapter | C25 | PASS | 2026-12-05 10:37:42 | 710f1efd6f+ | C25 coded→verified |
-| G-0081 | turn |  | PASS | 2026-12-05 10:32:05 | cbe5bacca0+ |  |
-| G-0080 | chapter | C24 | PASS | 2026-12-05 10:31:42 | cbe5bacca0+ | C24 coded→verified |
 <!-- /GENERATED -->
 
 <!-- GENERATED:last-check from tool gate record — 직접 수정 금지 -->
-G-0089 turn  **PASS** (2026-12-05 10:51:03)
+G-0091 turn  **FAIL** (2026-12-05 10:57:08)
 
 | 단계 | 결과 | 시간(초) |
 |---|---|---|
-| validate | PASS | 0.6 |
-| render | PASS | 2.6 |
+| validate | FAIL | 0.5 |
+| render | PASS | 1.9 |
 | scaffold | PASS | 1.6 |
-| csharp | PASS | 1.7 |
-| encoding | PASS | 0.5 |
-| terms | PASS | 0.9 |
+| csharp | PASS | 1.6 |
+| encoding | PASS | 0.4 |
+| terms | PASS | 0.7 |
 | sources | PASS | 0.4 |
-| ledger | PASS | 1.5 |
+| ledger | PASS | 1.4 |
 | reference | PASS | 0.2 |
-| gates | PASS | 0.5 |
+| gates | PASS | 0.4 |
 | progress | PASS | 0.2 |
 <!-- /GENERATED -->

@@ -2604,7 +2604,7 @@
       "part": "P7",
       "title": "PBT, CsCheck 모범 사례와 안티패턴",
       "slug": "best-practices",
-      "status": "planned",
+      "status": "verified",
       "kind": "lab",
       "dir": "labs/C28-best-practices",
       "project": "labs/C28-best-practices/C28-best-practices.csproj",

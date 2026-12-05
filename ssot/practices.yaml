@@ -132,6 +132,7 @@ practices:
     why: "구현의 버그가 기대값에도 그대로 들어갑니다."
     sources: [src:skill-writing-tests]
     terms: [t:tautological-property]
+    demos: [CsCheckBook.C28.Examples.AntiPatternExamples.Tautology_copies_the_bug_into_the_expected_value]
   - id: AP-002
     area: "생성기 설계"
     chapter: C28
@@ -140,6 +141,7 @@ practices:
     why: "테스트가 느려지고 남은 값이 한쪽으로 치우칩니다."
     sources: [src:skill-writing-tests]
     terms: [t:filtering]
+    demos: [CsCheckBook.C28.Examples.AntiPatternExamples.Heavy_where_throws_away_most_values]
   - id: AP-003
     area: "생성기 설계"
     chapter: C28
@@ -148,6 +150,7 @@ practices:
     why: "중요한 경우가 거의 생성되지 않아도 알아차리지 못합니다."
     sources: [src:skill-writing-tests]
     terms: [t:distribution]
+    demos: [CsCheckBook.C28.Examples.AntiPatternExamples.Check_the_distribution_before_trusting_the_generator]
   - id: AP-004
     area: "결정론"
     chapter: C28
@@ -156,6 +159,7 @@ practices:
     why: "같은 시드로도 실패를 재현할 수 없습니다."
     sources: [src:agents-md]
     terms: [t:determinism]
+    demos: [CsCheckBook.C28.Examples.AntiPatternExamples.Inject_the_clock_instead_of_reading_it]
   - id: AP-005
     area: "상태, 동시성"
     chapter: C28
@@ -164,6 +168,7 @@ practices:
     why: "앞 반복의 상태가 다음 반복에 섞여 결과가 불안정해집니다."
     sources: [src:agents-md]
     terms: [t:flaky-test]
+    demos: [CsCheckBook.C28.Examples.AntiPatternExamples.Make_state_inside_each_iteration]
   - id: AP-006
     area: "실패 처리"
     chapter: C28
@@ -172,6 +177,7 @@ practices:
     why: "버그를 숨기고 테스트의 의미를 없앱니다."
     sources: [src:agents-md]
     terms: []
+    demos: [CsCheckBook.C28.Examples.AntiPatternExamples.Weakening_a_failing_property_hides_the_bug]
   - id: AP-007
     area: "회귀, 성능"
     chapter: C28
@@ -180,6 +186,7 @@ practices:
     why: "최적화되지 않은 코드의 비교는 실제와 다릅니다."
     sources: [src:perf-md]
     terms: [t:tiered-compilation]
+    demos: [CsCheckBook.C28.Examples.AntiPatternExamples.Measure_performance_only_in_an_optimized_build]
   - id: AP-008
     area: "실행 예산"
     chapter: C28
@@ -188,3 +195,4 @@ practices:
     why: "아무것도 검사하지 않고 통과하는 공허한 참입니다."
     sources: [src:utilstests-settings-reject]
     terms: [t:vacuous-truth]
+    demos: [CsCheckBook.C28.Examples.AntiPatternExamples.Zero_iterations_check_nothing]

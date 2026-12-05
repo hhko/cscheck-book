@@ -775,7 +775,7 @@ chapters:
     terms: [t:best-practice, t:anti-pattern, t:flaky-test]
     sources: [src:agents-md, src:llms-txt, src:skill-writing-tests]
     releases: []
-    status: planned
+    status: verified
   - id: C29
     part: P7
     slug: ai-and-test-gaps

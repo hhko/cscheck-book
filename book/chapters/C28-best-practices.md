@@ -1,7 +1,7 @@
 <!-- GENERATED:head from ssot — 직접 수정 금지 -->
 # C28. PBT, CsCheck 모범 사례와 안티패턴
 
-> Part 7. 실전 모범 사례와 생태계, 상태 `planned`, 실습 [`labs/C28-best-practices`](../../labs/C28-best-practices/README.md), 선수 장 [C27](C27-practical-strategies.md)
+> Part 7. 실전 모범 사례와 생태계, 상태 `verified`, 실습 [`labs/C28-best-practices`](../../labs/C28-best-practices/README.md), 선수 장 [C27](C27-practical-strategies.md)
 
 ## 목적
 
@@ -61,18 +61,21 @@ upstream AGENTS.md, llms.txt, 플러그인 스킬에는 실무 권고가 흩어�
 시계에 의존하는 테스트를 결정적으로 고칩니다.
 
 - 목표: C28-O2
+- 스텁: `CsCheckBook.C28.Exercises.C28Exercises.Happy_hour_without_the_clock`
 
 ### C28-E2. 약한 테스트 진단
 
 리뷰 체크리스트로 약한 테스트를 진단하고 고칩니다.
 
 - 목표: C28-O4
+- 스텁: `CsCheckBook.C28.Exercises.C28Exercises.Strengthen_weak_suite`
 
 ### C28-E3. 동어반복 속성 고치기
 
 동어반복 속성을 독립적인 속성으로 바꿉니다.
 
 - 목표: C28-O1, C28-O2
+- 스텁: `CsCheckBook.C28.Exercises.C28Exercises.Replace_tautology`
 <!-- /GENERATED -->
 
 ## 정답 해설

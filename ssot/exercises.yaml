@@ -750,6 +750,8 @@ exercises:
     summary: "시계에 의존하는 테스트를 결정적으로 고칩니다."
     objectives: [C28-O2]
     sut: "sut:anti-pattern-targets"
+    stub: CsCheckBook.C28.Exercises.C28Exercises.Happy_hour_without_the_clock
+    solution: CsCheckBook.C28.Solutions.C28Solutions.Happy_hour_without_the_clock
   - id: C28-E2
     chapter: C28
     type: D
@@ -758,6 +760,9 @@ exercises:
     summary: "리뷰 체크리스트로 약한 테스트를 진단하고 고칩니다."
     objectives: [C28-O4]
     sut: "sut:anti-pattern-targets"
+    stub: CsCheckBook.C28.Exercises.C28Exercises.Strengthen_weak_suite
+    solution: CsCheckBook.C28.Solutions.C28Solutions.Strengthen_weak_suite
+    mutants: ["음수 합계에서 나머지 잃음", "나머지를 첫 칸에 몰아줌", "나머지 버림", "뒤 칸부터 나머지 분배"]
   - id: C28-E3
     chapter: C28
     type: D
@@ -766,6 +771,9 @@ exercises:
     summary: "동어반복 속성을 독립적인 속성으로 바꿉니다."
     objectives: [C28-O1, C28-O2]
     sut: "sut:anti-pattern-targets"
+    stub: CsCheckBook.C28.Exercises.C28Exercises.Replace_tautology
+    solution: CsCheckBook.C28.Solutions.C28Solutions.Replace_tautology
+    mutants: ["음수 합계에서 나머지 잃음", "나머지를 첫 칸에 몰아줌", "나머지 버림", "뒤 칸부터 나머지 분배"]
   - id: C29-E1
     chapter: C29
     type: A
