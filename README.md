@@ -71,7 +71,7 @@ Gen.Int
 
 - **Windows PowerShell 5.1 또는 PowerShell 7**: 실행 스크립트는 두 버전에서 모두 도는 문법만 씁니다.
 <!-- GENERATED:upstream from ssot/sources.yaml — 직접 수정 금지 -->
-- **upstream 원본**: CsCheck 5.0.2 릴리스 커밋 [AnthonyLloyd/CsCheck@d32f571](https://github.com/AnthonyLloyd/CsCheck/tree/d32f57134bf24ad86cee1bdc13262def8de62764)(2026-11-29)을 `reference/CsCheck-master/`에 받아 둡니다. [zip](https://github.com/AnthonyLloyd/CsCheck/archive/d32f57134bf24ad86cee1bdc13262def8de62764.zip)을 풀면 생기는 `CsCheck-d32f57134bf24ad86cee1bdc13262def8de62764` 폴더 이름을 `CsCheck-master`로 바꿉니다. 도구가 출처 해시 검사에 쓰므로 고치지 않고, git에도 올리지 않습니다. 커밋은 `ssot/sources.yaml`의 `upstream`이 정합니다.
+- **upstream 원본**: CsCheck 5.0.2 릴리스 커밋 [AnthonyLloyd/CsCheck@d32f571](https://github.com/AnthonyLloyd/CsCheck/tree/d32f57134bf24ad86cee1bdc13262def8de62764)(2026-11-29). `.\scripts\upstream.ps1 -Version 5.0.2`로 `reference/CsCheck/`에 받습니다. 읽기 전용이고 git에 올리지 않습니다.
 <!-- /GENERATED -->
 
 <!-- GENERATED:versions from global.json + Directory.Packages.props — 직접 수정 금지 -->

@@ -21,7 +21,7 @@ $ErrorActionPreference = 'Stop'
 $gaps = $PSScriptRoot
 $lab = Split-Path $gaps -Parent
 $repo = Split-Path (Split-Path $lab -Parent) -Parent
-$skill = Join-Path $repo 'reference\CsCheck-master\plugins\cscheck\skills\finding-test-gaps\scripts'
+$skill = Join-Path $repo 'reference\CsCheck\plugins\cscheck\skills\finding-test-gaps\scripts'
 $utf8 = New-Object System.Text.UTF8Encoding $false
 
 function Write-Text([string]$Path, [string]$Text) {

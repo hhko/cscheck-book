@@ -112,17 +112,17 @@ public sealed class UpstreamFetchTests
     {
         var dir = NewDir();
         var reference = Path.Combine(dir, "reference");
-        Directory.CreateDirectory(Path.Combine(reference, "CsCheck-master"));
-        File.WriteAllText(Path.Combine(reference, "CsCheck-master", "old.txt"), "old");
-        File.SetAttributes(Path.Combine(reference, "CsCheck-master", "old.txt"), FileAttributes.ReadOnly);
+        Directory.CreateDirectory(Path.Combine(reference, "CsCheck"));
+        File.WriteAllText(Path.Combine(reference, "CsCheck", "old.txt"), "old");
+        File.SetAttributes(Path.Combine(reference, "CsCheck", "old.txt"), FileAttributes.ReadOnly);
         var zip = Zip(dir, "CsCheck-" + Sha, "README.md", "CsCheck/Gen.cs");
 
         UpstreamCommand.ReplaceReference(zip, reference, "CsCheck-" + Sha);
 
-        await Assert.That(File.ReadAllText(Path.Combine(reference, "CsCheck-master", "CsCheck", "Gen.cs"))).IsEqualTo("new CsCheck/Gen.cs");
-        await Assert.That(File.Exists(Path.Combine(reference, "CsCheck-master", "old.txt"))).IsFalse();
-        await Assert.That(SourcesCommand.ZipComment(Path.Combine(reference, "CsCheck-master.zip"))).IsEqualTo(Sha);
-        await Assert.That(Directory.GetDirectories(reference).Select(p => Path.GetFileName(p)!)).IsEquivalentTo(["CsCheck-master"]);
+        await Assert.That(File.ReadAllText(Path.Combine(reference, "CsCheck", "CsCheck", "Gen.cs"))).IsEqualTo("new CsCheck/Gen.cs");
+        await Assert.That(File.Exists(Path.Combine(reference, "CsCheck", "old.txt"))).IsFalse();
+        await Assert.That(SourcesCommand.ZipComment(Path.Combine(reference, "CsCheck.zip"))).IsEqualTo(Sha);
+        await Assert.That(Directory.GetDirectories(reference).Select(p => Path.GetFileName(p)!)).IsEquivalentTo(["CsCheck"]);
     }
 
     [Test]
@@ -130,13 +130,13 @@ public sealed class UpstreamFetchTests
     {
         var dir = NewDir();
         var reference = Path.Combine(dir, "reference");
-        Directory.CreateDirectory(Path.Combine(reference, "CsCheck-master"));
-        File.WriteAllText(Path.Combine(reference, "CsCheck-master", "old.txt"), "old");
+        Directory.CreateDirectory(Path.Combine(reference, "CsCheck"));
+        File.WriteAllText(Path.Combine(reference, "CsCheck", "old.txt"), "old");
         var zip = Zip(dir, "Other-folder", "README.md");
 
         await Assert.That(() => UpstreamCommand.ReplaceReference(zip, reference, "CsCheck-" + Sha)).Throws<ToolException>();
-        await Assert.That(File.ReadAllText(Path.Combine(reference, "CsCheck-master", "old.txt"))).IsEqualTo("old");
-        await Assert.That(Directory.GetDirectories(reference).Select(p => Path.GetFileName(p)!)).IsEquivalentTo(["CsCheck-master"]);
+        await Assert.That(File.ReadAllText(Path.Combine(reference, "CsCheck", "old.txt"))).IsEqualTo("old");
+        await Assert.That(Directory.GetDirectories(reference).Select(p => Path.GetFileName(p)!)).IsEquivalentTo(["CsCheck"]);
     }
 
     [Test]
@@ -169,5 +169,32 @@ public sealed class UpstreamFetchTests
         await Assert.That(GateCommands.ReferenceVerdict("aaaa", "cccc", upgrade).Errors).HasSingleItem();
         await Assert.That(GateCommands.ReferenceVerdict("aaaa", null, upgrade).Errors).HasSingleItem();
         await Assert.That(GateCommands.ReferenceVerdict(null, "bbbb", none).Warnings).HasSingleItem();
+    }
+
+    [Test]
+    public async Task Reference_hash_covers_only_the_source_tree()
+    {
+        static string Tree(string root, string name, string body)
+        {
+            var dir = Path.Combine(root, name);
+            Directory.CreateDirectory(Path.Combine(dir, "Tests"));
+            File.WriteAllText(Path.Combine(dir, "README.md"), "readme");
+            File.WriteAllText(Path.Combine(dir, "Tests", "GenTests.cs"), body);
+            return dir;
+        }
+        var root = NewDir();
+        var original = Tree(Path.Combine(root, "a"), "CsCheck-master", "test");
+        var renamed = Tree(Path.Combine(root, "b"), "CsCheck", "test");
+        File.WriteAllBytes(Path.Combine(root, "b", "CsCheck.zip"), [1, 2, 3]);
+        var edited = Tree(Path.Combine(root, "c"), "CsCheck", "test changed");
+        var moved = Tree(Path.Combine(root, "d"), "CsCheck", "test");
+        File.Move(Path.Combine(moved, "Tests", "GenTests.cs"), Path.Combine(moved, "Tests", "Other.cs"));
+
+        // 같은 커밋을 다른 이름, 다른 위치에 받아도, 옆에 다른 zip이 있어도 같은 해시입니다.
+        await Assert.That(GateCommands.TreeHash(renamed)).IsEqualTo(GateCommands.TreeHash(original));
+        // 파일 내용이나 경로가 바뀌면 다릅니다.
+        await Assert.That(GateCommands.TreeHash(edited)).IsNotEqualTo(GateCommands.TreeHash(original));
+        await Assert.That(GateCommands.TreeHash(moved)).IsNotEqualTo(GateCommands.TreeHash(original));
+        await Assert.That(GateCommands.TreeHash(Path.Combine(root, "none"))).IsNull();
     }
 }

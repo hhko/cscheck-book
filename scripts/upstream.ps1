@@ -2,7 +2,7 @@
 .SYNOPSIS
   upstream CsCheck 원본(reference/)을 새 릴리스로 갱신합니다.
 .DESCRIPTION
-  NuGet nuspec에서 그 버전을 빌드한 커밋을 찾아, 그 커밋의 소스로 reference/CsCheck-master를 다시 만듭니다.
+  NuGet nuspec에서 그 버전을 빌드한 커밋을 찾아, 그 커밋의 소스로 reference/CsCheck를 다시 만듭니다.
   ssot/sources.yaml의 upstream과 Directory.Packages.props의 CsCheckVersion도 함께 바꿉니다.
   그다음 ssot validate와 sources drift로 바뀐 인용 출처를 보여 주고 멈춥니다.
   sources rehash는 하지 않습니다. 바뀐 출처를 사람이 열어 줄 범위와 본문을 고친 뒤에 돌립니다(D-037).

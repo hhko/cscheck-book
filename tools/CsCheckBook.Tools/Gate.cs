@@ -168,13 +168,18 @@ internal static partial class GateCommands
     // ───── 해시 기준선 ─────
     public static string GatesHash() => Hashing.FileSha256(Repo.P("ssot", "gates.yaml"))[..16];
 
-    public static string? ReferenceHash()
+    /// <summary>
+    /// reference/의 upstream 소스 트리 해시입니다(D-038). 같은 커밋을 다시 받으면 같은 값이 나오도록 트리 안의 상대 경로와 내용만 씁니다.
+    /// 받은 zip은 받을 때마다 바이트가 달라 넣지 않고, 어느 커밋인지는 ssot validate가 zip 주석으로 대조합니다.
+    /// </summary>
+    public static string? ReferenceHash() => TreeHash(Repo.P("reference", Repo.UpstreamFolder));
+
+    internal static string? TreeHash(string dir)
     {
-        var dir = Repo.P("reference");
         if (!Directory.Exists(dir)) return null;
         var sb = new System.Text.StringBuilder();
-        foreach (var f in Directory.EnumerateFiles(dir, "*", SearchOption.AllDirectories).Select(Repo.Rel).Order(StringComparer.Ordinal))
-            sb.Append(f).Append(' ').Append(Hashing.Sha256(File.ReadAllBytes(Repo.P(f)))).Append('\n');
+        foreach (var f in Directory.EnumerateFiles(dir, "*", SearchOption.AllDirectories).Select(f => Path.GetRelativePath(dir, f).Replace('\\', '/')).Order(StringComparer.Ordinal))
+            sb.Append(f).Append(' ').Append(Hashing.Sha256(File.ReadAllBytes(Path.Combine(dir, f)))).Append('\n');
         return Hashing.Sha256(sb.ToString())[..16];
     }
 

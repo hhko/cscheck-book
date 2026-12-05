@@ -5,7 +5,7 @@
 > **기준 변경(2026-12-04, D-002, D-017)**: 사용자 요청으로 대상을 .NET 11(net11.0), C# 15로 바꾸고, 모든 코드에 C# 15 최신 문법을 강제한다. net10 기준과 `C19-equality.Net11` 선택 프로젝트는 폐기했다.
 
 ## 1. Context
-- 사용자는 CsCheck(.NET용 property-based/random testing 라이브러리)의 최신 소스 **5.0.2**를 `.\reference\CsCheck-master`에 받아 두었다. PBT를 처음 접하는 C# 실무자가 기본 개념부터 CsCheck 고급 기능(모델 기반, 병렬, 성능, 회귀, 동등성, 인과 프로파일링, Spec 모델 검사)까지 익힐 수 있도록 **목차와 학습 프로그램**(예제 코드, Q&A, FAQ, 코드 과제, 정답)을 만드는 것이 목표다.
+- 사용자는 CsCheck(.NET용 property-based/random testing 라이브러리)의 최신 소스 **5.0.2**를 `.\reference\CsCheck`에 받아 두었다(처음 받은 폴더 이름은 CsCheck-master, D-038에서 바꿈). PBT를 처음 접하는 C# 실무자가 기본 개념부터 CsCheck 고급 기능(모델 기반, 병렬, 성능, 회귀, 동등성, 인과 프로파일링, Spec 모델 검사)까지 익힐 수 있도록 **목차와 학습 프로그램**(예제 코드, Q&A, FAQ, 코드 과제, 정답)을 만드는 것이 목표다.
 - 조사 범위: 문서(README, docs/*, llms.txt, AGENTS.md), 예제(Tests/ 22개 파일, 454개 테스트, Tests/Specs 사례 9개), 공개 API 소스, 에이전트 스킬(plugins/cscheck), 릴리스 노트. GitHub Releases는 비어 있으므로 **NuGet에 올라간 89개 버전의 nuspec releaseNotes**에서 수집했다.
 - 진행 원칙(사용자 지시):
   1. **1단계만 사용자 승인**을 받고, 이후 단계는 사용자가 `/goal`로 자동 수행한다.
@@ -84,7 +84,7 @@
 ```
 cscheck-book\
 ├─ CLAUDE.md                       ★ 에이전트 운영 지침 (5.9절, Claude Code가 세션마다 읽음)
-├─ reference\CsCheck-master\        읽기 전용 원본
+├─ reference\CsCheck\               읽기 전용 원본
 ├─ ssot\                            ★ 작성형 SSOT (5절)
 │  ├─ README.md                     SSOT 지도: 파일별 소유 사실, 형식, 생성물, 검증, 운영 규칙
 │  ├─ curriculum.yaml               목차, 학습목표, 장 상태, 장 프로젝트 경로
@@ -344,7 +344,7 @@ cscheck-book\
   10. 환경 메모: PowerShell 5.1/7 공통 문법과 BOM, 실행 정책, SDK 11(.NET 11, C# 15), Release 기본
 
 ## 6. 학습 목차 초안
-1단계에서 `curriculum.yaml`에 장마다 목적, 목표, 배경을 작성하고, 2단계에서 코드로 보강해 확정한다. 각 장의 원본 출처 경로는 `reference/CsCheck-master/` 기준이다.
+1단계에서 `curriculum.yaml`에 장마다 목적, 목표, 배경을 작성하고, 2단계에서 코드로 보강해 확정한다. 각 장의 원본 출처 경로는 `reference/CsCheck/` 기준이다.
 
 ### Part 0. 시작하기
 - **00 교재 안내와 실습 환경**

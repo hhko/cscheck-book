@@ -180,14 +180,14 @@ internal static partial class ValidateCommand
         // sources
         const string srf = "ssot/sources.yaml";
         var packageVersion = SourcesCommand.PackageVersion(Repo.P("Directory.Packages.props"));
-        SourcesCommand.UpstreamRules(s.Sources.Upstream, packageVersion, SourcesCommand.ZipComment(Repo.P("reference", "CsCheck-master.zip")), d,
+        SourcesCommand.UpstreamRules(s.Sources.Upstream, packageVersion, SourcesCommand.ZipComment(Repo.P("reference", Repo.UpstreamZip)), d,
             SourcesCommand.NuspecCommit(NuGet.GlobalPackagesRoot, packageVersion));
         Unique(srf, s.Sources.Sources.Select(x => x.Id));
         foreach (var x in s.Sources.Sources)
         {
             var w = srf + " " + x.Id;
             if (!x.Id.StartsWith("src:", StringComparison.Ordinal)) d.Error(w, "출처 ID는 src:kebab");
-            var path = Repo.P("reference", "CsCheck-master", x.Path);
+            var path = Repo.P("reference", Repo.UpstreamFolder, x.Path);
             if (!File.Exists(path)) { d.Error(w, "reference에 없는 파일: " + x.Path); continue; }
             if (x.Sha256 is null) d.Error(w, "sha256이 없습니다(tool sources rehash)");
             else if (SourcesCommand.Hash(x) is { } h && h != x.Sha256) d.Error(w, "내용 해시가 다릅니다(upstream 드리프트 또는 줄 범위 변경). tool sources drift로 확인하세요");

@@ -47,7 +47,7 @@ jobs:
           key: nuget-${{ runner.os }}-${{ hashFiles('global.json', 'Directory.Packages.props', '**/*.csproj') }}
           restore-keys: nuget-${{ runner.os }}-
 
-      - name: upstream 원본 받기 (reference/CsCheck-master)
+      - name: upstream 원본 받기 (reference/CsCheck)
         # 커밋은 ssot/sources.yaml의 upstream이 정합니다. git에 올리지 않은 원본을 CI에서 같은 내용으로 받습니다.
         run: |
           $commit = (Select-String -Path ssot/sources.yaml -Pattern '^\s+commit:\s*"?([0-9a-f]{40})').Matches[0].Groups[1].Value
@@ -57,17 +57,15 @@ jobs:
           Invoke-WebRequest "https://codeload.github.com/AnthonyLloyd/CsCheck/zip/$commit" -OutFile $zip
           Expand-Archive $zip -DestinationPath $out
           New-Item -ItemType Directory -Force reference | Out-Null
-          Move-Item (Join-Path $out "CsCheck-$commit") reference/CsCheck-master
-          Get-ChildItem reference/CsCheck-master | Select-Object -ExpandProperty Name
+          Move-Item (Join-Path $out "CsCheck-$commit") reference/CsCheck
+          Get-ChildItem reference/CsCheck | Select-Object -ExpandProperty Name
 
-      # tool check --summary와 같은 검사입니다. reference 해시 검사만 뺍니다:
-      # 로컬 원본이 바뀌지 않았는지 지키는 검사인데, CI는 원본을 매번 새로 받고 zip 바이트도 재현할 수 없습니다.
-      # 인용 출처의 내용 해시는 ssot validate와 sources drift가 위 커밋으로 검사합니다.
+      # tool check --summary와 같은 검사입니다. reference 해시는 소스 트리만 보므로(D-038) 위 커밋으로 받은 원본에서도 기준선과 같습니다.
       - name: SSOT, 생성물 검사
         run: |
           $checks = @(
             @('ssot', 'validate'), @('scaffold', '--verify'), @('render', '--verify'), @('terms'),
-            @('sources', 'drift'), @('ledger'), @('gates'), @('progress'), @('rules'),
+            @('sources', 'drift'), @('reference'), @('ledger'), @('gates'), @('progress'), @('rules'),
             @('csharp'), @('encoding'), @('coverage', '--planned', '--check')
           )
           $failed = @()

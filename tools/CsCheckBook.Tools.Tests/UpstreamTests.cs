@@ -76,7 +76,7 @@ public sealed class UpstreamTests
     public async Task The_downloaded_zip_must_come_from_the_recorded_commit()
     {
         const string other = "0123456789abcdef0123456789abcdef01234567";
-        await Assert.That(Errors(Good(), zip: other)).IsEquivalentTo([$"ssot/sources.yaml upstream: reference/CsCheck-master.zip은 커밋 {other}에서 받은 것입니다(기록은 {Sha})"]);
+        await Assert.That(Errors(Good(), zip: other)).IsEquivalentTo([$"ssot/sources.yaml upstream: reference/CsCheck.zip은 커밋 {other}에서 받은 것입니다(기록은 {Sha})"]);
     }
 
     [Test]
@@ -84,10 +84,10 @@ public sealed class UpstreamTests
     {
         var dir = Path.Combine(Scratch, Guid.NewGuid().ToString("N"));
         Directory.CreateDirectory(dir);
-        var zipPath = Path.Combine(dir, "CsCheck-master.zip");
+        var zipPath = Path.Combine(dir, "CsCheck.zip");
         using (var zip = ZipFile.Open(zipPath, ZipArchiveMode.Create))
         {
-            zip.CreateEntry("CsCheck-master/README.md");
+            zip.CreateEntry("CsCheck/README.md");
             zip.Comment = Sha;
         }
         var props = Path.Combine(dir, "Directory.Packages.props");
@@ -113,10 +113,9 @@ public sealed class UpstreamTests
         var d = new Diagnostics();
         var line = RenderCommand.RootUpstream(Good(), d);
         await Assert.That(d.Errors).IsEmpty();
-        await Assert.That(line).Contains("CsCheck 5.0.2 릴리스 커밋");
-        await Assert.That(line).Contains("(2026-11-29)");
-        await Assert.That(line).Contains($"https://github.com/AnthonyLloyd/CsCheck/archive/{Sha}.zip");
-        await Assert.That(line).Contains($"`CsCheck-{Sha}`");
+        await Assert.That(line).IsEqualTo(
+            $"- **upstream 원본**: CsCheck 5.0.2 릴리스 커밋 [AnthonyLloyd/CsCheck@d32f571](https://github.com/AnthonyLloyd/CsCheck/tree/{Sha})(2026-11-29). "
+            + "`.\\scripts\\upstream.ps1 -Version 5.0.2`로 `reference/CsCheck/`에 받습니다. 읽기 전용이고 git에 올리지 않습니다.\n");
 
         var missing = new Diagnostics();
         await Assert.That(RenderCommand.RootUpstream(null, missing)).IsEqualTo("");

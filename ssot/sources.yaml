@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=schemas/sources.schema.json
-# upstream 인용 출처 SSOT. 경로는 reference/CsCheck-master 기준. sha256은 tool sources rehash가 채웁니다.
-# upstream: reference/CsCheck-master를 받은 커밋. CI가 이 커밋을 받고, ssot validate가 release와 패키지 버전,
-# 패키지 nuspec의 빌드 커밋, reference/CsCheck-master.zip의 주석(GitHub가 적어 둔 커밋)을 대조합니다.
+# upstream 인용 출처 SSOT. 경로는 reference/CsCheck 기준. sha256은 tool sources rehash가 채웁니다.
+# upstream: reference/CsCheck를 받은 커밋. CI가 이 커밋을 받고, ssot validate가 release와 패키지 버전,
+# 패키지 nuspec의 빌드 커밋, reference/CsCheck.zip의 주석(GitHub가 적어 둔 커밋)을 대조합니다.
 # 새 릴리스로 올릴 때는 손으로 고치지 않고 scripts/upstream.ps1 -Version x를 씁니다(D-037). sha256은 바뀐 출처를 확인한 뒤 rehash합니다.
 upstream:
   repo: https://github.com/AnthonyLloyd/CsCheck

@@ -75,6 +75,10 @@ internal static partial class Repo
         }
     }
 
+    /// <summary>reference/ 아래 upstream 소스 폴더와 받은 zip의 이름입니다(D-038). 버전과 커밋은 ssot/sources.yaml의 upstream이 정합니다.</summary>
+    public const string UpstreamFolder = "CsCheck";
+    public const string UpstreamZip = "CsCheck.zip";
+
     /// <summary>교재 기준 TFM(Directory.Build.props). api.txt 기준선과 usage가 이 TFM을 쓴다.</summary>
     public const string PrimaryTfm = "net11.0";
 

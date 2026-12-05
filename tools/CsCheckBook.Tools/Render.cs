@@ -553,8 +553,8 @@ internal static partial class RenderCommand
     {
         var sb = new StringBuilder("<!-- GENERATED from ssot/sources.yaml — 직접 수정 금지 -->\n# 부록 G. 출처, upstream 예제 색인\n\n");
         sb.Append(s.Sources.Upstream is { } u
-            ? $"출처는 모두 {UpstreamLink(u)}({u.Date[..Math.Min(10, u.Date.Length)]}, CsCheck {u.Release} 릴리스) 기준이고, 경로는 그 소스를 받아 둔 `reference/CsCheck-master/` 기준입니다.\n\n"
-            : "경로는 `reference/CsCheck-master/` 기준입니다.\n\n");
+            ? $"출처는 모두 {UpstreamLink(u)}({u.Date[..Math.Min(10, u.Date.Length)]}, CsCheck {u.Release} 릴리스) 기준이고, 경로는 그 소스를 받아 둔 `reference/CsCheck/` 기준입니다.\n\n"
+            : "경로는 `reference/CsCheck/` 기준입니다.\n\n");
         sb.Append("| 출처 | 위치 | 설명 | 인용한 장 |\n|---|---|---|---|\n");
         foreach (var x in s.Sources.Sources.OrderBy(x => x.Path, StringComparer.Ordinal).ThenBy(x => x.Id, StringComparer.Ordinal))
         {
@@ -576,10 +576,8 @@ internal static partial class RenderCommand
     internal static string RootUpstream(UpstreamDef? u, Diagnostics d)
     {
         if (u is null) { d.Error("ssot/sources.yaml", "upstream이 없어 README의 upstream 블록을 만들 수 없습니다"); return ""; }
-        var repo = u.Repo.TrimEnd('/');
-        return $"- **upstream 원본**: CsCheck {u.Release} 릴리스 커밋 {UpstreamLink(u)}({u.Date[..Math.Min(10, u.Date.Length)]})을 `reference/CsCheck-master/`에 받아 둡니다. "
-            + $"[zip]({repo}/archive/{u.Commit}.zip)을 풀면 생기는 `CsCheck-{u.Commit}` 폴더 이름을 `CsCheck-master`로 바꿉니다. "
-            + "도구가 출처 해시 검사에 쓰므로 고치지 않고, git에도 올리지 않습니다. 커밋은 `ssot/sources.yaml`의 `upstream`이 정합니다.\n";
+        return $"- **upstream 원본**: CsCheck {u.Release} 릴리스 커밋 {UpstreamLink(u)}({u.Date[..Math.Min(10, u.Date.Length)]}). "
+            + $"`.\\scripts\\upstream.ps1 -Version {u.Release}`로 `reference/CsCheck/`에 받습니다. 읽기 전용이고 git에 올리지 않습니다.\n";
     }
 
     static string AppendixH(Ssot s)

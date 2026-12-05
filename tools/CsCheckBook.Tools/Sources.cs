@@ -19,7 +19,7 @@ internal static partial class SourcesCommand
 
     public static string? Text(SourceDef x)
     {
-        var path = Repo.P("reference", "CsCheck-master", x.Path);
+        var path = Repo.P("reference", Repo.UpstreamFolder, x.Path);
         if (!File.Exists(path)) return null;
         var lines = TextFile.Normalize(File.ReadAllText(path)).Split('\n');
         if (x.Lines is null) return string.Join('\n', lines.Select(l => l.TrimEnd()));
@@ -64,7 +64,7 @@ internal static partial class SourcesCommand
             var hint = "";
             if (x.Symbol is not null)
             {
-                var lines = File.ReadAllLines(Repo.P("reference", "CsCheck-master", x.Path));
+                var lines = File.ReadAllLines(Repo.P("reference", Repo.UpstreamFolder, x.Path));
                 var at = Array.FindIndex(lines, l => l.Contains(x.Symbol, StringComparison.Ordinal));
                 if (at >= 0) hint = $" (심벌 {x.Symbol}은 지금 {at + 1}행)";
             }
@@ -75,7 +75,7 @@ internal static partial class SourcesCommand
 
     /// <summary>
     /// upstream 블록 규칙입니다. packageVersion은 Directory.Packages.props의 CsCheck 버전,
-    /// zipComment는 reference/CsCheck-master.zip의 주석(GitHub가 받은 커밋을 적어 둠, 파일이 없으면 null)입니다.
+    /// zipComment는 reference/CsCheck.zip의 주석(GitHub가 받은 커밋을 적어 둠, 파일이 없으면 null)입니다.
     /// </summary>
     internal static void UpstreamRules(UpstreamDef? u, string? packageVersion, string? zipComment, Diagnostics d, string? nuspecCommit = null)
     {
@@ -90,7 +90,7 @@ internal static partial class SourcesCommand
         if (nuspecCommit is not null && nuspecCommit != u.Commit)
             d.Error(w, $"CsCheck {packageVersion} 패키지의 nuspec은 커밋 {nuspecCommit}에서 빌드했습니다(기록은 {u.Commit}). scripts/upstream.ps1로 맞춥니다");
         if (zipComment is not null && zipComment.Trim() != u.Commit)
-            d.Error(w, $"reference/CsCheck-master.zip은 커밋 {zipComment.Trim()}에서 받은 것입니다(기록은 {u.Commit})");
+            d.Error(w, $"reference/{Repo.UpstreamZip}은 커밋 {zipComment.Trim()}에서 받은 것입니다(기록은 {u.Commit})");
     }
 
     /// <summary>NuGet 전역 캐시에 있는 CsCheck 패키지 nuspec의 빌드 커밋입니다. 캐시에 없으면(복원 전) null입니다.</summary>

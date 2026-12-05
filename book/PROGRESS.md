@@ -6,7 +6,7 @@
 <!-- GENERATED:status from ssot/curriculum.yaml + book/gate-log.jsonl — 직접 수정 금지 -->
 - 현재 단계: **3단계**
 - 장 상태: planned 0, coded 0, verified 35, written 0 (전체 35)
-- 마지막 게이트: G-0136 turn  **PASS** (2026-12-05 22:44:48)
+- 마지막 게이트: G-0138 turn  **PASS** (2026-12-05 23:01:21)
 <!-- /GENERATED -->
 
 ## 현재 초점
@@ -83,6 +83,10 @@
 - [x] S2-P0 Part 0(C00) verified (G-0011, G-0012)
 - [x] S2-99 2단계 게이트 (G-0114; D-028 뒤 재실행 G-0122)
 
+### 2단계 후속 정비
+
+- [ ] S2-90 계획 밖 정비: 문체 정리(stop-slop, G-0129~G-0134), upstream 기준 커밋 기록과 갱신 자동화(D-036, D-037, G-0135, G-0136), README upstream 줄 정리(G-0137), reference 폴더 이름과 트리 해시(D-038)
+
 ### 3단계 (MD 본문)
 
 - [ ] S3-01 장 본문 C00~C34 written과 Part 게이트
@@ -105,6 +109,8 @@
 <!-- GENERATED:gates from book/gate-log.jsonl — 직접 수정 금지 -->
 | 게이트 | 수준 | 대상 | 결과 | 시각 | 커밋 | 상태 변경 |
 |---|---|---|---|---|---|---|
+| G-0138 | turn |  | PASS | 2026-12-05 23:01:21 | ae18d7c09e+ |  |
+| G-0137 | turn |  | PASS | 2026-12-05 22:54:37 | ae18d7c09e+ |  |
 | G-0136 | turn |  | PASS | 2026-12-05 22:44:48 | 1361b5bccb+ |  |
 | G-0135 | turn |  | PASS | 2026-12-05 22:28:25 | c92b6c2dc8+ |  |
 | G-0134 | turn |  | PASS | 2026-12-05 22:20:09 | f60046baac+ |  |
@@ -113,24 +119,22 @@
 | G-0131 | turn |  | PASS | 2026-12-05 21:47:24 | 31f7c6e9d7+ |  |
 | G-0130 | turn |  | PASS | 2026-12-05 21:35:25 | 31642ac846+ |  |
 | G-0129 | turn |  | PASS | 2026-12-05 21:21:15 | 89ac3b1887+ |  |
-| G-0128 | turn |  | PASS | 2026-12-05 21:18:37 | 8a3444fbcd+ |  |
-| G-0127 | part | P8 | PASS | 2026-12-05 21:18:06 | 8a3444fbcd+ |  |
 <!-- /GENERATED -->
 
 <!-- GENERATED:last-check from tool gate record — 직접 수정 금지 -->
-G-0136 turn  **PASS** (2026-12-05 22:44:48)
+G-0138 turn  **PASS** (2026-12-05 23:01:21)
 
 | 단계 | 결과 | 시간(초) |
 |---|---|---|
-| validate | PASS | 0.5 |
-| render | PASS | 2.1 |
-| scaffold | PASS | 1.7 |
-| csharp | PASS | 1.8 |
+| validate | PASS | 0.7 |
+| render | PASS | 2.9 |
+| scaffold | PASS | 1.9 |
+| csharp | PASS | 2.0 |
 | encoding | PASS | 0.5 |
 | terms | PASS | 0.7 |
 | sources | PASS | 0.4 |
-| ledger | PASS | 1.6 |
+| ledger | PASS | 1.7 |
 | reference | PASS | 0.2 |
 | gates | PASS | 0.4 |
-| progress | PASS | 0.7 |
+| progress | PASS | 0.8 |
 <!-- /GENERATED -->

@@ -51,7 +51,7 @@ internal static partial class UpstreamCommand
         var props = Repo.P("Directory.Packages.props");
         TextFile.Write(props, WithPackageVersion(File.ReadAllText(props), version));
 
-        Console.WriteLine($"reference/CsCheck-master ← {upstream.Repo}/tree/{commit} ({date})");
+        Console.WriteLine($"reference/{Repo.UpstreamFolder} ← {upstream.Repo}/tree/{commit} ({date})");
         Console.WriteLine($"ssot/sources.yaml upstream, Directory.Packages.props CsCheckVersion: {before} → {version}");
         var referenceAfter = GateCommands.ReferenceHash();
         if (referenceAfter == referenceBefore) Console.WriteLine($"reference/ 해시는 그대로입니다({referenceAfter}).");
@@ -91,8 +91,8 @@ internal static partial class UpstreamCommand
     }
 
     /// <summary>
-    /// zip을 reference/에 풉니다. zip의 최상위 폴더(topFolder)를 CsCheck-master로 바꾸고, zip은 reference/CsCheck-master.zip으로 둡니다.
-    /// 이전 CsCheck-master는 지웁니다. 풀기에 실패하면 이전 원본을 그대로 둡니다.
+    /// zip을 reference/에 풉니다. zip의 최상위 폴더(topFolder)를 CsCheck로 바꾸고, zip은 reference/CsCheck.zip으로 둡니다.
+    /// 이전 CsCheck 폴더는 지웁니다. 풀기에 실패하면 이전 원본을 그대로 둡니다.
     /// </summary>
     internal static void ReplaceReference(string zipPath, string referenceDir, string topFolder)
     {
@@ -106,11 +106,11 @@ internal static partial class UpstreamCommand
             DeleteTree(staging);
             throw new ToolException($"zip 안에 {topFolder} 폴더가 없습니다");
         }
-        var target = Path.Combine(referenceDir, "CsCheck-master");
+        var target = Path.Combine(referenceDir, Repo.UpstreamFolder);
         DeleteTree(target);
         Directory.Move(extracted, target);
         DeleteTree(staging);
-        File.Copy(zipPath, Path.Combine(referenceDir, "CsCheck-master.zip"), overwrite: true);
+        File.Copy(zipPath, Path.Combine(referenceDir, Repo.UpstreamZip), overwrite: true);
     }
 
     static void DeleteTree(string dir)
