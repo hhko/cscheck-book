@@ -11,13 +11,16 @@ public class OptionsExamples
     [Test, Property("Objective", "C20-O2")]
     public async Task Timeout_and_raiseexception()
     {
-        // 똑같이 빠른 두 함수는 sigma에 닿지 못해 timeout(초, 기본 Check.Timeout = 60)으로 끝납니다.
+        // sigma(기본 6)에 닿기 전에 timeout(초, 기본 Check.Timeout = 60)이 지나면 "Timeout!"으로 끝납니다.
+        // 같은 함수끼리 비교해도 sigma 6에 닿는 환경이 있습니다. Linux(WSL)에서는 측정 순서 탓에 한쪽이 꾸준히 느리게 잡혀
+        // 1초 안에 "1.00x slower, sigma = 6.0"으로 끝났습니다. 그래서 1초 안에는 닿을 수 없는 sigma를 직접 줍니다.
         // raiseexception: false면 예외 대신 결과 줄을 writeLine에 넘깁니다. writeLine 없이 쓰면 조용히 통과하니 함께 씁니다.
+        const double unreachable = 1_000_000;
         List<string> lines = [];
-        Perf.Arrays.Faster(SumVariants.Loop, SumVariants.Loop, threads: 1, timeout: 1, raiseexception: false, writeLine: lines.Add);
+        Perf.Arrays.Faster(SumVariants.Loop, SumVariants.Loop, sigma: unreachable, threads: 1, timeout: 1, raiseexception: false, writeLine: lines.Add);
         await Assert.That(lines.Single()).Contains("sigma = ");
 
-        var e = ShouldFail.With(() => Perf.Arrays.Faster(SumVariants.Loop, SumVariants.Loop, threads: 1, timeout: 1));
+        var e = ShouldFail.With(() => Perf.Arrays.Faster(SumVariants.Loop, SumVariants.Loop, sigma: unreachable, threads: 1, timeout: 1));
         await Assert.That(e.Message).Contains("Timeout!");
 
         if (Environment.GetEnvironmentVariable("CsCheck_Timeout") is null)

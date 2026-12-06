@@ -61,6 +61,6 @@ if (-not $ThisEditionOnly) {
         & $other @otherArgs
         if ($LASTEXITCODE -ne 0) { $code = 1 }
     }
-    else { Write-Host "$($other)가 없어 다른 판의 파서 검사는 건너뜁니다" -ForegroundColor Yellow }
+    else { Write-Host "다른 판의 PowerShell($other)을 찾지 못해 그 파서 검사는 건너뜁니다" -ForegroundColor Yellow }
 }
 exit $code

@@ -1,5 +1,6 @@
 using CsCheck;
 using CsCheckBook.Common;
+using OrderFlow.Application;
 using OrderFlow.Infrastructure;
 using OrderFlow.Testing;
 
@@ -26,13 +27,16 @@ public class SingleFlightTests
     public async Task Concurrent_reads_of_one_order_call_the_store_once()
     {
         // 동시 조회 n개가 저장소 호출 하나를 함께 기다리고, 모두 같은 주문을 받습니다.
+        // 저장소가 조회를 붙잡고 있는 동안 n개를 모두 시작한 뒤 풀어 주므로, 조회가 겹친다는 것을 시간에 맡기지 않습니다.
         await Gen.Select(Gen.Int[2, 20], OrderGen.Any).SampleAsync(async x =>
         {
             var (n, order) = x;
-            var store = new InMemoryOrderRepository(Latency);
+            var store = new GatedOrderRepository();
             await store.SaveAsync(order);
             var reader = new SingleFlightOrderReader(store);
-            var results = await Task.WhenAll(Enumerable.Range(0, n).Select(_ => reader.FindAsync(order.Id)));
+            Task<OrderSnapshot?>[] reads = [.. Enumerable.Range(0, n).Select(_ => reader.FindAsync(order.Id))];
+            store.Release();
+            var results = await Task.WhenAll(reads);
             return store.Finds == 1 && results.All(r => r?.SameAs(order) == true);
         });
     }

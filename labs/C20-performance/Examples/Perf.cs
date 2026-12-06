@@ -16,6 +16,24 @@ public static partial class Perf
     [GeneratedRegex(@"(?<r>[0-9.]+)x\[")]
     private static partial Regex RatioText { get; }
 
+    /// <summary>결과 줄의 "alloc = 760B vs 1.07MB"에서 두 함수의 할당 바이트를 꺼냅니다(CsCheck는 B, KB, MB로 씁니다).</summary>
+    public static (double Faster, double Slower) Alloc(string line)
+    {
+        var m = AllocText.Match(line);
+        if (!m.Success) throw new FormatException("결과 줄에 alloc이 없습니다: " + line);
+        return (Bytes(m.Groups["f"].Value, m.Groups["fu"].Value), Bytes(m.Groups["s"].Value, m.Groups["su"].Value));
+
+        static double Bytes(string n, string unit) => double.Parse(n, System.Globalization.CultureInfo.InvariantCulture) * unit switch
+        {
+            "MB" => 1_048_576,
+            "KB" => 1_024,
+            _ => 1,
+        };
+    }
+
+    [GeneratedRegex(@"alloc = (?<f>[0-9.]+)(?<fu>MB|KB|B) vs (?<s>[0-9.]+)(?<su>MB|KB|B)")]
+    private static partial Regex AllocText { get; }
+
     public static readonly int[] Fixed = [.. Enumerable.Range(0, 800)];
 }
 

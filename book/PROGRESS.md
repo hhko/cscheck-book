@@ -6,7 +6,7 @@
 <!-- GENERATED:status from ssot/curriculum.yaml + book/gate-log.jsonl — 직접 수정 금지 -->
 - 현재 단계: **3단계**
 - 장 상태: planned 0, coded 0, verified 35, written 0 (전체 35)
-- 마지막 게이트: G-0142 turn  **PASS** (2026-12-06 06:10:48)
+- 마지막 게이트: G-0143 turn  **PASS** (2026-12-06 09:52:45)
 <!-- /GENERATED -->
 
 ## 현재 초점
@@ -85,7 +85,7 @@
 
 ### 2단계 후속 정비
 
-- [x] S2-90 계획 밖 정비: 문체 정리(stop-slop, G-0129~G-0134), upstream 기준 커밋 기록과 갱신 자동화(D-036, D-037, G-0135, G-0136), README upstream 줄 정리(G-0137), reference 폴더 이름과 트리 해시(D-038, G-0138), PLAN 장식 기호 제거(G-0139), render 템플릿 문체와 줄표 검사(D-039, G-0140), scripts 문구(G-0141), ps1 구문 검사 게이트(D-040, G-0142)
+- [x] S2-90 계획 밖 정비: 문체 정리(stop-slop, G-0129~G-0134), upstream 기준 커밋 기록과 갱신 자동화(D-036, D-037, G-0135, G-0136), README upstream 줄 정리(G-0137), reference 폴더 이름과 트리 해시(D-038, G-0138), PLAN 장식 기호 제거(G-0139), render 템플릿 문체와 줄표 검사(D-039, G-0140), scripts 문구(G-0141), ps1 구문 검사 게이트(D-040, G-0142), CI Windows와 Linux, 버전 고정, 시간 의존 테스트 수정(D-041, G-0143)
 
 ### 3단계 (MD 본문)
 
@@ -109,6 +109,7 @@
 <!-- GENERATED:gates from book/gate-log.jsonl — 직접 수정 금지 -->
 | 게이트 | 수준 | 대상 | 결과 | 시각 | 커밋 | 상태 변경 |
 |---|---|---|---|---|---|---|
+| G-0143 | turn |  | PASS | 2026-12-06 09:52:45 | 823035a883+ |  |
 | G-0142 | turn |  | PASS | 2026-12-06 06:10:48 | cea4af63bd+ |  |
 | G-0141 | turn |  | PASS | 2026-12-06 06:04:47 | 59eb040405+ |  |
 | G-0140 | turn |  | PASS | 2026-12-06 05:50:47 | 0bddede6f4+ |  |
@@ -118,24 +119,23 @@
 | G-0136 | turn |  | PASS | 2026-12-05 22:44:48 | 1361b5bccb+ |  |
 | G-0135 | turn |  | PASS | 2026-12-05 22:28:25 | c92b6c2dc8+ |  |
 | G-0134 | turn |  | PASS | 2026-12-05 22:20:09 | f60046baac+ |  |
-| G-0133 | turn |  | PASS | 2026-12-05 22:17:22 | cc1c8d22bd+ |  |
 <!-- /GENERATED -->
 
 <!-- GENERATED:last-check from tool gate record — 직접 수정 금지 -->
-G-0142 turn  **PASS** (2026-12-06 06:10:48)
+G-0143 turn  **PASS** (2026-12-06 09:52:45)
 
 | 단계 | 결과 | 시간(초) |
 |---|---|---|
-| validate | PASS | 0.7 |
-| render | PASS | 2.6 |
-| scaffold | PASS | 2.2 |
-| csharp | PASS | 2.5 |
-| encoding | PASS | 0.6 |
-| ps1 | PASS | 7.8 |
-| terms | PASS | 0.9 |
-| sources | PASS | 0.5 |
-| ledger | PASS | 2.4 |
-| reference | PASS | 0.5 |
-| gates | PASS | 0.8 |
-| progress | PASS | 2.0 |
+| validate | PASS | 1.0 |
+| render | PASS | 3.5 |
+| scaffold | PASS | 2.8 |
+| csharp | PASS | 3.0 |
+| encoding | PASS | 0.7 |
+| ps1 | PASS | 9.3 |
+| terms | PASS | 1.8 |
+| sources | PASS | 0.6 |
+| ledger | PASS | 2.3 |
+| reference | PASS | 0.3 |
+| gates | PASS | 0.6 |
+| progress | PASS | 1.1 |
 <!-- /GENERATED -->

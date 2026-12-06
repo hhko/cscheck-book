@@ -342,3 +342,17 @@
 - 확인: 임시 폴더에 넣은 파일 네 개로 검사했습니다. 구문 오류(`if (`), `(if …)`, `$a ? 1 : 2`는 잡았고(`?:`는 5.1 파서에서), 정상 파일(`foreach` 별칭, `$(if …)`)과 `bin/` 아래 파일은 통과했습니다. 저장소 ps1 14개는 두 판 모두 오류 0개입니다.
 - gates-sha256: b82d84b6b9829f4e
 
+## D-041 CI를 Windows와 Linux에서 돌리고 러너와 액션 버전을 고정한다, Linux에서 드러난 시간 의존 테스트 3곳을 고친다
+
+- 날짜: 2026-12-06
+- 맥락: 사용자가 CI를 Windows와 Linux 모두에서, `latest`가 아닌 특정 버전으로 돌리라고 요청했습니다. CI 단계를 WSL Ubuntu 24.04(.NET SDK 11.0.100, pwsh 7.7.0)에서 그대로 재현해 보니, 검사 13개, ps1 구문 검사, 빌드는 통과했습니다. 테스트에서는 시간과 환경에 기대는 테스트 3곳이 실패했습니다. 스크립트는 Linux pwsh에서 고칠 것 없이 돌았습니다.
+- 결정:
+  - CI는 `windows-2025`, `ubuntu-24.04` 매트릭스(fail-fast 끔)로 같은 단계를 돌립니다. 액션은 릴리스 커밋 SHA로 고정합니다(checkout v7.0.1, setup-dotnet v6.1.0, cache v6.1.0, upload-artifact v7.0.2). 테스트 결과 아티팩트 이름에 OS를 붙입니다.
+  - SDK는 global.json(11.0.100)이 계속 정합니다.
+- 테스트별 변경과 약화가 아닌 근거(테스트 원장의 "승격된 장의 테스트 본문이 바뀌었습니다" 경고 4개에 대한 답):
+  - `C20 OptionsExamples.Timeout_and_raiseexception`: "똑같이 빠른 두 함수는 sigma에 닿지 못한다"는 전제가 Linux에서 8번 중 8번 틀렸습니다(측정 순서 탓에 "1.00x slower, sigma = 6.0"). 1초 안에 닿을 수 없는 sigma(1,000,000)를 직접 주어 timeout을 보여 줍니다. 단언(`"Timeout!"` 포함, 결과 줄에 `"sigma = "` 포함)은 그대로입니다.
+  - `C20 AsyncAndHygieneExamples.WarmUp_and_allocAll`, `C20Solutions.Measurement_hygiene`: `allocAll: true`는 다른 스레드의 할당도 세므로, 할당하지 않는 Loop 쪽에 Linux에서 8번 중 2번 760B, 736B가 잡혔습니다. `allocAll: false`는 8번 모두 0B였습니다. "Loop는 0B"는 측정 스레드만 세는 두 번째 실행(`allocAll: false`)에서 그대로 단언합니다. 좁힌 점: `allocAll: true` 실행에서는 0B 대신 "Loop 할당 < Naive 할당"만 단언합니다(결과 줄을 읽는 `Perf.Alloc` 도우미 추가).
+  - `OrderFlow SingleFlightTests.Concurrent_reads_of_one_order_call_the_store_once`(BR-031): 동시 조회를 저장소 지연 20ms에 맡겨, CPU가 붐빈 Linux 전체 실행에서 첫 호출이 먼저 끝나 늦은 조회가 저장소를 다시 불렀습니다. 조회를 붙잡아 두는 `GatedOrderRepository`(OrderFlow.Testing)로 바꿔, n개 조회를 모두 시작한 뒤 풀어 줍니다. 단언(`Finds == 1`, 모두 같은 주문)은 그대로이고, 조회가 겹친다는 전제를 시간이 아니라 순서로 보장해 BR-031의 "동시에 들어온"을 더 정확히 만듭니다. 공유를 없앤 뮤턴트(`GetOrAdd` 대신 매번 새 Lazy)를 넣으면 실패하는 것을 확인했습니다.
+- 확인: Windows에서 C20 13개, capstone 154개 통과. WSL Ubuntu에서 CI 단계 전체(검사, 구문, 빌드, 테스트 1230개)를 두 번 돌려 실패 0개. C20 timeout 예제는 Linux 8번, Windows 3번 통과.
+- 결과: 같은 함수를 비교하면 측정 순서 편향이 sigma에 닿을 수 있다는 점과 `allocAll`의 잡음은 C20 본문(3단계)에서 다룰 거리입니다.
+

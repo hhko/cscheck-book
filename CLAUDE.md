@@ -78,5 +78,5 @@ CsCheck 5.0.2 학습 프로그램(교재 + 실습 솔루션)입니다. 계획은
 
 ## 10. 환경 메모
 - SDK 11.0.100(global.json, latestFeature). 기본 구성 Release.
-- 스크립트는 Windows PowerShell 5.1과 PowerShell 7 공통 문법. 인코딩(D-018): `*.ps1`은 UTF-8 BOM+CRLF, 그 밖은 UTF-8(BOM 없음)+LF이며 `tool encoding`이 검사합니다. 실행 정책이 막히면 `powershell -ExecutionPolicy Bypass -File .\scripts\build.ps1`.
+- 스크립트는 Windows PowerShell 5.1과 PowerShell 7 공통 문법이고, Linux에서는 pwsh로 돕니다(CI는 windows-2025, ubuntu-24.04, D-041). 인코딩(D-018): `*.ps1`은 UTF-8 BOM+CRLF, 그 밖은 UTF-8(BOM 없음)+LF이며 `tool encoding`이 검사합니다. 실행 정책이 막히면 `powershell -ExecutionPolicy Bypass -File .\scripts\build.ps1`.
 - 도구 직접 실행: `dotnet run --project tools/CsCheckBook.Tools -c Release -- <명령>`.

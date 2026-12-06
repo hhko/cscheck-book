@@ -1,5 +1,5 @@
 {
-  "gate": "G-0142",
+  "gate": "G-0143",
   "tests": [
     {
       "fqn": "CsCheckBook.C00.Examples.FirstSampleExamples.Adding_zero_does_not_change_an_integer",
@@ -6240,7 +6240,7 @@
     {
       "fqn": "CsCheckBook.C20.Examples.AsyncAndHygieneExamples.Global_defaults_are_off",
       "file": "labs/C20-performance/Examples/AsyncAndHygieneExamples.cs",
-      "line": 40,
+      "line": 44,
       "project": "labs/C20-performance/C20-performance.csproj",
       "chapter": "C20",
       "properties": {
@@ -6279,7 +6279,7 @@
       ],
       "explicit": false,
       "skip": false,
-      "bodySha256": "d747b6e61866429bdf50b9e5fbdcb01309bb1b0a78e05b9d80acecde6b4c3a91",
+      "bodySha256": "5f2a245f9e3f4da569cdc459fe8ffe311383a7794734a8342a92e0deaccae61a",
       "namespace": "CsCheckBook.C20.Examples",
       "kind": "Examples"
     },
@@ -6355,7 +6355,7 @@
     {
       "fqn": "CsCheckBook.C20.Examples.OptionsExamples.EqualSkip_skips_the_output_check",
       "file": "labs/C20-performance/Examples/OptionsExamples.cs",
-      "line": 35,
+      "line": 38,
       "project": "labs/C20-performance/C20-performance.csproj",
       "chapter": "C20",
       "properties": {
@@ -6378,7 +6378,7 @@
     {
       "fqn": "CsCheckBook.C20.Examples.OptionsExamples.IInvoke_avoids_delegate_calls",
       "file": "labs/C20-performance/Examples/OptionsExamples.cs",
-      "line": 45,
+      "line": 48,
       "project": "labs/C20-performance/C20-performance.csproj",
       "chapter": "C20",
       "properties": {
@@ -6401,7 +6401,7 @@
     {
       "fqn": "CsCheckBook.C20.Examples.OptionsExamples.Repeat_batches_tiny_work",
       "file": "labs/C20-performance/Examples/OptionsExamples.cs",
-      "line": 28,
+      "line": 31,
       "project": "labs/C20-performance/C20-performance.csproj",
       "chapter": "C20",
       "properties": {
@@ -6440,7 +6440,7 @@
       ],
       "explicit": false,
       "skip": false,
-      "bodySha256": "b8f966630f676866860f6cb3b95915762f1afc403b757578c35bb694a9f9f33e",
+      "bodySha256": "196f63cf8039c42f74b7177c52a6b176bb5a04ddb900c532e00976026fb22e2a",
       "namespace": "CsCheckBook.C20.Examples",
       "kind": "Examples"
     },
@@ -6524,7 +6524,7 @@
       ],
       "explicit": false,
       "skip": false,
-      "bodySha256": "ed83c2875b88803608cdf1ac445d8c86cc93c0ff21ea2332a0fc312a2f07adc1",
+      "bodySha256": "f452391cc9df9a8da37ff135d96d8b6036c69c54fd7d2a70acbb3580ab27f482",
       "namespace": "CsCheckBook.C20.Solutions",
       "kind": "Solutions"
     },
@@ -10071,7 +10071,7 @@
     {
       "fqn": "OrderFlow.Tests.Infrastructure.SingleFlightTests.Async_store_returns_what_was_saved",
       "file": "capstone/OrderFlow/tests/OrderFlow.Tests/Infrastructure/SingleFlightTests.cs",
-      "line": 13,
+      "line": 14,
       "project": "capstone/OrderFlow/tests/OrderFlow.Tests/OrderFlow.Tests.csproj",
       "chapter": "C32",
       "properties": {
@@ -10092,7 +10092,7 @@
     {
       "fqn": "OrderFlow.Tests.Infrastructure.SingleFlightTests.Concurrent_reads_of_one_order_call_the_store_once",
       "file": "capstone/OrderFlow/tests/OrderFlow.Tests/Infrastructure/SingleFlightTests.cs",
-      "line": 25,
+      "line": 26,
       "project": "capstone/OrderFlow/tests/OrderFlow.Tests/OrderFlow.Tests.csproj",
       "chapter": "C32",
       "properties": {
@@ -10109,14 +10109,14 @@
       "categories": [],
       "explicit": false,
       "skip": false,
-      "bodySha256": "e71d1cba0de2a79fd3bcfe6f0b37a58256b40964b082a580eaa97d3f07f1af8c",
+      "bodySha256": "11406eea5d40c62a853f6611d1541e6a903b17de1d32073c659ba88c7686e018",
       "namespace": "OrderFlow.Tests.Infrastructure",
       "kind": "Infrastructure"
     },
     {
       "fqn": "OrderFlow.Tests.Infrastructure.SingleFlightTests.Finished_reads_are_not_cached",
       "file": "capstone/OrderFlow/tests/OrderFlow.Tests/Infrastructure/SingleFlightTests.cs",
-      "line": 52,
+      "line": 56,
       "project": "capstone/OrderFlow/tests/OrderFlow.Tests/OrderFlow.Tests.csproj",
       "chapter": "C32",
       "properties": {
@@ -10137,7 +10137,7 @@
     {
       "fqn": "OrderFlow.Tests.Infrastructure.SingleFlightTests.Without_single_flight_every_read_hits_the_store",
       "file": "capstone/OrderFlow/tests/OrderFlow.Tests/Infrastructure/SingleFlightTests.cs",
-      "line": 40,
+      "line": 44,
       "project": "capstone/OrderFlow/tests/OrderFlow.Tests/OrderFlow.Tests.csproj",
       "chapter": "C32",
       "properties": {

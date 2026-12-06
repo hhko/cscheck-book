@@ -1,5 +1,6 @@
-# CI: SSOT, 생성물 검사 → 전체 빌드(Release) → 테스트
-# 로컬의 scripts\*.ps1을 그대로 호출합니다. 게이트(gate.ps1)는 gate-log에 기록하므로 CI에서는 돌리지 않습니다.
+# CI: SSOT, 생성물 검사 → 전체 빌드(Release) → 테스트를 Windows와 Linux에서 같은 단계로 돌립니다.
+# 로컬의 scripts/*.ps1을 그대로 호출합니다(Linux는 pwsh). 게이트(gate.ps1)는 gate-log에 기록하므로 CI에서는 돌리지 않습니다.
+# 러너 이미지와 액션은 버전을 고정합니다(D-041). 러너는 이미지 버전 라벨, 액션은 릴리스 커밋 SHA(주석에 태그)로 씁니다.
 name: CI
 
 on:
@@ -23,7 +24,12 @@ env:
 
 jobs:
   build-test:
-    runs-on: windows-latest
+    name: build-test (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-2025, ubuntu-24.04]
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 30
     defaults:
       run:
@@ -31,17 +37,17 @@ jobs:
 
     steps:
       # progress 검사가 PROGRESS.md에 적힌 커밋이 HEAD 히스토리에 있는지 보므로 전체 히스토리를 받습니다(기본은 커밋 1개).
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
 
       - name: .NET SDK (global.json)
-        uses: actions/setup-dotnet@v6
+        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
         with:
           global-json-file: global.json
 
       - name: NuGet 캐시
-        uses: actions/cache@v6
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ~/.nuget/packages
           key: nuget-${{ runner.os }}-${{ hashFiles('global.json', 'Directory.Packages.props', '**/*.csproj') }}
@@ -75,7 +81,8 @@ jobs:
           }
           if ($failed.Count -gt 0) { Write-Error ("실패한 검사: " + ($failed -join ', ')); exit 1 }
 
-      # 턴 게이트의 ps1 단계와 같습니다. windows-latest에는 pwsh와 powershell(5.1)이 모두 있어 두 파서로 검사합니다.
+      # 턴 게이트의 ps1 단계와 같습니다. Windows 러너에는 pwsh와 powershell(5.1)이 모두 있어 두 파서로 검사하고,
+      # Linux 러너는 pwsh 파서로만 검사합니다(5.1 전용 검사는 Windows 잡이 맡음).
       - name: ps1 구문 검사
         run: ./scripts/syntax.ps1
 
@@ -87,8 +94,8 @@ jobs:
 
       - name: 테스트 결과 올리기
         if: always()
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: test-results
+          name: test-results-${{ matrix.os }}
           path: TestResults/ci
           if-no-files-found: ignore

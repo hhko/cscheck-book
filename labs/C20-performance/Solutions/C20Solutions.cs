@@ -23,10 +23,14 @@ public class C20Solutions
     {
         List<string> lines = [];
         Perf.Arrays.Faster(SumVariants.Loop, SumVariants.Naive, threads: 1, writeLine: lines.Add, warmUp: true, allocAll: true);
+        Perf.Arrays.Faster(SumVariants.Loop, SumVariants.Naive, threads: 1, writeLine: lines.Add);
         await Perf.Arrays.FasterAsync(xs => Task.FromResult(SumVariants.Loop(xs)), xs => Task.Run(() => SumVariants.Naive(xs)),
             threads: 1, writeLine: lines.Add, warmUp: true);
 
-        await Assert.That(lines[0]).Contains("alloc = 0B vs ");
+        // allocAll: true는 다른 스레드의 할당도 섞이므로 Naive보다 적은지만 보고, 0B는 측정 스레드만 세는 두 번째 줄로 확인합니다.
+        var (loopAll, naiveAll) = Perf.Alloc(lines[0]);
+        await Assert.That(loopAll).IsLessThan(naiveAll);
+        await Assert.That(lines[1]).Contains("alloc = 0B vs ");
         foreach (var line in lines) await Assert.That(line).Contains(", jit = ");
     }
 }
