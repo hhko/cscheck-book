@@ -7,11 +7,18 @@ namespace CsCheckBook.Tools;
 
 /// <summary>
 /// C# 15 문법 강제(D-017). IDE 분석기가 다루지 않는 C# 14, 15 규칙을 구문 트리로 검사한다.
-/// 대상: labs, capstone, ssot/templates, tools의 .cs와 .csproj (bin, obj 제외).
+/// 대상: labs, capstone, ssot/templates, tools의 .cs와 .csproj (bin, obj 제외), 저장소 루트의 .cs(진입점 tasks.cs, D-042).
+/// #!로 시작하는 파일은 파일 기반 앱으로 파싱합니다(#: 지시문 허용).
 /// </summary>
 internal static partial class CSharpLintCommand
 {
     public static readonly CSharpParseOptions Parse = new(LanguageVersion.CSharp15);
+
+    /// <summary>파일 기반 앱(#!, #: 지시문)용 파싱 옵션입니다.</summary>
+    public static readonly CSharpParseOptions FileBased = Parse.WithFeatures([new("FileBasedProgram", "true")]);
+
+    /// <summary>파일 기반 앱에서 허용하는 #:property입니다. 규칙을 끄거나 언어 버전, 경고 처리를 바꾸는 속성은 막습니다(CB105).</summary>
+    static readonly HashSet<string> AllowedFileProperties = [with(StringComparer.Ordinal), "PublishAot=false"];
 
     static readonly string[] Roots = ["labs", "capstone", "ssot/templates", "tools"];
 
@@ -25,10 +32,11 @@ internal static partial class CSharpLintCommand
     }
 
     public static IEnumerable<string> AllFiles() =>
+        Directory.EnumerateFiles(Repo.Root, "*.cs", SearchOption.TopDirectoryOnly).Concat(
         Roots.Select(r => Repo.P(r)).Where(Directory.Exists)
             .SelectMany(d => Directory.EnumerateFiles(d, "*.*", SearchOption.AllDirectories))
             .Where(f => (f.EndsWith(".cs", StringComparison.Ordinal) || f.EndsWith(".csproj", StringComparison.Ordinal) || f.EndsWith(".template", StringComparison.Ordinal))
-                && !Excluded().IsMatch(f.Replace('\\', '/')));
+                && !Excluded().IsMatch(f.Replace('\\', '/'))));
 
     public static Diagnostics Check(IEnumerable<string> files)
     {
@@ -53,9 +61,13 @@ internal static partial class CSharpLintCommand
 
     public static void CheckSource(Diagnostics d, string path, string text)
     {
-        var tree = CSharpSyntaxTree.ParseText(text, Parse, path);
+        var fileBased = text.StartsWith("#!", StringComparison.Ordinal);
+        var tree = CSharpSyntaxTree.ParseText(text, fileBased ? FileBased : Parse, path);
         var root = tree.GetRoot();
         string At(SyntaxNode n) => $"{path}:{n.GetLocation().GetLineSpan().StartLinePosition.Line + 1}";
+        if (fileBased)
+            foreach (var property in FileProperty().Matches(text).Select(m => m.Groups[1].Value).Where(p => !AllowedFileProperties.Contains(p)))
+                d.Error(path, $"CB105 파일 기반 앱에서 #:property {property}는 쓰지 않습니다(허용: {string.Join(", ", AllowedFileProperties)}). 규칙, 언어 버전, 경고 처리는 Directory.Build.props가 정합니다");
         foreach (var e in tree.GetDiagnostics().Where(x => x.Severity == DiagnosticSeverity.Error))
             d.Error($"{path}:{e.Location.GetLineSpan().StartLinePosition.Line + 1}", "CB000 C# 15로 파싱되지 않습니다(preview 문법 금지): " + e.GetMessage(System.Globalization.CultureInfo.InvariantCulture));
         foreach (var t in root.DescendantTrivia().Where(t => t.IsKind(SyntaxKind.PragmaWarningDirectiveTrivia)))
@@ -136,6 +148,9 @@ internal static partial class CSharpLintCommand
         IsPatternExpressionSyntax { Pattern: UnaryPatternSyntax { Pattern: ConstantPatternSyntax { Expression: LiteralExpressionSyntax { RawKind: (int)SyntaxKind.NullLiteralExpression } } } } p => p.Expression.ToString(),
         _ => null,
     };
+
+    [GeneratedRegex(@"^#:property[ \t]+(\S+)[ \t]*\r?$", RegexOptions.Multiline)]
+    private static partial Regex FileProperty();
 
     [GeneratedRegex(@"/(bin|obj|TestResults|artifacts)/")]
     private static partial Regex Excluded();

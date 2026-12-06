@@ -6,11 +6,14 @@
 <!-- GENERATED:status from ssot/curriculum.yaml + book/gate-log.jsonl — 직접 수정 금지 -->
 - 현재 단계: **3단계**
 - 장 상태: planned 0, coded 0, verified 35, written 0 (전체 35)
-- 마지막 게이트: G-0143 turn  **PASS** (2026-12-06 09:52:45)
+- 마지막 게이트: G-0144 turn  **PASS** (2026-12-06 23:12:12)
 <!-- /GENERATED -->
 
 ## 현재 초점
 
+- 진행 중: 저장소 작업을 C# 한 언어로 옮깁니다(D-042). 3단계 본문보다 먼저 끝냅니다(C00이 실행 명령을 설명하므로).
+  - C1 진입점 `tasks.cs`, C2 build, test, exercise, list, clean, api, upstream 명령 이전, C3 gate 이전과 "scripts 정책" 단계(D-040 교체, gates-sha256), C4 pwsh 없는 CI, C5 lab 안 sweep.ps1을 파일 기반 앱으로, C6 ps1과 scripts/*.json 삭제, 문서와 C00-O1 갱신.
+  - 검증: C2, C3 동안 ps1과 C#을 나란히 돌려 명령 줄(`--dry-run`), 종료 코드, TRX 합계, 게이트 기록을 비교합니다. 마지막에 pwsh를 뺀 WSL에서 CI 전 단계를 돌립니다.
 - 2단계 완료(G-0114, D-028 뒤 재실행 G-0122). 다음은 3단계(MD 본문)입니다.
   - Part 0~7: C00(G-0011, Part G-0012), C01~C04(G-0016, G-0020, G-0022, G-0024, Part G-0025), C05~C11(G-0027, G-0029, G-0031, G-0033, G-0035, G-0037, G-0040, Part G-0042), C12~C13(G-0044, G-0047, Part G-0049), C14~C17(G-0052, G-0054, G-0056, G-0058, Part G-0060), C18~C21(G-0063, G-0065, G-0067, G-0069, Part G-0071), C22~C26(G-0076, G-0078, G-0080, G-0082, G-0084, Part G-0086), C27~C29(G-0088, G-0093, G-0097, Part G-0099).
   - Part 8(C30~C34): C30(G-0101), C31(G-0103), C32(G-0105), C33(G-0109), C34(G-0111), Part G-0113. C29 갭 측정을 upstream 스크립트로 다시 검증(G-0107, D-026).
@@ -85,7 +88,7 @@
 
 ### 2단계 후속 정비
 
-- [x] S2-90 계획 밖 정비: 문체 정리(stop-slop, G-0129~G-0134), upstream 기준 커밋 기록과 갱신 자동화(D-036, D-037, G-0135, G-0136), README upstream 줄 정리(G-0137), reference 폴더 이름과 트리 해시(D-038, G-0138), PLAN 장식 기호 제거(G-0139), render 템플릿 문체와 줄표 검사(D-039, G-0140), scripts 문구(G-0141), ps1 구문 검사 게이트(D-040, G-0142), CI Windows와 Linux, 버전 고정, 시간 의존 테스트 수정(D-041, G-0143)
+- [x] S2-90 계획 밖 정비: 문체 정리(stop-slop, G-0129~G-0134), upstream 기준 커밋 기록과 갱신 자동화(D-036, D-037, G-0135, G-0136), README upstream 줄 정리(G-0137), reference 폴더 이름과 트리 해시(D-038, G-0138), PLAN 장식 기호 제거(G-0139), render 템플릿 문체와 줄표 검사(D-039, G-0140), scripts 문구(G-0141), ps1 구문 검사 게이트(D-040, G-0142), CI Windows와 Linux, 버전 고정, 시간 의존 테스트 수정(D-041, G-0143), 저장소 작업 진입점 tasks.cs(D-042, G-0144)
 
 ### 3단계 (MD 본문)
 
@@ -109,6 +112,7 @@
 <!-- GENERATED:gates from book/gate-log.jsonl — 직접 수정 금지 -->
 | 게이트 | 수준 | 대상 | 결과 | 시각 | 커밋 | 상태 변경 |
 |---|---|---|---|---|---|---|
+| G-0144 | turn |  | PASS | 2026-12-06 23:12:12 | a67cb10267+ |  |
 | G-0143 | turn |  | PASS | 2026-12-06 09:52:45 | 823035a883+ |  |
 | G-0142 | turn |  | PASS | 2026-12-06 06:10:48 | cea4af63bd+ |  |
 | G-0141 | turn |  | PASS | 2026-12-06 06:04:47 | 59eb040405+ |  |
@@ -118,24 +122,23 @@
 | G-0137 | turn |  | PASS | 2026-12-05 22:54:37 | ae18d7c09e+ |  |
 | G-0136 | turn |  | PASS | 2026-12-05 22:44:48 | 1361b5bccb+ |  |
 | G-0135 | turn |  | PASS | 2026-12-05 22:28:25 | c92b6c2dc8+ |  |
-| G-0134 | turn |  | PASS | 2026-12-05 22:20:09 | f60046baac+ |  |
 <!-- /GENERATED -->
 
 <!-- GENERATED:last-check from tool gate record — 직접 수정 금지 -->
-G-0143 turn  **PASS** (2026-12-06 09:52:45)
+G-0144 turn  **PASS** (2026-12-06 23:12:12)
 
 | 단계 | 결과 | 시간(초) |
 |---|---|---|
-| validate | PASS | 1.0 |
-| render | PASS | 3.5 |
-| scaffold | PASS | 2.8 |
-| csharp | PASS | 3.0 |
+| validate | PASS | 0.9 |
+| render | PASS | 3.9 |
+| scaffold | PASS | 1.9 |
+| csharp | PASS | 2.2 |
 | encoding | PASS | 0.7 |
-| ps1 | PASS | 9.3 |
-| terms | PASS | 1.8 |
-| sources | PASS | 0.6 |
-| ledger | PASS | 2.3 |
-| reference | PASS | 0.3 |
-| gates | PASS | 0.6 |
-| progress | PASS | 1.1 |
+| ps1 | PASS | 6.2 |
+| terms | PASS | 0.7 |
+| sources | PASS | 0.4 |
+| ledger | PASS | 1.5 |
+| reference | PASS | 0.6 |
+| gates | PASS | 0.4 |
+| progress | PASS | 0.7 |
 <!-- /GENERATED -->

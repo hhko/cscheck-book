@@ -12,11 +12,11 @@ internal sealed class ToolException(string message) : Exception(message);
 /// <summary>간단한 인자 해석: 첫 토큰은 하위 명령, 나머지는 위치 인자와 --옵션.</summary>
 internal sealed class Args
 {
-    static readonly HashSet<string> Valued =
+    internal static readonly HashSet<string> Valued =
     [
         with(StringComparer.Ordinal),
-        "version", "from", "to", "chapter", "part", "stage", "level", "results", "promote", "project",
-        "out", "tfm", "config", "kind", "id", "files", "log", "target", "configuration", "trx", "min",
+        "version", "from", "to", "chapter", "part", "stage", "level", "results", "promote",
+        "out", "tfm", "config", "kind", "id", "files", "log", "target", "trx", "min",
     ];
 
     readonly Dictionary<string, string?> _options = [with(StringComparer.Ordinal)];
@@ -54,9 +54,15 @@ internal static partial class Repo
     /// <summary>selftest가 임시 복사본을 저장소 루트로 쓰게 한다.</summary>
     public static void Override(string root) => Root = root;
 
-    static string FindRoot()
+    /// <summary>
+    /// tasks.cs로 실행하면 실행 파일이 임시 캐시 폴더에 있으므로, 진입 파일의 폴더(EntryPointFileDirectoryPath)를 먼저 봅니다(D-042).
+    /// 그다음 현재 폴더, 실행 파일 위치 순입니다.
+    /// </summary>
+    static string FindRoot() => FindRoot([AppContext.GetData("EntryPointFileDirectoryPath") as string, Environment.CurrentDirectory, AppContext.BaseDirectory]);
+
+    internal static string FindRoot(IEnumerable<string?> starts)
     {
-        foreach (var start in new[] { Environment.CurrentDirectory, AppContext.BaseDirectory })
+        foreach (var start in starts.OfType<string>())
             for (var d = new DirectoryInfo(start); d is not null; d = d.Parent)
                 if (File.Exists(Path.Combine(d.FullName, "Directory.Packages.props")) && Directory.Exists(Path.Combine(d.FullName, "ssot")))
                     return d.FullName;

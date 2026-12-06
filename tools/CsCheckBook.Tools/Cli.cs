@@ -1,4 +1,6 @@
+using System.Runtime.CompilerServices;
 using System.Text;
+using System.Text.Json;
 
 namespace CsCheckBook.Tools;
 
@@ -7,6 +9,11 @@ internal static class Cli
     public static async Task<int> RunAsync(string[] args)
     {
         Console.OutputEncoding = Encoding.UTF8;
+        if (RuntimeProblem(RuntimeFeature.IsDynamicCodeSupported, JsonSerializer.IsReflectionEnabledByDefault) is { } problem)
+        {
+            Console.Error.WriteLine("오류: " + problem);
+            return 1;
+        }
         if (args.Length == 0 || args[0] is "-h" or "--help" or "help")
         {
             Console.WriteLine(Help);
@@ -52,6 +59,14 @@ internal static class Cli
         }
     }
 
+    /// <summary>
+    /// 파일 기반 앱의 기본값(PublishAot=true)은 동적 코드와 리플렉션 JSON을 끕니다. 그 상태로 돌면 명령 중간에 처리되지 않은 예외로 끝나므로
+    /// 시작할 때 확인합니다. SDK가 바뀌어 기본값이 달라져도 여기서 드러납니다(D-042).
+    /// </summary>
+    internal static string? RuntimeProblem(bool dynamicCode, bool jsonReflection) =>
+        dynamicCode && jsonReflection ? null
+        : "실행 환경에서 동적 코드나 리플렉션 JSON이 꺼져 있습니다. tasks.cs의 #:property PublishAot=false가 빠졌거나 SDK 기본값이 바뀌었습니다";
+
     static int Fail(string message)
     {
         Console.Error.WriteLine(message);
@@ -59,14 +74,15 @@ internal static class Cli
     }
 
     const string Help = """
-        CsCheckBook.Tools — 교재 SSOT 검증, 생성, API 인벤토리 도구 (scripts\tool.ps1로 실행)
+        CsCheckBook.Tools: 교재 SSOT 검증, 생성, API 인벤토리 도구
+        실행: dotnet tasks.cs -- <명령>   (Linux, macOS: ./tasks.cs <명령>)
 
         API 인벤토리
           snapshot [--version x]            공개 API 기준선(api.txt, manifest.json)
           release-notes [--version x]       NuGet nuspec 릴리스 노트 수집(release-notes.json)
           release-map suggest               릴리스 항목 ↔ API 패밀리 매핑 제안
           diff --from x --to y              버전 사이 공개 API 변경
-          usage [--chapter Cnn]             빌드된 코드의 CsCheck API 사용(usage.json)
+          usage [--chapter Cnn] [--config C]  빌드된 코드의 CsCheck API 사용(usage.json)
           coverage [--planned] [--check]    API 커버리지(coverage.json)
 
         SSOT

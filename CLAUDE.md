@@ -39,6 +39,7 @@ CsCheck 5.0.2 학습 프로그램(교재 + 실습 솔루션)입니다. 계획은
 | `.\scripts\check.ps1 [-Summary]` | 수시 점검(기록 없음) |
 | `.\scripts\gate.ps1 -Turn \| -Chapter \| -Part \| -Stage` | 검증 게이트(기록, 승격) |
 | `.\scripts\tool.ps1 <명령>` | 도구 CLI(ssot, render, scaffold, csharp, terms, coverage 등) |
+| `dotnet tasks.cs -- <명령>` | 같은 도구 CLI의 진입점(Linux, macOS는 `./tasks.cs <명령>`). ps1을 C#으로 옮기는 중(D-042) |
 | `.\scripts\api.ps1 [-Refresh]` | API 인벤토리, 커버리지 |
 | `.\scripts\syntax.ps1` | 모든 ps1의 구문을 PowerShell 5.1, 7 파서로 검사(턴 게이트의 ps1 단계) |
 | `.\scripts\upstream.ps1 -Version x` | upstream 원본을 그 릴리스의 빌드 커밋으로 갱신(사용자가 요청할 때만, rehash는 하지 않음) |
@@ -74,9 +75,10 @@ CsCheck 5.0.2 학습 프로그램(교재 + 실습 솔루션)입니다. 계획은
 - push, 비밀 파일 커밋(`.claude/settings.local.json` 등).
 
 ## 9. 커밋 규칙
-- 작업 1개 = 커밋 1개(SSOT + 생성물 + 코드). 메시지: `S2-14 C14: 요약 (G-0042)`. 로컬 커밋만 합니다.
+- 작업 1개 = 커밋 1개(SSOT + 생성물 + 코드). 로컬 커밋만 합니다.
+- 메시지(D-042, Git 권고): 제목 `area: 요약`(50자 안팎, 마침표 없음), 빈 줄, 본문에 무엇을, 왜(72자 줄바꿈), 빈 줄, 트레일러 `Task: S2-14`, `Gate: G-0042`.
 
 ## 10. 환경 메모
 - SDK 11.0.100(global.json, latestFeature). 기본 구성 Release.
 - 스크립트는 Windows PowerShell 5.1과 PowerShell 7 공통 문법이고, Linux에서는 pwsh로 돕니다(CI는 windows-2025, ubuntu-24.04, D-041). 인코딩(D-018): `*.ps1`은 UTF-8 BOM+CRLF, 그 밖은 UTF-8(BOM 없음)+LF이며 `tool encoding`이 검사합니다. 실행 정책이 막히면 `powershell -ExecutionPolicy Bypass -File .\scripts\build.ps1`.
-- 도구 직접 실행: `dotnet run --project tools/CsCheckBook.Tools -c Release -- <명령>`.
+- 도구 직접 실행: `dotnet tasks.cs -- <명령>`(파일 기반 앱, D-042). `--`를 빠뜨리면 dotnet run이 `-c`, `--no-build` 같은 옵션을 먼저 가져갑니다.

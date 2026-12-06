@@ -24,7 +24,7 @@ internal static class UsageCommand
     public static int Run(Args a)
     {
         var s = Ssot.Load();
-        var config = a.Get("configuration") ?? "Release";
+        var config = a.Get("config") ?? "Release";
         var only = a.Get("chapter");
         var path = System.IO.Path.Combine(Repo.ApiDir(), "usage.json");
         var usage = File.Exists(path) && only is not null ? Json.Load<UsageFile>(path) : new UsageFile();

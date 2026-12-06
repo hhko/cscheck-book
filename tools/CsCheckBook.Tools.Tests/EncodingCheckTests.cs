@@ -42,4 +42,38 @@ public sealed class EncodingCheckTests
             dir.Delete(true);
         }
     }
+
+    /// <summary>루트의 진입점(tasks.cs), README.md, .github도 검사합니다. 셔뱅 파일은 BOM과 CRLF가 모두 실행을 깨뜨립니다(D-042).</summary>
+    [Test]
+    public async Task Check_covers_root_entry_readme_and_github_and_shebang_line_ends()
+    {
+        var dir = Directory.CreateTempSubdirectory("cscheckbook-enccheck-");
+        var original = Repo.Root;
+        try
+        {
+            var root = dir.FullName;
+            const string entry = "#!/usr/bin/env -S dotnet --\nreturn 0;\n";
+            File.WriteAllText(Path.Combine(root, "good.cs"), entry, new System.Text.UTF8Encoding(false));
+            File.WriteAllText(Path.Combine(root, "crlf.cs"), entry.Replace("\n", "\r\n", StringComparison.Ordinal), new System.Text.UTF8Encoding(false));
+            File.WriteAllText(Path.Combine(root, "bom.cs"), entry, new System.Text.UTF8Encoding(true));
+            File.WriteAllText(Path.Combine(root, "plain.cs"), "class C { }\r\n", new System.Text.UTF8Encoding(false));
+            Write(root, "README.md", bom: true);
+            Write(root, ".github/workflows/ci.yml", bom: true);
+
+            Repo.Override(root);
+            var errors = EncodingCommand.Check().Errors;
+
+            await Assert.That(errors.Count).IsEqualTo(5).Because(string.Join(" / ", errors));
+            await Assert.That(errors.Any(e => e.StartsWith("crlf.cs: 셔뱅(#!) 파일의 줄 끝이 CRLF", StringComparison.Ordinal))).IsTrue();
+            await Assert.That(errors.Any(e => e.StartsWith("bom.cs: UTF-8 BOM이 있습니다", StringComparison.Ordinal))).IsTrue();
+            await Assert.That(errors.Any(e => e.StartsWith("bom.cs: 셔뱅(#!) 파일에 UTF-8 BOM", StringComparison.Ordinal))).IsTrue();
+            await Assert.That(errors.Any(e => e.StartsWith("README.md: UTF-8 BOM이 있습니다", StringComparison.Ordinal))).IsTrue();
+            await Assert.That(errors.Any(e => e.StartsWith(".github/workflows/ci.yml: UTF-8 BOM이 있습니다", StringComparison.Ordinal))).IsTrue();
+        }
+        finally
+        {
+            Repo.Override(original);
+            dir.Delete(true);
+        }
+    }
 }

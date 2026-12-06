@@ -356,3 +356,40 @@
 - 확인: Windows에서 C20 13개, capstone 154개 통과. WSL Ubuntu에서 CI 단계 전체(검사, 구문, 빌드, 테스트 1230개)를 두 번 돌려 실패 0개. C20 timeout 예제는 Linux 8번, Windows 3번 통과.
 - 결과: 같은 함수를 비교하면 측정 순서 편향이 sigma에 닿을 수 있다는 점과 `allocAll`의 잡음은 C20 본문(3단계)에서 다룰 거리입니다.
 
+
+## D-042 저장소 작업을 C# 한 언어로 모으고 진입점을 tasks.cs 하나로 둔다
+
+- 날짜: 2026-12-06
+- 맥락:
+  - 사용자는 Windows와 Linux를 하나로 관리하기를 원합니다. Linux에서 PowerShell은 기본 도구로 기대할 수 없습니다.
+  - 지금 운영 로직은 ps1 12개와 C# 도구(tools/CsCheckBook.Tools) 두 언어에 나뉘어 있습니다.
+  - 검토 끝에 버린 안: ps1, sh 래퍼(스크립트가 두 배), 가벼운 실행기 프로젝트(로직이 두 곳), Python(Windows에 기본으로 없고 Roslyn 검사는 C#에 남음).
+  - 모든 참여자가 이미 가진 실행 환경은 .NET SDK뿐이고, Roslyn 검사와 API 인벤토리는 C#에서만 돕니다.
+- 결정:
+  - 운영 로직은 C# 도구 하나에 모읍니다. ps1은 단계적으로 없애고 래퍼도 두지 않습니다(C1~C6).
+  - 진입점은 저장소 루트의 파일 기반 앱 `tasks.cs` 하나입니다. 이름은 하는 일(저장소 작업)을 드러내고, dotnet 명령(build, test, tool, run), 저장소 용어(book, targets), C# 관용어(repo는 Repository 패턴)와 겹치지 않게 골랐습니다.
+  - 실행: Windows는 `dotnet tasks.cs -- <명령>`, Linux와 macOS는 `./tasks.cs <명령>`입니다.
+  - 셔뱅은 `#!/usr/bin/env -S dotnet --`입니다. 이 형태는 모든 인자를 앱에 넘깁니다(실측: `-c`, `--help`, `--no-build`, `--project`).
+  - `tasks.cs`는 로직 없이 도구 소스를 `#:include`로 하나씩 나열하고 `#:package`로 패키지를 받습니다.
+    - `#:project`(호출당 Windows 3.4~5초)와 와일드카드 `#:include`(3.5초, 문서상 빌드 캐시를 끔)는 MSBuild 평가를 거칩니다.
+    - 파일 나열은 빠른 경로를 탑니다. 바뀐 것이 없으면 Windows 1.2초, Linux 0.1~0.6초입니다.
+    - 도구 소스, `Directory.Build.props`, `Directory.Packages.props`가 바뀌면 SDK 11.0.100이 다시 빌드합니다(실측). 그래서 오래된 도구를 실행할 위험이 없습니다.
+  - `#:property PublishAot=false`를 둡니다. 파일 기반 앱의 기본값(PublishAot=true)은 동적 코드와 리플렉션 JSON을 꺼서, 도구가 실행 중에 처리되지 않은 예외로 끝납니다. 기본값은 SDK마다 바뀔 수 있으므로 `Cli`가 시작할 때 두 기능을 확인하고, 꺼져 있으면 오류로 끝냅니다.
+  - `dotnet tasks.cs`에 `--`를 빠뜨리면 dotnet run이 자기 옵션을 먼저 가져갑니다. `-c/--configuration`, `--no-build` 등은 아무 말 없이 사라집니다. 그래서 세 가지를 둡니다.
+    - 문서와 CI는 `--`를 정식 형태로 씁니다.
+    - 도구 옵션 이름이 dotnet run 옵션과 겹치지 않게 합니다(`usage --configuration`을 `--config`로, 쓰이지 않던 `project`를 값 옵션 목록에서 뺌).
+    - 두 이름 집합이 겹치지 않음을 테스트가 확인합니다.
+  - 리뷰가 찾은 결함을 고칩니다.
+    - 저장소 밖에서 실행하면 루트를 못 찾던 문제: 진입 파일 폴더(`EntryPointFileDirectoryPath`)를 먼저 봅니다.
+    - `csharp`가 루트 `.cs`를 보지 않고 `--changed`에서는 `#!`, `#:`를 오류로 보던 문제: 범위에 넣고, `#!`로 시작하는 파일은 파일 기반 앱으로 파싱합니다.
+    - `#:property`로 규칙을 끌 수 있던 문제: CB105가 `PublishAot=false` 밖의 `#:property`를 막습니다.
+    - 셔뱅 파일의 BOM과 CRLF가 실행을 깨던 문제: encoding이 루트 `.cs`, README.md, .github을 함께 보고, 셔뱅 파일의 BOM과 CRLF를 막습니다.
+  - `tasks.cs`는 git에 100755로 기록합니다(`git add --chmod=+x`).
+  - 남은 결정(사용자 확인): ps1 구문 검사 단계(D-040)는 ps1이 없어질 때 지우지 않고 "scripts 정책" 단계로 교체합니다(C3, gates-sha256과 함께 기록). 장 문서에는 복사할 수 있는 `dotnet test` 명령과 짧은 `dotnet tasks.cs -- exercise Cnn-Ek` 명령을 함께 생성합니다(C6).
+  - 커밋 메시지는 이 커밋부터 Git 권고를 따릅니다(cbea.ms/git-commit, git SubmittingPatches). 제목은 `area: 요약`으로 50자 안팎이고 마침표가 없습니다. 본문은 무엇을, 왜를 적고 72자에서 줄을 바꿉니다. 작업 ID와 게이트 ID는 트레일러 `Task:`, `Gate:`로 둡니다. 게이트 기록 141개가 커밋 해시를 가리키고 이미 푸시했으므로, 기존 메시지는 바꾸지 않습니다.
+- 확인:
+  - 도구 테스트 179개 통과(새 테스트 12개).
+  - 새 테스트가 잡는지 변형으로 확인했습니다. `--configuration`으로 되돌리면 충돌 테스트가 실패하고, `#:include` 한 줄을 빼거나 `#:property NoWarn`을 넣으면 진입점 테스트가 실패합니다.
+  - `dotnet tasks.cs -- check` PASS이고, 저장소 밖 폴더에서도 실행됩니다.
+  - WSL Ubuntu에서 PATH에 pwsh 없이 셔뱅 실행과 CI 검사 13개가 PASS였습니다(시제품).
+- 결과: 다음 단계는 C2(build, test, exercise, list, clean, api, upstream 명령 이전)입니다. ps1은 C6에서 지웁니다.

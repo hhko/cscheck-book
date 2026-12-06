@@ -156,6 +156,28 @@ public sealed class CSharpLintTests
     public async Task CB103_reports_other_target_framework() =>
         await ExpectRule(LintProject("<Project><PropertyGroup><TargetFramework>net10.0</TargetFramework></PropertyGroup></Project>"), "CB103");
 
+    const string FileBasedEntry = "#!/usr/bin/env -S dotnet --\n#:package YamlDotNet\n#:property PublishAot=false\n#:include tools/A.cs\n\nreturn await Sample.Cli.RunAsync(args);\n";
+
+    /// <summary>#!로 시작하는 파일 기반 앱(tasks.cs, D-042)은 #: 지시문을 허용해 파싱합니다.</summary>
+    [Test]
+    public async Task File_based_entry_parses()
+    {
+        var errors = LintSource(FileBasedEntry);
+        await Assert.That(errors.Count).IsEqualTo(0).Because(string.Join(" / ", errors));
+    }
+
+    /// <summary>셔뱅이 없는 파일의 #: 지시문은 파일 기반 앱이 아니므로 파싱 오류(CB000)입니다.</summary>
+    [Test]
+    public async Task CB000_reports_directive_outside_file_based_app() =>
+        await ExpectRule(LintSource("#:property PublishAot=false\nclass C { }"), "CB000");
+
+    [Test]
+    public async Task CB105_reports_file_property_that_disables_rules()
+    {
+        foreach (var property in new[] { "NoWarn=IDE0028", "EnforceCodeStyleInBuild=false", "LangVersion=preview", "TreatWarningsAsErrors=false" })
+            await ExpectRule(LintSource(FileBasedEntry.Replace("PublishAot=false", property, StringComparison.Ordinal)), "CB105");
+    }
+
     [Test]
     public async Task Plain_project_passes()
     {
