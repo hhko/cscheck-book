@@ -6,7 +6,7 @@
 <!-- GENERATED:status from ssot/curriculum.yaml + book/gate-log.jsonl — 직접 수정 금지 -->
 - 현재 단계: **3단계**
 - 장 상태: planned 0, coded 0, verified 35, written 0 (전체 35)
-- 마지막 게이트: G-0147 turn  **PASS** (2026-12-06 23:32:38)
+- 마지막 게이트: G-0148 turn  **PASS** (2026-12-06 23:44:44)
 <!-- /GENERATED -->
 
 ## 현재 초점
@@ -122,6 +122,7 @@ G-0129~G-0144의 커밋 제목에는 이 작업들을 묶어 `S2-90`, `S2-99`로
 - [ ] S2-94 C4 pwsh 없는 CI(Linux에서 pwsh 부재를 확인)
 - [ ] S2-95 C5 lab 안 sweep.ps1 두 개를 파일 기반 앱으로
 - [ ] S2-96 C6 ps1과 scripts/*.json 삭제, 문서와 C00-O1 갱신, 장 문서의 실행 명령 생성
+- [x] S2-98 도구 소스를 주제 폴더 9개로 나누고 네임스페이스는 폴더, 파일 이름은 타입 이름에 맞춤(폴더 이름은 타입과 겹치지 않게) (G-0148)
 - [ ] S2-97 저장소 배치(솔루션, 실무 예제, 도구 프로젝트 경로)를 SSOT 한 파일로 옮기고 validate가 경로 존재를 검사
 
 ### 3단계 (MD 본문)
@@ -147,6 +148,7 @@ G-0129~G-0144의 커밋 제목에는 이 작업들을 묶어 `S2-90`, `S2-99`로
 <!-- GENERATED:gates from book/gate-log.jsonl — 직접 수정 금지 -->
 | 게이트 | 수준 | 대상 | 결과 | 시각 | 커밋 | 상태 변경 |
 |---|---|---|---|---|---|---|
+| G-0148 | turn |  | PASS | 2026-12-06 23:44:44 | 92d6de9acd+ |  |
 | G-0147 | turn |  | PASS | 2026-12-06 23:32:38 | 7ec955badc+ |  |
 | G-0146 | turn |  | PASS | 2026-12-06 23:15:31 | b6cb44b34d+ |  |
 | G-0145 | turn |  | PASS | 2026-12-06 23:14:00 | b6cb44b34d+ |  |
@@ -156,24 +158,23 @@ G-0129~G-0144의 커밋 제목에는 이 작업들을 묶어 `S2-90`, `S2-99`로
 | G-0141 | turn |  | PASS | 2026-12-06 06:04:47 | 59eb040405+ |  |
 | G-0140 | turn |  | PASS | 2026-12-06 05:50:47 | 0bddede6f4+ |  |
 | G-0139 | turn |  | PASS | 2026-12-05 23:02:37 | 4034be7e1c+ |  |
-| G-0138 | turn |  | PASS | 2026-12-05 23:01:21 | ae18d7c09e+ |  |
 <!-- /GENERATED -->
 
 <!-- GENERATED:last-check from tool gate record — 직접 수정 금지 -->
-G-0147 turn  **PASS** (2026-12-06 23:32:38)
+G-0148 turn  **PASS** (2026-12-06 23:44:44)
 
 | 단계 | 결과 | 시간(초) |
 |---|---|---|
-| validate | PASS | 0.6 |
-| render | PASS | 2.1 |
-| scaffold | PASS | 1.9 |
-| csharp | PASS | 2.1 |
-| encoding | PASS | 0.6 |
-| ps1 | PASS | 6.4 |
+| validate | PASS | 0.9 |
+| render | PASS | 3.3 |
+| scaffold | PASS | 2.4 |
+| csharp | PASS | 3.4 |
+| encoding | PASS | 0.9 |
+| ps1 | PASS | 8.5 |
 | terms | PASS | 0.7 |
 | sources | PASS | 0.4 |
 | ledger | PASS | 1.6 |
 | reference | PASS | 0.2 |
 | gates | PASS | 0.4 |
-| progress | PASS | 0.7 |
+| progress | PASS | 0.8 |
 <!-- /GENERATED -->

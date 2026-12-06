@@ -1,3 +1,7 @@
+using CsCheckBook.Tools.Core;
+using CsCheckBook.Tools.Gates;
+using CsCheckBook.Tools.Model;
+
 namespace CsCheckBook.Tools.Tests;
 
 /// <summary>gate record의 판정: 결과, 승격(한 단계씩), 회귀 강등, 테스트 합계, 다음 ID, 기준선, 게이트 기록으로 정해지는 장 상태.</summary>

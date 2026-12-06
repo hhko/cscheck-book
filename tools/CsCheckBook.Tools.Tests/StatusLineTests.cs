@@ -1,3 +1,6 @@
+using CsCheckBook.Tools.Core;
+using CsCheckBook.Tools.Gates;
+
 namespace CsCheckBook.Tools.Tests;
 
 /// <summary>gate가 장 상태를 바꿀 때 curriculum.yaml에서 그 장의 status 줄만 바꿉니다.</summary>

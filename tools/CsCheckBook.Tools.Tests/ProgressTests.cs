@@ -1,3 +1,5 @@
+using CsCheckBook.Tools.Gates;
+
 namespace CsCheckBook.Tools.Tests;
 
 /// <summary>tool progress: PROGRESS 체크리스트의 완료 표시마다 PASS 게이트와 실제 커밋이 있어야 합니다.</summary>

@@ -1,3 +1,5 @@
+using CsCheckBook.Tools.Model;
+
 namespace CsCheckBook.Tools.Tests;
 
 /// <summary>파일을 읽지 않고 메모리에서 SSOT를 만듭니다. 판정 함수 테스트가 필요한 부분만 채웁니다.</summary>

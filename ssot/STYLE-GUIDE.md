@@ -81,7 +81,7 @@
 | CB103 | net11.0이 아닌 `TargetFramework` | 삭제(상속) |
 | CB104 | `#pragma warning disable IDE…`, `SuppressMessage`로 IDE 규칙 끄기 | 코드를 고칩니다 |
 
-예외: IDE0250, IDE0251(readonly struct)은 `union` 선언에 오탐을 내므로 suggestion으로 둡니다. 새 규칙이나 예외는 D-###으로 기록하고 이 표와 `tools/CsCheckBook.Tools/CSharpLint.cs`를 함께 고칩니다.
+예외: IDE0250, IDE0251(readonly struct)은 `union` 선언에 오탐을 내므로 suggestion으로 둡니다. 새 규칙이나 예외는 D-###으로 기록하고 이 표와 `tools/CsCheckBook.Tools/Policy/CSharpLintCommand.cs`를 함께 고칩니다.
 
 ## 4. 테스트 코드 명명과 태그
 - 클래스: `<주제>Examples`, `CnnEk_<주제>Exercise` / `CnnEk_<주제>Solution`, `CnnFacts`. SUT 변형: `<이름>Bug1`, `<이름>Mutants`.

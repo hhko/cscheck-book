@@ -1,3 +1,5 @@
+using CsCheckBook.Tools.Model;
+
 namespace CsCheckBook.Tools.Tests;
 
 /// <summary>

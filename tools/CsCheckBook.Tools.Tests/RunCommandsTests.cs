@@ -1,3 +1,7 @@
+using CsCheckBook.Tools.Core;
+using CsCheckBook.Tools.Model;
+using CsCheckBook.Tools.Tasks;
+
 namespace CsCheckBook.Tools.Tests;
 
 /// <summary>

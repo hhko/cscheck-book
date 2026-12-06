@@ -1,3 +1,6 @@
+using CsCheckBook.Tools.Core;
+using CsCheckBook.Tools.Policy;
+
 namespace CsCheckBook.Tools.Tests;
 
 /// <summary>tool csharp(CB###) 골든 테스트: 규칙마다 위반 코드는 잡고, C# 15 문법으로 쓴 코드는 통과시킵니다.</summary>

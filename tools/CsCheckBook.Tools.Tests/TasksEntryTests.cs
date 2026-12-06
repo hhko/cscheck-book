@@ -1,5 +1,7 @@
 using System.Diagnostics;
 using System.Text.RegularExpressions;
+using CsCheckBook.Tools.Core;
+using CsCheckBook.Tools.Policy;
 
 namespace CsCheckBook.Tools.Tests;
 
@@ -44,6 +46,64 @@ public sealed partial class TasksEntryTests
         await Assert.That(expected.Except(actual).ToList()).IsEmpty().Because("tasks.cs에 빠진 도구 소스");
     }
 
+    /// <summary>도구 소스는 주제 폴더에 둡니다. 프로젝트 루트에는 Program.cs만 있고, 폴더마다 README.md 표에 한 줄이 있어야 합니다.</summary>
+    [Test]
+    public async Task Tool_sources_live_in_topic_folders_listed_in_the_readme()
+    {
+        var tools = Path.Combine(RepoRoot(), "tools", "CsCheckBook.Tools");
+        var rootFiles = Directory.EnumerateFiles(tools, "*.cs").Select(f => Path.GetFileName(f)).ToList();
+        await Assert.That(rootFiles).IsEquivalentTo(["Program.cs"]);
+        HashSet<string> folders = [.. Directory.EnumerateDirectories(tools).Select(d => Path.GetFileName(d)!).Where(n => n is not ("bin" or "obj"))];
+        HashSet<string> listed = [.. ReadmeFolder().Matches(File.ReadAllText(Path.Combine(tools, "README.md"))).Select(m => m.Groups[1].Value)];
+        await Assert.That(listed).IsEquivalentTo(folders);
+    }
+
+    /// <summary>네임스페이스는 폴더를 따르고(CsCheckBook.Tools.폴더), 폴더 이름은 도구의 타입 이름과 겹치지 않습니다.</summary>
+    [Test]
+    public async Task Namespaces_follow_folders_and_folders_do_not_shadow_types()
+    {
+        var tools = Path.Combine(RepoRoot(), "tools", "CsCheckBook.Tools");
+        List<string> wrong = [];
+        HashSet<string> types = [with(StringComparer.Ordinal)];
+        foreach (var dir in Directory.EnumerateDirectories(tools).Where(d => Path.GetFileName(d) is not ("bin" or "obj")))
+        {
+            var folder = Path.GetFileName(dir);
+            foreach (var file in Directory.EnumerateFiles(dir, "*.cs", SearchOption.AllDirectories))
+            {
+                var text = File.ReadAllText(file);
+                var namespaces = text.Split('\n').Where(l => l.StartsWith("namespace ", StringComparison.Ordinal)).ToList();
+                if (namespaces is not [var only] || only != $"namespace CsCheckBook.Tools.{folder};") wrong.Add($"{folder}/{Path.GetFileName(file)}");
+                types.UnionWith(TypeDeclaration().Matches(text).Select(m => m.Groups[1].Value));
+            }
+        }
+        await Assert.That(wrong).IsEmpty();
+        var folders = Directory.EnumerateDirectories(tools).Select(d => Path.GetFileName(d)!);
+        await Assert.That(folders.Where(types.Contains)).IsEmpty();
+    }
+
+    /// <summary>
+    /// 파일 이름은 그 파일이 선언한 타입 하나의 이름입니다. 그 타입만 쓰는 작은 레코드는 같은 파일에 둘 수 있습니다.
+    /// 여러 곳이 함께 쓰는 DTO 묶음만 예외로 &lt;주제&gt;Models.cs에 둡니다.
+    /// </summary>
+    [Test]
+    public async Task File_names_match_a_declared_type()
+    {
+        var tools = Path.Combine(RepoRoot(), "tools", "CsCheckBook.Tools");
+        var wrong = Directory.EnumerateDirectories(tools).Where(d => Path.GetFileName(d) is not ("bin" or "obj"))
+            .SelectMany(d => Directory.EnumerateFiles(d, "*.cs", SearchOption.AllDirectories))
+            .Where(f => Path.GetFileNameWithoutExtension(f) is var name && !name.EndsWith("Models", StringComparison.Ordinal)
+                && !TypeDeclaration().Matches(File.ReadAllText(f)).Any(m => m.Groups[1].Value == name))
+            .Select(f => Path.GetRelativePath(tools, f).Replace('\\', '/'))
+            .ToList();
+        await Assert.That(wrong).IsEmpty();
+    }
+
+    [GeneratedRegex(@"^(?:internal|public)\s+(?:(?:static|sealed|partial|abstract|readonly)\s+)*(?:class|record|enum|struct|interface)\s+(?:struct\s+)?(\w+)", RegexOptions.Multiline)]
+    private static partial Regex TypeDeclaration();
+
+    [GeneratedRegex(@"^\| `([A-Za-z]+)/` \|", RegexOptions.Multiline)]
+    private static partial Regex ReadmeFolder();
+
     [Test]
     public async Task Packages_match_the_tool_project_references()
     {
@@ -61,7 +121,7 @@ public sealed partial class TasksEntryTests
         await Assert.That(Directive("project").ToList()).IsEmpty();
         await Assert.That(Directive("property").ToList()).IsEquivalentTo(["PublishAot=false"]);
         var code = lines.Skip(1).Where(l => l.Length > 0 && !l.StartsWith("#:", StringComparison.Ordinal) && !l.StartsWith("//", StringComparison.Ordinal)).ToList();
-        await Assert.That(code).IsEquivalentTo(["return await CsCheckBook.Tools.Cli.RunAsync(args);"]);
+        await Assert.That(code).IsEquivalentTo(["return await CsCheckBook.Tools.Core.Cli.RunAsync(args);"]);
     }
 
     /// <summary>

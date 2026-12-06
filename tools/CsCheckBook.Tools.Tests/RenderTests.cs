@@ -1,4 +1,7 @@
 using System.Text.RegularExpressions;
+using CsCheckBook.Tools.Gates;
+using CsCheckBook.Tools.Generation;
+using CsCheckBook.Tools.Model;
 
 namespace CsCheckBook.Tools.Tests;
 

@@ -1,3 +1,6 @@
+using CsCheckBook.Tools.Core;
+using CsCheckBook.Tools.Gates;
+
 namespace CsCheckBook.Tools.Tests;
 
 /// <summary>장 계약의 TRX 판정: 결과 읽기, 실패 결과, 목표와 규칙 태그, 지목한 뒷받침 테스트의 통과와 태그.</summary>

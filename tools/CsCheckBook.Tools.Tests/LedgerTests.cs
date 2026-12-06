@@ -1,3 +1,7 @@
+using CsCheckBook.Tools.Core;
+using CsCheckBook.Tools.Gates;
+using CsCheckBook.Tools.Model;
+
 namespace CsCheckBook.Tools.Tests;
 
 /// <summary>테스트 원장: 승격된 장의 테스트를 결정 없이 지우거나, 끄거나, [Explicit]로 빼면 오류입니다.</summary>

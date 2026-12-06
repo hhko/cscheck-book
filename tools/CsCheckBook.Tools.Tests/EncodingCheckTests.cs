@@ -1,3 +1,6 @@
+using CsCheckBook.Tools.Core;
+using CsCheckBook.Tools.Policy;
+
 namespace CsCheckBook.Tools.Tests;
 
 /// <summary>tool encoding 전체 검사: 임시 루트에서 ps1은 BOM이 필요하고 그 밖의 텍스트는 BOM이 없어야 하며 bin, obj는 건너뜁니다.</summary>

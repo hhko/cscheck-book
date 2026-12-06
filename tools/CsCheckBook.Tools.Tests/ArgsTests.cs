@@ -1,3 +1,5 @@
+using CsCheckBook.Tools.Core;
+
 namespace CsCheckBook.Tools.Tests;
 
 /// <summary>인자 해석 골든 테스트: ssot/gates.yaml이 쓰는 "--키 값" 형식이 값을 잃지 않는지 확인합니다(D-019).</summary>

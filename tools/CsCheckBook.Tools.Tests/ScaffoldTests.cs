@@ -1,3 +1,7 @@
+using CsCheckBook.Tools.Core;
+using CsCheckBook.Tools.Generation;
+using CsCheckBook.Tools.Model;
+using CsCheckBook.Tools.Policy;
 using Microsoft.CodeAnalysis.CSharp;
 
 namespace CsCheckBook.Tools.Tests;

@@ -1,3 +1,6 @@
+using CsCheckBook.Tools.Api;
+using CsCheckBook.Tools.Model;
+
 namespace CsCheckBook.Tools.Tests;
 
 /// <summary>API 커버리지 판정: api-scope 제외(패밀리, 정규식 규칙의 종류와 예외), 멤버에서 타입으로 번지는 계획과 사용, check 모드별 오류.</summary>
@@ -42,7 +45,7 @@ public sealed class CoverageTests
             new ScopeRule { Pattern = @"^api:Gen", Reason = "타입만", Note = "종류", Kinds = ["type"] },
             new ScopeRule { Pattern = @"^api:Check", Reason = "예외", Note = "x", Except = ["api:Check.Sample"] });
         scope.Families.Add(new ScopeFamily { Key = "api:Internal.Run", Reason = "폐기", Note = "개별" });
-        var built = CsCheckBook.Tools.Scope.Build(SsotFixture.With(scope: scope), Manifest());
+        var built = CsCheckBook.Tools.Api.Scope.Build(SsotFixture.With(scope: scope), Manifest());
         await Assert.That(built.Excluded["api:Internal.Run"]).IsEqualTo("폐기: 개별");
         await Assert.That(built.Excluded["api:Internal"]).IsEqualTo("내부: 규칙");
         await Assert.That(built.Excluded["api:Gen"]).IsEqualTo("타입만: 종류");
@@ -55,7 +58,7 @@ public sealed class CoverageTests
         var scope = Scope(
             new ScopeRule { Pattern = @"^api:Internal\.", Reason = "먼저", Note = "1" },
             new ScopeRule { Pattern = @"^api:Internal", Reason = "나중", Note = "2" });
-        var built = CsCheckBook.Tools.Scope.Build(SsotFixture.With(scope: scope), Manifest());
+        var built = CsCheckBook.Tools.Api.Scope.Build(SsotFixture.With(scope: scope), Manifest());
         await Assert.That(built.Excluded["api:Internal.Run"]).IsEqualTo("먼저: 1");
         await Assert.That(built.Excluded["api:Internal"]).IsEqualTo("나중: 2");
     }
@@ -64,13 +67,13 @@ public sealed class CoverageTests
     public async Task Planning_or_using_a_member_also_covers_its_type()
     {
         var s = SsotFixture.With([SsotFixture.Chapter("C01", api: "api:Gen.Int"), SsotFixture.Chapter("C02", api: ["api:Gen.Int", "api:Gen.Old"])]);
-        var planned = CsCheckBook.Tools.Scope.Planned(s, Manifest());
+        var planned = CsCheckBook.Tools.Api.Scope.Planned(s, Manifest());
         await Assert.That(planned["api:Gen"]).IsEquivalentTo(["C01", "C02"]);
         await Assert.That(planned["api:Gen.Int"]).IsEquivalentTo(["C01", "C02"]);
         await Assert.That(planned.ContainsKey("api:Internal")).IsFalse();
         // 매니페스트 없이 부르면 타입으로 번지지 않습니다(ssot validate가 쓰는 모양).
-        await Assert.That(CsCheckBook.Tools.Scope.Planned(s).ContainsKey("api:Gen")).IsFalse();
-        await Assert.That(CsCheckBook.Tools.Scope.WithTypes(["api:Check.Sample", "api:Unknown"], Manifest())).IsEquivalentTo(["api:Check.Sample", "api:Check", "api:Unknown"]);
+        await Assert.That(CsCheckBook.Tools.Api.Scope.Planned(s).ContainsKey("api:Gen")).IsFalse();
+        await Assert.That(CsCheckBook.Tools.Api.Scope.WithTypes(["api:Check.Sample", "api:Unknown"], Manifest())).IsEquivalentTo(["api:Check.Sample", "api:Check", "api:Unknown"]);
     }
 
     [Test]

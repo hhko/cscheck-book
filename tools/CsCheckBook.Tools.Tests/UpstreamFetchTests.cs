@@ -1,4 +1,8 @@
 using System.IO.Compression;
+using CsCheckBook.Tools.Core;
+using CsCheckBook.Tools.Gates;
+using CsCheckBook.Tools.Model;
+using CsCheckBook.Tools.Sources;
 
 namespace CsCheckBook.Tools.Tests;
 

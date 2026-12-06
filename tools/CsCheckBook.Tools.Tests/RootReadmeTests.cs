@@ -1,3 +1,6 @@
+using CsCheckBook.Tools.Core;
+using CsCheckBook.Tools.Generation;
+
 namespace CsCheckBook.Tools.Tests;
 
 /// <summary>루트 README 생성 블록(D-021)의 회귀 테스트: 작업 트리의 다른 파일이나 클론 위치가 표를 바꾸지 않고, 깨진 입력은 예외 대신 진단이 됩니다.</summary>
