@@ -100,9 +100,6 @@
           "status": {
             "type": "string"
           },
-          "is_capstone": {
-            "type": "boolean"
-          },
           "namespace": {
             "type": [
               "string",

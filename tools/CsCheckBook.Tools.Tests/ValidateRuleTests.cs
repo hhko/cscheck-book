@@ -41,8 +41,22 @@ public sealed class ValidateRuleTests
         "gate-run" => s => s.Gates.Levels[0].Steps[0].Run = "shell",
         "gate-include" => s => s.Gates.Levels[0].Includes.Add("no-such-level"),
         "decision-order" => s => (s.Decisions[0], s.Decisions[1]) = (s.Decisions[1], s.Decisions[0]),
+        "layout-missing-file" => s => s.Layout.Tools.Tests = "tools/No/No.csproj",
+        "layout-outside-capstone" => s => s.Layout.Capstone.Learning = "elsewhere/x.csproj",
+        "layout-not-relative" => s => s.Layout.Solution = "../CsCheckBook.slnx",
+        "layout-empty" => s => s.Layout.Capstone.Tests = "",
+        "layout-test-kind" => s => s.Layout.Lab.TestKinds.Add("Mocks"),
+        "layout-capstone-dir" => s => { s.Layout.Capstone.Dir = "capstone/Other"; s.Classify(); },
+        "layout-lab-root" => s => s.Layout.Lab.Root = "lab",
         _ => throw new ArgumentException("알 수 없는 변이: " + rule),
     };
+
+    /// <summary>테스트용 배치(SsotFixture.Layout)가 실제 ssot/layout.yaml과 같아야 메모리 테스트가 실제 저장소의 경로를 봅니다.</summary>
+    [Test]
+    public async Task Fixture_layout_matches_ssot_layout()
+    {
+        await Assert.That(System.Text.Json.JsonSerializer.Serialize(SsotFixture.Layout())).IsEqualTo(System.Text.Json.JsonSerializer.Serialize(Ssot.LoadLayout()));
+    }
 
     [Test]
     public async Task Real_ssot_passes()
@@ -79,6 +93,13 @@ public sealed class ValidateRuleTests
     [Arguments("gate-run", "run은 tool 또는 script")]
     [Arguments("gate-include", "없는 수준을 포함: no-such-level")]
     [Arguments("decision-order", "결정 ID는 D-001부터 차례대로여야 합니다")]
+    [Arguments("layout-missing-file", "파일이 없습니다: tools/No/No.csproj")]
+    [Arguments("layout-outside-capstone", "capstone.dir(capstone/OrderFlow) 아래 경로여야 합니다: elsewhere/x.csproj")]
+    [Arguments("layout-not-relative", "저장소 루트 기준 상대 경로를 /로 씁니다")]
+    [Arguments("layout-empty", "capstone.tests: 값이 비어 있습니다")]
+    [Arguments("layout-test-kind", "lab.folders에 없는 폴더: Mocks")]
+    [Arguments("layout-capstone-dir", "project 경로는 labs/C30-")]
+    [Arguments("layout-lab-root", "project 경로는 lab/C00-")]
     public async Task Each_broken_rule_is_reported(string rule, string expected)
     {
         var s = Ssot.Load();

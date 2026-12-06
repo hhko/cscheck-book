@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=schemas/layout.schema.json
+# 저장소 배치 SSOT(D-043): 솔루션, lab, 실무 예제, 도구 프로젝트의 경로와 lab 폴더 구성.
+# 도구(build, test, exercise, render, scaffold, usage, validate)는 경로를 이 파일에서 읽습니다. 경로는 저장소 루트 기준이고 구분자는 /입니다.
+# ssot validate가 경로가 실제로 있는지, 실무 예제 경로가 capstone.dir 아래인지, curriculum.yaml의 장 project와 맞는지 확인합니다.
+solution: CsCheckBook.slnx
+
+lab:
+  # 장마다 <root>/<장 ID>-<slug> 폴더 하나입니다.
+  root: labs
+  # lab 안에 둘 수 있는 폴더(scaffold --verify가 그 밖의 폴더를 거부합니다).
+  folders: [Sut, Common, Examples, Facts, Exercises, Solutions, Specs]
+  # test --kind로 고를 수 있는 테스트 폴더. 출력 순서이기도 합니다.
+  test_kinds: [Examples, Facts, Specs, Solutions, Exercises]
+
+capstone:
+  # 실무 예제 장(curriculum.yaml에서 project가 이 값인 장)이 함께 쓰는 폴더입니다.
+  dir: capstone/OrderFlow
+  solution: capstone/OrderFlow/OrderFlow.slnx
+  # 장 예제와 명세 테스트
+  tests: capstone/OrderFlow/tests/OrderFlow.Tests/OrderFlow.Tests.csproj
+  # 과제 스텁(Exercises)과 정답(Solutions)
+  learning: capstone/OrderFlow/tests/OrderFlow.Learning/OrderFlow.Learning.csproj
+  # 테스트 프로젝트가 함께 쓰는 생성기, 모델(테스트를 담지 않음)
+  testing: capstone/OrderFlow/tests/OrderFlow.Testing/OrderFlow.Testing.csproj
+  business_rules: capstone/OrderFlow/docs/business-rules.md
+  # render가 business_rules와 테스트 태그로 만드는 파일입니다.
+  test_strategy: capstone/OrderFlow/docs/test-strategy.md
+
+tools:
+  project: tools/CsCheckBook.Tools/CsCheckBook.Tools.csproj
+  tests: tools/CsCheckBook.Tools.Tests/CsCheckBook.Tools.Tests.csproj

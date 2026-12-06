@@ -35,7 +35,7 @@ public sealed class RunCommandsTests
         await Assert.That(t[0].Serial).IsFalse();
         await Assert.That(t[1].AllowEmpty).IsTrue();
         await Assert.That(t[1].Serial).IsTrue();
-        await Assert.That(t.All(x => x.Solution && x.Project == BookLayout.Solution)).IsTrue();
+        await Assert.That(t.All(x => x.Solution && x.Project == SsotFixture.Layout().Solution)).IsTrue();
     }
 
     [Test]
@@ -43,7 +43,7 @@ public sealed class RunCommandsTests
     {
         var t = Targets("--capstone");
         await Assert.That(t.Select(x => (x.Filter ?? "", x.Serial))).IsEquivalentTo([("/*/*/*/*[Category!=Timing]", false), ("/*/*/*/*[Category=Timing]", true)]);
-        await Assert.That(t.All(x => x.Project == BookLayout.CapstoneSolution)).IsTrue();
+        await Assert.That(t.All(x => x.Project == SsotFixture.Layout().Capstone.Solution)).IsTrue();
     }
 
     /// <summary>장 하나를 돌릴 때 테스트가 없으면 실패입니다. Part를 돌릴 때는 장마다 비어 있어도 됩니다.</summary>
@@ -63,7 +63,7 @@ public sealed class RunCommandsTests
     public async Task Capstone_chapter_runs_tests_and_learning_solutions()
     {
         var t = Targets("--chapter", "C31");
-        await Assert.That(t.Select(x => (x.Project, x.AllowEmpty))).IsEquivalentTo([(BookLayout.CapstoneTests, false), (BookLayout.CapstoneLearning, true)]);
+        await Assert.That(t.Select(x => (x.Project, x.AllowEmpty))).IsEquivalentTo([(SsotFixture.Layout().Capstone.Tests, false), (SsotFixture.Layout().Capstone.Learning, true)]);
     }
 
     [Test]

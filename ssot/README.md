@@ -14,11 +14,12 @@
 | `practices.yaml` | 모범 사례 BP, 안티패턴 AP와 시연 테스트 | 장 모범 사례 블록, 부록 H | 장 계약 |
 | `api-scope.yaml` | API 커버리지 제외 규칙과 사유 | coverage | ssot validate |
 | `gates.yaml` | 게이트 수준별 검사 | `scripts/gates.json` | 해시 기준선 + D-### |
+| `layout.yaml` | 저장소 배치: 솔루션, lab 루트와 폴더 구성, 실무 예제 폴더와 프로젝트, 규칙서, 도구 프로젝트 경로(D-043) | build, test, exercise, render(slnx, `scripts/chapters.json`), scaffold, usage | ssot validate(경로 형식, 존재, capstone.dir 아래) |
 | `decisions.md` | 결정 로그 D-### | PLAN, PROGRESS 참조 | 번호 연속 |
 | `STYLE-GUIDE.md` | 문체, 장 템플릿, C# 15 코드 규칙, 명명 | verify-book, csharp | (없음) |
 | `templates/lab/` | lab csproj 뼈대, 공통 헬퍼 원본 | 각 lab의 `Common/` | scaffold --verify |
 | `schemas/` | (생성) YAML JSON Schema | 편집기 검증 | `tool ssot schema` |
 
-SSOT 밖의 원천: 빌드, 버전(`global.json`, `Directory.Build.props`, `Directory.Packages.props`), 실무 예제 규칙서(`capstone/OrderFlow/docs/business-rules.md`), 운영 규칙(`CLAUDE.md`), 진행(`book/PROGRESS.md`), 수집형(`api/`, `book/gate-log.jsonl`).
+SSOT 밖의 원천: 빌드, 버전(`global.json`, `Directory.Build.props`, `Directory.Packages.props`), 실무 예제 규칙서(위치는 `layout.yaml`의 `capstone.business_rules`), 운영 규칙(`CLAUDE.md`), 진행(`book/PROGRESS.md`), 수집형(`api/`, `book/gate-log.jsonl`).
 
 변경 순서: SSOT 수정 → `tool ssot validate` → `tool render` → 코드, 본문 → `gate.ps1 -Turn`.

@@ -14,7 +14,7 @@ internal static class SchemaCommand
         {
             ("curriculum", typeof(CurriculumFile)), ("glossary", typeof(GlossaryFile)), ("exercises", typeof(ExercisesFile)),
             ("qa", typeof(QaFile)), ("sut-catalog", typeof(SutCatalogFile)), ("sources", typeof(SourcesFile)),
-            ("release-map", typeof(ReleaseMapFile)), ("practices", typeof(PracticesFile)), ("api-scope", typeof(ApiScopeFile)), ("gates", typeof(GatesFile)),
+            ("release-map", typeof(ReleaseMapFile)), ("practices", typeof(PracticesFile)), ("api-scope", typeof(ApiScopeFile)), ("gates", typeof(GatesFile)), ("layout", typeof(LayoutFile)),
         };
         var changed = 0;
         foreach (var (name, type) in map)

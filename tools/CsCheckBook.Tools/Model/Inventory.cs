@@ -43,11 +43,17 @@ internal sealed class CodeFile
 
 internal static class Inventory
 {
-    static readonly string[] Roots = ["labs", "capstone/OrderFlow"];
+
+    /// <summary>테스트 코드가 있는 곳: lab 루트와 실무 예제 폴더(layout.yaml)입니다.</summary>
+    static string[] Roots()
+    {
+        var layout = Ssot.LoadLayout();
+        return [layout.Lab.Root, layout.Capstone.Dir];
+    }
 
     public static IEnumerable<string> SourceFiles(string? under = null)
     {
-        foreach (var root in under is null ? Roots : [under])
+        foreach (var root in under is null ? Roots() : [under])
         {
             var dir = Repo.P(root);
             if (!Directory.Exists(dir)) continue;

@@ -132,8 +132,8 @@ internal static partial class RenderCommand
         }
         else d.Error("book/PROGRESS.md", "파일이 없습니다");
         outputs["CsCheckBook.slnx"] = RootSlnx(s);
-        if (s.Chapters.Any(c => c.IsCapstone)) outputs["capstone/OrderFlow/OrderFlow.slnx"] = CapstoneSlnx();
-        if (rules.Count > 0) outputs["capstone/OrderFlow/docs/test-strategy.md"] = TestStrategy(rules, tests);
+        if (s.Chapters.Any(c => c.IsCapstone)) outputs[s.Layout.Capstone.Solution] = CapstoneSlnx(s.Layout);
+        if (rules.Count > 0) outputs[s.Layout.Capstone.TestStrategy] = TestStrategy(rules, tests, s.Layout.Capstone.BusinessRules);
         outputs["scripts/chapters.json"] = ChaptersJson(s);
         outputs["scripts/gates.json"] = GatesJson(s);
         return (outputs, d);
@@ -644,22 +644,23 @@ internal static partial class RenderCommand
                 var csproj = $"{c.Project}/{c.Id}-{c.Slug}.csproj";
                 if (File.Exists(Repo.P(csproj))) projects.Add(csproj);
             }
-            if (s.Chapters.Any(c => c.Part == p.Id && c.IsCapstone)) projects.AddRange(CapstoneProjects());
+            if (s.Chapters.Any(c => c.Part == p.Id && c.IsCapstone)) projects.AddRange(CapstoneProjects(s.Layout));
             if (projects.Count == 0) continue;
             sb.Append($"  <Folder Name=\"/{p.Id}-{p.Slug}/\">\n");
             foreach (var proj in projects.Distinct()) sb.Append($"    <Project Path=\"{proj}\" />\n");
             sb.Append("  </Folder>\n");
         }
         sb.Append("  <Folder Name=\"/tools/\">\n");
-        foreach (var proj in new[] { "tools/CsCheckBook.Tools/CsCheckBook.Tools.csproj", "tools/CsCheckBook.Tools.Tests/CsCheckBook.Tools.Tests.csproj" })
+        foreach (var proj in new[] { s.Layout.Tools.Project, s.Layout.Tools.Tests })
             if (File.Exists(Repo.P(proj))) sb.Append($"    <Project Path=\"{proj}\" />\n");
         sb.Append("  </Folder>\n</Solution>\n");
         return sb.ToString();
     }
 
-    public static IEnumerable<string> CapstoneProjects()
+    /// <summary>실무 예제 폴더의 src, tests 아래 프로젝트(저장소 루트 기준 경로)입니다.</summary>
+    public static IEnumerable<string> CapstoneProjects(LayoutFile layout)
     {
-        var dir = Repo.P("capstone", "OrderFlow");
+        var dir = Repo.P(layout.Capstone.Dir);
         if (!Directory.Exists(dir)) yield break;
         foreach (var sub in new[] { "src", "tests" })
         {
@@ -673,13 +674,15 @@ internal static partial class RenderCommand
         }
     }
 
-    static string CapstoneSlnx()
+    static string CapstoneSlnx(LayoutFile layout)
     {
         var sb = new StringBuilder("<Solution>\n");
-        foreach (var group in CapstoneProjects().GroupBy(p => p.Split('/')[2]))
+        // 실무 예제 솔루션 안의 경로는 솔루션 파일이 있는 폴더 기준입니다.
+        var prefix = LayoutFile.Dir(layout.Capstone.Solution) + "/";
+        foreach (var group in CapstoneProjects(layout).GroupBy(p => p[prefix.Length..].Split('/')[0]))
         {
             sb.Append($"  <Folder Name=\"/{group.Key}/\">\n");
-            foreach (var p in group) sb.Append($"    <Project Path=\"{p["capstone/OrderFlow/".Length..]}\" />\n");
+            foreach (var p in group) sb.Append($"    <Project Path=\"{p[prefix.Length..]}\" />\n");
             sb.Append("  </Folder>\n");
         }
         return sb.Append("</Solution>\n").ToString();
@@ -709,10 +712,10 @@ internal static partial class RenderCommand
         }
         var doc = new
         {
-            generatedFrom = "ssot/curriculum.yaml + ssot/exercises.yaml (tool render) — 직접 수정 금지",
-            solution = BookLayout.Solution,
-            capstone = new { dir = BookLayout.CapstoneDir, solution = BookLayout.CapstoneSolution, tests = BookLayout.CapstoneTests, learning = BookLayout.CapstoneLearning },
-            tools = new { project = BookLayout.ToolsProject, tests = BookLayout.ToolsTests, dll = BookLayout.ToolsDll },
+            generatedFrom = "ssot/curriculum.yaml + ssot/exercises.yaml + ssot/layout.yaml (tool render) — 직접 수정 금지",
+            solution = s.Layout.Solution,
+            capstone = new { dir = s.Layout.Capstone.Dir, solution = s.Layout.Capstone.Solution, tests = s.Layout.Capstone.Tests, learning = s.Layout.Capstone.Learning },
+            tools = new { project = s.Layout.Tools.Project, tests = s.Layout.Tools.Tests, dll = BookLayout.ToolsDll(s.Layout) },
             parts = s.Curriculum.Parts.Select(p => new { id = p.Id, title = p.Title, chapters = s.Chapters.Where(c => c.Part == p.Id).Select(c => c.Id).ToList() }).ToList(),
             chapters,
         };
@@ -747,7 +750,7 @@ internal static partial class RenderCommand
 
     public static List<BusinessRule> LoadBusinessRules()
     {
-        var path = Repo.P("capstone", "OrderFlow", "docs", "business-rules.md");
+        var path = Repo.P(Ssot.LoadLayout().Capstone.BusinessRules);
         return File.Exists(path) ? ParseBusinessRules(File.ReadAllLines(path)) : [];
     }
 
@@ -765,9 +768,9 @@ internal static partial class RenderCommand
         return list;
     }
 
-    internal static string TestStrategy(List<BusinessRule> rules, List<TestEntry> tests)
+    internal static string TestStrategy(List<BusinessRule> rules, List<TestEntry> tests, string source)
     {
-        var sb = new StringBuilder("<!-- GENERATED from capstone/OrderFlow/docs/business-rules.md + 테스트 태그 — 직접 수정 금지 -->\n# OrderFlow 테스트 전략: 규칙 → 테스트\n\n| 규칙 | 장 | 내용 | 테스트 |\n|---|---|---|---|\n");
+        var sb = new StringBuilder($"<!-- GENERATED from {source} + 테스트 태그 — 직접 수정 금지 -->\n# OrderFlow 테스트 전략: 규칙 → 테스트\n\n| 규칙 | 장 | 내용 | 테스트 |\n|---|---|---|---|\n");
         foreach (var r in rules)
         {
             var ts = tests.Where(t => t.Prop("Rule").Contains(r.Id)).Select(t => "`" + t.Fqn[(t.Fqn.LastIndexOf('.', t.Fqn.LastIndexOf('.') - 1) + 1)..] + "`").ToList();

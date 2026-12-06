@@ -18,6 +18,7 @@ internal sealed partial class Ssot
     public required PracticesFile Practices { get; init; }
     public required ApiScopeFile ApiScope { get; init; }
     public required GatesFile Gates { get; init; }
+    public required LayoutFile Layout { get; init; }
     public required List<Decision> Decisions { get; init; }
 
     public IEnumerable<ChapterDef> Chapters => Curriculum.Chapters;
@@ -44,7 +45,7 @@ internal sealed partial class Ssot
         }
     }
 
-    public static Ssot Load() => new()
+    public static Ssot Load() => new Ssot
     {
         Curriculum = LoadYaml<CurriculumFile>("ssot/curriculum.yaml"),
         Glossary = LoadYaml<GlossaryFile>("ssot/glossary.yaml"),
@@ -56,8 +57,18 @@ internal sealed partial class Ssot
         Practices = LoadYaml<PracticesFile>("ssot/practices.yaml"),
         ApiScope = LoadYaml<ApiScopeFile>("ssot/api-scope.yaml"),
         Gates = LoadYaml<GatesFile>("ssot/gates.yaml"),
+        Layout = LoadLayout(),
         Decisions = LoadDecisions(),
-    };
+    }.Classify();
+
+    public static LayoutFile LoadLayout() => LoadYaml<LayoutFile>("ssot/layout.yaml");
+
+    /// <summary>장마다 실무 예제 장인지 정합니다. project가 layout.yaml의 capstone.dir과 같은 장이 실무 예제 장입니다.</summary>
+    public Ssot Classify()
+    {
+        foreach (var c in Curriculum.Chapters) c.IsCapstone = Layout.Capstone.Dir.Length > 0 && c.Project == Layout.Capstone.Dir;
+        return this;
+    }
 
     /// <summary>decisions.md: "## D-001 제목" 머리와 "- removes: a, b" / "- gates-sha256: x" / "- reference-sha256: x" / "- skips: a" 줄.</summary>
     public static List<Decision> LoadDecisions()

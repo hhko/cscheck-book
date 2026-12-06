@@ -66,7 +66,7 @@ internal static partial class ValidateCommand
             if (!parts.Contains(c.Part)) d.Error(w, "없는 Part: " + c.Part);
             if (!SlugPattern().IsMatch(c.Slug)) d.Error(w, "slug 형식(kebab-case) 위반: " + c.Slug);
             if (c.Title.Length == 0 || c.Purpose.Length == 0 || c.Background.Length == 0) d.Error(w, "title, purpose, background는 비울 수 없습니다");
-            var expectedProject = c.IsCapstone ? "capstone/OrderFlow" : "labs/" + c.Id + "-" + c.Slug;
+            var expectedProject = c.IsCapstone ? s.Layout.Capstone.Dir : s.Layout.Lab.Root + "/" + c.Id + "-" + c.Slug;
             if (c.Project != expectedProject) d.Error(w, $"project 경로는 {expectedProject} 이어야 합니다");
             if (!c.IsCapstone && Ssot.Rank(c.Status) >= 1 && !Directory.Exists(Repo.P(c.Project))) d.Error(w, "project 폴더가 없습니다(scaffold 필요): " + c.Project);
             foreach (var h in c.Helpers) if (!File.Exists(Repo.P("ssot", "templates", "lab", "Common", h + ".cs"))) d.Error(w, "템플릿에 없는 헬퍼: " + h);
@@ -261,6 +261,8 @@ internal static partial class ValidateCommand
         var planned = s.Chapters.SelectMany(c => c.Objectives.SelectMany(o => o.Api)).ToHashSet(StringComparer.Ordinal);
         foreach (var f in s.ApiScope.Families.Where(f => planned.Contains(f.Key))) d.Error(af + " " + f.Key, "제외한 패밀리가 목차 목표에도 있습니다");
 
+        LayoutRules(d, s);
+
         // gates
         const string gtf = "ssot/gates.yaml";
         Unique(gtf, s.Gates.Levels.Select(l => l.Id));
@@ -279,6 +281,47 @@ internal static partial class ValidateCommand
 
         ClaudeMd(d);
         return d;
+    }
+
+    /// <summary>
+    /// layout.yaml(D-043): 값이 비지 않았는지, 경로 형식, 실무 예제 경로가 capstone.dir 아래인지, 파일이 실제로 있는지, lab 폴더 구성이 맞는지 봅니다.
+    /// 실무 예제 경로는 실무 예제 장이 하나라도 coded 이상일 때만 존재를 요구합니다. test_strategy는 render가 만드는 파일이라 존재를 보지 않습니다.
+    /// </summary>
+    internal static void LayoutRules(Diagnostics d, Ssot s)
+    {
+        const string lf = "ssot/layout.yaml";
+        var l = s.Layout;
+        var cap = l.Capstone;
+        List<(string Key, string Path, bool MustExist)> paths =
+        [
+            ("solution", l.Solution, true),
+            ("lab.root", l.Lab.Root, false),
+            ("tools.project", l.Tools.Project, true),
+            ("tools.tests", l.Tools.Tests, true),
+        ];
+        var capstoneUsed = s.Chapters.Any(c => c.IsCapstone && Ssot.Rank(c.Status) >= 1);
+        foreach (var (key, path) in new[] { ("capstone.solution", cap.Solution), ("capstone.tests", cap.Tests), ("capstone.learning", cap.Learning),
+                     ("capstone.testing", cap.Testing), ("capstone.business_rules", cap.BusinessRules), ("capstone.test_strategy", cap.TestStrategy) })
+        {
+            paths.Add((key, path, capstoneUsed && key != "capstone.test_strategy"));
+            if (path.Length > 0 && !path.StartsWith(cap.Dir + "/", StringComparison.Ordinal)) d.Error(lf + " " + key, $"capstone.dir({cap.Dir}) 아래 경로여야 합니다: {path}");
+        }
+        paths.Add(("capstone.dir", cap.Dir, false));
+        foreach (var (key, path, mustExist) in paths)
+        {
+            if (path.Length == 0) { d.Error(lf + " " + key, "값이 비어 있습니다"); continue; }
+            if (path.Contains('\\') || path.StartsWith('/') || path.EndsWith('/') || path.Split('/').Any(x => x is "" or "." or ".."))
+                d.Error(lf + " " + key, "저장소 루트 기준 상대 경로를 /로 씁니다(앞뒤 /, ., .. 금지): " + path);
+            else if (mustExist && !File.Exists(Repo.P(path))) d.Error(lf + " " + key, "파일이 없습니다: " + path);
+        }
+        if (l.Lab.Root.Length > 0 && !Directory.Exists(Repo.P(l.Lab.Root)) && s.Chapters.Any(c => !c.IsCapstone && Ssot.Rank(c.Status) >= 1))
+            d.Error(lf + " lab.root", "폴더가 없습니다: " + l.Lab.Root);
+        if (cap.Dir.Length > 0 && capstoneUsed && !Directory.Exists(Repo.P(cap.Dir))) d.Error(lf + " capstone.dir", "폴더가 없습니다: " + cap.Dir);
+        if (l.Lab.Folders.Count == 0) d.Error(lf + " lab.folders", "값이 비어 있습니다");
+        if (l.Lab.TestKinds.Count == 0) d.Error(lf + " lab.test_kinds", "값이 비어 있습니다");
+        foreach (var g in l.Lab.Folders.Concat(l.Lab.TestKinds.Select(k => "test_kinds:" + k)).GroupBy(x => x, StringComparer.Ordinal).Where(g => g.Count() > 1))
+            d.Error(lf + " lab", "중복: " + g.Key);
+        foreach (var k in l.Lab.TestKinds.Where(k => !l.Lab.Folders.Contains(k))) d.Error(lf + " lab.test_kinds", "lab.folders에 없는 폴더: " + k);
     }
 
     static ApiManifest? LoadManifest(Diagnostics d)

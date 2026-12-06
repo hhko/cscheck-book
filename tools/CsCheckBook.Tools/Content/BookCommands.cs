@@ -60,7 +60,7 @@ internal static partial class BookCommands
         if (rules.Count == 0) { d.Warn("business-rules.md", "규칙이 아직 없습니다"); return d; }
         var byId = rules.ToDictionary(r => r.Id, StringComparer.Ordinal);
         foreach (var g in rules.GroupBy(r => r.Id).Where(g => g.Count() > 1)) d.Error("business-rules.md", "BR 중복: " + g.Key);
-        var files = Inventory.Parse("capstone/OrderFlow");
+        var files = Inventory.Parse(Ssot.LoadLayout().Capstone.Dir);
         var tests = Inventory.Tests(files);
         foreach (var t in tests)
             foreach (var r in t.Prop("Rule"))

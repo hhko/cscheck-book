@@ -1,5 +1,5 @@
 {
-  "generatedFrom": "ssot/curriculum.yaml + ssot/exercises.yaml (tool render) — 직접 수정 금지",
+  "generatedFrom": "ssot/curriculum.yaml + ssot/exercises.yaml + ssot/layout.yaml (tool render) — 직접 수정 금지",
   "solution": "CsCheckBook.slnx",
   "capstone": {
     "dir": "capstone/OrderFlow",

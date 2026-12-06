@@ -332,7 +332,7 @@ internal static partial class GateCommands
         if (results.Count == 0) { d.Error(chapterId, "TRX 결과가 없습니다: " + trxDir); return d; }
         var passed = PassedResults(d, results);
         bool Passed(string fqn) => passed.Any(p => p.Fqn == fqn);
-        var inventory = Inventory.Tests(Inventory.Parse(c.IsCapstone ? "capstone/OrderFlow" : c.Project)).Where(t => t.Chapter == c.Id).ToList();
+        var inventory = Inventory.Tests(Inventory.Parse(c.Project)).Where(t => t.Chapter == c.Id).ToList();
 
         foreach (var o in c.Objectives)
             RequireTagged(d, passed, "Objective", o.Id, "이 목표 태그([Property(\"Objective\", \"" + o.Id + "\")])가 달린 통과 테스트가 없습니다");
@@ -356,7 +356,7 @@ internal static partial class GateCommands
             RequireBacked(d, passed, "Qa", q.Id, q.BackedBy, "뒷받침 테스트가 통과하지 않았습니다: " + q.BackedBy, $"뒷받침 테스트에 [Property(\"Qa\", \"{q.Id}\")]가 없습니다");
         }
 
-        var code = string.Join("\n", Inventory.SourceFiles(c.IsCapstone ? "capstone/OrderFlow" : c.Project).Select(File.ReadAllText));
+        var code = string.Join("\n", Inventory.SourceFiles(c.Project).Select(File.ReadAllText));
         foreach (var x in s.Suts.Suts.Where(x => x.Chapter == c.Id))
         {
             var typeName = x.Type[(x.Type.LastIndexOf('.') + 1)..].Split('<')[0];

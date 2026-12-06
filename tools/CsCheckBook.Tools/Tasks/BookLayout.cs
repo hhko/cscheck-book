@@ -13,54 +13,49 @@ internal sealed record ExerciseRuns(string Id, string Type, string Title, TestRu
 internal sealed record ChapterRuns(ChapterDef Chapter, string Project, IReadOnlyList<TestRun> Runs, IReadOnlyDictionary<string, TestRun> Kinds, IReadOnlyList<ExerciseRuns> Exercises);
 
 /// <summary>
-/// 저장소의 빌드, 테스트 대상 배치입니다. 장마다 어느 프로젝트를 어떤 필터로 돌리는지를 SSOT(curriculum, exercises)에서 계산합니다.
+/// 장마다 어느 프로젝트를 어떤 필터로 돌리는지 계산합니다. 경로는 layout.yaml(D-043), 장과 과제는 curriculum.yaml, exercises.yaml에서 읽습니다.
 /// build, test, exercise 명령(D-042)과 render의 scripts/chapters.json이 이 한 곳을 씁니다.
 /// </summary>
 internal static class BookLayout
 {
-    public const string Solution = "CsCheckBook.slnx";
-    public const string CapstoneDir = "capstone/OrderFlow";
-    public const string CapstoneSolution = "capstone/OrderFlow/OrderFlow.slnx";
-    public const string CapstoneTests = "capstone/OrderFlow/tests/OrderFlow.Tests/OrderFlow.Tests.csproj";
-    public const string CapstoneLearning = "capstone/OrderFlow/tests/OrderFlow.Learning/OrderFlow.Learning.csproj";
-    public const string ToolsProject = "tools/CsCheckBook.Tools/CsCheckBook.Tools.csproj";
-    public const string ToolsTests = "tools/CsCheckBook.Tools.Tests/CsCheckBook.Tools.Tests.csproj";
-    public const string ToolsDll = "tools/CsCheckBook.Tools/bin/Release/net11.0/CsCheckBook.Tools.dll";
-
-    /// <summary>lab 폴더 종류(test --kind). 순서는 출력 순서입니다.</summary>
-    public static readonly string[] LabKinds = ["Examples", "Facts", "Specs", "Solutions", "Exercises"];
-
     public static ChapterRuns For(Ssot s, ChapterDef c)
     {
+        var cap = s.Layout.Capstone;
+        // 실무 예제 테스트 프로젝트의 루트 네임스페이스는 프로젝트 이름입니다(OrderFlow.Tests.Specs, OrderFlow.Learning.Solutions).
+        var (tests, learning) = (LayoutFile.Name(cap.Tests), LayoutFile.Name(cap.Learning));
         Dictionary<string, TestRun> kinds;
         List<TestRun> runs;
         string project;
         if (c.IsCapstone)
         {
-            project = CapstoneTests;
-            runs = [new(CapstoneTests, $"/*/*/*/*[Chapter={c.Id}]", false), new(CapstoneLearning, $"/*/OrderFlow.Learning.Solutions/*/*[Chapter={c.Id}]", true)];
+            project = cap.Tests;
+            runs = [new(cap.Tests, $"/*/*/*/*[Chapter={c.Id}]", false), new(cap.Learning, $"/*/{learning}.Solutions/*/*[Chapter={c.Id}]", true)];
             kinds = new()
             {
-                ["Examples"] = new(CapstoneTests, $"/*/*/*/*[Chapter={c.Id}]", false),
-                ["Specs"] = new(CapstoneTests, $"/*/OrderFlow.Tests.Specs/*/*[Chapter={c.Id}]", false),
-                ["Solutions"] = new(CapstoneLearning, $"/*/OrderFlow.Learning.Solutions/*/*[Chapter={c.Id}]", false),
-                ["Exercises"] = new(CapstoneLearning, $"/*/OrderFlow.Learning.Exercises/*/*[Chapter={c.Id}]", false),
-                ["Slow"] = new(CapstoneTests, $"/*/*/*/*[(Chapter={c.Id})&(Category=Slow)]", false),
+                ["Examples"] = new(cap.Tests, $"/*/*/*/*[Chapter={c.Id}]", false),
+                ["Specs"] = new(cap.Tests, $"/*/{tests}.Specs/*/*[Chapter={c.Id}]", false),
+                ["Solutions"] = new(cap.Learning, $"/*/{learning}.Solutions/*/*[Chapter={c.Id}]", false),
+                ["Exercises"] = new(cap.Learning, $"/*/{learning}.Exercises/*/*[Chapter={c.Id}]", false),
+                ["Slow"] = new(cap.Tests, $"/*/*/*/*[(Chapter={c.Id})&(Category=Slow)]", false),
             };
         }
         else
         {
             project = $"{c.Project}/{c.Id}-{c.Slug}.csproj";
             runs = [new(project, null, false)];
-            kinds = LabKinds.ToDictionary(k => k, k => new TestRun(project, $"/*/{c.Namespace}.{k}/*/*", false));
+            kinds = s.Layout.Lab.TestKinds.ToDictionary(k => k, k => new TestRun(project, $"/*/{c.Namespace}.{k}/*/*", false));
             kinds["Slow"] = new(project, "/*/*/*/*[Category=Slow]", false);
         }
-        var exerciseProject = c.IsCapstone ? CapstoneLearning : project;
-        var (stubs, solutions) = c.IsCapstone ? ("/*/OrderFlow.Learning.Exercises/*/*", "/*/OrderFlow.Learning.Solutions/*/*") : ($"/*/{c.Namespace}.Exercises/*/*", $"/*/{c.Namespace}.Solutions/*/*");
+        var exerciseProject = c.IsCapstone ? cap.Learning : project;
+        var (stubs, solutions) = c.IsCapstone ? ($"/*/{learning}.Exercises/*/*", $"/*/{learning}.Solutions/*/*") : ($"/*/{c.Namespace}.Exercises/*/*", $"/*/{c.Namespace}.Solutions/*/*");
         List<ExerciseRuns> exercises = [.. s.Exercises.Exercises.Where(e => e.Chapter == c.Id).Select(e => new ExerciseRuns(e.Id, e.Type, e.Title,
             new(exerciseProject, $"{stubs}[Exercise={e.Id}]", false), new(exerciseProject, $"{solutions}[Exercise={e.Id}]", false)))];
         return new(c, project, runs, kinds, exercises);
     }
+
+    /// <summary>도구 실행 파일 경로입니다. scripts/*.ps1이 chapters.json에서 읽습니다(C6에서 ps1과 함께 없어짐).</summary>
+    public static string ToolsDll(LayoutFile layout) =>
+        $"{LayoutFile.Dir(layout.Tools.Project)}/bin/Release/{Repo.PrimaryTfm}/{LayoutFile.Name(layout.Tools.Project)}.dll";
 
     /// <summary>장 ID(대소문자 무시)로 장을 찾습니다.</summary>
     public static ChapterDef Chapter(Ssot s, string id) =>

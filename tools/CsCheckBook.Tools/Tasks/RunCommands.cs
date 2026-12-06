@@ -33,20 +33,20 @@ internal static partial class RunCommands
         var s = Ssot.Load();
         var config = Config(a);
         List<string> projects = [];
-        string ProjectOf(ChapterDef c) => c.IsCapstone ? BookLayout.CapstoneSolution : BookLayout.For(s, c).Project;
+        string ProjectOf(ChapterDef c) => c.IsCapstone ? s.Layout.Capstone.Solution : BookLayout.For(s, c).Project;
         if (a.Get("chapter") is { } chapter) projects.Add(ProjectOf(BookLayout.Chapter(s, chapter)));
         else if (a.Get("part") is { } part)
         {
             foreach (var p in BookLayout.PartChapters(s, part).Select(ProjectOf))
                 if (!projects.Contains(p)) projects.Add(p);
         }
-        else if (a.Has("capstone")) projects.Add(BookLayout.CapstoneSolution);
+        else if (a.Has("capstone")) projects.Add(s.Layout.Capstone.Solution);
         else if (a.Has("tools"))
         {
-            projects.Add(BookLayout.ToolsProject);
-            if (File.Exists(Repo.P(BookLayout.ToolsTests))) projects.Add(BookLayout.ToolsTests);
+            projects.Add(s.Layout.Tools.Project);
+            if (File.Exists(Repo.P(s.Layout.Tools.Tests))) projects.Add(s.Layout.Tools.Tests);
         }
-        else projects.Add(BookLayout.Solution);
+        else projects.Add(s.Layout.Solution);
 
         List<IReadOnlyList<string>> rows = [];
         var failed = 0;
@@ -72,8 +72,8 @@ internal static partial class RunCommands
     internal static List<Target> TestTargets(Ssot s, Args a)
     {
         var kind = a.Get("kind");
-        if (kind is not null && !BookLayout.LabKinds.Contains(kind, StringComparer.Ordinal))
-            throw new ToolException($"--kind는 {string.Join(", ", BookLayout.LabKinds)} 중 하나입니다: {kind}");
+        if (kind is not null && !s.Layout.Lab.TestKinds.Contains(kind, StringComparer.Ordinal))
+            throw new ToolException($"--kind는 {string.Join(", ", s.Layout.Lab.TestKinds)} 중 하나입니다: {kind}");
         var slow = a.Has("slow");
 
         IEnumerable<Target> Of(ChapterDef c, bool many)
@@ -93,26 +93,26 @@ internal static partial class RunCommands
         }
 
         List<Target> targets = [];
-        if (a.Has("tools")) targets.Add(new("tools", BookLayout.ToolsTests, null, false));
+        if (a.Has("tools")) targets.Add(new("tools", s.Layout.Tools.Tests, null, false));
         else if (a.Has("capstone"))
         {
             if (kind is not null) throw new ToolException("--capstone에는 --kind를 쓸 수 없습니다(장별 --chapter C3x를 씁니다)");
-            if (slow) targets.Add(new("capstone Slow", BookLayout.CapstoneSolution, "/*/*/*/*[Category=Slow]", true, Solution: true));
+            if (slow) targets.Add(new("capstone Slow", s.Layout.Capstone.Solution, "/*/*/*/*[Category=Slow]", true, Solution: true));
             else
             {
-                targets.Add(new("capstone", BookLayout.CapstoneSolution, "/*/*/*/*[Category!=Timing]", false, Solution: true));
-                targets.Add(new("capstone Timing", BookLayout.CapstoneSolution, "/*/*/*/*[Category=Timing]", true, Solution: true, Serial: true));
+                targets.Add(new("capstone", s.Layout.Capstone.Solution, "/*/*/*/*[Category!=Timing]", false, Solution: true));
+                targets.Add(new("capstone Timing", s.Layout.Capstone.Solution, "/*/*/*/*[Category=Timing]", true, Solution: true, Serial: true));
             }
         }
         else if (a.Get("chapter") is { } chapter) targets.AddRange(Of(BookLayout.Chapter(s, chapter), false));
         else if (a.Get("part") is { } part) targets.AddRange(BookLayout.PartChapters(s, part).SelectMany(c => Of(c, true)));
-        else if (slow && kind is null) targets.Add(new("all Slow", BookLayout.Solution, "/*/*/*/*[Category=Slow]", true, Solution: true));
+        else if (slow && kind is null) targets.Add(new("all Slow", s.Layout.Solution, "/*/*/*/*[Category=Slow]", true, Solution: true));
         else if (kind is not null) targets.AddRange(s.Chapters.SelectMany(c => Of(c, true)));
-        else if (a.Get("filter") is not null) targets.Add(new("all", BookLayout.Solution, null, false, Solution: true));
+        else if (a.Get("filter") is not null) targets.Add(new("all", s.Layout.Solution, null, false, Solution: true));
         else
         {
-            targets.Add(new("all", BookLayout.Solution, "/*/*/*/*[Category!=Timing]", false, Solution: true));
-            targets.Add(new("all Timing", BookLayout.Solution, "/*/*/*/*[Category=Timing]", true, Solution: true, Serial: true));
+            targets.Add(new("all", s.Layout.Solution, "/*/*/*/*[Category!=Timing]", false, Solution: true));
+            targets.Add(new("all Timing", s.Layout.Solution, "/*/*/*/*[Category=Timing]", true, Solution: true, Serial: true));
         }
         return a.Get("filter") is { } filter ? [.. targets.Select(t => t with { Filter = filter })] : targets;
     }
@@ -232,7 +232,10 @@ internal static partial class RunCommands
     {
         a.Only("chapter", "dry-run");
         var dry = a.Has("dry-run");
-        string[] roots = a.Get("chapter") is { } chapter ? [Repo.P(BookLayout.Chapter(Ssot.Load(), chapter).Project)] : [Repo.P("labs"), Repo.P("capstone"), Repo.P("tools")];
+        // 빌드 출력이 생기는 곳: lab 폴더, 실무 예제 폴더, 도구 프로젝트들의 상위 폴더(layout.yaml).
+        var layout = Ssot.LoadLayout();
+        string[] roots = a.Get("chapter") is { } chapter ? [Repo.P(BookLayout.Chapter(Ssot.Load(), chapter).Project)]
+            : [Repo.P(layout.Lab.Root), Repo.P(layout.Capstone.Dir), Repo.P(LayoutFile.Dir(LayoutFile.Dir(layout.Tools.Project)))];
         List<string> targets = [.. roots.Where(Directory.Exists)
             .SelectMany(r => Directory.EnumerateDirectories(r, "*", SearchOption.AllDirectories))
             .Where(d => Path.GetFileName(d) is "bin" or "obj" or "TestResults" && !Nested().IsMatch(d.Replace('\\', '/')))];

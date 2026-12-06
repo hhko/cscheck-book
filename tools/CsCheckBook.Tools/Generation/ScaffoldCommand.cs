@@ -11,7 +11,6 @@ internal static partial class ScaffoldCommand
 {
     public static readonly string[] DefaultHelpers = ["Out", "ShouldFail", "LabSmokeTest"];
     static readonly string[] CapstoneHelpers = ["Out", "ShouldFail", "MutantAssert", "SpecAssert"];
-    static readonly string[] KnownFolders = ["Sut", "Common", "Examples", "Facts", "Exercises", "Solutions", "Specs"];
 
     public static int Run(Args a)
     {
@@ -41,13 +40,15 @@ internal static partial class ScaffoldCommand
         }
         var capstone = s.Chapters.Where(c => c.IsCapstone).ToList();
         if (capstone.Count == 0) yield break;
-        const string cap = "capstone/OrderFlow";
-        foreach (var (path, content) in CapstoneSkeleton()) yield return ($"{cap}/{path}", content, false);
-        foreach (var project in new[] { "tests/OrderFlow.Tests", "tests/OrderFlow.Learning" })
+        var cap = s.Layout.Capstone;
+        foreach (var (path, content) in CapstoneSkeleton()) yield return ($"{cap.Dir}/{path}", content, false);
+        foreach (var project in new[] { cap.Tests, cap.Learning })
+        {
+            var dir = LayoutFile.Dir(project);
             foreach (var h in CapstoneHelpers)
-                yield return ($"{cap}/{project}/Common/{h}.cs", Header(h + ".cs") + File.ReadAllText(System.IO.Path.Combine(template, "Common", h + ".cs")), true);
-        yield return ($"{cap}/tests/OrderFlow.Tests/Generated/ChapterSmokeTests.cs", ChapterSmoke("OrderFlow.Tests.Generated", capstone), true);
-        yield return ($"{cap}/tests/OrderFlow.Learning/Generated/ChapterSmokeTests.cs", ChapterSmoke("OrderFlow.Learning.Generated", capstone), true);
+                yield return ($"{dir}/Common/{h}.cs", Header(h + ".cs") + File.ReadAllText(System.IO.Path.Combine(template, "Common", h + ".cs")), true);
+            yield return ($"{dir}/Generated/ChapterSmokeTests.cs", ChapterSmoke(LayoutFile.Name(project) + ".Generated", capstone), true);
+        }
     }
 
     public static List<string> Apply(Ssot s, bool write)
@@ -71,7 +72,7 @@ internal static partial class ScaffoldCommand
     {
         var d = new Diagnostics();
         foreach (var p in Apply(s, write: false)) d.Error(p, "생성물이 템플릿, SSOT와 다르거나 없습니다(직접 수정 금지, tool scaffold로 재생성)");
-        var labsDir = Repo.P("labs");
+        var labsDir = Repo.P(s.Layout.Lab.Root);
         var chapterDirs = s.Chapters.Where(c => !c.IsCapstone).Select(c => c.Project).ToHashSet(StringComparer.Ordinal);
         if (Directory.Exists(labsDir))
         {
@@ -88,8 +89,8 @@ internal static partial class ScaffoldCommand
             }
         }
         var files = Inventory.Parse();
-        foreach (var f in files.Where(f => f.Path.StartsWith("labs/", StringComparison.Ordinal))) FileRules(d, f);
-        TestRules(d, Inventory.Tests(files), s.Exercises.Exercises);
+        foreach (var f in files.Where(f => f.Path.StartsWith(s.Layout.Lab.Root + "/", StringComparison.Ordinal))) FileRules(d, f, s.Layout.Lab.Folders);
+        TestRules(d, Inventory.Tests(files), s.Exercises.Exercises, s.Layout);
         return d;
     }
 
@@ -101,13 +102,13 @@ internal static partial class ScaffoldCommand
     }
 
     /// <summary>lab 소스 파일(labs/Cnn-x/폴더/파일.cs): 허용 폴더, 폴더별 네임스페이스, Sut 의존 방향, 파일마다 using CsCheck.</summary>
-    internal static void FileRules(Diagnostics d, CodeFile f)
+    internal static void FileRules(Diagnostics d, CodeFile f, IReadOnlyCollection<string> knownFolders)
     {
         var parts = f.Path.Split('/');
         var folder = parts.Length > 3 ? parts[2] : "";
         var root = f.Tree.GetRoot();
         var ns = root.DescendantNodes().OfType<BaseNamespaceDeclarationSyntax>().FirstOrDefault()?.Name.ToString() ?? "";
-        if (folder.Length > 0 && !KnownFolders.Contains(folder)) { d.Error(f.Path, "알 수 없는 lab 폴더: " + folder + " (허용: " + string.Join(", ", KnownFolders) + ")"); return; }
+        if (folder.Length > 0 && !knownFolders.Contains(folder)) { d.Error(f.Path, "알 수 없는 lab 폴더: " + folder + " (허용: " + string.Join(", ", knownFolders) + ")"); return; }
         var expectedNs = folder switch
         {
             "Common" => "CsCheckBook.Common",
@@ -121,17 +122,18 @@ internal static partial class ScaffoldCommand
     }
 
     /// <summary>테스트 태그 규칙: [Explicit]는 과제와 Slow에만, 과제 스텁과 정답의 짝(같은 과제 ID, 같은 메서드 이름), 장 태그, exercises.yaml의 FQN.</summary>
-    internal static void TestRules(Diagnostics d, IReadOnlyList<TestEntry> tests, IEnumerable<ExerciseDef> exercises)
+    internal static void TestRules(Diagnostics d, IReadOnlyList<TestEntry> tests, IEnumerable<ExerciseDef> exercises, LayoutFile layout)
     {
+        var capstoneTestDirs = layout.Capstone.TestProjects.Where(p => p.Length > 0).Select(p => LayoutFile.Dir(p) + "/").ToList();
         foreach (var t in tests)
         {
             var w = t.File + ":" + t.Line + " " + t.Fqn;
-            var isLab = t.File.StartsWith("labs/", StringComparison.Ordinal);
+            var isLab = t.File.StartsWith(layout.Lab.Root + "/", StringComparison.Ordinal);
             var isExercise = t.Fqn.Contains(".Exercises.", StringComparison.Ordinal);
             if (t.Explicit && !isExercise && !t.Categories.Contains("Slow")) d.Error(w, "[Explicit]는 과제(Exercises)와 [Category(\"Slow\")]에만 허용됩니다");
             if (t.Categories.Contains("Slow") && !t.Explicit) d.Error(w, "Slow 테스트는 [Explicit]도 달아 기본 실행에서 뺍니다");
             if (isExercise && (!t.Explicit || !t.Properties.ContainsKey("Exercise"))) d.Error(w, "과제 스텁은 [Explicit]와 [Property(\"Exercise\", \"Cnn-Ek\")]가 필요합니다");
-            if (!isLab && t.File.Contains("/tests/OrderFlow.", StringComparison.Ordinal) && t.Chapter.Length == 0) d.Error(w, "capstone 테스트에는 [Property(\"Chapter\", \"C3x\")]가 필요합니다");
+            if (!isLab && capstoneTestDirs.Any(dir => t.File.StartsWith(dir, StringComparison.Ordinal)) && t.Chapter.Length == 0) d.Error(w, "capstone 테스트에는 [Property(\"Chapter\", \"C3x\")]가 필요합니다");
             foreach (var o in t.Prop("Objective")) if (!o.StartsWith(t.Chapter + "-O", StringComparison.Ordinal)) d.Error(w, $"다른 장의 목표 태그: {o} (이 장 {t.Chapter})");
             foreach (var e in t.Prop("Exercise")) if (!e.StartsWith(t.Chapter + "-E", StringComparison.Ordinal)) d.Error(w, $"다른 장의 과제 태그: {e}");
         }

@@ -1,0 +1,65 @@
+{
+  "type": "object",
+  "properties": {
+    "solution": {
+      "type": "string"
+    },
+    "lab": {
+      "type": "object",
+      "properties": {
+        "root": {
+          "type": "string"
+        },
+        "folders": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "test_kinds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "capstone": {
+      "type": "object",
+      "properties": {
+        "dir": {
+          "type": "string"
+        },
+        "solution": {
+          "type": "string"
+        },
+        "tests": {
+          "type": "string"
+        },
+        "learning": {
+          "type": "string"
+        },
+        "testing": {
+          "type": "string"
+        },
+        "business_rules": {
+          "type": "string"
+        },
+        "test_strategy": {
+          "type": "string"
+        }
+      }
+    },
+    "tools": {
+      "type": "object",
+      "properties": {
+        "project": {
+          "type": "string"
+        },
+        "tests": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

@@ -27,7 +27,8 @@ internal static partial class TermsCommand
             if (!f.EndsWith("PLAN.md", StringComparison.Ordinal) && !Path.GetFileName(f).StartsWith("E-glossary", StringComparison.Ordinal)) yield return Repo.Rel(f);
         foreach (var f in Inventory.SourceFiles()) yield return Repo.Rel(f);
         foreach (var f in Directory.EnumerateFiles(Repo.P("ssot", "templates"), "*.cs", SearchOption.AllDirectories)) yield return Repo.Rel(f);
-        if (File.Exists(Repo.P("capstone", "OrderFlow", "docs", "business-rules.md"))) yield return "capstone/OrderFlow/docs/business-rules.md";
+        var rules = Ssot.LoadLayout().Capstone.BusinessRules;
+        if (rules.Length > 0 && File.Exists(Repo.P(rules))) yield return rules;
     }
 
     public static Diagnostics Lint(Ssot s, IEnumerable<string>? only, string[]? chapters, bool strict)

@@ -393,3 +393,15 @@
   - `dotnet tasks.cs -- check` PASS이고, 저장소 밖 폴더에서도 실행됩니다.
   - WSL Ubuntu에서 PATH에 pwsh 없이 셔뱅 실행과 CI 검사 13개가 PASS였습니다(시제품).
 - 결과: 다음 단계는 C2(build, test, exercise, list, clean, api, upstream 명령 이전)입니다. ps1은 C6에서 지웁니다.
+
+## D-043 저장소 배치(솔루션, lab, 실무 예제, 도구 경로)를 ssot/layout.yaml 한 파일이 소유한다
+
+- 날짜: 2026-12-06
+- 맥락: 사용자가 `BookLayout.cs`의 경로 상수를 보고 설정으로 옮겨야 하지 않느냐고 물었습니다. 찾아보니 같은 경로가 도구 10개 파일 약 20곳에 흩어져 있었습니다(`capstone/OrderFlow`를 render, scaffold, usage, validate, rules, contract, terms가 각자 적음). 실무 예제 장인지도 경로 접두어 `capstone/`로 판정했습니다. 경로 하나를 바꾸면 어디를 고쳐야 하는지 코드를 뒤져야 했고, 하나를 놓쳐도 검사가 잡지 못했습니다.
+- 결정:
+  - `ssot/layout.yaml`이 솔루션, lab 루트와 폴더 구성(`folders`, `test_kinds`), 실무 예제 폴더와 프로젝트(`tests`, `learning`, `testing`), 규칙서와 테스트 전략 문서, 도구 프로젝트 경로를 소유합니다. 도구는 경로를 `Ssot.Layout`(또는 `Ssot.LoadLayout()`)에서 읽습니다.
+  - 실무 예제 장은 curriculum.yaml의 `project`가 `capstone.dir`과 같은 장입니다(`Ssot.Classify`). 접두어 판정을 없앴습니다.
+  - 실무 예제 테스트의 네임스페이스 필터(`OrderFlow.Learning.Solutions` 등)는 프로젝트 파일 이름에서 얻습니다.
+  - `ssot validate`가 검사합니다: 빈 값, 저장소 루트 기준 / 경로 형식, 실무 예제 경로가 `capstone.dir` 아래인지, 파일과 폴더가 실제로 있는지(실무 예제는 해당 장이 coded 이상일 때), `test_kinds`가 `folders` 안에 있는지. 장의 `project`는 이미 `lab.root/Cnn-slug` 또는 `capstone.dir`과 대조합니다.
+- 범위 밖으로 둔 것: "어느 최상위 폴더를 검사하나"라는 목록(encoding, csharp, selftest 복사 대상, 패키지 표)은 경로가 아니라 검사 범위라서 각 검사가 그대로 가집니다. 실무 예제 뼈대(`ScaffoldCommand.CapstoneSkeleton`)는 src 프로젝트 구조를 담은 템플릿이라 그대로 두고, 그 테스트 프로젝트 경로가 layout과 같은지를 테스트로 대조합니다.
+- 확인: render 결과는 `scripts/chapters.json`의 출처 줄만 바뀌었고 두 slnx와 test-strategy.md는 그대로입니다. curriculum 스키마에서 계산 속성 `is_capstone`이 빠졌습니다. ps1과의 dry-run 비교 35건, clean 3건이 이전과 같습니다. validate 변이 7개(빈 값, 없는 파일, capstone 밖 경로, 상대 경로 위반, 없는 test_kind, capstone.dir 변경, lab.root 변경)가 각각 오류를 냅니다.

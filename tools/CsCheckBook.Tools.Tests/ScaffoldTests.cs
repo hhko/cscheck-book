@@ -43,7 +43,7 @@ public sealed class ScaffoldTests
     static List<string> FileErrors(string path, string source)
     {
         var d = new Diagnostics();
-        ScaffoldCommand.FileRules(d, new CodeFile { Path = path, Chapter = "C05", Tree = CSharpSyntaxTree.ParseText(source, CSharpLintCommand.Parse) });
+        ScaffoldCommand.FileRules(d, new CodeFile { Path = path, Chapter = "C05", Tree = CSharpSyntaxTree.ParseText(source, CSharpLintCommand.Parse) }, SsotFixture.Layout().Lab.Folders);
         return d.Errors;
     }
 
@@ -89,7 +89,7 @@ public sealed class ScaffoldTests
     static List<string> TestErrors(IEnumerable<ExerciseDef>? exercises = null, params TestEntry[] tests)
     {
         var d = new Diagnostics();
-        ScaffoldCommand.TestRules(d, tests, exercises ?? []);
+        ScaffoldCommand.TestRules(d, tests, exercises ?? [], SsotFixture.Layout());
         return d.Errors;
     }
 
@@ -167,5 +167,14 @@ public sealed class ScaffoldRepoTests
         }
         await Assert.That(plan.Select(x => x.Path).Distinct().Count()).IsEqualTo(plan.Count);
         await Assert.That(plan.Where(x => x.Path.Contains("/Generated/ChapterSmokeTests.cs", StringComparison.Ordinal)).Count()).IsEqualTo(2);
+    }
+
+    /// <summary>실무 예제 뼈대(템플릿)의 테스트 프로젝트 경로가 layout.yaml의 tests, learning, testing과 같아야 합니다.</summary>
+    [Test]
+    public async Task Capstone_skeleton_matches_layout()
+    {
+        var s = Ssot.Load();
+        var csprojs = ScaffoldCommand.Plan(s).Select(x => x.Path).Where(p => p.EndsWith(".csproj", StringComparison.Ordinal) && p.StartsWith(s.Layout.Capstone.Dir + "/", StringComparison.Ordinal)).ToList();
+        foreach (var project in s.Layout.Capstone.TestProjects) await Assert.That(csprojs).Contains(project);
     }
 }

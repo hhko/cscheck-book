@@ -1,4 +1,6 @@
+using System.Text.Json.Serialization;
 using CsCheckBook.Tools.Core;
+using YamlDotNet.Serialization;
 
 namespace CsCheckBook.Tools.Model;
 
@@ -24,7 +26,7 @@ internal sealed class ChapterDef
     public string Part { get; set; } = "";
     public string Slug { get; set; } = "";
     public string Title { get; set; } = "";
-    /// <summary>labs/Cnn-slug 또는 capstone/OrderFlow</summary>
+    /// <summary>lab 장은 layout.yaml의 lab.root/Cnn-slug, 실무 예제 장은 capstone.dir입니다.</summary>
     public string Project { get; set; } = "";
     public List<string> Helpers { get; set; } = [];
     public string Purpose { get; set; } = "";
@@ -36,7 +38,9 @@ internal sealed class ChapterDef
     public List<string> Releases { get; set; } = [];
     public string Status { get; set; } = "planned";
 
-    public bool IsCapstone => Project.StartsWith("capstone/", StringComparison.Ordinal);
+    /// <summary>실무 예제 장인지입니다. project가 layout.yaml의 capstone.dir과 같으면 참이고, Ssot.Classify가 정합니다.</summary>
+    [YamlIgnore, JsonIgnore]
+    public bool IsCapstone { get; set; }
     public string Namespace => "CsCheckBook." + Id;
 }
 
@@ -240,4 +244,47 @@ internal sealed class Decision
     public List<string> GatesSha256 { get; set; } = [];
     public List<string> ReferenceSha256 { get; set; } = [];
     public List<string> Skips { get; set; } = [];
+}
+
+/// <summary>layout.yaml: 저장소 배치(D-043).</summary>
+internal sealed class LayoutFile
+{
+    public string Solution { get; set; } = "";
+    public LabLayout Lab { get; set; } = new();
+    public CapstoneLayout Capstone { get; set; } = new();
+    public ToolsLayout Tools { get; set; } = new();
+
+    /// <summary>프로젝트 파일 이름(확장자 제외). 테스트 프로젝트에서는 루트 네임스페이스이기도 합니다.</summary>
+    public static string Name(string project) => Path.GetFileNameWithoutExtension(project);
+
+    /// <summary>프로젝트 파일이 있는 폴더(저장소 루트 기준, / 구분)입니다.</summary>
+    public static string Dir(string project) => Path.GetDirectoryName(project)?.Replace('\\', '/') ?? "";
+}
+
+internal sealed class LabLayout
+{
+    public string Root { get; set; } = "";
+    public List<string> Folders { get; set; } = [];
+    public List<string> TestKinds { get; set; } = [];
+}
+
+internal sealed class CapstoneLayout
+{
+    public string Dir { get; set; } = "";
+    public string Solution { get; set; } = "";
+    public string Tests { get; set; } = "";
+    public string Learning { get; set; } = "";
+    public string Testing { get; set; } = "";
+    public string BusinessRules { get; set; } = "";
+    public string TestStrategy { get; set; } = "";
+
+    /// <summary>테스트 코드가 있는 프로젝트 셋(OrderFlow.Testing, OrderFlow.Tests, OrderFlow.Learning 순)입니다.</summary>
+    [YamlIgnore, JsonIgnore]
+    public IEnumerable<string> TestProjects => [Testing, Tests, Learning];
+}
+
+internal sealed class ToolsLayout
+{
+    public string Project { get; set; } = "";
+    public string Tests { get; set; } = "";
 }

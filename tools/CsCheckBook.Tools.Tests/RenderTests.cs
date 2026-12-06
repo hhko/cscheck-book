@@ -128,7 +128,7 @@ public sealed class RenderTests
         static TestEntry T(string fqn, params string[] rules) => new() { Fqn = fqn, Properties = { ["Rule"] = [.. rules] } };
         var text = RenderCommand.TestStrategy(
             [new("BR-001", "C30", "a | b", "x"), new("BR-002", "C31", "없음", "x")],
-            [T("OrderFlow.Tests.Domain.PricingTests.Total_is_sum", "BR-001"), T("OrderFlow.Tests.Api.ApiTests.Post", "BR-001", "BR-009"), T("OrderFlow.Tests.Other.X.Y", "BR-0010")]);
+            [T("OrderFlow.Tests.Domain.PricingTests.Total_is_sum", "BR-001"), T("OrderFlow.Tests.Api.ApiTests.Post", "BR-001", "BR-009"), T("OrderFlow.Tests.Other.X.Y", "BR-0010")], "docs/business-rules.md");
         var rows = text.TrimEnd('\n').Split('\n');
         await Assert.That(rows[^2]).IsEqualTo("| BR-001 | C30 | a \\| b | `PricingTests.Total_is_sum`<br>`ApiTests.Post` |");
         await Assert.That(rows[^1]).IsEqualTo("| BR-002 | C31 | 없음 | (없음) |");

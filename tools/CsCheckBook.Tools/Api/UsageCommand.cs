@@ -56,7 +56,7 @@ internal static class UsageCommand
         List<(string Dir, string Chapter)> dirs = [];
         foreach (var c in s.Chapters.Where(c => !c.IsCapstone && (chapter is null || c.Id == chapter))) dirs.Add((c.Project, c.Id));
         if (chapter is null || s.Chapter(chapter)?.IsCapstone == true)
-            foreach (var p in new[] { "OrderFlow.Testing", "OrderFlow.Tests", "OrderFlow.Learning" }) dirs.Add(("capstone/OrderFlow/tests/" + p, "C30"));
+            foreach (var p in s.Layout.Capstone.TestProjects) dirs.Add((LayoutFile.Dir(p), "C30"));
         foreach (var (dir, ch) in dirs)
         {
             var obj = Repo.P(dir, "obj", config);
