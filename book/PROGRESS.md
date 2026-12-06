@@ -6,7 +6,7 @@
 <!-- GENERATED:status from ssot/curriculum.yaml + book/gate-log.jsonl — 직접 수정 금지 -->
 - 현재 단계: **3단계**
 - 장 상태: planned 0, coded 0, verified 35, written 0 (전체 35)
-- 마지막 게이트: G-0152 turn  **PASS** (2026-12-07 00:30:38)
+- 마지막 게이트: G-0153 turn  **PASS** (2026-12-07 00:33:19)
 <!-- /GENERATED -->
 
 ## 현재 초점
@@ -94,6 +94,7 @@ G-0129~G-0144의 커밋 제목에는 이 작업들을 묶어 `S2-90`, `S2-99`로
 #### 소개 문서
 - [x] S2-41 README에 "AI가 테스트까지 쓰는데 왜 배워야 하나" 섹션(저장소의 목적을 AI 시대 관점에서) (G-0150)
 - [x] S2-42 README AI 섹션을 전/후 비교로 다시 씀(에이전트에게 맡긴 속성과 개발자가 요구사항에서 정한 속성, 외부 자료 2건) (G-0152)
+- [x] S2-43 README 본문 stop-slop(거리 두는 화자, 수동 표현, 근거 없는 "매번", 설정-반전 문장) (G-0153)
 
 #### 진행 관리
 - [x] S2-51 후속 정비를 작업별 ID로 나눔 (G-0146)
@@ -153,6 +154,7 @@ G-0129~G-0144의 커밋 제목에는 이 작업들을 묶어 `S2-90`, `S2-99`로
 <!-- GENERATED:gates from book/gate-log.jsonl — 직접 수정 금지 -->
 | 게이트 | 수준 | 대상 | 결과 | 시각 | 커밋 | 상태 변경 |
 |---|---|---|---|---|---|---|
+| G-0153 | turn |  | PASS | 2026-12-07 00:33:19 | bc81c12e47+ |  |
 | G-0152 | turn |  | PASS | 2026-12-07 00:30:38 | 0673f47c78+ |  |
 | G-0151 | turn |  | PASS | 2026-12-07 00:26:52 | c981abe7f8+ |  |
 | G-0150 | turn |  | PASS | 2026-12-07 00:14:05 | bff39fd4fc+ |  |
@@ -162,26 +164,25 @@ G-0129~G-0144의 커밋 제목에는 이 작업들을 묶어 `S2-90`, `S2-99`로
 | G-0146 | turn |  | PASS | 2026-12-06 23:15:31 | b6cb44b34d+ |  |
 | G-0145 | turn |  | PASS | 2026-12-06 23:14:00 | b6cb44b34d+ |  |
 | G-0144 | turn |  | PASS | 2026-12-06 23:12:12 | a67cb10267+ |  |
-| G-0143 | turn |  | PASS | 2026-12-06 09:52:45 | 823035a883+ |  |
 <!-- /GENERATED -->
 
 <!-- GENERATED:last-check from tool gate record — 직접 수정 금지 -->
-G-0152 turn  **PASS** (2026-12-07 00:30:38)
+G-0153 turn  **PASS** (2026-12-07 00:33:19)
 
 | 단계 | 결과 | 시간(초) |
 |---|---|---|
 | validate | PASS | 0.6 |
-| render | PASS | 2.1 |
+| render | PASS | 2.2 |
 | scaffold | PASS | 1.7 |
 | csharp | PASS | 2.0 |
-| encoding | PASS | 0.5 |
-| ps1 | PASS | 6.3 |
+| encoding | PASS | 0.7 |
+| ps1 | PASS | 6.1 |
 | terms | PASS | 0.7 |
 | sources | PASS | 0.4 |
-| ledger | PASS | 1.5 |
+| ledger | PASS | 1.4 |
 | usage-fresh | PASS | 0.6 |
 | coverage-fresh | PASS | 0.4 |
 | reference | PASS | 0.2 |
 | gates | PASS | 0.4 |
-| progress | PASS | 0.7 |
+| progress | PASS | 0.8 |
 <!-- /GENERATED -->
