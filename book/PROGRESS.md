@@ -6,13 +6,13 @@
 <!-- GENERATED:status from ssot/curriculum.yaml + book/gate-log.jsonl — 직접 수정 금지 -->
 - 현재 단계: **3단계**
 - 장 상태: planned 0, coded 0, verified 35, written 0 (전체 35)
-- 마지막 게이트: G-0156 turn  **PASS** (2026-12-07 00:44:40)
+- 마지막 게이트: G-0157 turn  **PASS** (2026-12-07 00:47:53)
 <!-- /GENERATED -->
 
 ## 현재 초점
 
 - 진행 중: 저장소 작업을 C# 한 언어로 옮깁니다(D-042). 3단계 본문보다 먼저 끝냅니다(C00이 실행 명령을 설명하므로).
-  - 단계는 체크리스트 S2-91(C1)~S2-96(C6)입니다. C1(G-0144), C2(G-0147), C3은 끝났고 다음은 S2-94(C4)입니다.
+  - 단계는 체크리스트 S2-91(C1)~S2-96(C6)입니다. C1(G-0144), C2(G-0147), C3(G-0155), C4는 끝났고 다음은 S2-95(C5)입니다.
   - 검증: C2, C3 동안 ps1과 C#을 나란히 돌려 명령 줄(`--dry-run`), 종료 코드, TRX 합계, 게이트 기록을 비교합니다. 마지막에 pwsh를 뺀 WSL에서 CI 전 단계를 돌립니다.
 - 2단계 완료(G-0114, D-028 뒤 재실행 G-0122). 다음은 3단계(MD 본문)입니다.
   - Part 0~7: C00(G-0011, Part G-0012), C01~C04(G-0016, G-0020, G-0022, G-0024, Part G-0025), C05~C11(G-0027, G-0029, G-0031, G-0033, G-0035, G-0037, G-0040, Part G-0042), C12~C13(G-0044, G-0047, Part G-0049), C14~C17(G-0052, G-0054, G-0056, G-0058, Part G-0060), C18~C21(G-0063, G-0065, G-0067, G-0069, Part G-0071), C22~C26(G-0076, G-0078, G-0080, G-0082, G-0084, Part G-0086), C27~C29(G-0088, G-0093, G-0097, Part G-0099).
@@ -126,7 +126,7 @@ G-0129~G-0144의 커밋 제목에는 이 작업들을 묶어 `S2-90`, `S2-99`로
 - [x] S2-91 C1 진입점 `tasks.cs`, 리뷰 결함 4개 수정, csharp와 encoding 범위 확장, 옵션 충돌 테스트 (G-0144)
 - [x] S2-92 C2 build, test, exercise, list, clean, api, upstream update, check --full을 C#으로 이전, ps1과 dry-run 35건, 실제 실행 8건 비교 (G-0147)
 - [x] S2-93 C3 gate를 C#으로 이전, ps1 구문 검사 단계를 "scripts 정책" 단계로 교체(D-045, G-0155)
-- [ ] S2-94 C4 pwsh 없는 CI(Linux에서 pwsh 부재를 확인)
+- [x] S2-94 C4 pwsh 없는 CI(Linux에서 pwsh 부재를 확인), upstream restore, 실행 비트 테스트 (D-046, G-0157)
 - [ ] S2-95 C5 lab 안 sweep.ps1 두 개를 파일 기반 앱으로
 - [ ] S2-96 C6 ps1과 scripts/*.json 삭제, 문서와 C00-O1 갱신, 장 문서의 실행 명령 생성
 - [x] S2-98 도구 소스를 주제 폴더 9개로 나누고 네임스페이스는 폴더, 파일 이름은 타입 이름에 맞춤(폴더 이름은 타입과 겹치지 않게) (G-0148)
@@ -155,6 +155,7 @@ G-0129~G-0144의 커밋 제목에는 이 작업들을 묶어 `S2-90`, `S2-99`로
 <!-- GENERATED:gates from book/gate-log.jsonl — 직접 수정 금지 -->
 | 게이트 | 수준 | 대상 | 결과 | 시각 | 커밋 | 상태 변경 |
 |---|---|---|---|---|---|---|
+| G-0157 | turn |  | PASS | 2026-12-07 00:47:53 | 7d7d9e9232+ |  |
 | G-0156 | turn |  | PASS | 2026-12-07 00:44:40 | b3da733b35+ |  |
 | G-0155 | turn |  | PASS | 2026-12-07 00:43:37 | 9759331e50+ |  |
 | G-0154 | chapter | C00 | FAIL | 2026-12-07 00:40:44 | 9759331e50+ |  |
@@ -164,26 +165,25 @@ G-0129~G-0144의 커밋 제목에는 이 작업들을 묶어 `S2-90`, `S2-99`로
 | G-0150 | turn |  | PASS | 2026-12-07 00:14:05 | bff39fd4fc+ |  |
 | G-0149 | turn |  | PASS | 2026-12-06 23:57:55 | d509b77a89+ |  |
 | G-0148 | turn |  | PASS | 2026-12-06 23:44:44 | 92d6de9acd+ |  |
-| G-0147 | turn |  | PASS | 2026-12-06 23:32:38 | 7ec955badc+ |  |
 <!-- /GENERATED -->
 
 <!-- GENERATED:last-check from tool gate record — 직접 수정 금지 -->
-G-0156 turn  **PASS** (2026-12-07 00:44:40)
+G-0157 turn  **PASS** (2026-12-07 00:47:53)
 
 | 단계 | 결과 | 시간(초) |
 |---|---|---|
-| validate | PASS | 0.5 |
-| render | PASS | 2.5 |
-| scaffold | PASS | 1.4 |
-| csharp | PASS | 1.9 |
+| validate | PASS | 0.3 |
+| render | PASS | 1.7 |
+| scaffold | PASS | 1.2 |
+| csharp | PASS | 1.8 |
 | encoding | PASS | 0.5 |
 | scripts | PASS | 0.1 |
-| terms | PASS | 0.5 |
+| terms | PASS | 0.4 |
 | sources | PASS | 0.2 |
-| ledger | PASS | 1.2 |
-| usage-fresh | PASS | 0.6 |
+| ledger | PASS | 1.1 |
+| usage-fresh | PASS | 0.4 |
 | coverage-fresh | PASS | 0.2 |
-| reference | PASS | 0.0 |
-| gates | PASS | 0.1 |
-| progress | PASS | 0.5 |
+| reference | PASS | 0.1 |
+| gates | PASS | 0.3 |
+| progress | PASS | 0.6 |
 <!-- /GENERATED -->

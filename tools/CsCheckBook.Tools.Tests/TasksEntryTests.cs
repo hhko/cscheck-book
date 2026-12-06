@@ -32,6 +32,15 @@ public sealed partial class TasksEntryTests
     }
 
     /// <summary>#:include 목록이 도구 프로젝트의 소스(Program.cs 제외)와 같아야 합니다. 와일드카드는 빌드 캐시를 끄므로 쓰지 않습니다.</summary>
+    /// <summary>Linux, macOS에서 ./tasks.cs로 실행하려면 git이 실행 비트를 기록해야 합니다(git add --chmod=+x). Windows 체크아웃은 파일 권한을 보지 않으므로 git 인덱스로 확인합니다.</summary>
+    [Test]
+    public async Task Entry_is_recorded_as_executable_in_git()
+    {
+        var (code, output) = Git.Run("ls-files", "--stage", "--", "tasks.cs");
+        await Assert.That(code).IsEqualTo(0);
+        await Assert.That(output).StartsWith("100755 ");
+    }
+
     [Test]
     public async Task Includes_match_the_tool_project_sources()
     {

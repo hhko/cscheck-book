@@ -1,5 +1,7 @@
 # CI: SSOT, 생성물 검사 → 전체 빌드(Release) → 테스트를 Windows와 Linux에서 같은 단계로 돌립니다.
-# 로컬의 scripts/*.ps1을 그대로 호출합니다(Linux는 pwsh). 게이트(gate.ps1)는 gate-log에 기록하므로 CI에서는 돌리지 않습니다.
+# 모든 단계는 진입점 tasks.cs(C#)의 명령이고 PowerShell을 쓰지 않습니다(D-042, D-046). 셸은 두 OS 모두 bash입니다.
+# Linux 잡은 시작할 때 pwsh를 PATH에서 치워, 어느 단계도 PowerShell에 기대지 않음을 확인합니다.
+# 게이트는 gate-log에 기록하므로 CI에서는 돌리지 않습니다.
 # 러너 이미지와 액션은 버전을 고정합니다(D-041). 러너는 이미지 버전 라벨, 액션은 릴리스 커밋 SHA(주석에 태그)로 씁니다.
 name: CI
 
@@ -33,7 +35,7 @@ jobs:
     timeout-minutes: 30
     defaults:
       run:
-        shell: pwsh
+        shell: bash
 
     steps:
       # progress 검사가 PROGRESS.md에 적힌 커밋이 HEAD 히스토리에 있는지 보므로 전체 히스토리를 받습니다(기본은 커밋 1개).
@@ -53,44 +55,32 @@ jobs:
           key: nuget-${{ runner.os }}-${{ hashFiles('global.json', 'Directory.Packages.props', '**/*.csproj') }}
           restore-keys: nuget-${{ runner.os }}-
 
+      # 이 단계 뒤로는 pwsh를 부를 수 없습니다. 실수로 PowerShell에 기대는 단계가 생기면 Linux 잡이 실패합니다.
+      - name: pwsh 치우기 (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          for p in $(which -a pwsh 2>/dev/null); do sudo mv "$p" "$p.disabled"; done
+          if command -v pwsh; then echo "pwsh가 아직 PATH에 있습니다"; exit 1; fi
+          echo "pwsh 없음"
+
+      # 셔뱅(#!/usr/bin/env -S dotnet --)과 실행 비트(100755)로 tasks.cs를 바로 실행할 수 있는지 봅니다.
+      - name: tasks.cs 직접 실행 (Linux)
+        if: runner.os == 'Linux'
+        run: ./tasks.cs help
+
+      # 커밋은 ssot/sources.yaml의 upstream이 정합니다. git에 올리지 않은 원본을 CI에서 같은 내용으로 받습니다.
       - name: upstream 원본 받기 (reference/CsCheck)
-        # 커밋은 ssot/sources.yaml의 upstream이 정합니다. git에 올리지 않은 원본을 CI에서 같은 내용으로 받습니다.
-        run: |
-          $commit = (Select-String -Path ssot/sources.yaml -Pattern '^\s+commit:\s*"?([0-9a-f]{40})').Matches[0].Groups[1].Value
-          if (-not $commit) { throw 'ssot/sources.yaml에서 upstream commit을 찾지 못했습니다' }
-          $zip = Join-Path $env:RUNNER_TEMP 'cscheck.zip'
-          $out = Join-Path $env:RUNNER_TEMP 'cscheck'
-          Invoke-WebRequest "https://codeload.github.com/AnthonyLloyd/CsCheck/zip/$commit" -OutFile $zip
-          Expand-Archive $zip -DestinationPath $out
-          New-Item -ItemType Directory -Force reference | Out-Null
-          Move-Item (Join-Path $out "CsCheck-$commit") reference/CsCheck
-          Get-ChildItem reference/CsCheck | Select-Object -ExpandProperty Name
+        run: dotnet tasks.cs -- upstream restore
 
-      # tool check --summary와 같은 검사입니다. reference 해시는 소스 트리만 보므로(D-038) 위 커밋으로 받은 원본에서도 기준선과 같습니다.
+      # 턴 게이트의 정적 검사와 같은 묶음에 계획 커버리지를 더한 것입니다. reference 해시는 소스 트리만 보므로(D-038) 위에서 받은 원본도 기준선과 같습니다.
       - name: SSOT, 생성물 검사
-        run: |
-          $checks = @(
-            @('ssot', 'validate'), @('scaffold', '--verify'), @('render', '--verify'), @('terms'),
-            @('sources', 'drift'), @('reference'), @('ledger'), @('gates'), @('progress'), @('rules'),
-            @('csharp'), @('encoding'), @('scripts'), @('usage', '--verify'), @('coverage', '--verify'), @('coverage', '--planned', '--check')
-          )
-          $failed = @()
-          foreach ($c in $checks) {
-            & ./scripts/tool.ps1 @c
-            if ($LASTEXITCODE -ne 0) { $failed += ($c -join ' ') }
-          }
-          if ($failed.Count -gt 0) { Write-Error ("실패한 검사: " + ($failed -join ', ')); exit 1 }
-
-      # 턴 게이트의 ps1 단계와 같습니다. Windows 러너에는 pwsh와 powershell(5.1)이 모두 있어 두 파서로 검사하고,
-      # Linux 러너는 pwsh 파서로만 검사합니다(5.1 전용 검사는 Windows 잡이 맡음).
-      - name: ps1 구문 검사
-        run: ./scripts/syntax.ps1
+        run: dotnet tasks.cs -- check
 
       - name: 빌드 (Release)
-        run: ./scripts/build.ps1
+        run: dotnet tasks.cs -- build
 
       - name: 테스트 (과제 스텁, Slow 제외)
-        run: ./scripts/test.ps1 -NoBuild -ResultsDir TestResults/ci
+        run: dotnet tasks.cs -- test --skip-build --results-dir TestResults/ci
 
       - name: 테스트 결과 올리기
         if: always()

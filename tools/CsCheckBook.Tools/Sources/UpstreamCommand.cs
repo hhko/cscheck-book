@@ -15,10 +15,11 @@ namespace CsCheckBook.Tools.Sources;
 /// </summary>
 internal static partial class UpstreamCommand
 {
-    const string Usage = "사용법: upstream fetch --version x";
+    const string Usage = "사용법: upstream fetch --version x | upstream restore";
 
     public static async Task<int> RunAsync(Args a)
     {
+        if (a.Sub() == "restore") return await RestoreAsync();
         if (a.Sub() != "fetch") throw new ToolException(Usage);
         var version = a.Get("version") ?? throw new ToolException(Usage);
         try
@@ -29,6 +30,31 @@ internal static partial class UpstreamCommand
         {
             throw new ToolException($"내려받지 못했습니다({e.StatusCode?.ToString() ?? e.Message}). 버전 {version}이 NuGet에 있는지, 네트워크와 GitHub API 한도를 확인합니다");
         }
+    }
+
+    /// <summary>
+    /// upstream restore: ssot/sources.yaml에 기록된 upstream 커밋으로 reference/CsCheck를 받습니다. SSOT와 패키지 버전은 바꾸지 않습니다.
+    /// reference/는 git에 올리지 않으므로 CI와 새 클론이 이 명령으로 같은 원본을 받습니다(D-046). 받은 뒤 reference 검사가 기준선 해시와 대조합니다.
+    /// </summary>
+    static async Task<int> RestoreAsync()
+    {
+        var u = Ssot.Load().Sources.Upstream ?? throw new ToolException("ssot/sources.yaml에 upstream이 없습니다");
+        var (owner, name) = GitHubName(u.Repo);
+        var zipPath = Path.Combine(Path.GetTempPath(), $"cscheckbook-upstream-{u.Commit}.zip");
+        try
+        {
+            await File.WriteAllBytesAsync(zipPath, await NuGet.GetBytesAsync($"https://codeload.github.com/{owner}/{name}/zip/{u.Commit}"));
+        }
+        catch (HttpRequestException e)
+        {
+            throw new ToolException($"내려받지 못했습니다({e.StatusCode?.ToString() ?? e.Message}). 네트워크를 확인합니다");
+        }
+        var zipCommit = SourcesCommand.ZipComment(zipPath)?.Trim();
+        if (zipCommit != u.Commit) throw new ToolException($"받은 zip의 커밋({zipCommit ?? "없음"})이 기록된 커밋({u.Commit})과 다릅니다");
+        ReplaceReference(zipPath, Repo.P("reference"), $"{name}-{u.Commit}");
+        File.Delete(zipPath);
+        Console.WriteLine($"reference/{Repo.UpstreamFolder} ← {u.Repo}/tree/{u.Commit} (CsCheck {u.Release}), 해시 {GateCommands.ReferenceHash()}");
+        return 0;
     }
 
     static async Task<int> FetchAsync(string version)

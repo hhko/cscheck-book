@@ -436,3 +436,15 @@
   - `scripts/gate.ps1`을 지웁니다(래퍼를 두지 않음, D-042). `scripts/gates.json`은 C6에서 다른 json과 함께 지웁니다.
 - 한계: C6까지 남은 ps1은 구문 검사를 받지 않습니다. 이 ps1들은 C# 명령으로 이미 옮겼고(C2) C6에서 지웁니다. CI의 syntax.ps1 단계는 C4에서 CI를 다시 짤 때까지 둡니다.
 - gates-sha256: 2604664ea8e9bb4b
+
+## D-046 CI를 PowerShell 없이 tasks.cs 명령으로 돌리고, Linux 잡에서 pwsh를 치워 확인한다
+
+- 날짜: 2026-12-07
+- 맥락: D-042의 C4 단계입니다. CI는 `shell: pwsh`로 `scripts/tool.ps1`, `syntax.ps1`, `build.ps1`, `test.ps1`을 불렀고, upstream 원본도 PowerShell 명령(Invoke-WebRequest, Expand-Archive)으로 받았습니다. GitHub의 Ubuntu 러너에는 pwsh가 깔려 있어서, CI가 통과해도 PowerShell 없는 Linux에서 돈다는 보장이 없었습니다.
+- 결정:
+  - 모든 CI 단계는 `dotnet tasks.cs -- <명령>`이고 셸은 두 OS 모두 bash입니다. 검사 묶음은 `check`(턴 게이트의 정적 검사와 계획 커버리지), 빌드는 `build`, 테스트는 `test --skip-build --results-dir TestResults/ci`입니다. 검사 목록을 CI에 따로 적지 않으므로 check와 CI가 어긋나지 않습니다.
+  - `upstream restore`를 더합니다. ssot/sources.yaml에 기록된 upstream 커밋의 zip을 받아 zip 주석의 커밋을 대조한 뒤 reference/CsCheck에 풉니다. SSOT와 패키지 버전은 바꾸지 않습니다. CI와 새 클론이 같은 원본을 받습니다.
+  - Linux 잡은 처음에 PATH의 pwsh를 치우고 없는지 확인합니다. 그 뒤 단계가 PowerShell에 기대면 실패합니다.
+  - Linux 잡은 `./tasks.cs help`로 셔뱅과 실행 비트를 확인합니다. 실행 비트(100755)는 도구 테스트(`Entry_is_recorded_as_executable_in_git`)도 git 인덱스로 확인합니다.
+  - ps1 구문 검사 단계(syntax.ps1)를 CI에서 뺍니다. 턴 게이트의 scripts 단계(D-045)가 같은 자리를 맡습니다.
+- 확인: 로컬에서 `upstream restore` 뒤 reference 해시가 기준선(514836abd578a6f7)과 같고, `check`가 16개 검사 모두 PASS입니다. 실행 비트를 빼면 새 테스트가 실패합니다. Linux에서 pwsh 없이 도는지는 push 뒤 CI의 ubuntu-24.04 잡으로 확인합니다(로컬 WSL에는 .NET SDK가 없음).

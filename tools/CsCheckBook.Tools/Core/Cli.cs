@@ -125,6 +125,7 @@ internal static class Cli
           terms [--changed|--chapter|--part] [--strict]   용어 린트
           sources rehash | sources drift    출처 해시 계산 / 드리프트 보고
           upstream fetch --version x        nuspec의 빌드 커밋으로 reference/와 upstream, 패키지 버전 갱신(rehash는 하지 않음)
+          upstream restore                  sources.yaml에 기록된 upstream 커밋으로 reference/CsCheck 받기(CI, 새 클론)
           upstream update --version x       fetch 뒤 ssot validate, sources drift와 사람이 할 다음 단계 안내(D-037)
           rules                             OrderFlow 규칙서 ↔ 테스트, 명세 인용문
           verify-book [--chapter Cnn] [--appendix]       본문 완성도, 링크
