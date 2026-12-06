@@ -680,46 +680,13 @@ internal static partial class RenderCommand
         return sb.Append("</Solution>\n").ToString();
     }
 
-    sealed record TestRun(string Project, string? Filter, bool AllowEmpty);
 
     static string ChaptersJson(Ssot s)
     {
-        const string capTests = "capstone/OrderFlow/tests/OrderFlow.Tests/OrderFlow.Tests.csproj";
-        const string capLearning = "capstone/OrderFlow/tests/OrderFlow.Learning/OrderFlow.Learning.csproj";
         List<object> chapters = [];
         foreach (var c in s.Chapters)
         {
-            Dictionary<string, TestRun> kinds;
-            List<TestRun> defaults;
-            string project;
-            if (c.IsCapstone)
-            {
-                project = capTests;
-                defaults = [new TestRun(capTests, $"/*/*/*/*[Chapter={c.Id}]", false), new TestRun(capLearning, $"/*/OrderFlow.Learning.Solutions/*/*[Chapter={c.Id}]", true)];
-                kinds = new()
-                {
-                    ["Examples"] = new TestRun(capTests, $"/*/*/*/*[Chapter={c.Id}]", false),
-                    ["Specs"] = new TestRun(capTests, $"/*/OrderFlow.Tests.Specs/*/*[Chapter={c.Id}]", false),
-                    ["Solutions"] = new TestRun(capLearning, $"/*/OrderFlow.Learning.Solutions/*/*[Chapter={c.Id}]", false),
-                    ["Exercises"] = new TestRun(capLearning, $"/*/OrderFlow.Learning.Exercises/*/*[Chapter={c.Id}]", false),
-                    ["Slow"] = new TestRun(capTests, $"/*/*/*/*[(Chapter={c.Id})&(Category=Slow)]", false),
-                };
-            }
-            else
-            {
-                project = $"{c.Project}/{c.Id}-{c.Slug}.csproj";
-                defaults = [new TestRun(project, null, false)];
-                kinds = new[] { "Examples", "Facts", "Specs", "Solutions", "Exercises" }.ToDictionary(k => k, k => new TestRun(project, $"/*/{c.Namespace}.{k}/*/*", false));
-                kinds["Slow"] = new TestRun(project, "/*/*/*/*[Category=Slow]", false);
-            }
-            var exercises = s.Exercises.Exercises.Where(e => e.Chapter == c.Id).Select(e => new
-            {
-                id = e.Id,
-                type = e.Type,
-                title = e.Title,
-                stub = new TestRun(c.IsCapstone ? capLearning : project, c.IsCapstone ? $"/*/OrderFlow.Learning.Exercises/*/*[Exercise={e.Id}]" : $"/*/{c.Namespace}.Exercises/*/*[Exercise={e.Id}]", false),
-                solution = new TestRun(c.IsCapstone ? capLearning : project, c.IsCapstone ? $"/*/OrderFlow.Learning.Solutions/*/*[Exercise={e.Id}]" : $"/*/{c.Namespace}.Solutions/*/*[Exercise={e.Id}]", false),
-            }).ToList();
+            var r = BookLayout.For(s, c);
             chapters.Add(new
             {
                 id = c.Id,
@@ -729,18 +696,18 @@ internal static partial class RenderCommand
                 status = c.Status,
                 kind = c.IsCapstone ? "capstone" : "lab",
                 dir = c.Project,
-                project,
-                runs = defaults,
-                kinds,
-                exercises,
+                project = r.Project,
+                runs = r.Runs,
+                kinds = r.Kinds,
+                exercises = r.Exercises,
             });
         }
         var doc = new
         {
             generatedFrom = "ssot/curriculum.yaml + ssot/exercises.yaml (tool render) — 직접 수정 금지",
-            solution = "CsCheckBook.slnx",
-            capstone = new { dir = "capstone/OrderFlow", solution = "capstone/OrderFlow/OrderFlow.slnx", tests = capTests, learning = capLearning },
-            tools = new { project = "tools/CsCheckBook.Tools/CsCheckBook.Tools.csproj", tests = "tools/CsCheckBook.Tools.Tests/CsCheckBook.Tools.Tests.csproj", dll = "tools/CsCheckBook.Tools/bin/Release/net11.0/CsCheckBook.Tools.dll" },
+            solution = BookLayout.Solution,
+            capstone = new { dir = BookLayout.CapstoneDir, solution = BookLayout.CapstoneSolution, tests = BookLayout.CapstoneTests, learning = BookLayout.CapstoneLearning },
+            tools = new { project = BookLayout.ToolsProject, tests = BookLayout.ToolsTests, dll = BookLayout.ToolsDll },
             parts = s.Curriculum.Parts.Select(p => new { id = p.Id, title = p.Title, chapters = s.Chapters.Where(c => c.Part == p.Id).Select(c => c.Id).ToList() }).ToList(),
             chapters,
         };

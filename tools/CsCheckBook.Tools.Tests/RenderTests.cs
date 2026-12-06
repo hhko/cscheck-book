@@ -138,7 +138,9 @@ public sealed class RenderTests
         await Assert.That(RenderCommand.ExcludedCell("사유만")).IsEqualTo("제외: 사유만");
     }
 
+    /// <summary>실제 저장소를 읽으므로, Repo.Root를 임시 복사본으로 바꾸는 테스트(EncodingCheckTests 등)와 동시에 돌지 않습니다.</summary>
     [Test]
+    [NotInParallel("Repo.Root")]
     public async Task Rendered_markdown_shows_no_em_dash_outside_comments()
     {
         var (outputs, _) = RenderCommand.Build(Ssot.Load());

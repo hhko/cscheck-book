@@ -35,6 +35,7 @@ internal static class Cli
                 "render" => RenderCommand.Run(a),
                 "terms" => TermsCommand.Run(a),
                 "sources" => SourcesCommand.Run(a),
+                "upstream" when a.Sub() == "update" => await RunCommands.UpstreamUpdateAsync(a),
                 "upstream" => await UpstreamCommand.RunAsync(a),
                 "rules" => BookCommands.Rules(a),
                 "verify-book" => BookCommands.VerifyBook(a),
@@ -47,7 +48,14 @@ internal static class Cli
                 "contract" => GateCommands.Contract(a),
                 "csharp" => CSharpLintCommand.Run(a),
                 "encoding" => EncodingCommand.Run(a),
+                "check" when a.Has("full") => await RunCommands.CheckFullAsync(a),
                 "check" => CheckCommand.Run(a),
+                "build" => RunCommands.Build(a),
+                "test" => RunCommands.Test(a),
+                "exercise" => RunCommands.Exercise(a),
+                "list" => RunCommands.List(a),
+                "clean" => RunCommands.Clean(a),
+                "api" => await RunCommands.ApiAsync(a),
                 "selftest" => SelfTestCommand.Run(a),
                 _ => Fail("알 수 없는 명령: " + args[0] + Environment.NewLine + Help),
             };
@@ -74,8 +82,18 @@ internal static class Cli
     }
 
     const string Help = """
-        CsCheckBook.Tools: 교재 SSOT 검증, 생성, API 인벤토리 도구
+        CsCheckBook.Tools: 교재 저장소 작업(빌드, 테스트, 과제), SSOT 검증, 생성, API 인벤토리 도구
         실행: dotnet tasks.cs -- <명령>   (Linux, macOS: ./tasks.cs <명령>)
+        외부 명령을 돌리는 명령은 실행할 명령을 먼저 출력하고, --dry-run이면 출력만 합니다.
+
+        빌드와 테스트
+          build [--chapter Cnn | --part Pn | --capstone | --tools] [--config C]           빌드(기본 전체, Release)
+          test [--chapter Cnn | --part Pn | --capstone | --tools] [--kind K] [--slow]
+               [--filter F] [--coverage] [--list] [--skip-build] [--results-dir d]   테스트(과제 스텁과 Slow 제외가 기본), TRX 합계
+          exercise Cnn-Ek [--solution] [--skip-build] | exercise --chapter Cnn --list   과제 하나 실행 / 장의 과제 목록
+          list [--part Pn | --chapter Cnn]                장, 과제, 상태 목록
+          clean [--chapter Cnn]                           bin, obj, TestResults 삭제
+          check --full [--slow]                           빌드, 테스트, check --all을 차례로
 
         API 인벤토리
           snapshot [--version x]            공개 API 기준선(api.txt, manifest.json)
@@ -84,6 +102,7 @@ internal static class Cli
           diff --from x --to y              버전 사이 공개 API 변경
           usage [--chapter Cnn] [--config C]  빌드된 코드의 CsCheck API 사용(usage.json)
           coverage [--planned] [--check]    API 커버리지(coverage.json)
+          api [--refresh] [--planned] [--skip-build] | api --version x [--diff-from y]   빌드, usage, coverage 묶음 / 새 버전 기준선과 차이
 
         SSOT
           ssot validate | ssot schema       SSOT 교차 검증 / JSON Schema 생성
@@ -92,6 +111,7 @@ internal static class Cli
           terms [--changed|--chapter|--part] [--strict]   용어 린트
           sources rehash | sources drift    출처 해시 계산 / 드리프트 보고
           upstream fetch --version x        nuspec의 빌드 커밋으로 reference/와 upstream, 패키지 버전 갱신(rehash는 하지 않음)
+          upstream update --version x       fetch 뒤 ssot validate, sources drift와 사람이 할 다음 단계 안내(D-037)
           rules                             OrderFlow 규칙서 ↔ 테스트, 명세 인용문
           verify-book [--chapter Cnn] [--appendix]       본문 완성도, 링크
           encoding                          인코딩 정책(*.ps1은 UTF-8 BOM, 그 밖의 텍스트는 BOM 없음)

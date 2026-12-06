@@ -6,6 +6,7 @@
 #:include tools/CsCheckBook.Tools/ApiInventory.cs
 #:include tools/CsCheckBook.Tools/ApiModels.cs
 #:include tools/CsCheckBook.Tools/Book.cs
+#:include tools/CsCheckBook.Tools/BookLayout.cs
 #:include tools/CsCheckBook.Tools/Check.cs
 #:include tools/CsCheckBook.Tools/Cli.cs
 #:include tools/CsCheckBook.Tools/Coverage.cs
@@ -16,6 +17,7 @@
 #:include tools/CsCheckBook.Tools/Infrastructure.cs
 #:include tools/CsCheckBook.Tools/Inventory.cs
 #:include tools/CsCheckBook.Tools/Render.cs
+#:include tools/CsCheckBook.Tools/RunCommands.cs
 #:include tools/CsCheckBook.Tools/Scaffold.cs
 #:include tools/CsCheckBook.Tools/SelfTest.cs
 #:include tools/CsCheckBook.Tools/Sources.cs
