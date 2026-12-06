@@ -16,6 +16,8 @@ levels:
       - { id: terms, run: tool, args: [terms, --changed], description: 바뀐 파일의 용어 린트 }
       - { id: sources, run: tool, args: [sources, drift], description: 출처 해시 }
       - { id: ledger, run: tool, args: [ledger], description: "테스트 원장(삭제, Skip, Explicit)" }
+      - { id: usage-fresh, run: tool, args: [usage, --verify], description: "usage.json이 지금 lab, 실무 예제 코드에서 모은 것인지(원본 해시)" }
+      - { id: coverage-fresh, run: tool, args: [coverage, --verify], description: "coverage.json이 지금 usage.json, ssot와 맞는지" }
       - { id: reference, run: tool, args: [reference], description: reference 트리 해시 }
       - { id: gates, run: tool, args: [gates], description: 게이트 정의 해시 }
       - { id: progress, run: tool, args: [progress], description: PROGRESS 완료 표시의 증거 }

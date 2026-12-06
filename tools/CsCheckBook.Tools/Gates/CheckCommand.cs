@@ -31,6 +31,8 @@ internal static class CheckCommand
             ("rules", BookCommands.RulesCheck),
             ("csharp", () => CSharpLintCommand.Check(CSharpLintCommand.AllFiles())),
             ("encoding", EncodingCommand.Check),
+            ("usage --verify", () => UsageCommand.Verify(s)),
+            ("coverage --verify", () => CoverageCommand.Verify(s)),
         ];
         var plannedOnly = stage is "1단계" || !a.Has("all");
         checks.Add((plannedOnly ? "coverage --planned" : "coverage", () => CoverageCommand.Compute(s, plannedOnly, true).Item2));

@@ -84,6 +84,24 @@
           ]
         },
         {
+          "id": "usage-fresh",
+          "description": "usage.json이 지금 lab, 실무 예제 코드에서 모은 것인지(원본 해시)",
+          "run": "tool",
+          "args": [
+            "usage",
+            "--verify"
+          ]
+        },
+        {
+          "id": "coverage-fresh",
+          "description": "coverage.json이 지금 usage.json, ssot와 맞는지",
+          "run": "tool",
+          "args": [
+            "coverage",
+            "--verify"
+          ]
+        },
+        {
           "id": "reference",
           "description": "reference 트리 해시",
           "run": "tool",
@@ -188,6 +206,24 @@
           "run": "tool",
           "args": [
             "ledger"
+          ]
+        },
+        {
+          "id": "usage-fresh",
+          "description": "usage.json이 지금 lab, 실무 예제 코드에서 모은 것인지(원본 해시)",
+          "run": "tool",
+          "args": [
+            "usage",
+            "--verify"
+          ]
+        },
+        {
+          "id": "coverage-fresh",
+          "description": "coverage.json이 지금 usage.json, ssot와 맞는지",
+          "run": "tool",
+          "args": [
+            "coverage",
+            "--verify"
           ]
         },
         {
@@ -361,6 +397,24 @@
           "run": "tool",
           "args": [
             "ledger"
+          ]
+        },
+        {
+          "id": "usage-fresh",
+          "description": "usage.json이 지금 lab, 실무 예제 코드에서 모은 것인지(원본 해시)",
+          "run": "tool",
+          "args": [
+            "usage",
+            "--verify"
+          ]
+        },
+        {
+          "id": "coverage-fresh",
+          "description": "coverage.json이 지금 usage.json, ssot와 맞는지",
+          "run": "tool",
+          "args": [
+            "coverage",
+            "--verify"
           ]
         },
         {
@@ -549,6 +603,24 @@
           ]
         },
         {
+          "id": "usage-fresh",
+          "description": "usage.json이 지금 lab, 실무 예제 코드에서 모은 것인지(원본 해시)",
+          "run": "tool",
+          "args": [
+            "usage",
+            "--verify"
+          ]
+        },
+        {
+          "id": "coverage-fresh",
+          "description": "coverage.json이 지금 usage.json, ssot와 맞는지",
+          "run": "tool",
+          "args": [
+            "coverage",
+            "--verify"
+          ]
+        },
+        {
           "id": "reference",
           "description": "reference 트리 해시",
           "run": "tool",
@@ -698,6 +770,24 @@
           "run": "tool",
           "args": [
             "ledger"
+          ]
+        },
+        {
+          "id": "usage-fresh",
+          "description": "usage.json이 지금 lab, 실무 예제 코드에서 모은 것인지(원본 해시)",
+          "run": "tool",
+          "args": [
+            "usage",
+            "--verify"
+          ]
+        },
+        {
+          "id": "coverage-fresh",
+          "description": "coverage.json이 지금 usage.json, ssot와 맞는지",
+          "run": "tool",
+          "args": [
+            "coverage",
+            "--verify"
           ]
         },
         {
@@ -870,6 +960,24 @@
           ]
         },
         {
+          "id": "usage-fresh",
+          "description": "usage.json이 지금 lab, 실무 예제 코드에서 모은 것인지(원본 해시)",
+          "run": "tool",
+          "args": [
+            "usage",
+            "--verify"
+          ]
+        },
+        {
+          "id": "coverage-fresh",
+          "description": "coverage.json이 지금 usage.json, ssot와 맞는지",
+          "run": "tool",
+          "args": [
+            "coverage",
+            "--verify"
+          ]
+        },
+        {
           "id": "reference",
           "description": "reference 트리 해시",
           "run": "tool",
@@ -1037,6 +1145,24 @@
           "run": "tool",
           "args": [
             "ledger"
+          ]
+        },
+        {
+          "id": "usage-fresh",
+          "description": "usage.json이 지금 lab, 실무 예제 코드에서 모은 것인지(원본 해시)",
+          "run": "tool",
+          "args": [
+            "usage",
+            "--verify"
+          ]
+        },
+        {
+          "id": "coverage-fresh",
+          "description": "coverage.json이 지금 usage.json, ssot와 맞는지",
+          "run": "tool",
+          "args": [
+            "coverage",
+            "--verify"
           ]
         },
         {

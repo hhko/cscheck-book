@@ -405,3 +405,20 @@
   - `ssot validate`가 검사합니다: 빈 값, 저장소 루트 기준 / 경로 형식, 실무 예제 경로가 `capstone.dir` 아래인지, 파일과 폴더가 실제로 있는지(실무 예제는 해당 장이 coded 이상일 때), `test_kinds`가 `folders` 안에 있는지. 장의 `project`는 이미 `lab.root/Cnn-slug` 또는 `capstone.dir`과 대조합니다.
 - 범위 밖으로 둔 것: "어느 최상위 폴더를 검사하나"라는 목록(encoding, csharp, selftest 복사 대상, 패키지 표)은 경로가 아니라 검사 범위라서 각 검사가 그대로 가집니다. 실무 예제 뼈대(`ScaffoldCommand.CapstoneSkeleton`)는 src 프로젝트 구조를 담은 템플릿이라 그대로 두고, 그 테스트 프로젝트 경로가 layout과 같은지를 테스트로 대조합니다.
 - 확인: render 결과는 `scripts/chapters.json`의 출처 줄만 바뀌었고 두 slnx와 test-strategy.md는 그대로입니다. curriculum 스키마에서 계산 속성 `is_capstone`이 빠졌습니다. ps1과의 dry-run 비교 35건, clean 3건이 이전과 같습니다. validate 변이 7개(빈 값, 없는 파일, capstone 밖 경로, 상대 경로 위반, 없는 test_kind, capstone.dir 변경, lab.root 변경)가 각각 오류를 냅니다.
+
+## D-044 usage.json과 coverage.json의 신선도를 턴 게이트가 검사하고, 다시 모으는 명령을 usage --refresh 하나로 둔다
+
+- 날짜: 2026-12-07
+- 맥락: 커밋된 `api/5.0.2/usage.json`이 코드와 달랐습니다(C20의 `Check.sigma` +2, `Check.Faster` +2, `Check.threads` +2, `Check.writeLine` +2). D-041 커밋(a67cb10)이 verified 상태인 C20의 예제와 정답을 고쳤는데, 그 턴에는 턴 게이트만 돌았습니다. usage는 장, Part, 단계 게이트에서만 모으고, usage.json이 지금 코드와 맞는지 대조하는 검사는 어디에도 없었습니다. verified 장의 코드를 고치면 장 게이트를 다시 돌리지 않는 한 usage.json이 낡은 채 남습니다. coverage.json도 usage.json에서 계산하므로 같이 낡습니다(generators 분류 사용 수 30 → 31). 조사 중에 `usage --chapter`가 파일 전체의 키 순서를 바꾸는 결함도 드러났습니다. JSON에서 읽은 사전이 Ordinal 비교자를 잃어 문화권 순서로 다시 쓰였습니다.
+- 결정:
+  - usage.json에 `sources`를 둡니다. usage가 분석하는 프로젝트 폴더마다 분석 대상 원본(.cs, Exercises, Sut, Common, Generated, bin, obj 제외)의 경로와 내용(LF)을 묶은 해시입니다. lab 하나만 모을 때(`--chapter`)는 그 lab의 해시만 바꾸고, 실무 예제 테스트 프로젝트는 여러 장이 나눠 쓰므로 전체 usage만 해시를 바꿉니다.
+  - usage는 빌드 목록(cscheckbook.compile.txt)에 없는 분석 대상 파일이 있으면 "빌드가 소스보다 오래되었습니다"로 멈춥니다.
+  - `usage --verify`: 있는 프로젝트 폴더마다 기록된 해시가 지금 해시와 같은지, 없는 폴더의 기록이 남았는지, CsCheck 버전이 같은지 봅니다. 빌드가 필요 없어 CI에서도 돕니다.
+  - `coverage --verify`: usage.json, manifest.json, ssot로 다시 계산한 보고서가 coverage.json과 같은지 봅니다. 파일은 쓰지 않습니다.
+  - 턴 게이트에 `usage-fresh`, `coverage-fresh` 단계를 더하고, `check`와 CI의 정적 검사, selftest 시나리오("usage 없이 예제 수정")에도 넣습니다.
+  - 고치는 명령은 `dotnet tasks.cs -- usage --refresh` 하나입니다. 해시가 달라진 프로젝트만 빌드하고, lab만 바뀌었으면 그 장만, 실무 예제가 바뀌었거나 버전, 남은 기록 때문이면 전체 usage를 다시 모은 뒤 coverage를 계산합니다. 두 검사의 실패 메시지가 이 명령을 안내합니다.
+  - 절차: lab이나 실무 예제 코드를 고친 턴은 게이트 전에 `usage --refresh`를 돌립니다(CLAUDE.md 턴 루프). 장 게이트도 턴 단계를 먼저 돌므로 같습니다.
+  - usage가 파일을 다시 쓸 때 사전을 Ordinal로 옮겨 담습니다(`UsageCommand.Ordinal`).
+- 한계: 해시는 분석 대상 파일만 보므로 Sut, Common만 바꾼 경우는 다시 모으라고 하지 않습니다. usage는 그 파일들에서 CsCheck API 사용을 세지 않으므로 결과가 같습니다. 주석만 바꿔도 해시가 달라져 다시 모아야 합니다.
+- 확인: C20 예제에 한 줄을 더하면 `usage --verify`가 그 폴더와 기록, 지금 해시를 대며 실패하고, `usage --refresh`가 C20만 빌드해 다시 모은 뒤 PASS합니다. 되돌리고 다시 refresh하면 usage.json이 바이트 단위로 원래와 같습니다. 순서 테스트는 `Ordinal` 없이 실패합니다.
+- gates-sha256: 74856956b099b992

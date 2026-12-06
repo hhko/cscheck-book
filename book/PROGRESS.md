@@ -6,7 +6,7 @@
 <!-- GENERATED:status from ssot/curriculum.yaml + book/gate-log.jsonl — 직접 수정 금지 -->
 - 현재 단계: **3단계**
 - 장 상태: planned 0, coded 0, verified 35, written 0 (전체 35)
-- 마지막 게이트: G-0150 turn  **PASS** (2026-12-07 00:14:05)
+- 마지막 게이트: G-0151 turn  **PASS** (2026-12-07 00:26:52)
 <!-- /GENERATED -->
 
 ## 현재 초점
@@ -117,6 +117,7 @@ G-0129~G-0144의 커밋 제목에는 이 작업들을 묶어 `S2-90`, `S2-99`로
 #### 게이트와 CI
 - [x] S2-81 턴 게이트에 ps1 구문 검사 추가 (D-040, G-0142)
 - [x] S2-82 CI Windows와 Linux 매트릭스, 러너와 액션 버전 고정, Linux에서 드러난 시간 의존 테스트 수정 (D-041, G-0143)
+- [x] S2-83 낡은 usage.json 갱신, 턴 게이트에 usage, coverage 신선도 검사와 `usage --refresh` (D-044, G-0151)
 
 #### 저장소 작업 C# 이전 (D-042)
 - [x] S2-91 C1 진입점 `tasks.cs`, 리뷰 결함 4개 수정, csharp와 encoding 범위 확장, 옵션 충돌 테스트 (G-0144)
@@ -151,6 +152,7 @@ G-0129~G-0144의 커밋 제목에는 이 작업들을 묶어 `S2-90`, `S2-99`로
 <!-- GENERATED:gates from book/gate-log.jsonl — 직접 수정 금지 -->
 | 게이트 | 수준 | 대상 | 결과 | 시각 | 커밋 | 상태 변경 |
 |---|---|---|---|---|---|---|
+| G-0151 | turn |  | PASS | 2026-12-07 00:26:52 | c981abe7f8+ |  |
 | G-0150 | turn |  | PASS | 2026-12-07 00:14:05 | bff39fd4fc+ |  |
 | G-0149 | turn |  | PASS | 2026-12-06 23:57:55 | d509b77a89+ |  |
 | G-0148 | turn |  | PASS | 2026-12-06 23:44:44 | 92d6de9acd+ |  |
@@ -160,24 +162,25 @@ G-0129~G-0144의 커밋 제목에는 이 작업들을 묶어 `S2-90`, `S2-99`로
 | G-0144 | turn |  | PASS | 2026-12-06 23:12:12 | a67cb10267+ |  |
 | G-0143 | turn |  | PASS | 2026-12-06 09:52:45 | 823035a883+ |  |
 | G-0142 | turn |  | PASS | 2026-12-06 06:10:48 | cea4af63bd+ |  |
-| G-0141 | turn |  | PASS | 2026-12-06 06:04:47 | 59eb040405+ |  |
 <!-- /GENERATED -->
 
 <!-- GENERATED:last-check from tool gate record — 직접 수정 금지 -->
-G-0150 turn  **PASS** (2026-12-07 00:14:05)
+G-0151 turn  **PASS** (2026-12-07 00:26:52)
 
 | 단계 | 결과 | 시간(초) |
 |---|---|---|
-| validate | PASS | 0.6 |
-| render | PASS | 2.4 |
-| scaffold | PASS | 2.1 |
-| csharp | PASS | 2.3 |
+| validate | PASS | 0.7 |
+| render | PASS | 2.9 |
+| scaffold | PASS | 1.9 |
+| csharp | PASS | 2.1 |
 | encoding | PASS | 0.6 |
-| ps1 | PASS | 6.5 |
-| terms | PASS | 0.7 |
+| ps1 | PASS | 6.9 |
+| terms | PASS | 0.8 |
 | sources | PASS | 0.4 |
 | ledger | PASS | 1.6 |
+| usage-fresh | PASS | 0.6 |
+| coverage-fresh | PASS | 0.4 |
 | reference | PASS | 0.2 |
 | gates | PASS | 0.4 |
-| progress | PASS | 0.7 |
+| progress | PASS | 0.8 |
 <!-- /GENERATED -->

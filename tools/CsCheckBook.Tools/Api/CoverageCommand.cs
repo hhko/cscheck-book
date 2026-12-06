@@ -40,11 +40,23 @@ internal static class CoverageCommand
     public static int Run(Args a)
     {
         var s = Ssot.Load();
+        if (a.Has("verify")) return Verify(s).Report("coverage --verify", a.Has("quiet"));
         var (report, d) = Compute(s, a.Has("planned"), a.Has("check"));
         TextFile.Write(System.IO.Path.Combine(Repo.ApiDir(), "coverage.json"), Json.Serialize(report));
         Console.WriteLine($"coverage: 범위 안 {report.InScope}개(제외 {report.Excluded}), 계획 {report.Planned} ({report.PlannedPercent:0.0}%), 사용 {report.Used} ({report.UsedPercent:0.0}%)");
         foreach (var (cat, st) in report.ByCategory) Console.WriteLine($"  {cat,-12} 범위 {st.InScope,4}, 계획 {st.Planned,4}, 사용 {st.Used,4}");
         return d.Report(a.Has("planned") ? "coverage --planned" : "coverage", a.Has("quiet"));
+    }
+
+    /// <summary>coverage.json이 지금 usage.json, manifest.json, ssot에서 다시 계산한 보고서와 같은지 봅니다. 파일은 쓰지 않습니다(D-044).</summary>
+    internal static Diagnostics Verify(Ssot s)
+    {
+        var d = new Diagnostics();
+        var path = System.IO.Path.Combine(Repo.ApiDir(), "coverage.json");
+        var expected = Json.Serialize(Compute(s, false, false).Item1);
+        if (!File.Exists(path) || TextFile.Normalize(File.ReadAllText(path)) != TextFile.Normalize(expected))
+            d.Error(Repo.Rel(path), "coverage.json이 usage.json, manifest.json, ssot에서 다시 계산한 값과 다릅니다. " + UsageCommand.Fix);
+        return d;
     }
 
     public static (CoverageReport, Diagnostics) Compute(Ssot s, bool plannedMode, bool check)

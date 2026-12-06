@@ -36,6 +36,7 @@ internal static class Cli
                 "release-notes" => await ReleaseNotesCommand.RunAsync(a),
                 "release-map" => ReleaseMapCommand.Run(a),
                 "diff" => DiffCommand.Run(a),
+                "usage" when a.Has("refresh") => await RunCommands.UsageRefreshAsync(a),
                 "usage" => UsageCommand.Run(a),
                 "coverage" => CoverageCommand.Run(a),
                 "ssot" => ValidateCommand.Run(a),
@@ -109,7 +110,10 @@ internal static class Cli
           release-map suggest               릴리스 항목 ↔ API 패밀리 매핑 제안
           diff --from x --to y              버전 사이 공개 API 변경
           usage [--chapter Cnn] [--config C]  빌드된 코드의 CsCheck API 사용(usage.json)
+          usage --verify                    usage.json이 지금 코드에서 모은 것인지(원본 해시)
+          usage --refresh [--dry-run]       바뀐 프로젝트만 빌드하고 usage, coverage를 다시 모음
           coverage [--planned] [--check]    API 커버리지(coverage.json)
+          coverage --verify                 coverage.json이 지금 usage.json, ssot와 맞는지
           api [--refresh] [--planned] [--skip-build] | api --version x [--diff-from y]   빌드, usage, coverage 묶음 / 새 버전 기준선과 차이
 
         SSOT

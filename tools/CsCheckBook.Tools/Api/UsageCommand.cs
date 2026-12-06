@@ -1,3 +1,4 @@
+using System.Text;
 using CsCheckBook.Tools.Core;
 using CsCheckBook.Tools.Model;
 using Microsoft.CodeAnalysis;
@@ -9,6 +10,8 @@ namespace CsCheckBook.Tools.Api;
 internal sealed class UsageFile
 {
     public string Version { get; set; } = "";
+    /// <summary>프로젝트 폴더별로 usage가 분석한 원본(.cs)의 해시입니다. usage --verify가 지금 코드와 대조합니다(D-044).</summary>
+    public SortedDictionary<string, string> Sources { get; set; } = [with(StringComparer.Ordinal)];
     public SortedDictionary<string, ChapterUsage> Chapters { get; set; } = [with(StringComparer.Ordinal)];
 }
 
@@ -29,13 +32,22 @@ internal static class UsageCommand
         var config = a.Get("config") ?? "Release";
         var only = a.Get("chapter");
         var path = System.IO.Path.Combine(Repo.ApiDir(), "usage.json");
-        var usage = File.Exists(path) && only is not null ? Json.Load<UsageFile>(path) : new UsageFile();
+        if (a.Has("verify")) return Verify(s).Report("usage --verify", a.Has("quiet"));
+        var usage = File.Exists(path) && only is not null ? Ordinal(Json.Load<UsageFile>(path)) : new UsageFile();
         usage.Version = Repo.CsCheckVersion;
         var inputs = CompileInputs(s, config, only).ToList();
         if (only is not null) usage.Chapters.Remove(only);
-        if (only is not null && inputs.Count == 0) throw new ToolException($"{only}의 컴파일 입력이 없습니다. 먼저 .\\scripts\\build.ps1 -Chapter {only} 를 실행하세요");
+        if (only is not null && inputs.Count == 0) throw new ToolException($"{only}의 컴파일 입력이 없습니다. 먼저 dotnet tasks.cs -- build --chapter {only} 를 실행하세요");
+        // 실무 예제 프로젝트는 여러 장(C30~C34)이 나눠 쓰므로, 장 하나만 모을 때는 그 프로젝트의 해시를 갱신하지 않습니다. 전체 usage가 갱신합니다.
+        var partial = only is not null && s.Chapter(only)?.IsCapstone == true;
         foreach (var input in inputs)
         {
+            var tree = AnalyzedSources(input.Project).ToList();
+            var compiled = input.Files.Select(f => Repo.Rel(Path.GetFullPath(f))).ToHashSet(StringComparer.Ordinal);
+            var missing = tree.Where(f => !compiled.Contains(f)).ToList();
+            if (missing.Count > 0)
+                throw new ToolException($"{input.Project}의 빌드가 소스보다 오래되었습니다(빌드에 없는 파일: {string.Join(", ", missing.Take(3))}). 먼저 dotnet tasks.cs -- build 를 실행하세요");
+            if (!partial) usage.Sources[input.Project] = SourceHash(tree);
             foreach (var (chapter, family) in Analyze(input))
             {
                 if (only is not null && chapter != only) continue;
@@ -49,16 +61,119 @@ internal static class UsageCommand
         return 0;
     }
 
+    /// <summary>
+    /// JSON에서 읽은 사전은 기본 비교자(문화권 순서)로 만들어집니다. 그대로 다시 쓰면 장 하나만 모아도 파일 전체의 키 순서가 바뀌므로 Ordinal로 옮겨 담습니다.
+    /// </summary>
+    internal static UsageFile Ordinal(UsageFile u)
+    {
+        var o = new UsageFile { Version = u.Version };
+        foreach (var (k, v) in u.Sources) o.Sources[k] = v;
+        foreach (var (id, cu) in u.Chapters)
+        {
+            var c = new ChapterUsage { Projects = cu.Projects };
+            foreach (var (f, n) in cu.Families) c.Families[f] = n;
+            o.Chapters[id] = c;
+        }
+        return o;
+    }
+
+    /// <summary>usage가 분석하는 파일인지: bin, obj와 분석 제외 폴더(Exercises, Sut, Common, Generated) 밖의 .cs입니다.</summary>
+    internal static bool IsAnalyzed(string rel) =>
+        !ExcludedFolders.Any(x => rel.Contains(x, StringComparison.Ordinal))
+        && !rel.Contains("/bin/", StringComparison.Ordinal) && !rel.Contains("/obj/", StringComparison.Ordinal);
+
+    /// <summary>프로젝트 폴더 아래에서 usage가 분석하는 원본 파일(저장소 기준 상대 경로)입니다.</summary>
+    internal static IEnumerable<string> AnalyzedSources(string dir) =>
+        Inventory.SourceFiles(dir).Select(Repo.Rel).Where(IsAnalyzed).Order(StringComparer.Ordinal);
+
+    /// <summary>경로와 내용(줄 끝 LF)을 경로 순서로 이어 붙인 해시입니다. 체크아웃의 줄 끝 설정과 관계없이 같습니다.</summary>
+    internal static string SourceHash(IEnumerable<string> relFiles)
+    {
+        var sb = new StringBuilder();
+        foreach (var rel in relFiles.Order(StringComparer.Ordinal))
+            sb.Append(rel).Append('\n').Append(TextFile.Normalize(File.ReadAllText(Repo.P(rel)))).Append('\n');
+        return Hashing.Sha256(sb.ToString())[..16];
+    }
+
+    /// <summary>usage가 읽는 프로젝트 폴더와 그 폴더가 담는 장입니다. lab은 장 하나, 실무 예제 테스트 프로젝트는 실무 예제 장 전부입니다.</summary>
+    internal static List<(string Dir, string Chapters)> InputDirs(Ssot s, string? chapter = null)
+    {
+        List<(string Dir, string Chapters)> dirs = [];
+        foreach (var c in s.Chapters.Where(c => !c.IsCapstone && (chapter is null || c.Id == chapter))) dirs.Add((c.Project, c.Id));
+        if (chapter is null || s.Chapter(chapter)?.IsCapstone == true)
+        {
+            var ids = s.Chapters.Where(c => c.IsCapstone).Select(c => c.Id).ToList();
+            var label = ids.Count == 0 ? "" : ids.Count == 1 ? ids[0] : $"{ids[0]}~{ids[^1]}";
+            foreach (var p in s.Layout.Capstone.TestProjects) dirs.Add((LayoutFile.Dir(p), label));
+        }
+        return dirs;
+    }
+
+    /// <summary>usage.json이 지금 코드에서 모은 것인지 봅니다. 저장소 파일을 읽어 <see cref="Freshness"/>에 넘깁니다.</summary>
+    internal static Diagnostics Verify(Ssot s)
+    {
+        var path = System.IO.Path.Combine(Repo.ApiDir(), "usage.json");
+        if (!File.Exists(path))
+        {
+            var d = new Diagnostics();
+            d.Error(Repo.Rel(path), "usage.json이 없습니다. " + Fix);
+            return d;
+        }
+        return Freshness(Json.Load<UsageFile>(path), Repo.CsCheckVersion, InputDirs(s),
+            dir => Directory.Exists(Repo.P(dir)) ? SourceHash(AnalyzedSources(dir)) : null);
+    }
+
+    /// <summary>usage --refresh가 다시 모을 곳입니다. 해시가 다르거나 없는 프로젝트 폴더와, 버전 차이나 남은 기록 때문에 전체를 다시 모아야 하는지입니다.</summary>
+    internal static (List<(string Dir, string Chapters)> Stale, bool Full) Stale(Ssot s)
+    {
+        var path = System.IO.Path.Combine(Repo.ApiDir(), "usage.json");
+        var dirs = InputDirs(s);
+        if (!File.Exists(path)) return (dirs, true);
+        var usage = Json.Load<UsageFile>(path);
+        List<(string Dir, string Chapters)> stale = [];
+        foreach (var (dir, chapters) in dirs)
+            if (Directory.Exists(Repo.P(dir)) && (!usage.Sources.TryGetValue(dir, out var recorded) || recorded != SourceHash(AnalyzedSources(dir))))
+                stale.Add((dir, chapters));
+        var full = usage.Version != Repo.CsCheckVersion || usage.Sources.Keys.Any(k => !dirs.Any(x => x.Dir == k));
+        return (stale, full);
+    }
+
+    /// <summary>
+    /// 신선도 판정입니다. 있는 프로젝트 폴더마다 기록된 해시가 지금 원본의 해시와 같아야 하고, 없는 폴더의 기록은 남아 있으면 안 됩니다.
+    /// CsCheck 버전도 같아야 합니다. hashOf는 폴더가 없으면 null을 돌려줍니다. 파일과 떼어 테스트합니다.
+    /// </summary>
+    /// <summary>신선도 검사가 실패하면 안내하는 명령입니다. 바뀐 프로젝트만 빌드하고 usage, coverage를 다시 모읍니다.</summary>
+    internal const string Fix = "dotnet tasks.cs -- usage --refresh 를 실행하세요(바뀐 프로젝트만 빌드하고 usage, coverage를 다시 모읍니다)";
+
+    internal static Diagnostics Freshness(UsageFile usage, string version, IReadOnlyList<(string Dir, string Chapters)> dirs, Func<string, string?> hashOf)
+    {
+        var d = new Diagnostics();
+        const string file = "api/<버전>/usage.json";
+        if (usage.Version != version) d.Error(file, $"usage.json의 CsCheck 버전({usage.Version})이 지금 버전({version})과 다릅니다. {Fix}");
+        HashSet<string> known = [with(StringComparer.Ordinal)];
+        foreach (var (dir, chapters) in dirs)
+        {
+            known.Add(dir);
+            var now = hashOf(dir);
+            if (now is null) continue;
+            if (!usage.Sources.TryGetValue(dir, out var recorded))
+                d.Error(file, $"{dir}({chapters})의 원본 해시가 없습니다. {Fix}");
+            else if (recorded != now)
+                d.Error(file, $"{dir}({chapters})의 코드가 usage를 모은 뒤 바뀌었습니다(기록 {recorded}, 지금 {now}). {Fix}");
+        }
+        foreach (var dir in usage.Sources.Keys.Where(k => !known.Contains(k)))
+            d.Error(file, $"{dir}는 usage를 모으는 프로젝트가 아닌데 기록이 남아 있습니다. {Fix}");
+        return d;
+    }
+
     public sealed record Input(string Project, string DefaultChapter, string Assembly, string LangVersion, string[] Defines, List<string> Files, List<string> References);
 
     public static IEnumerable<Input> CompileInputs(Ssot s, string config, string? chapter)
     {
-        List<(string Dir, string Chapter)> dirs = [];
-        foreach (var c in s.Chapters.Where(c => !c.IsCapstone && (chapter is null || c.Id == chapter))) dirs.Add((c.Project, c.Id));
-        if (chapter is null || s.Chapter(chapter)?.IsCapstone == true)
-            foreach (var p in s.Layout.Capstone.TestProjects) dirs.Add((LayoutFile.Dir(p), "C30"));
-        foreach (var (dir, ch) in dirs)
+        foreach (var (dir, chapters) in InputDirs(s, chapter))
         {
+            // 실무 예제 코드는 태그([Property("Chapter", …)])로 장을 정하고, 태그가 없으면 첫 장으로 셉니다.
+            var ch = chapters.Split('~')[0];
             var obj = Repo.P(dir, "obj", config);
             if (!Directory.Exists(obj)) continue;
             var file = Directory.EnumerateFiles(obj, "cscheckbook.compile.txt", SearchOption.AllDirectories).OrderByDescending(File.GetLastWriteTimeUtc).FirstOrDefault();

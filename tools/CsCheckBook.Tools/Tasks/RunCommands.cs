@@ -1,6 +1,7 @@
 using System.Diagnostics;
 using System.Globalization;
 using System.Text.RegularExpressions;
+using CsCheckBook.Tools.Api;
 using CsCheckBook.Tools.Core;
 using CsCheckBook.Tools.Model;
 
@@ -284,6 +285,31 @@ internal static partial class RunCommands
         if (a.Has("planned")) return await StepAsync(dry, "coverage", "--planned", "--check");
         if (!a.Has("skip-build") && Build(new Args(dry ? ["--dry-run"] : [])) != 0) throw new ToolException("빌드 실패");
         await RequireAsync(dry, "usage");
+        return await StepAsync(dry, "coverage");
+    }
+
+    /// <summary>
+    /// usage --refresh: usage.json과 coverage.json을 지금 코드에 맞춥니다(D-044). 원본 해시가 달라진 프로젝트만 빌드하고,
+    /// lab만 바뀌었으면 그 장만, 실무 예제가 바뀌었거나 버전, 남은 기록 때문이면 전체 usage를 다시 모은 뒤 coverage를 계산합니다.
+    /// </summary>
+    public static async Task<int> UsageRefreshAsync(Args a)
+    {
+        a.Only("refresh", "dry-run");
+        var dry = a.Has("dry-run");
+        var s = Ssot.Load();
+        var (stale, full) = UsageCommand.Stale(s);
+        var capstone = stale.Any(x => x.Dir.StartsWith(s.Layout.Capstone.Dir + "/", StringComparison.Ordinal));
+        if (stale.Count == 0 && !full)
+        {
+            Console.WriteLine("usage --refresh: usage.json이 지금 코드와 맞습니다");
+            return await StepAsync(dry, "coverage", "--verify") == 0 ? 0 : await StepAsync(dry, "coverage");
+        }
+        var labs = stale.Where(x => !x.Dir.StartsWith(s.Layout.Capstone.Dir + "/", StringComparison.Ordinal)).Select(x => x.Chapters).ToList();
+        Console.WriteLine($"usage --refresh: 다시 모을 곳 {(stale.Count == 0 ? "없음(전체 재수집)" : string.Join(", ", stale.Select(x => $"{x.Dir}({x.Chapters})")))}");
+        foreach (var id in labs) await RequireAsync(dry, "build", "--chapter", id);
+        if (capstone) await RequireAsync(dry, "build", "--capstone");
+        if (full || capstone) await RequireAsync(dry, "usage");
+        else foreach (var id in labs) await RequireAsync(dry, "usage", "--chapter", id);
         return await StepAsync(dry, "coverage");
     }
 

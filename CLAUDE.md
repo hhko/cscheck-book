@@ -23,6 +23,7 @@ CsCheck 5.0.2 학습 프로그램(교재 + 실습 솔루션)입니다. 계획은
 
 ## 4. 턴 루프와 게이트 의무
 - 매 턴 끝: SSOT 갱신 → render → 작업한 장 빌드, 테스트 → `.\scripts\gate.ps1 -Turn` → PROGRESS 갱신 → 커밋 1개.
+- lab이나 capstone 코드를 고친 턴은 게이트 전에 `dotnet tasks.cs -- usage --refresh`를 돌립니다. 바뀐 프로젝트만 빌드하고 usage.json, coverage.json을 다시 모읍니다. 턴 게이트의 usage-fresh, coverage-fresh 단계가 빠뜨린 경우를 잡습니다(D-044).
 - 장 완료: `.\scripts\gate.ps1 -Chapter Cnn -Promote verified`(2단계) / `written`(3단계).
 - Part 완료: `.\scripts\gate.ps1 -Part Pn`. 단계 전환: `.\scripts\gate.ps1 -Stage n`.
 - 장 상태(curriculum status)는 게이트만 바꿉니다. 손으로 verified, written을 쓰지 않습니다.
