@@ -6,7 +6,7 @@
 <!-- GENERATED:status from ssot/curriculum.yaml + book/gate-log.jsonl — 직접 수정 금지 -->
 - 현재 단계: **3단계**
 - 장 상태: planned 0, coded 0, verified 35, written 0 (전체 35)
-- 마지막 게이트: G-0157 turn  **PASS** (2026-12-07 00:47:53)
+- 마지막 게이트: G-0158 turn  **PASS** (2026-12-07 00:56:56)
 <!-- /GENERATED -->
 
 ## 현재 초점
@@ -121,6 +121,7 @@ G-0129~G-0144의 커밋 제목에는 이 작업들을 묶어 `S2-90`, `S2-99`로
 - [x] S2-81 턴 게이트에 ps1 구문 검사 추가 (D-040, G-0142)
 - [x] S2-82 CI Windows와 Linux 매트릭스, 러너와 액션 버전 고정, Linux에서 드러난 시간 의존 테스트 수정 (D-041, G-0143)
 - [x] S2-83 낡은 usage.json 갱신, 턴 게이트에 usage, coverage 신선도 검사와 `usage --refresh` (D-044, G-0151)
+- [x] S2-84 CI Linux 잡의 pwsh 치우기가 /bin 심볼릭 링크 중복으로 실패하던 문제 (G-0158)
 
 #### 저장소 작업 C# 이전 (D-042)
 - [x] S2-91 C1 진입점 `tasks.cs`, 리뷰 결함 4개 수정, csharp와 encoding 범위 확장, 옵션 충돌 테스트 (G-0144)
@@ -155,6 +156,7 @@ G-0129~G-0144의 커밋 제목에는 이 작업들을 묶어 `S2-90`, `S2-99`로
 <!-- GENERATED:gates from book/gate-log.jsonl — 직접 수정 금지 -->
 | 게이트 | 수준 | 대상 | 결과 | 시각 | 커밋 | 상태 변경 |
 |---|---|---|---|---|---|---|
+| G-0158 | turn |  | PASS | 2026-12-07 00:56:56 | 1d6825eb32+ |  |
 | G-0157 | turn |  | PASS | 2026-12-07 00:47:53 | 7d7d9e9232+ |  |
 | G-0156 | turn |  | PASS | 2026-12-07 00:44:40 | b3da733b35+ |  |
 | G-0155 | turn |  | PASS | 2026-12-07 00:43:37 | 9759331e50+ |  |
@@ -164,26 +166,25 @@ G-0129~G-0144의 커밋 제목에는 이 작업들을 묶어 `S2-90`, `S2-99`로
 | G-0151 | turn |  | PASS | 2026-12-07 00:26:52 | c981abe7f8+ |  |
 | G-0150 | turn |  | PASS | 2026-12-07 00:14:05 | bff39fd4fc+ |  |
 | G-0149 | turn |  | PASS | 2026-12-06 23:57:55 | d509b77a89+ |  |
-| G-0148 | turn |  | PASS | 2026-12-06 23:44:44 | 92d6de9acd+ |  |
 <!-- /GENERATED -->
 
 <!-- GENERATED:last-check from tool gate record — 직접 수정 금지 -->
-G-0157 turn  **PASS** (2026-12-07 00:47:53)
+G-0158 turn  **PASS** (2026-12-07 00:56:56)
 
 | 단계 | 결과 | 시간(초) |
 |---|---|---|
-| validate | PASS | 0.3 |
-| render | PASS | 1.7 |
-| scaffold | PASS | 1.2 |
-| csharp | PASS | 1.8 |
-| encoding | PASS | 0.5 |
-| scripts | PASS | 0.1 |
-| terms | PASS | 0.4 |
-| sources | PASS | 0.2 |
-| ledger | PASS | 1.1 |
-| usage-fresh | PASS | 0.4 |
-| coverage-fresh | PASS | 0.2 |
+| validate | PASS | 0.6 |
+| render | PASS | 4.0 |
+| scaffold | PASS | 2.4 |
+| csharp | PASS | 3.2 |
+| encoding | PASS | 1.1 |
+| scripts | PASS | 0.2 |
+| terms | PASS | 0.8 |
+| sources | PASS | 0.1 |
+| ledger | PASS | 1.8 |
+| usage-fresh | PASS | 0.7 |
+| coverage-fresh | PASS | 0.1 |
 | reference | PASS | 0.1 |
-| gates | PASS | 0.3 |
-| progress | PASS | 0.6 |
+| gates | PASS | 0.1 |
+| progress | PASS | 0.9 |
 <!-- /GENERATED -->
