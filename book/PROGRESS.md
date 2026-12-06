@@ -6,7 +6,7 @@
 <!-- GENERATED:status from ssot/curriculum.yaml + book/gate-log.jsonl — 직접 수정 금지 -->
 - 현재 단계: **3단계**
 - 장 상태: planned 0, coded 0, verified 35, written 0 (전체 35)
-- 마지막 게이트: G-0149 turn  **PASS** (2026-12-06 23:57:55)
+- 마지막 게이트: G-0150 turn  **PASS** (2026-12-07 00:14:05)
 <!-- /GENERATED -->
 
 ## 현재 초점
@@ -88,8 +88,11 @@
 
 ### 2단계 후속 정비
 
-작업 하나에 ID 하나를 둡니다. 주제마다 번호 대역을 나눕니다: 진행 관리 S2-5x, 문체 S2-6x, upstream과 reference S2-7x, 게이트와 CI S2-8x, 저장소 작업 C# 이전 S2-9x.
+작업 하나에 ID 하나를 둡니다. 주제마다 번호 대역을 나눕니다: 소개 문서 S2-4x, 진행 관리 S2-5x, 문체 S2-6x, upstream과 reference S2-7x, 게이트와 CI S2-8x, 저장소 작업 C# 이전 S2-9x.
 G-0129~G-0144의 커밋 제목에는 이 작업들을 묶어 `S2-90`, `S2-99`로 적었습니다. 이후 커밋은 아래 ID를 `Task:` 트레일러에 적습니다.
+
+#### 소개 문서
+- [ ] S2-41 README에 "AI가 테스트까지 쓰는데 왜 배워야 하나" 섹션(저장소의 목적을 AI 시대 관점에서)
 
 #### 진행 관리
 - [x] S2-51 후속 정비를 작업별 ID로 나눔 (G-0146)
@@ -148,6 +151,7 @@ G-0129~G-0144의 커밋 제목에는 이 작업들을 묶어 `S2-90`, `S2-99`로
 <!-- GENERATED:gates from book/gate-log.jsonl — 직접 수정 금지 -->
 | 게이트 | 수준 | 대상 | 결과 | 시각 | 커밋 | 상태 변경 |
 |---|---|---|---|---|---|---|
+| G-0150 | turn |  | PASS | 2026-12-07 00:14:05 | bff39fd4fc+ |  |
 | G-0149 | turn |  | PASS | 2026-12-06 23:57:55 | d509b77a89+ |  |
 | G-0148 | turn |  | PASS | 2026-12-06 23:44:44 | 92d6de9acd+ |  |
 | G-0147 | turn |  | PASS | 2026-12-06 23:32:38 | 7ec955badc+ |  |
@@ -157,23 +161,22 @@ G-0129~G-0144의 커밋 제목에는 이 작업들을 묶어 `S2-90`, `S2-99`로
 | G-0143 | turn |  | PASS | 2026-12-06 09:52:45 | 823035a883+ |  |
 | G-0142 | turn |  | PASS | 2026-12-06 06:10:48 | cea4af63bd+ |  |
 | G-0141 | turn |  | PASS | 2026-12-06 06:04:47 | 59eb040405+ |  |
-| G-0140 | turn |  | PASS | 2026-12-06 05:50:47 | 0bddede6f4+ |  |
 <!-- /GENERATED -->
 
 <!-- GENERATED:last-check from tool gate record — 직접 수정 금지 -->
-G-0149 turn  **PASS** (2026-12-06 23:57:55)
+G-0150 turn  **PASS** (2026-12-07 00:14:05)
 
 | 단계 | 결과 | 시간(초) |
 |---|---|---|
-| validate | PASS | 0.5 |
-| render | PASS | 2.0 |
-| scaffold | PASS | 1.8 |
-| csharp | PASS | 2.0 |
-| encoding | PASS | 0.5 |
-| ps1 | PASS | 6.1 |
+| validate | PASS | 0.6 |
+| render | PASS | 2.4 |
+| scaffold | PASS | 2.1 |
+| csharp | PASS | 2.3 |
+| encoding | PASS | 0.6 |
+| ps1 | PASS | 6.5 |
 | terms | PASS | 0.7 |
 | sources | PASS | 0.4 |
-| ledger | PASS | 1.5 |
+| ledger | PASS | 1.6 |
 | reference | PASS | 0.2 |
 | gates | PASS | 0.4 |
 | progress | PASS | 0.7 |
