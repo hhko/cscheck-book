@@ -72,7 +72,7 @@ jobs:
           $checks = @(
             @('ssot', 'validate'), @('scaffold', '--verify'), @('render', '--verify'), @('terms'),
             @('sources', 'drift'), @('reference'), @('ledger'), @('gates'), @('progress'), @('rules'),
-            @('csharp'), @('encoding'), @('usage', '--verify'), @('coverage', '--verify'), @('coverage', '--planned', '--check')
+            @('csharp'), @('encoding'), @('scripts'), @('usage', '--verify'), @('coverage', '--verify'), @('coverage', '--planned', '--check')
           )
           $failed = @()
           foreach ($c in $checks) {

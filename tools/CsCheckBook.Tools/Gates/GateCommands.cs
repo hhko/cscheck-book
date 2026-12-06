@@ -24,7 +24,12 @@ internal static partial class GateCommands
         var target = a.Get("target") ?? "";
         var resultsPath = a.Get("results") ?? throw new ToolException("--results가 필요합니다");
         var promote = a.Get("promote");
-        var steps = Json.Load<List<GateStepResult>>(resultsPath);
+        return Record(level, target, promote, Json.Load<List<GateStepResult>>(resultsPath));
+    }
+
+    /// <summary>단계 결과로 판정하고, 기록, 승격(또는 회귀 강등), 원장, 생성물 갱신을 합니다. gate 실행기(GateRunCommand)가 같은 프로세스에서 부릅니다.</summary>
+    internal static int Record(string level, string target, string? promote, List<GateStepResult> steps)
+    {
         var s = Ssot.Load();
         var record = Decide(level, target, promote, steps, id => s.Chapter(id)?.Status, GateLog.Load());
         record.Time = DateTimeOffset.Now.ToString("yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture);
@@ -203,7 +208,7 @@ internal static partial class GateCommands
     internal static Diagnostics ReferenceVerdict(string? baseline, string? now, IEnumerable<Decision> decisions)
     {
         var d = new Diagnostics();
-        if (baseline is null) d.Warn("reference", "기준선이 아직 없습니다(gate.ps1 -Stage 1이 기록)");
+        if (baseline is null) d.Warn("reference", "기준선이 아직 없습니다(dotnet tasks.cs -- gate --stage 1이 기록)");
         else if (now != baseline && !(now is not null && decisions.Any(x => x.ReferenceSha256.Contains(now))))
             d.Error("reference/", $"원본이 바뀌었습니다(기준선 {baseline}, 현재 {now}). reference/는 읽기 전용입니다. upstream을 올렸다면 scripts/upstream.ps1이 출력한 '- reference-sha256: {now}' 줄을 그 결정에 적습니다");
         return d;
@@ -216,7 +221,7 @@ internal static partial class GateCommands
         var d = new Diagnostics();
         var baseline = GateLog.Baseline(GateLog.Load());
         var now = GatesHash();
-        if (baseline is null) { d.Warn("ssot/gates.yaml", "기준선이 아직 없습니다(gate.ps1 -Stage 1이 기록)"); return d; }
+        if (baseline is null) { d.Warn("ssot/gates.yaml", "기준선이 아직 없습니다(dotnet tasks.cs -- gate --stage 1이 기록)"); return d; }
         if (now == baseline.GatesSha256) return d;
         if (s.Decisions.Any(x => x.GatesSha256.Contains(now))) return d;
         d.Error("ssot/gates.yaml", $"게이트 정의가 기준선({baseline.GatesSha256})과 다릅니다(현재 {now}). 변경을 설명하는 결정에 '- gates-sha256: {now}' 줄이 있어야 합니다");

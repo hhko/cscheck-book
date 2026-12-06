@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=schemas/curriculum.schema.json
-# 목차, 학습목표, 장 상태 SSOT. status는 gate.ps1만 바꿉니다(planned/coded는 손으로 둘 수 있음).
+# 목차, 학습목표, 장 상태 SSOT. status는 dotnet tasks.cs -- gate만 바꿉니다(planned/coded는 손으로 둘 수 있음).
 template_sections: ["gen:head", "핵심 개념", "예제 해설", "gen:qa", "gen:exercises", "정답 해설", "gen:practices", "gen:releases", "gen:sources"]
 parts:
   - id: P0

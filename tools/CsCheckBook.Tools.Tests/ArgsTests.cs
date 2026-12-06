@@ -1,4 +1,5 @@
 using CsCheckBook.Tools.Core;
+using CsCheckBook.Tools.Model;
 
 namespace CsCheckBook.Tools.Tests;
 
@@ -21,26 +22,22 @@ public sealed class ArgsTests
         await Assert.That(a.Positional.Count).IsEqualTo(0);
     }
 
-    /// <summary>gates.json의 도구 단계마다 "--키 값" 쌍이 값을 잃지 않는지 봅니다. 게이트 정의가 바뀌면 이 테스트도 함께 따라갑니다.</summary>
+    /// <summary>gates.yaml의 도구 단계마다 "--키 값" 쌍이 값을 잃지 않는지 봅니다. 게이트 정의가 바뀌면 이 테스트도 함께 따라갑니다.</summary>
     [Test]
     public async Task Every_gate_step_keeps_its_option_values()
     {
-        var dir = new DirectoryInfo(AppContext.BaseDirectory);
-        while (dir is not null && !File.Exists(Path.Combine(dir.FullName, "scripts", "gates.json"))) dir = dir.Parent;
-        await Assert.That(dir).IsNotNull();
-        using var json = System.Text.Json.JsonDocument.Parse(File.ReadAllText(Path.Combine(dir!.FullName, "scripts", "gates.json")));
         List<string> lost = [];
         var pairs = 0;
-        foreach (var level in json.RootElement.GetProperty("levels").EnumerateObject())
-            foreach (var step in level.Value.GetProperty("steps").EnumerateArray().Where(s => s.GetProperty("run").GetString() == "tool"))
+        foreach (var level in Ssot.Load().Gates.Levels)
+            foreach (var step in level.Steps)
             {
-                string[] args = [.. step.GetProperty("args").EnumerateArray().Select(x => x.GetString()!)];
+                string[] args = [.. step.Args];
                 var parsed = new Args(args);
                 for (var i = 0; i + 1 < args.Length; i++)
                     if (args[i].StartsWith("--", StringComparison.Ordinal) && !args[i + 1].StartsWith("--", StringComparison.Ordinal))
                     {
                         pairs++;
-                        if (parsed.Get(args[i][2..]) != args[i + 1]) lost.Add($"{level.Name}/{step.GetProperty("id").GetString()}: {args[i]} {args[i + 1]}");
+                        if (parsed.Get(args[i][2..]) != args[i + 1]) lost.Add($"{level.Id}/{step.Id}: {args[i]} {args[i + 1]}");
                     }
             }
         await Assert.That(pairs).IsGreaterThan(5);

@@ -22,4 +22,4 @@
 
 SSOT 밖의 원천: 빌드, 버전(`global.json`, `Directory.Build.props`, `Directory.Packages.props`), 실무 예제 규칙서(위치는 `layout.yaml`의 `capstone.business_rules`), 운영 규칙(`CLAUDE.md`), 진행(`book/PROGRESS.md`), 수집형(`api/`, `book/gate-log.jsonl`).
 
-변경 순서: SSOT 수정 → `tool ssot validate` → `tool render` → 코드, 본문 → `gate.ps1 -Turn`.
+변경 순서: SSOT 수정 → `tool ssot validate` → `tool render` → 코드, 본문 → `dotnet tasks.cs -- gate --turn`.

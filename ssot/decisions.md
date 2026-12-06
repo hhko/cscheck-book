@@ -422,3 +422,17 @@
 - 한계: 해시는 분석 대상 파일만 보므로 Sut, Common만 바꾼 경우는 다시 모으라고 하지 않습니다. usage는 그 파일들에서 CsCheck API 사용을 세지 않으므로 결과가 같습니다. 주석만 바꿔도 해시가 달라져 다시 모아야 합니다.
 - 확인: C20 예제에 한 줄을 더하면 `usage --verify`가 그 폴더와 기록, 지금 해시를 대며 실패하고, `usage --refresh`가 C20만 빌드해 다시 모은 뒤 PASS합니다. 되돌리고 다시 refresh하면 usage.json이 바이트 단위로 원래와 같습니다. 순서 테스트는 `Ordinal` 없이 실패합니다.
 - gates-sha256: 74856956b099b992
+
+## D-045 게이트 실행기를 C#으로 옮기고, ps1 구문 검사 단계를 스크립트 정책 단계로 바꾼다
+
+- 날짜: 2026-12-07
+- 맥락: D-042의 C3 단계입니다. 게이트는 `scripts/gate.ps1`이 `scripts/gates.json`을 읽어 단계를 실행하고, 장, Part, 단계 게이트의 빌드와 테스트는 `build.ps1`, `test.ps1`(`run: script`)로 불렀습니다. 그래서 게이트를 돌리려면 PowerShell이 있어야 했습니다. D-042에서 사용자는 ps1 구문 검사 단계(D-040)를 ps1이 없어질 때 지우지 말고 "scripts 정책" 단계로 바꾸기로 정했습니다.
+- 결정:
+  - `dotnet tasks.cs -- gate --turn | --chapter Cnn [--promote verified|written] | --part Pn | --stage n [--dry-run]`이 `ssot/gates.yaml`을 직접 읽어 단계를 실행합니다(`GateRunCommand`). includes를 먼저 펼치고, `when: promote=값`과 `for_each: each-chapter`, 자리표시자 `{target}`, `{chapter}`, `{results}`, `{promote}`는 gate.ps1과 같게 처리합니다. 하나가 실패해도 나머지를 실행한 뒤 판정합니다.
+  - 단계는 같은 프로세스에서 `Cli.RunAsync`로 돕니다. 단계 출력은 화면에 쓰면서 줄 단위로 모으고(`OutputCapture`), 모으는 동안 `Proc`가 dotnet build, test의 출력도 넘겨받습니다(UTF-8 고정). 기록에는 gate.ps1처럼 마지막 25줄과 테스트 합계 줄을 남깁니다.
+  - 판정, 기록, 승격은 `gate record`와 같은 코드(`GateCommands.Record`)가 합니다. 단계 결과는 지금처럼 결과 폴더의 `steps.json`에도 씁니다.
+  - gates.yaml의 모든 단계는 `run: tool`입니다. `build.ps1 -Chapter`는 `build --chapter`, `test.ps1 ... -ResultsDir`는 `test ... --results-dir`가 됩니다. validate와 실행기는 `run: script`를 오류로 봅니다.
+  - 턴 게이트의 `ps1` 단계(syntax.ps1)를 `scripts` 단계로 바꿉니다. 저장소(reference/, bin, obj, TestResults, .git 제외)에 셸 스크립트(.ps1, .psm1, .psd1, .sh, .bash, .zsh, .cmd, .bat)를 둘 수 없습니다. 옮기는 동안 남은 스크립트는 `ScriptsCommand.Retiring` 목록에만 있을 수 있고, 지운 파일은 목록에서도 빼야 합니다. 목록은 C6에서 비웁니다. check, CI, selftest("셸 스크립트 추가")에도 넣습니다.
+  - `scripts/gate.ps1`을 지웁니다(래퍼를 두지 않음, D-042). `scripts/gates.json`은 C6에서 다른 json과 함께 지웁니다.
+- 한계: C6까지 남은 ps1은 구문 검사를 받지 않습니다. 이 ps1들은 C# 명령으로 이미 옮겼고(C2) C6에서 지웁니다. CI의 syntax.ps1 단계는 C4에서 CI를 다시 짤 때까지 둡니다.
+- gates-sha256: 2604664ea8e9bb4b

@@ -87,8 +87,8 @@ internal static partial class ValidateCommand
             foreach (var r in c.Releases) if (releaseIds is not null && !releaseIds.Contains(r)) d.Error(w, "release-notes에 없는 항목: " + r);
             if (Ssot.Rank(c.Status) < 0) d.Error(w, "알 수 없는 status: " + c.Status);
             gateStatus.TryGetValue(c.Id, out var gs);
-            if (gs is not null && gs != c.Status) d.Error(w, $"status({c.Status})가 게이트 기록({gs})과 다릅니다. 상태는 gate.ps1만 바꿉니다");
-            if (gs is null && Ssot.Rank(c.Status) >= 2) d.Error(w, $"status {c.Status}를 뒷받침하는 게이트 기록이 없습니다. 상태는 gate.ps1 -Chapter {c.Id} -Promote 로만 올립니다");
+            if (gs is not null && gs != c.Status) d.Error(w, $"status({c.Status})가 게이트 기록({gs})과 다릅니다. 상태는 dotnet tasks.cs -- gate만 바꿉니다");
+            if (gs is null && Ssot.Rank(c.Status) >= 2) d.Error(w, $"status {c.Status}를 뒷받침하는 게이트 기록이 없습니다. 상태는 dotnet tasks.cs -- gate --chapter {c.Id} --promote 로만 올립니다");
         }
         foreach (var p in s.Curriculum.Paths) foreach (var c in p.Chapters) ChapterRef(cf + " path " + p.Id, c);
         if (s.Curriculum.TemplateSections.Count == 0) d.Error(cf, "template_sections가 비었습니다");
@@ -271,7 +271,7 @@ internal static partial class ValidateCommand
         {
             foreach (var inc in l.Includes) if (!levelIds.Contains(inc)) d.Error(gtf + " " + l.Id, "없는 수준을 포함: " + inc);
             Unique(gtf + " " + l.Id, l.Steps.Select(x => x.Id));
-            foreach (var st in l.Steps) if (st.Run is not ("tool" or "script")) d.Error(gtf + " " + l.Id + "." + st.Id, "run은 tool 또는 script");
+            foreach (var st in l.Steps) if (st.Run != "tool") d.Error(gtf + " " + l.Id + "." + st.Id, "run은 tool만 씁니다(D-045)");
         }
 
         // decisions

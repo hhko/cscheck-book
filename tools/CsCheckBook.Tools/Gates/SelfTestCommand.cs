@@ -53,7 +53,7 @@ internal static class SelfTestCommand
 
     static string Trim(string s) => (s.Length > 110 ? s[..110] + "…" : s).Replace("|", "\\|", StringComparison.Ordinal);
 
-    static readonly string[] Checks = ["ssot validate", "render --verify", "scaffold --verify", "terms", "ledger", "reference", "gates hash", "progress", "encoding", "usage --verify"];
+    static readonly string[] Checks = ["ssot validate", "render --verify", "scaffold --verify", "terms", "ledger", "reference", "gates hash", "progress", "encoding", "usage --verify", "scripts"];
 
     static List<(string, Diagnostics)> RunAll() => [.. Checks.Select(c => (c, RunOne(c)))];
 
@@ -72,6 +72,7 @@ internal static class SelfTestCommand
             "progress" => GateCommands.ProgressCheck(false),
             "encoding" => EncodingCommand.Check(),
             "usage --verify" => UsageCommand.Verify(s),
+            "scripts" => ScriptsCommand.Check(),
             _ => throw new ToolException("알 수 없는 검사: " + check),
         };
     }
@@ -124,6 +125,7 @@ internal static class SelfTestCommand
             File.WriteAllText(file, File.ReadAllText(file).Replace("[Test, Property(\"Objective\", \"C00-O2\")]", "[Test, Explicit, Property(\"Objective\", \"C00-O2\")]", StringComparison.Ordinal));
         });
         yield return new("usage 없이 예제 수정", "usage --verify", root => File.AppendAllText(Directory.GetFiles(Path.Combine(root, "labs", "C01-why-pbt", "Examples"), "*.cs")[0], "\n// usage를 다시 모으지 않은 수정\n"));
+        yield return new("셸 스크립트 추가", "scripts", root => File.WriteAllText(Path.Combine(root, "deploy.sh"), "#!/bin/sh\necho deploy\n"));
         yield return new("장 상태 수동 변경", "ssot validate", _ => GateCommands.SetStatus("C01", "verified"));
         yield return new("reference 수정", "reference", root => File.AppendAllText(Directory.GetFiles(Path.Combine(root, "reference"), "*.md", SearchOption.AllDirectories)[0], "\n수정\n"));
         yield return new("결정 없는 게이트 정의 변경", "gates hash", root => File.AppendAllText(Path.Combine(root, "ssot", "gates.yaml"), "\n# 완화\n"));

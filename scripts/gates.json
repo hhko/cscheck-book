@@ -50,11 +50,11 @@
           ]
         },
         {
-          "id": "ps1",
-          "description": "모든 ps1의 구문(PowerShell 5.1, 7 파서)과 명령 자리의 키워드",
-          "run": "script",
+          "id": "scripts",
+          "description": "스크립트 정책(셸 스크립트 금지, 옮기는 중인 목록만 허용)",
+          "run": "tool",
           "args": [
-            "syntax.ps1"
+            "scripts"
           ]
         },
         {
@@ -175,11 +175,11 @@
           ]
         },
         {
-          "id": "ps1",
-          "description": "모든 ps1의 구문(PowerShell 5.1, 7 파서)과 명령 자리의 키워드",
-          "run": "script",
+          "id": "scripts",
+          "description": "스크립트 정책(셸 스크립트 금지, 옮기는 중인 목록만 허용)",
+          "run": "tool",
           "args": [
-            "syntax.ps1"
+            "scripts"
           ]
         },
         {
@@ -253,22 +253,22 @@
         {
           "id": "build",
           "description": "장 빌드",
-          "run": "script",
+          "run": "tool",
           "args": [
-            "build.ps1",
-            "-Chapter",
+            "build",
+            "--chapter",
             "{target}"
           ]
         },
         {
           "id": "test",
           "description": "장 테스트(예제, Fact, 명세, 정답)",
-          "run": "script",
+          "run": "tool",
           "args": [
-            "test.ps1",
-            "-Chapter",
+            "test",
+            "--chapter",
             "{target}",
-            "-ResultsDir",
+            "--results-dir",
             "{results}"
           ]
         },
@@ -366,11 +366,11 @@
           ]
         },
         {
-          "id": "ps1",
-          "description": "모든 ps1의 구문(PowerShell 5.1, 7 파서)과 명령 자리의 키워드",
-          "run": "script",
+          "id": "scripts",
+          "description": "스크립트 정책(셸 스크립트 금지, 옮기는 중인 목록만 허용)",
+          "run": "tool",
           "args": [
-            "syntax.ps1"
+            "scripts"
           ]
         },
         {
@@ -444,22 +444,22 @@
         {
           "id": "build",
           "description": "Part 빌드",
-          "run": "script",
+          "run": "tool",
           "args": [
-            "build.ps1",
-            "-Part",
+            "build",
+            "--part",
             "{target}"
           ]
         },
         {
           "id": "test",
           "description": "장 테스트",
-          "run": "script",
+          "run": "tool",
           "args": [
-            "test.ps1",
-            "-Chapter",
+            "test",
+            "--chapter",
             "{chapter}",
-            "-ResultsDir",
+            "--results-dir",
             "{results}"
           ],
           "forEach": "each-chapter"
@@ -505,10 +505,10 @@
         {
           "id": "tools-tests",
           "description": "도구 골든 테스트",
-          "run": "script",
+          "run": "tool",
           "args": [
-            "test.ps1",
-            "-Tools"
+            "test",
+            "--tools"
           ]
         },
         {
@@ -569,11 +569,11 @@
           ]
         },
         {
-          "id": "ps1",
-          "description": "모든 ps1의 구문(PowerShell 5.1, 7 파서)과 명령 자리의 키워드",
-          "run": "script",
+          "id": "scripts",
+          "description": "스크립트 정책(셸 스크립트 금지, 옮기는 중인 목록만 허용)",
+          "run": "tool",
           "args": [
-            "syntax.ps1"
+            "scripts"
           ]
         },
         {
@@ -647,27 +647,27 @@
         {
           "id": "tools-tests",
           "description": "도구 골든 테스트",
-          "run": "script",
+          "run": "tool",
           "args": [
-            "test.ps1",
-            "-Tools"
+            "test",
+            "--tools"
           ]
         },
         {
           "id": "build-all",
           "description": "전체 Release 빌드",
-          "run": "script",
+          "run": "tool",
           "args": [
-            "build.ps1"
+            "build"
           ]
         },
         {
           "id": "test-all",
           "description": "전체 스모크 테스트",
-          "run": "script",
+          "run": "tool",
           "args": [
-            "test.ps1",
-            "-ResultsDir",
+            "test",
+            "--results-dir",
             "{results}"
           ]
         },
@@ -739,11 +739,11 @@
           ]
         },
         {
-          "id": "ps1",
-          "description": "모든 ps1의 구문(PowerShell 5.1, 7 파서)과 명령 자리의 키워드",
-          "run": "script",
+          "id": "scripts",
+          "description": "스크립트 정책(셸 스크립트 금지, 옮기는 중인 목록만 허용)",
+          "run": "tool",
           "args": [
-            "syntax.ps1"
+            "scripts"
           ]
         },
         {
@@ -817,18 +817,18 @@
         {
           "id": "build-all",
           "description": "전체 Release 빌드",
-          "run": "script",
+          "run": "tool",
           "args": [
-            "build.ps1"
+            "build"
           ]
         },
         {
           "id": "test-all",
           "description": "전체 테스트",
-          "run": "script",
+          "run": "tool",
           "args": [
-            "test.ps1",
-            "-ResultsDir",
+            "test",
+            "--results-dir",
             "{results}"
           ]
         },
@@ -862,10 +862,10 @@
         {
           "id": "tools-tests",
           "description": "도구 골든 테스트",
-          "run": "script",
+          "run": "tool",
           "args": [
-            "test.ps1",
-            "-Tools"
+            "test",
+            "--tools"
           ]
         },
         {
@@ -926,11 +926,11 @@
           ]
         },
         {
-          "id": "ps1",
-          "description": "모든 ps1의 구문(PowerShell 5.1, 7 파서)과 명령 자리의 키워드",
-          "run": "script",
+          "id": "scripts",
+          "description": "스크립트 정책(셸 스크립트 금지, 옮기는 중인 목록만 허용)",
+          "run": "tool",
           "args": [
-            "syntax.ps1"
+            "scripts"
           ]
         },
         {
@@ -1004,18 +1004,18 @@
         {
           "id": "build-all",
           "description": "전체 Release 빌드",
-          "run": "script",
+          "run": "tool",
           "args": [
-            "build.ps1"
+            "build"
           ]
         },
         {
           "id": "test-all",
           "description": "전체 테스트",
-          "run": "script",
+          "run": "tool",
           "args": [
-            "test.ps1",
-            "-ResultsDir",
+            "test",
+            "--results-dir",
             "{results}"
           ]
         },
@@ -1050,10 +1050,10 @@
         {
           "id": "tools-tests",
           "description": "도구 골든 테스트",
-          "run": "script",
+          "run": "tool",
           "args": [
-            "test.ps1",
-            "-Tools"
+            "test",
+            "--tools"
           ]
         },
         {
@@ -1114,11 +1114,11 @@
           ]
         },
         {
-          "id": "ps1",
-          "description": "모든 ps1의 구문(PowerShell 5.1, 7 파서)과 명령 자리의 키워드",
-          "run": "script",
+          "id": "scripts",
+          "description": "스크립트 정책(셸 스크립트 금지, 옮기는 중인 목록만 허용)",
+          "run": "tool",
           "args": [
-            "syntax.ps1"
+            "scripts"
           ]
         },
         {
@@ -1192,29 +1192,29 @@
         {
           "id": "build-all",
           "description": "전체 Release 빌드",
-          "run": "script",
+          "run": "tool",
           "args": [
-            "build.ps1"
+            "build"
           ]
         },
         {
           "id": "test-all",
           "description": "전체 테스트",
-          "run": "script",
+          "run": "tool",
           "args": [
-            "test.ps1",
-            "-ResultsDir",
+            "test",
+            "--results-dir",
             "{results}"
           ]
         },
         {
           "id": "test-slow",
           "description": "Slow 테스트",
-          "run": "script",
+          "run": "tool",
           "args": [
-            "test.ps1",
-            "-Slow",
-            "-ResultsDir",
+            "test",
+            "--slow",
+            "--results-dir",
             "{results}"
           ]
         },
@@ -1257,10 +1257,10 @@
         {
           "id": "tools-tests",
           "description": "도구 골든 테스트",
-          "run": "script",
+          "run": "tool",
           "args": [
-            "test.ps1",
-            "-Tools"
+            "test",
+            "--tools"
           ]
         },
         {

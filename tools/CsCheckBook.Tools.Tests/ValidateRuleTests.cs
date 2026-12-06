@@ -39,6 +39,7 @@ public sealed class ValidateRuleTests
         "antipattern-one-demo" => s => s.Practices.Practices.First(p => p.Id.StartsWith("AP-", StringComparison.Ordinal) && p.Verify == "test" && p.Demos.Count >= 2).Demos.RemoveAt(1),
         "breaking-unmapped" => s => { var x = s.ReleaseMap.Items[0]; x.Kind = "breaking"; x.Chapters.Clear(); },
         "gate-run" => s => s.Gates.Levels[0].Steps[0].Run = "shell",
+        "gate-run-script" => s => s.Gates.Levels[0].Steps[0].Run = "script",
         "gate-include" => s => s.Gates.Levels[0].Includes.Add("no-such-level"),
         "decision-order" => s => (s.Decisions[0], s.Decisions[1]) = (s.Decisions[1], s.Decisions[0]),
         "layout-missing-file" => s => s.Layout.Tools.Tests = "tools/No/No.csproj",
@@ -90,7 +91,8 @@ public sealed class ValidateRuleTests
     [Arguments("practice-id", "ID 형식은 BP-### 또는 AP-###")]
     [Arguments("antipattern-one-demo", "안티패턴 시연은 문제 재현과 고친 버전 2개 이상이어야 합니다")]
     [Arguments("breaking-unmapped", "브레이킹, 제거 항목은 장에 매핑되어야 합니다")]
-    [Arguments("gate-run", "run은 tool 또는 script")]
+    [Arguments("gate-run", "run은 tool만 씁니다")]
+    [Arguments("gate-run-script", "run은 tool만 씁니다")]
     [Arguments("gate-include", "없는 수준을 포함: no-such-level")]
     [Arguments("decision-order", "결정 ID는 D-001부터 차례대로여야 합니다")]
     [Arguments("layout-missing-file", "파일이 없습니다: tools/No/No.csproj")]

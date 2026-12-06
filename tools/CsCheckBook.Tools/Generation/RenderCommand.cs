@@ -724,15 +724,6 @@ internal static partial class RenderCommand
 
     static string GatesJson(Ssot s)
     {
-        var levels = s.Gates.Levels.ToDictionary(l => l.Id, StringComparer.Ordinal);
-        List<GateStep> Expand(GateLevel l, HashSet<string> seen)
-        {
-            if (!seen.Add(l.Id)) throw new ToolException("gates.yaml includes 순환: " + l.Id);
-            List<GateStep> steps = [];
-            foreach (var inc in l.Includes) if (levels.TryGetValue(inc, out var il)) steps.AddRange(Expand(il, seen));
-            steps.AddRange(l.Steps);
-            return steps;
-        }
         var doc = new
         {
             generatedFrom = "ssot/gates.yaml (tool render) — 직접 수정 금지",
@@ -740,7 +731,7 @@ internal static partial class RenderCommand
             levels = s.Gates.Levels.ToDictionary(l => l.Id, l => new
             {
                 description = l.Description,
-                steps = Expand(l, []).Select(x => new { id = x.Id, description = x.Description, run = x.Run, args = x.Args, when = x.When, forEach = x.ForEach }).ToList(),
+                steps = GateRunCommand.Expand(s.Gates, l.Id).Select(x => new { id = x.Id, description = x.Description, run = x.Run, args = x.Args, when = x.When, forEach = x.ForEach }).ToList(),
             }),
         };
         return Json.Serialize(doc);

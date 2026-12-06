@@ -48,7 +48,8 @@ internal static class Cli
                 "upstream" => await UpstreamCommand.RunAsync(a),
                 "rules" => BookCommands.Rules(a),
                 "verify-book" => BookCommands.VerifyBook(a),
-                "gate" => GateCommands.Record(a),
+                "gate" when a.Sub() == "record" => GateCommands.Record(a),
+                "gate" => await GateRunCommand.RunAsync(a),
                 "ledger" => GateCommands.Ledger(a),
                 "reference" => GateCommands.Reference(a),
                 "gates" => GateCommands.GatesDef(a),
@@ -57,6 +58,7 @@ internal static class Cli
                 "contract" => GateCommands.Contract(a),
                 "csharp" => CSharpLintCommand.Run(a),
                 "encoding" => EncodingCommand.Run(a),
+                "scripts" => ScriptsCommand.Run(a),
                 "check" when a.Has("full") => await RunCommands.CheckFullAsync(a),
                 "check" => CheckCommand.Run(a),
                 "build" => RunCommands.Build(a),
@@ -126,11 +128,14 @@ internal static class Cli
           upstream update --version x       fetch 뒤 ssot validate, sources drift와 사람이 할 다음 단계 안내(D-037)
           rules                             OrderFlow 규칙서 ↔ 테스트, 명세 인용문
           verify-book [--chapter Cnn] [--appendix]       본문 완성도, 링크
+          scripts                           스크립트 정책(셸 스크립트 금지, 옮기는 중인 목록만 허용)
           encoding                          인코딩 정책(*.ps1은 UTF-8 BOM, 그 밖의 텍스트는 BOM 없음)
           csharp [--changed]                C# 15 문법 강제(CB###): goto, this 확장 메서드, new List(cap), _ => throw, null 검사 대입, 백킹 필드
 
         게이트
-          gate record --level L --target T --results f [--promote S]   게이트 판정, 기록, 상태 승격
+          gate --turn | --chapter Cnn [--promote verified|written] | --part Pn | --stage n [--dry-run]
+                                            ssot/gates.yaml의 단계를 실행하고 기록, 승격(book/gate-log.jsonl)
+          gate record --level L --target T --results f [--promote S]   단계 결과 파일로 게이트 판정, 기록, 상태 승격
           ledger                            테스트 원장(삭제, Skip, Explicit)
           reference [hash]                  reference 트리 해시 기준선 대조
           gates                             게이트 정의 해시 기준선 대조

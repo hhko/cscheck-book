@@ -176,7 +176,7 @@ powershell -ExecutionPolicy Bypass -File .\scripts\build.ps1
 | `.\scripts\exercise.ps1 C14-E1 [-Solution]` | 과제 하나 실행 |
 | `.\scripts\list.ps1 [-Part P4] [-Chapter C14]` | 장, 과제, 상태 목록 |
 | `.\scripts\check.ps1 [-Summary]` | 수시 점검(기록 없음). 인자가 없으면 빌드 → 전체 테스트 → 전체 검사 |
-| `.\scripts\gate.ps1 -Turn \| -Chapter Cnn -Promote verified\|written \| -Part Pn \| -Stage n` | 검증 게이트(`book/gate-log.jsonl`에 기록하고 장 상태를 승격) |
+| `dotnet tasks.cs -- gate --turn \| --chapter Cnn --promote verified\|written \| --part Pn \| --stage n` | 검증 게이트(`book/gate-log.jsonl`에 기록하고 장 상태를 승격) |
 | `.\scripts\tool.ps1 <명령>` | 도구 CLI(ssot, render, scaffold, terms, csharp, coverage 등) |
 | `.\scripts\api.ps1 [-Refresh]` | CsCheck 공개 API 인벤토리와 커버리지 |
 | `.\scripts\syntax.ps1` | 모든 ps1의 구문을 PowerShell 5.1, 7 파서로 검사(턴 게이트가 실행) |

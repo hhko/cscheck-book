@@ -31,6 +31,7 @@ internal static class CheckCommand
             ("rules", BookCommands.RulesCheck),
             ("csharp", () => CSharpLintCommand.Check(CSharpLintCommand.AllFiles())),
             ("encoding", EncodingCommand.Check),
+            ("scripts", ScriptsCommand.Check),
             ("usage --verify", () => UsageCommand.Verify(s)),
             ("coverage --verify", () => CoverageCommand.Verify(s)),
         ];

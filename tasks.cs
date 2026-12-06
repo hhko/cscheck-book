@@ -28,6 +28,7 @@
 #:include tools/CsCheckBook.Tools/Gates/CheckCommand.cs
 #:include tools/CsCheckBook.Tools/Gates/GateCommands.cs
 #:include tools/CsCheckBook.Tools/Gates/GateLog.cs
+#:include tools/CsCheckBook.Tools/Gates/GateRunCommand.cs
 #:include tools/CsCheckBook.Tools/Gates/SelfTestCommand.cs
 #:include tools/CsCheckBook.Tools/Generation/RenderCommand.cs
 #:include tools/CsCheckBook.Tools/Generation/ScaffoldCommand.cs
@@ -38,9 +39,11 @@
 #:include tools/CsCheckBook.Tools/Model/ValidateCommand.cs
 #:include tools/CsCheckBook.Tools/Policy/CSharpLintCommand.cs
 #:include tools/CsCheckBook.Tools/Policy/EncodingCommand.cs
+#:include tools/CsCheckBook.Tools/Policy/ScriptsCommand.cs
 #:include tools/CsCheckBook.Tools/Sources/SourcesCommand.cs
 #:include tools/CsCheckBook.Tools/Sources/UpstreamCommand.cs
 #:include tools/CsCheckBook.Tools/Tasks/BookLayout.cs
+#:include tools/CsCheckBook.Tools/Tasks/OutputCapture.cs
 #:include tools/CsCheckBook.Tools/Tasks/Proc.cs
 #:include tools/CsCheckBook.Tools/Tasks/RunCommands.cs
 #:include tools/CsCheckBook.Tools/Tasks/TrxCounts.cs

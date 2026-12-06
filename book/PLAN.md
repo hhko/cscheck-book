@@ -16,7 +16,7 @@
   6. **장마다 자기완결 실습 프로젝트**를 둔다. SUT와 테스트 헬퍼까지 그 장의 lab 폴더 안에 두고, 장 사이에 공유하는 코드 폴더는 두지 않는다. 장별, 전체 빌드와 실행은 `scripts/*.ps1`로 한다. 7절에서 구성 규칙, 장별 표, 스크립트를 정한다.
   7. 마지막 목차는 **최종 실무 예제**(Part 8, OrderFlow)다.
   8. 목차는 **기존 테스트의 한계와 PBT의 필요성**(C01)에서 시작하고, **PBT, CsCheck 모범 사례와 안티패턴**(C28)을 별도 장으로 둔다. 모범 사례는 `ssot/practices.yaml`에서 관리하고 시연 테스트로 검증한다.
-  9. /goal로 자동 진행하는 동안 **완료 단계마다 스크립트(`scripts/gate.ps1`)로 SSOT 준수를 검증**하고, 통과해야 다음으로 넘어간다. 중간에 생긴 실수를 그 자리에서 바로잡기 위해서다.
+  9. /goal로 자동 진행하는 동안 **완료 단계마다 스크립트(`dotnet tasks.cs -- gate`)로 SSOT 준수를 검증**하고, 통과해야 다음으로 넘어간다. 중간에 생긴 실수를 그 자리에서 바로잡기 위해서다.
   10. 루트 **`CLAUDE.md`**에 운영 지침을 둔다. Claude Code가 세션마다 이 파일을 자동으로 읽으므로, 자동 진행과 컨텍스트 압축 뒤 재개를 이 파일이 이끈다.
 
 ## 2. 확정 사항
@@ -32,7 +32,7 @@
 | 목차 규모 | 장 35개(C00~C34) + 부록 8개(A~H). C01은 기존 테스트의 한계와 PBT의 필요성, C28은 모범 사례, 안티패턴, 마지막 Part 8(C30~C34)이 최종 실무 예제 |
 | 코드 구성 | 1장 = 1 자기완결 실습 프로젝트(`labs/Cnn-*`): SUT, 헬퍼, 예제, Fact, 과제, 정답이 장 폴더에 모두 있다. 공유 코드 폴더 없음, 공통 헬퍼는 템플릿에서 생성한 복사본. 실무 예제는 레이어드 솔루션(`capstone/OrderFlow/`) |
 | 실행 CLI | `scripts/*.ps1`: 장별, Part별, 전체 빌드와 실행, 과제 실행, 완료 판정, API 인벤토리. Windows PowerShell 5.1과 PowerShell 7 겸용(이 PC: 5.1.19041, 7.6.9, 실행 정책 RemoteSigned) |
-| 검증 게이트 | 턴, 장, Part, 단계마다 `scripts/gate.ps1`로 SSOT 준수와 코드 상태를 검증하고 기록한다. 통과해야 다음으로 진행하며, 장 상태는 게이트만 바꾼다(5.8절) |
+| 검증 게이트 | 턴, 장, Part, 단계마다 `dotnet tasks.cs -- gate`로 SSOT 준수와 코드 상태를 검증하고 기록한다. 통과해야 다음으로 진행하며, 장 상태는 게이트만 바꾼다(5.8절) |
 | 에이전트 지침 | 루트 `CLAUDE.md`: 운영 규칙의 SSOT. Claude Code가 세션마다 자동으로 읽어 /goal 자동 진행과 재개를 이끈다(5.9절) |
 | 위치 | 저장소 루트(`reference/`는 읽기 전용, 수정 금지) |
 | 원본 탐색 보조 | codebase-memory 인덱스 `E-2026-GitHub-cscheck-book-reference-CsCheck-master` (생성 완료) |
@@ -165,7 +165,7 @@ cscheck-book\
 | **ssot/release-map.yaml** (릴리스 매핑) | 릴리스 항목과 장, API 패밀리, 종류(추가/개선/수정/브레이킹)의 대응. 도구가 제안한 것을 큐레이션 | 장 "관련 릴리스" 블록, 부록 A(연표, 4.x→5.0 마이그레이션 표) | 5.0 브레이킹 항목이 전부 장에 매핑됨, 존재하는 항목만 참조 |
 | **capstone/OrderFlow/docs/business-rules.md** (실무 예제 요구사항) | BR-### 규칙 문장, 근거, 범주. 실무 예제의 요구사항 원문 | Spec 요구사항의 id와 인용문, 테스트 `[Property("Rule","BR-012")]`, `test-strategy.md`(규칙 → 기법 매핑, 생성) | 모든 BR이 통과 테스트 1개 이상에 연결됨, Spec 인용문이 규칙서 문장과 일치 |
 | **ssot/api-scope.yaml** (API 범위) | 제외할 API 패밀리와 사유 분류(obsolete-error, object/컴파일러 생성, 기계적 arity 묶음, 내부 보조) | coverage | 모든 제외에 사유가 있고, 존재하는 패밀리만 지정 |
-| **ssot/gates.yaml** (게이트 정의) | 게이트 수준별 검사 목록과 통과 조건(5.8절) | `scripts/gates.json`(생성), `gate.ps1` | 해시가 1단계 기준선과 다르면 그 변경을 설명하는 D-###이 있어야 함 |
+| **ssot/gates.yaml** (게이트 정의) | 게이트 수준별 검사 목록과 통과 조건(5.8절) | `scripts/gates.json`(생성), `dotnet tasks.cs -- gate` | 해시가 1단계 기준선과 다르면 그 변경을 설명하는 D-###이 있어야 함 |
 | **ssot/templates/lab/** (lab 뼈대) | lab csproj 뼈대, 공통 헬퍼 코드(Out, ShouldFail, MutantAssert, SpecAssert, LabSmokeTest) | 각 lab의 csproj와 `Common/` (scaffold가 생성 표식을 달아 복사) | `scaffold --verify`: 모든 lab의 Common이 템플릿과 같음 |
 | **ssot/decisions.md** (결정 로그) | D-###: 맥락, 결정, 결과, 관련 ID. 목차 추가, 삭제, 제외, 용어 선택, 도구 대체 같은 판단 기록 | PLAN과 PROGRESS에서 참조 | ID 유일, 참조 무결성 |
 | **ssot/STYLE-GUIDE.md** (문체, 규칙) | 문체(합니다체), 장 템플릿 섹션 순서, 코드, 테스트 명명, 태깅, 스니펫, 자리표시자 규칙 | verify-book의 판정 기준 | 템플릿 섹션 목록이 curriculum과 일치 |
@@ -264,7 +264,7 @@ cscheck-book\
   1. SSOT를 갱신한다(새 용어, 출처, 과제, 문답, 모범 사례, 결정).
   2. `.\scripts\tool.ps1 render`를 실행한다.
   3. 작업한 장을 `.\scripts\build.ps1 -Chapter Cnn`과 `.\scripts\test.ps1 -Chapter Cnn`으로 확인한다.
-  4. `.\scripts\gate.ps1 -Turn`을 통과시킨다. 실패하면 고치고 다시 돈다.
+  4. `dotnet tasks.cs -- gate --turn`을 통과시킨다. 실패하면 고치고 다시 돈다.
   5. PROGRESS를 갱신하고 작업 1개를 커밋 1개로 남긴다.
   6. 요약과 게이트 결과 표를 출력한다.
 - **완료 단계마다 게이트를 통과해야 다음으로 넘어간다**(5.8절): 장을 마치면 장 게이트, Part를 마치면 Part 게이트, 단계를 넘어갈 때 단계 게이트.
@@ -276,17 +276,17 @@ cscheck-book\
 - **커밋**: 로컬 git에서 작업 1개(SSOT + 생성물 + 코드)를 한 커밋으로 만든다. 메시지는 Git 권고를 따른다(D-042): 제목 `area: 요약`, 본문에 무엇을, 왜, 트레일러 `Task:`, `Gate:`. push는 하지 않는다.
 
 ### 5.8 검증 게이트 (완료 단계마다 SSOT 준수를 스크립트로 검증)
-/goal로 자동 진행하는 동안 실수가 쌓이지 않도록, 완료 단계마다 `scripts/gate.ps1`로 SSOT 준수와 코드 상태를 검증한다. 게이트를 통과하지 못하면 다음 작업으로 넘어가지 않는다.
+/goal로 자동 진행하는 동안 실수가 쌓이지 않도록, 완료 단계마다 `dotnet tasks.cs -- gate`로 SSOT 준수와 코드 상태를 검증한다. 게이트를 통과하지 못하면 다음 작업으로 넘어가지 않는다.
 
 - **게이트 수준**
 
   | 게이트 | 언제 | 명령 | 검사 내용 | 통과하면 |
   |---|---|---|---|---|
-  | 턴 | 매 턴 끝, 커밋 전 | `gate.ps1 -Turn` | 정적 검사만(수십 초): ssot validate, render --verify, scaffold --verify, terms(변경 파일), 테스트 원장, reference 해시, PROGRESS 정합성, CLAUDE.md 경로 | 기록 |
-  | 장 | 장 코드 완료(2단계), 장 본문 완료(3단계) | `gate.ps1 -Chapter C14 -Promote verified` / `written` | 턴 검사 + 장 빌드, 테스트(정답 포함) + 장 계약 + (written이면) 그 장의 verify-book | 장 상태 승격 |
-  | Part | Part의 모든 장이 승격된 뒤 | `gate.ps1 -Part P4` | Part 안 모든 장의 장 게이트 재실행(회귀 확인), Part 단위 용어 일관성, coverage 갱신 | Part 완료 기록 |
-  | 단계 | 단계를 넘어갈 때 | `gate.ps1 -Stage 2` / `3` / `4` | 단계 종료 조건 전체. 2: 모든 장 verified, coverage --check 100% / 3: 모든 장 written, 전체 verify-book / 4: 전체 빌드, 테스트, Slow, `check --all` | 다음 단계 허용 |
-  | 1단계 | 1단계 끝 | `gate.ps1 -Stage 1` | 1단계 완료 기준 + 기준선 기록(reference 해시, gates.yaml 해시, 테스트 원장) | 승인 요청 |
+  | 턴 | 매 턴 끝, 커밋 전 | `dotnet tasks.cs -- gate --turn` | 정적 검사만(수십 초): ssot validate, render --verify, scaffold --verify, terms(변경 파일), 테스트 원장, reference 해시, PROGRESS 정합성, CLAUDE.md 경로 | 기록 |
+  | 장 | 장 코드 완료(2단계), 장 본문 완료(3단계) | `dotnet tasks.cs -- gate --chapter C14 --promote verified` / `written` | 턴 검사 + 장 빌드, 테스트(정답 포함) + 장 계약 + (written이면) 그 장의 verify-book | 장 상태 승격 |
+  | Part | Part의 모든 장이 승격된 뒤 | `dotnet tasks.cs -- gate --part P4` | Part 안 모든 장의 장 게이트 재실행(회귀 확인), Part 단위 용어 일관성, coverage 갱신 | Part 완료 기록 |
+  | 단계 | 단계를 넘어갈 때 | `dotnet tasks.cs -- gate --stage 2` / `3` / `4` | 단계 종료 조건 전체. 2: 모든 장 verified, coverage --check 100% / 3: 모든 장 written, 전체 verify-book / 4: 전체 빌드, 테스트, Slow, `check --all` | 다음 단계 허용 |
+  | 1단계 | 1단계 끝 | `dotnet tasks.cs -- gate --stage 1` | 1단계 완료 기준 + 기준선 기록(reference 해시, gates.yaml 해시, 테스트 원장) | 승인 요청 |
 - **장 계약** (장 게이트가 그 장에 대해 검사하는 SSOT 연결)
   - 학습목표마다 그 목표 태그가 달린 통과 테스트가 1개 이상 있다.
   - 과제마다 [Explicit] 스텁과 통과하는 정답이 짝을 이룬다. 유형별 규칙(B: CsCheckException과 반례, D: MutantAssert, E: 크기 고정)을 지킨다.
@@ -313,7 +313,7 @@ cscheck-book\
   | reference/ | 원본 수정 | 트리 해시를 1단계 기준선과 비교 | 턴 |
 - **구현**
   - 게이트 정의의 SSOT는 `ssot/gates.yaml`(수준별 검사 목록)이다. render가 스크립트용 `scripts/gates.json`을 만든다.
-  - `gate.ps1`이 정의된 단계(빌드, 테스트, 도구 검사)를 차례로 실행한다. 마지막에 `tool gate record`가 결과를 판정해 `book/gate-log.jsonl`에 기록하고, 통과하면 장 상태를 승격한다.
+  - `dotnet tasks.cs -- gate`이 정의된 단계(빌드, 테스트, 도구 검사)를 차례로 실행한다. 마지막에 `tool gate record`가 결과를 판정해 `book/gate-log.jsonl`에 기록하고, 통과하면 장 상태를 승격한다.
   - 기록 항목: 게이트 ID(`G-0001`), 수준과 대상, 시각, 커밋 해시와 작업 트리 상태, 검사별 결과, 테스트 수, gates.yaml, reference 해시.
   - 장 상태(`status`)는 게이트만 바꾼다. 손으로 바꾸면 ssot validate가 게이트 기록과 대조해 잡는다.
   - **테스트 원장**: 마지막으로 통과한 게이트의 테스트 목록(FQN, 태그)과 비교한다. 삭제와 Skip은 그것을 명시한 D-###(`removes:`)이 없으면 실패다. 승격된 장의 테스트 본문이 바뀌면 보고서에 표시한다.
@@ -719,8 +719,8 @@ capstone\OrderFlow\
 .\scripts\test.ps1 -Chapter C32                  # capstone 장 ([Chapter=C32] 필터)
 .\scripts\test.ps1 -Slow                         # Slow 범주만
 .\scripts\check.ps1                              # 빌드 + 전체 테스트 + tools check --all
-.\scripts\gate.ps1 -Turn                         # 턴 게이트 (SSOT 정적 검사, 커밋 전)
-.\scripts\gate.ps1 -Chapter C14 -Promote verified  # 장 게이트: 통과하면 C14 상태 승격
+dotnet tasks.cs -- gate --turn                         # 턴 게이트 (SSOT 정적 검사, 커밋 전)
+dotnet tasks.cs -- gate --chapter C14 --promote verified  # 장 게이트: 통과하면 C14 상태 승격
 ```
 - **장 해석은 `scripts/chapters.json`만 본다.**
   - render가 curriculum.yaml과 exercises.yaml로 생성한다: 장 ID, Part, 제목, 상태, 실행 대상(프로젝트 + 종류 + treenode 필터), 과제별 스텁, 정답 필터.
@@ -830,13 +830,13 @@ capstone\OrderFlow\
    - 과제: `exercise.ps1 C00-E1`(스텁 실패가 정상), `exercise.ps1 C00-E1 -Solution`(통과), 없는 ID(오류 메시지)
    - TUnit 동작: [Explicit] 제외, 선택 규칙, 클래스, 메서드 `[Property]` 필터(`[Exercise=…]`, `[Chapter=…]`), `[Category=Slow]`, 종료 코드 8과 `--ignore-exit-code 8`, TRX 결과 읽기, `--coverage`
    - `-DryRun` 출력이 실제로 실행한 dotnet 명령과 같은지 확인한다.
-   - 게이트: `gate.ps1 -Turn`과 `gate.ps1 -Chapter C00`(승격 없이)이 통과한다. 일부러 실수를 만들어 게이트가 잡는지 확인하고 되돌린다: 생성 블록 직접 수정, 미등록 용어 사용, 테스트 삭제, 장 상태를 손으로 변경, reference 파일 수정
+   - 게이트: `dotnet tasks.cs -- gate --turn`과 `dotnet tasks.cs -- gate --chapter C00`(승격 없이)이 통과한다. 일부러 실수를 만들어 게이트가 잡는지 확인하고 되돌린다: 생성 블록 직접 수정, 미등록 용어 사용, 테스트 삭제, 장 상태를 손으로 변경, reference 파일 수정
 8. **계획 커버리지 100%**: `.\scripts\api.ps1 -Refresh`와 `coverage --planned`로 범위 안의 모든 패밀리를 매핑하거나 사유와 함께 제외한다. 누락 개념은 curriculum에 보강하고 decisions에 기록한다.
-9. **1단계 게이트**: `.\scripts\gate.ps1 -Stage 1`을 통과시켜 기준선(reference 해시, gates.yaml 해시, 테스트 원장)을 `book/gate-log.jsonl`에 기록한다.
+9. **1단계 게이트**: `dotnet tasks.cs -- gate --stage 1`을 통과시켜 기준선(reference 해시, gates.yaml 해시, 테스트 원장)을 `book/gate-log.jsonl`에 기록한다.
 10. **보고와 승인 요청**: 빌드, 스모크, 스크립트 시나리오 결과, API 규모(소스 기준 약 1,000개 선언. 정확한 값은 도구로 확정), 계획 커버리지, 용어 수, 목차 변경점을 보고하고 아래 `/goal` 문구를 제시한다.
 
 1단계 완료 기준:
-- `.\scripts\gate.ps1 -Stage 1` PASS. 이 게이트는 다음을 검사한다.
+- `dotnet tasks.cs -- gate --stage 1` PASS. 이 게이트는 다음을 검사한다.
   - 전체 Release 빌드 경고 0 (labs 전부 + capstone + tools)
   - 전체 스모크 테스트 통과
   - `scaffold --verify`: 다시 실행해도 변경 없음(멱등), Common 동기화, lab 간 파일 공유 없음
@@ -851,16 +851,16 @@ capstone\OrderFlow\
 `/goal`은 사용자만 입력할 수 있는 명령이다. 무인 실행을 하려면 입력하기 전에 auto 모드로 바꾸는 것을 권장한다.
 ```
 /goal .\book\PLAN.md 의 2~4단계(코드 우선 구현 → 코드로 검증된 목차 확정 → MD 본문 작성 → 최종 검증)를 끝까지 수행한다. 운영 규칙은 CLAUDE.md, 사실의 원천은 ssot/ 와 book/PROGRESS.md 이다. 빌드, 실행, 검증은 scripts\*.ps1 로만 한다.
-게이트 의무: 매 턴 끝 .\scripts\gate.ps1 -Turn, 장 완료 시 .\scripts\gate.ps1 -Chapter Cnn -Promote verified(2단계), written(3단계), Part 완료 시 .\scripts\gate.ps1 -Part Pn, 단계 전환 시 .\scripts\gate.ps1 -Stage n. 게이트가 FAIL이면 다음 작업으로 넘어가지 않고 원인을 고친 뒤 같은 게이트를 다시 통과시킨다. 장 상태는 게이트로만 바꾼다.
+게이트 의무: 매 턴 끝 dotnet tasks.cs -- gate --turn, 장 완료 시 dotnet tasks.cs -- gate --chapter Cnn --promote verified(2단계), written(3단계), Part 완료 시 dotnet tasks.cs -- gate --part Pn, 단계 전환 시 dotnet tasks.cs -- gate --stage n. 게이트가 FAIL이면 다음 작업으로 넘어가지 않고 원인을 고친 뒤 같은 게이트를 다시 통과시킨다. 장 상태는 게이트로만 바꾼다.
 완료 조건(마지막 턴 출력에 실제 명령 결과로 보여야 함):
-1) .\scripts\gate.ps1 -Stage 4 → PASS(exit 0). 결과 표에 다음이 모두 나타남
+1) dotnet tasks.cs -- gate --stage 4 → PASS(exit 0). 결과 표에 다음이 모두 나타남
    a) 전체 Release 빌드 경고 0, 오류 0
    b) labs\* 와 capstone\OrderFlow 테스트 실패 0 (Examples, Facts, Solutions, Specs, Slow). [Explicit]는 과제와 Slow에만 허용
    c) tools check --all 통과: ssot validate, scaffold --verify, render --verify, csharp(C# 15 문법 강제), terms, rules(BR↔테스트), sources drift, coverage --check(범위 내 public API 패밀리 100% 사용 또는 사유 있는 제외, 장별 주장 일치), verify-book(필수 섹션, 자리표시자 없음, 목표↔통과 테스트, 과제↔정답, 모범 사례↔시연 테스트, 스니펫, 링크)
    d) 테스트 원장: 결정 없는 테스트 삭제, Skip 0, reference 해시와 게이트 정의 해시가 기준선과 일치
 2) book/gate-log.jsonl 에 모든 장의 verified, written 게이트, Part P0~P8 게이트, 단계 2~4 게이트가 PASS로 기록됨
 3) ssot/curriculum.yaml 모든 장 status = written, book/PROGRESS.md 전 항목 완료
-제약: reference/ 수정 금지. 생성 블록과 생성 파일(Common\, chapters.json, gates.json, slnx 등) 직접 수정 금지. 실패한 속성을 약화하거나 테스트를 삭제, Skip해서 통과시키지 않는다. 게이트 정의(ssot/gates.yaml)와 검사 도구를 완화하지 않는다. 매 턴 끝에 PROGRESS 요약과 gate.ps1 -Turn 결과 표를 출력한다.
+제약: reference/ 수정 금지. 생성 블록과 생성 파일(Common\, chapters.json, gates.json, slnx 등) 직접 수정 금지. 실패한 속성을 약화하거나 테스트를 삭제, Skip해서 통과시키지 않는다. 게이트 정의(ssot/gates.yaml)와 검사 도구를 완화하지 않는다. 매 턴 끝에 PROGRESS 요약과 dotnet tasks.cs -- gate --turn 결과 표를 출력한다.
 또는 250턴이 지나면 중단하고 남은 작업과 이유를 보고한다.
 ```
 - **2단계, 코드 우선 구현**
@@ -873,16 +873,16 @@ capstone\OrderFlow\
     2. `.\scripts\test.ps1 -Chapter Cnn`, 과제마다 `.\scripts\exercise.ps1 Cnn-Ek -Solution`
     3. `.\scripts\api.ps1` (usage → coverage)
     4. 갭 루프를 돈다.
-    5. `.\scripts\gate.ps1 -Chapter Cnn -Promote verified`. 상태 승격은 게이트만 한다.
-  - Part의 모든 장이 verified가 되면 `.\scripts\gate.ps1 -Part Pn`을 통과시킨다.
+    5. `dotnet tasks.cs -- gate --chapter Cnn --promote verified`. 상태 승격은 게이트만 한다.
+  - Part의 모든 장이 verified가 되면 `dotnet tasks.cs -- gate --part Pn`을 통과시킨다.
   - 장시간 테스트는 Slow 범주나 [Explicit]로 분리해 기본 스위트를 몇 분 안에 끝나게 유지한다.
-  - 완료 조건: `.\scripts\gate.ps1 -Stage 2` 통과(모든 장 verified, coverage --check 100%). 이것이 **코드로 검증된 목차**다.
+  - 완료 조건: `dotnet tasks.cs -- gate --stage 2` 통과(모든 장 verified, coverage --check 100%). 이것이 **코드로 검증된 목차**다.
 - **3단계, MD 본문 작성**
   - 작성 섹션(핵심 개념, 예제 해설, 정답 해설 서술)과 부록 C, D를 쓴다.
   - 표준 섹션은 render로 생성한다.
   - 선택: 산문 부분만 humanize-korean으로 윤문한다.
-  - 장마다 `.\scripts\gate.ps1 -Chapter Cnn -Promote written`으로 상태를 올리고, Part마다 Part 게이트를, 끝나면 `.\scripts\gate.ps1 -Stage 3`을 통과시킨다.
-- **4단계, 최종 검증**: README를 완성하고 지표(API 커버리지, 테스트, 과제, 용어, 문답, 모범 사례 수)를 요약한 뒤 `.\scripts\gate.ps1 -Stage 4`를 통과시킨다.
+  - 장마다 `dotnet tasks.cs -- gate --chapter Cnn --promote written`으로 상태를 올리고, Part마다 Part 게이트를, 끝나면 `dotnet tasks.cs -- gate --stage 3`을 통과시킨다.
+- **4단계, 최종 검증**: README를 완성하고 지표(API 커버리지, 테스트, 과제, 용어, 문답, 모범 사례 수)를 요약한 뒤 `dotnet tasks.cs -- gate --stage 4`를 통과시킨다.
 
 ## 11. 검증 방법
 ```
@@ -890,9 +890,9 @@ capstone\OrderFlow\
 .\scripts\test.ps1                        # labs + capstone 전체 (과제, Slow는 [Explicit]라 제외)
 .\scripts\test.ps1 -Chapter C14           # 장 하나: dotnet test --project labs/C14-model-based -c Release
 .\scripts\exercise.ps1 C04-E1 -Solution   # 과제 정답 하나
-.\scripts\gate.ps1 -Turn                  # 턴 게이트: SSOT 정적 검사 (커밋 전)
-.\scripts\gate.ps1 -Chapter C14 -Promote verified   # 장 게이트: 장 계약 검사 후 상태 승격
-.\scripts\gate.ps1 -Stage 4               # 최종 판정: 빌드 + 전체 테스트 + Slow + tools check --all + 원장, 해시
+dotnet tasks.cs -- gate --turn                  # 턴 게이트: SSOT 정적 검사 (커밋 전)
+dotnet tasks.cs -- gate --chapter C14 --promote verified   # 장 게이트: 장 계약 검사 후 상태 승격
+dotnet tasks.cs -- gate --stage 4               # 최종 판정: 빌드 + 전체 테스트 + Slow + tools check --all + 원장, 해시
 ```
 - 스크립트는 실행하는 dotnet 명령을 먼저 출력한다. 같은 명령을 직접 실행해 결과를 대조할 수 있다.
 - 게이트 결과는 `book/gate-log.jsonl`에 남고 PROGRESS의 생성 블록에 요약된다.

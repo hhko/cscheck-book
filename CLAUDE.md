@@ -22,10 +22,10 @@ CsCheck 5.0.2 학습 프로그램(교재 + 실습 솔루션)입니다. 계획은
 - 사실 주장은 `ssot/qa.yaml`(claim)과 Fact 테스트로 뒷받침합니다. 판단이 필요한 변경은 `ssot/decisions.md`에 D-###으로 남깁니다.
 
 ## 4. 턴 루프와 게이트 의무
-- 매 턴 끝: SSOT 갱신 → render → 작업한 장 빌드, 테스트 → `.\scripts\gate.ps1 -Turn` → PROGRESS 갱신 → 커밋 1개.
+- 매 턴 끝: SSOT 갱신 → render → 작업한 장 빌드, 테스트 → `dotnet tasks.cs -- gate --turn` → PROGRESS 갱신 → 커밋 1개.
 - lab이나 capstone 코드를 고친 턴은 게이트 전에 `dotnet tasks.cs -- usage --refresh`를 돌립니다. 바뀐 프로젝트만 빌드하고 usage.json, coverage.json을 다시 모읍니다. 턴 게이트의 usage-fresh, coverage-fresh 단계가 빠뜨린 경우를 잡습니다(D-044).
-- 장 완료: `.\scripts\gate.ps1 -Chapter Cnn -Promote verified`(2단계) / `written`(3단계).
-- Part 완료: `.\scripts\gate.ps1 -Part Pn`. 단계 전환: `.\scripts\gate.ps1 -Stage n`.
+- 장 완료: `dotnet tasks.cs -- gate --chapter Cnn --promote verified`(2단계) / `written`(3단계).
+- Part 완료: `dotnet tasks.cs -- gate --part Pn`. 단계 전환: `dotnet tasks.cs -- gate --stage n`.
 - 장 상태(curriculum status)는 게이트만 바꿉니다. 손으로 verified, written을 쓰지 않습니다.
 - 게이트 FAIL이면 다음 작업으로 넘어가지 않습니다. 원인을 고치고 같은 게이트를 다시 통과시킵니다.
 - 같은 게이트가 3번 연속 실패하면 PROGRESS의 "막힌 점"에 적고 접근을 바꿉니다(필요하면 D-###).
@@ -38,11 +38,11 @@ CsCheck 5.0.2 학습 프로그램(교재 + 실습 솔루션)입니다. 계획은
 | `.\scripts\exercise.ps1 C14-E1 [-Solution]` | 과제 하나 실행 |
 | `.\scripts\list.ps1` | 장, 과제, 상태 목록 |
 | `.\scripts\check.ps1 [-Summary]` | 수시 점검(기록 없음) |
-| `.\scripts\gate.ps1 -Turn \| -Chapter \| -Part \| -Stage` | 검증 게이트(기록, 승격) |
+| `dotnet tasks.cs -- gate --turn \| --chapter Cnn [--promote S] \| --part Pn \| --stage n` | 검증 게이트(기록, 승격, D-045) |
 | `.\scripts\tool.ps1 <명령>` | 도구 CLI(ssot, render, scaffold, csharp, terms, coverage 등) |
 | `dotnet tasks.cs -- <명령>` | 같은 도구 CLI의 진입점(Linux, macOS는 `./tasks.cs <명령>`). ps1을 C#으로 옮기는 중(D-042) |
 | `.\scripts\api.ps1 [-Refresh]` | API 인벤토리, 커버리지 |
-| `.\scripts\syntax.ps1` | 모든 ps1의 구문을 PowerShell 5.1, 7 파서로 검사(턴 게이트의 ps1 단계) |
+| `dotnet tasks.cs -- scripts` | 스크립트 정책(셸 스크립트 금지, 턴 게이트의 scripts 단계) |
 | `.\scripts\upstream.ps1 -Version x` | upstream 원본을 그 릴리스의 빌드 커밋으로 갱신(사용자가 요청할 때만, rehash는 하지 않음) |
 모든 스크립트는 실행할 dotnet 명령을 먼저 출력하고 `-DryRun`을 지원합니다.
 
